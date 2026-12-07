@@ -1,0 +1,34 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { tienda } from '../../config/tienda';
+import { url } from '../../lib/util';
+const d = tienda.direccion;
+---
+<Legal titulo="Aviso legal">
+  <h2>Datos identificativos</h2>
+  <p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos del titular de esta web:</p>
+  <ul>
+    <li>Titular: {tienda.legal.titular}</li>
+    <li>Nombre comercial: {tienda.nombre}</li>
+    <li>NIF/CIF: {tienda.legal.nif}</li>
+    <li>Domicilio: {d.calle}, {d.codigoPostal} {d.ciudad} ({d.provincia})</li>
+    <li>Correo electrónico: {tienda.email}</li>
+    <li>Teléfono: {tienda.telefono}</li>
+    {tienda.legal.registro && <li>Datos registrales: {tienda.legal.registro}</li>}
+  </ul>
+
+  <h2>Objeto</h2>
+  <p>Esta web muestra información sobre la tienda y una selección de su catálogo de muebles. No se realizan compras ni pagos a través de ella: los precios y la disponibilidad son orientativos y se confirman en la tienda o por los medios de contacto indicados.</p>
+
+  <h2>Propiedad intelectual</h2>
+  <p>Los textos, fotografías, logotipos y diseño de esta web pertenecen a {tienda.nombre} o se usan con permiso de sus titulares. No está permitida su reproducción sin autorización.</p>
+
+  <h2>Responsabilidad</h2>
+  <p>{tienda.nombre} procura que la información sea correcta y esté actualizada, pero no garantiza la ausencia de errores en precios, medidas o disponibilidad. Los enlaces a webs de terceros (Google Maps, WhatsApp, redes sociales) se ofrecen por comodidad; no somos responsables de su contenido.</p>
+
+  <h2>Privacidad y cookies</h2>
+  <p>Consulta la <a href={url('/legal/privacidad/')}>política de privacidad</a> y la <a href={url('/legal/cookies/')}>política de cookies</a>.</p>
+
+  <h2>Legislación aplicable</h2>
+  <p>Estas condiciones se rigen por la legislación española.</p>
+</Legal>

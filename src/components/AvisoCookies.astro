@@ -1,0 +1,26 @@
+---
+// La web no usa cookies propias de seguimiento. El único contenido de terceros
+// es el mapa de Google: no se carga hasta que la persona lo acepta.
+import { idiomaDe, t } from '../i18n';
+import { url } from '../lib/util';
+const lang = idiomaDe(Astro.url);
+---
+<div class="cookies" id="aviso-cookies" role="region" aria-label={t(lang, 'legal.cookies')} hidden>
+  <p>{t(lang, 'cookies.texto')} <a href={url('/legal/cookies/')}>{t(lang, 'cookies.mas')}</a></p>
+  <div class="cookies__botones">
+    <button type="button" class="boton boton--sec boton--peq" data-cookies="no">{t(lang, 'cookies.rechazar')}</button>
+    <button type="button" class="boton boton--peq" data-cookies="si">{t(lang, 'cookies.aceptar')}</button>
+  </div>
+</div>
+<script>
+  import { leerConsentimiento, guardarConsentimiento } from '../scripts/consentimiento';
+  const aviso = document.getElementById('aviso-cookies');
+  if (aviso && leerConsentimiento() === null) aviso.hidden = false;
+  document.addEventListener('consentimiento', () => aviso && (aviso.hidden = true));
+  aviso?.querySelectorAll<HTMLButtonElement>('[data-cookies]').forEach((b) =>
+    b.addEventListener('click', () => {
+      guardarConsentimiento(b.dataset.cookies === 'si');
+      aviso.hidden = true;
+    }),
+  );
+</script>

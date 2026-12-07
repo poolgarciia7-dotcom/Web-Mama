@@ -1,36 +1,78 @@
 ---
-import { tienda } from '../config/tienda';
-import { url } from '../lib/util';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import '../styles/global.css';
+import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import AvisoCookies from '../components/AvisoCookies.astro';
+import { tienda } from '../config/tienda';
+import { idiomaDe, t, tx } from '../i18n';
+import { url } from '../lib/util';
 
 interface Props {
   titulo?: string;
   descripcion?: string;
   imagen?: string;
+  /** Datos estructurados (schema.org) para Google */
+  jsonld?: object | object[];
+  /** Mensaje ya escrito en el botón flotante de WhatsApp */
+  mensajeWhatsApp?: string;
+  /** Página solo en castellano (sin versión en catalán) */
+  soloCastellano?: boolean;
 }
-const { titulo, descripcion = tienda.descripcion, imagen } = Astro.props;
-const tituloCompleto = titulo ? `${titulo} · ${tienda.nombre}` : `${tienda.nombre} · ${tienda.eslogan}`;
+const { titulo, descripcion, imagen, jsonld, mensajeWhatsApp, soloCastellano = false } = Astro.props;
+const lang = idiomaDe(Astro.url);
+const ciudad = tienda.direccion.ciudad;
+const tituloCompleto = titulo
+  ? `${titulo} · ${tienda.nombre}, ${ciudad}`
+  : `${tienda.nombre} · ${lang === 'ca' ? 'Botiga de mobles a' : 'Tienda de muebles en'} ${ciudad}`;
+const desc = descripcion ?? tx(tienda.descripcion, lang);
+
+// Rutas de la misma página en cada idioma (para Google y el selector de idioma)
+const base = url('/').replace(/\/$/, '');
+const resto = Astro.url.pathname.slice(base.length) || '/';
+const rutaEs = lang === 'ca' ? resto.replace(/^\/ca(\/|$)/, '/') : resto;
+const rutaCa = soloCastellano ? null : `/ca${rutaEs === '/' ? '/' : rutaEs}`;
+const absoluta = (r: string) => new URL(url(r), Astro.site).href;
+const jsonlds = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
-    <meta name="description" content={descripcion} />
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={absoluta(lang === 'ca' && rutaCa ? rutaCa : rutaEs)} />
+    <link rel="alternate" hreflang="es" href={absoluta(rutaEs)} />
+    {rutaCa && <link rel="alternate" hreflang="ca" href={absoluta(rutaCa)} />}
+    <link rel="alternate" hreflang="x-default" href={absoluta(rutaEs)} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#c62828" />
     <meta property="og:title" content={tituloCompleto} />
-    <meta property="og:description" content={descripcion} />
+    <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'ca' ? 'ca_ES' : 'es_ES'} />
+    <meta property="og:site_name" content={tienda.nombre} />
     {imagen && <meta property="og:image" content={new URL(imagen, Astro.site)} />}
+    {jsonlds.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   </head>
-  <body>
-    <Header />
-    <main>
+  <body data-base={url('/')} data-lang={lang}>
+    <a class="saltar" href="#contenido">{lang === 'ca' ? 'Anar al contingut' : 'Ir al contenido'}</a>
+    <Header rutaEs={rutaEs} rutaCa={rutaCa} />
+    <main id="contenido">
       <slot />
     </main>
     <Footer />
+    <WhatsAppFlotante mensaje={mensajeWhatsApp ?? t(lang, 'wa.hola')} />
+    <AvisoCookies />
+    <script>
+      import { iniciarFavoritos } from '../scripts/favoritos';
+      import { iniciarAnimaciones } from '../scripts/animaciones';
+      iniciarFavoritos();
+      iniciarAnimaciones();
+    </script>
   </body>
 </html>

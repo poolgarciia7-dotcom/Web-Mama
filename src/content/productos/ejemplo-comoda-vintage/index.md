@@ -10,5 +10,7 @@ fotos:
 medidas: 100 × 45 × 80 cm
 material: Madera de pino restaurada
 fecha: 2026-11-10
+ca:
+  nombre: Calaixera vintage (exemple)
 ---
 Pieza única restaurada en nuestro taller. Este ejemplo está marcado como vendido.

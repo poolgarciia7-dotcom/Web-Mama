@@ -1,0 +1,30 @@
+---
+import Legal from '../../layouts/Legal.astro';
+---
+<Legal titulo="Política de cookies">
+  <h2>¿Usa cookies esta web?</h2>
+  <p>Esta web no instala cookies propias ni herramientas de analítica o publicidad.</p>
+  <p>Para funcionar guarda en tu navegador (almacenamiento local) dos datos técnicos, que no requieren consentimiento según el artículo 22.2 de la LSSI-CE:</p>
+  <table class="tabla">
+    <thead><tr><th>Nombre</th><th>Para qué sirve</th><th>Duración</th></tr></thead>
+    <tbody>
+      <tr><td><code>favoritos</code></td><td>Recordar los muebles que marcas como favoritos.</td><td>Hasta que lo borres</td></tr>
+      <tr><td><code>consentimiento-mapa</code></td><td>Recordar si aceptas cargar el mapa de Google.</td><td>Hasta que lo borres</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cookies de terceros</h2>
+  <p>El mapa de la sección «Dónde estamos» lo ofrece Google Maps, que puede instalar sus propias cookies. Por eso el mapa no se carga hasta que lo aceptas. Más información en la política de privacidad de Google (policies.google.com/privacy).</p>
+
+  <h2>Cambiar tu elección</h2>
+  <p>Puedes retirar o volver a decidir sobre el mapa en cualquier momento:</p>
+  <p><button type="button" class="boton boton--sec" id="reiniciar-consentimiento">Volver a preguntarme</button> <span id="consentimiento-hecho" hidden>Hecho. Te volveremos a preguntar.</span></p>
+  <p>También puedes borrar estos datos desde la configuración de tu navegador.</p>
+</Legal>
+<script>
+  document.getElementById('reiniciar-consentimiento')?.addEventListener('click', () => {
+    try { localStorage.removeItem('consentimiento-mapa'); } catch {}
+    document.getElementById('consentimiento-hecho')!.hidden = false;
+    document.getElementById('aviso-cookies')?.removeAttribute('hidden');
+  });
+</script>

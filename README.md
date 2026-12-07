@@ -8,9 +8,14 @@ y no necesita base de datos ni servidor.
 
 | Página | Ruta | Archivo |
 |---|---|---|
-| La tienda (inicio): fotos de la tienda, accesos al catálogo, ubicación con mapa y horario, contacto y redes | `/` | `src/pages/index.astro` |
-| Catálogo, dividido en secciones con pestañas (`/catalogo/#salon` abre una sección) | `/catalogo/` | `src/pages/catalogo/index.astro` |
-| Ficha de producto | `/catalogo/<producto>/` | `src/pages/catalogo/[slug].astro` |
+| La tienda (inicio): fotos, secciones del catálogo, ofertas, servicios, historia, opiniones, mapa, horario y contacto | `/` | `src/pages/[...lang]/index.astro` |
+| Catálogo por secciones con pestañas, buscador y orden (`/catalogo/#salon` abre una sección) | `/catalogo/` | `src/pages/[...lang]/catalogo/index.astro` |
+| Ficha de producto | `/catalogo/<producto>/` | `src/pages/[...lang]/catalogo/[slug].astro` |
+| Favoritos (se guardan en el móvil u ordenador de cada cliente, sin registro) | `/favoritos/` | `src/pages/[...lang]/favoritos.astro` |
+| Aviso legal, privacidad y cookies (plantillas a revisar) | `/legal/...` | `src/pages/legal/` |
+
+Todas las páginas (salvo las legales) existen también en catalán bajo `/ca/`. Los textos fijos
+están en [`src/i18n/index.ts`](src/i18n/index.ts).
 
 ## Datos de la tienda
 
@@ -44,13 +49,23 @@ fotos:
   - ./foto-2.jpg
 medidas: 110 × 60 × 45 cm # opcional
 material: Nogal macizo    # opcional
-color: Natural            # opcional
+colores:                  # opcional: colores disponibles
+  - Natural
+  - Blanco roto
+plazoEntrega: Inmediato   # opcional
+ultimasUnidades: false    # true = etiqueta "Últimas unidades"
 destacado: false          # true = sale en la portada
+ca:                       # opcional: traducción al catalán
+  nombre: Taula de centre de noguera
+  descripcion: Descripció en català.
 publicado: true           # false = oculto
 fecha: 2026-12-07         # para ordenar (los más nuevos primero)
 ---
 Descripción del producto. Puede tener varios párrafos, **negritas** y listas.
 ```
+
+Etiquetas automáticas: **Oferta** si `precioAnterior` es mayor que `precio`; **Nuevo** durante 45 días
+desde `fecha` (o fuerza con `nuevo: true/false`); **Vendido** con `disponibilidad: vendido`.
 
 Para quitar un producto: borra su carpeta o pon `publicado: false`.
 Para marcarlo vendido: `disponibilidad: vendido`.

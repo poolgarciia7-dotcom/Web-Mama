@@ -1,23 +1,25 @@
 ---
 import { tienda } from '../config/tienda';
-import { url } from '../lib/util';
+import { idiomaDe, t, tx } from '../i18n';
+import { telefonoEnlace, url, urlIdioma } from '../lib/util';
+const lang = idiomaDe(Astro.url);
 const d = tienda.direccion;
 ---
 <footer class="pie">
   <div class="contenedor pie__grid">
     <div>
       <p class="pie__nombre">{tienda.nombre}</p>
-      <p>{tienda.eslogan}</p>
+      <p>{tx(tienda.eslogan, lang)}</p>
     </div>
     <div>
-      <h2>Dónde estamos</h2>
+      <h2>{t(lang, 'pie.dondeEstamos')}</h2>
       <p>{d.calle}<br />{d.codigoPostal} {d.ciudad} ({d.provincia})</p>
-      <p><a href={url('/#ubicacion')}>Ver mapa</a></p>
+      <p><a href={`${urlIdioma(lang, '/')}#ubicacion`}>{t(lang, 'pie.verMapa')}</a></p>
     </div>
     <div>
-      <h2>Contacto</h2>
+      <h2>{t(lang, 'pie.contacto')}</h2>
       <p>
-        <a href={`tel:${tienda.telefono.replace(/\s/g, '')}`}>{tienda.telefono}</a><br />
+        <a href={telefonoEnlace()}>{tienda.telefono}</a><br />
         <a href={`mailto:${tienda.email}`}>{tienda.email}</a>
       </p>
       <p class="pie__redes">
@@ -28,6 +30,10 @@ const d = tienda.direccion;
   </div>
   <div class="contenedor pie__legal">
     <span>© {new Date().getFullYear()} {tienda.nombre}</span>
-    <a href={url('/catalogo/')}>Catálogo</a>
+    <nav aria-label="Legal">
+      <a href={url('/legal/aviso-legal/')}>{t(lang, 'legal.aviso')}</a>
+      <a href={url('/legal/privacidad/')}>{t(lang, 'legal.privacidad')}</a>
+      <a href={url('/legal/cookies/')}>{t(lang, 'legal.cookies')}</a>
+    </nav>
   </div>
 </footer>

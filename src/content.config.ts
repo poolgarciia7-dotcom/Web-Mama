@@ -20,8 +20,13 @@ const productos = defineCollection({
       fotos: z.array(image()).default([]), // la primera es la portada
       medidas: z.string().optional(),
       material: z.string().optional(),
-      color: z.string().optional(),
+      colores: z.array(z.string()).default([]), // colores disponibles
+      plazoEntrega: z.string().optional(), // p. ej. "Inmediato" o "3–4 semanas"
+      ultimasUnidades: z.boolean().default(false), // etiqueta "Últimas unidades"
+      nuevo: z.boolean().optional(), // fuerza (true) o quita (false) la etiqueta "Nuevo"; si no, se calcula por la fecha
       destacado: z.boolean().default(false), // aparece en la portada
+      // Traducción opcional al catalán; si falta, se muestra el castellano
+      ca: z.object({ nombre: z.string().optional(), descripcion: z.string().optional() }).optional(),
       publicado: z.boolean().default(true), // false = oculto en la web
       fecha: z.coerce.date().optional(), // para ordenar (más nuevos primero)
     }),

@@ -1,0 +1,92 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { rutasIdioma, t, type Idioma } from '../../i18n';
+import { enlaceWhatsApp, formatoPrecio, getProductos, nombreCategoria, nombreProducto, urlIdioma } from '../../lib/util';
+
+export const getStaticPaths = rutasIdioma;
+const { lang } = Astro.props as { lang: Idioma };
+
+// Datos mínimos de todos los productos; la lista se monta en el navegador
+// con los favoritos guardados en este dispositivo.
+const productos = await getProductos();
+const datos = await Promise.all(
+  productos.map(async (p) => ({
+    id: p.id,
+    nombre: nombreProducto(p, lang),
+    categoria: nombreCategoria(p.data.categoria, lang),
+    precio: formatoPrecio(p.data.precio, lang),
+    url: urlIdioma(lang, `/catalogo/${p.id}/`),
+    enlace: new URL(urlIdioma(lang, `/catalogo/${p.id}/`), Astro.site).href,
+    foto: p.data.fotos[0] ? (await getImage({ src: p.data.fotos[0], width: 240 })).src : '',
+  })),
+);
+---
+<Base titulo={t(lang, 'fav.titulo')}>
+  <section class="contenedor seccion favoritos">
+    <h1>{t(lang, 'fav.titulo')}</h1>
+    <p class="subtitulo">{t(lang, 'fav.intro')}</p>
+    <p class="aviso aviso--suave" id="fav-vacio">
+      {t(lang, 'fav.vacio')} <a href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'inicio.verCatalogo')} →</a>
+    </p>
+    <ul class="fav-lista" id="fav-lista"></ul>
+    <div class="botones" id="fav-acciones" hidden>
+      <a class="boton" id="fav-enviar" href="#" target="_blank" rel="noopener">{t(lang, 'fav.enviar')}</a>
+      <button type="button" class="boton boton--sec" id="fav-borrar">{t(lang, 'fav.borrar')}</button>
+    </div>
+  </section>
+  <script type="application/json" id="fav-datos" set:html={JSON.stringify(datos)} />
+  <template id="fav-plantilla">
+    <li class="fav-item">
+      <a class="fav-item__foto"><img alt="" width="120" height="90" loading="lazy" /></a>
+      <div class="fav-item__texto">
+        <small></small>
+        <a class="fav-item__nombre"></a>
+        <strong class="precio"></strong>
+      </div>
+      <button type="button" class="fav" aria-pressed="true" data-anadir={t(lang, 'fav.anadir')} data-quitar={t(lang, 'fav.quitar')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" /></svg>
+      </button>
+    </li>
+  </template>
+  <span hidden id="fav-textos" data-mensaje={t(lang, 'fav.mensaje')} data-wa={enlaceWhatsApp('')}></span>
+</Base>
+
+<script>
+  import { leerFavoritos, guardarFavoritos } from '../../scripts/favoritos';
+  type Dato = { id: string; nombre: string; categoria: string; precio: string; url: string; enlace: string; foto: string };
+  const datos: Dato[] = JSON.parse(document.getElementById('fav-datos')!.textContent || '[]');
+  const porId = new Map(datos.map((d) => [d.id, d]));
+  const lista = document.getElementById('fav-lista')!;
+  const plantilla = document.getElementById('fav-plantilla') as HTMLTemplateElement;
+  const textos = document.getElementById('fav-textos')!.dataset;
+
+  const pintar = () => {
+    const favs = leerFavoritos().map((id) => porId.get(id)).filter((d): d is Dato => Boolean(d));
+    lista.replaceChildren(
+      ...favs.map((d) => {
+        const li = plantilla.content.firstElementChild!.cloneNode(true) as HTMLElement;
+        const fotoA = li.querySelector<HTMLAnchorElement>('.fav-item__foto')!;
+        fotoA.href = d.url;
+        const img = fotoA.querySelector('img')!;
+        if (d.foto) img.src = d.foto; else img.remove();
+        li.querySelector('small')!.textContent = d.categoria;
+        const nombre = li.querySelector<HTMLAnchorElement>('.fav-item__nombre')!;
+        nombre.href = d.url;
+        nombre.textContent = d.nombre;
+        li.querySelector('.precio')!.textContent = d.precio;
+        const b = li.querySelector<HTMLButtonElement>('.fav')!;
+        b.dataset.fav = d.id;
+        b.setAttribute('aria-label', b.dataset.quitar!);
+        return li;
+      }),
+    );
+    document.getElementById('fav-vacio')!.hidden = favs.length > 0;
+    document.getElementById('fav-acciones')!.hidden = favs.length === 0;
+    const texto = [textos.mensaje, ...favs.map((d) => `• ${d.nombre} (${d.precio}) ${d.enlace}`)].join('\n');
+    (document.getElementById('fav-enviar') as HTMLAnchorElement).href = textos.wa + encodeURIComponent(texto);
+  };
+  document.getElementById('fav-borrar')!.addEventListener('click', () => guardarFavoritos([]));
+  document.addEventListener('favoritos', pintar);
+  pintar();
+</script>

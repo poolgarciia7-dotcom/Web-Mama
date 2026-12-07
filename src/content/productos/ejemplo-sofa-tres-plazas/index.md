@@ -11,7 +11,14 @@ fotos:
   - ./foto-3.jpg
 medidas: 210 × 90 × 85 cm
 material: Tela antimanchas y estructura de madera maciza
-color: Marrón tostado
+colores:
+  - Marrón tostado
+  - Gris perla
+  - Verde oliva
+plazoEntrega: Inmediato
+ca:
+  nombre: Sofà de tres places (exemple)
+  descripcion: Sofà còmode i resistent, ideal per al dia a dia. Coixins desenfundables.
 destacado: true
 fecha: 2026-12-01
 ---

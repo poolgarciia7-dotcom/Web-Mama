@@ -1,0 +1,30 @@
+---
+// Mapa de Google que solo se carga con el consentimiento de la persona.
+import { tienda } from '../config/tienda';
+import { idiomaDe, t } from '../i18n';
+const lang = idiomaDe(Astro.url);
+const src = `https://www.google.com/maps?q=${encodeURIComponent(tienda.mapaBusqueda)}&hl=${lang}&output=embed`;
+---
+<div class="mapa" data-mapa={src} data-titulo={`${t(lang, 'mapa.titulo')}: ${tienda.nombre}`}>
+  <div class="mapa__aviso">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>
+    <button type="button" class="boton" data-cargar-mapa>{t(lang, 'mapa.cargar')}</button>
+    <small>{t(lang, 'mapa.aviso')}</small>
+  </div>
+</div>
+<script>
+  import { leerConsentimiento, guardarConsentimiento } from '../scripts/consentimiento';
+  const cargar = () =>
+    document.querySelectorAll<HTMLElement>('[data-mapa]').forEach((m) => {
+      if (m.querySelector('iframe')) return;
+      const f = document.createElement('iframe');
+      f.src = m.dataset.mapa!;
+      f.title = m.dataset.titulo!;
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      m.replaceChildren(f);
+    });
+  if (leerConsentimiento()) cargar();
+  document.addEventListener('consentimiento', (e) => (e as CustomEvent<boolean>).detail && cargar());
+  document.querySelectorAll('[data-cargar-mapa]').forEach((b) => b.addEventListener('click', () => guardarConsentimiento(true)));
+</script>

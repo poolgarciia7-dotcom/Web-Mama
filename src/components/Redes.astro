@@ -1,29 +1,23 @@
 ---
 import { tienda } from '../config/tienda';
-import { enlaceWhatsApp } from '../lib/util';
+import { idiomaDe, t } from '../i18n';
+import { enlaceWhatsApp, telefonoEnlace } from '../lib/util';
+import Icono from './Icono.astro';
 
-// Botones de contacto directo y redes sociales, con iconos.
-const tel = tienda.telefono.replace(/\s/g, '');
-const iconos = {
-  telefono: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.24 1z',
-  whatsapp: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.4-.13-.56.12-.64.8-.79.97-.29.19-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.44.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.35-.77-1.85s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.85 4.85 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.25 3.76c1.58.68 2.2.74 2.99.62a2.55 2.55 0 0 0 1.68-1.18 2.07 2.07 0 0 0 .15-1.18c-.06-.11-.23-.17-.48-.3z',
-  email: 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3z',
-  instagram: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z',
-  facebook: 'M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z',
-};
+const lang = idiomaDe(Astro.url);
 const enlaces = [
-  { id: 'whatsapp', texto: 'WhatsApp', detalle: 'Escríbenos', href: enlaceWhatsApp('Hola, os escribo desde la web.'), externo: true },
-  { id: 'telefono', texto: 'Teléfono', detalle: tienda.telefono, href: `tel:${tel}` },
-  { id: 'email', texto: 'Correo', detalle: tienda.email, href: `mailto:${tienda.email}` },
-  tienda.redes.instagram && { id: 'instagram', texto: 'Instagram', detalle: 'Síguenos', href: tienda.redes.instagram, externo: true },
-  tienda.redes.facebook && { id: 'facebook', texto: 'Facebook', detalle: 'Síguenos', href: tienda.redes.facebook, externo: true },
-].filter(Boolean) as { id: keyof typeof iconos; texto: string; detalle: string; href: string; externo?: boolean }[];
+  { id: 'whatsapp', texto: t(lang, 'redes.whatsapp'), detalle: t(lang, 'redes.escribenos'), href: enlaceWhatsApp(t(lang, 'wa.hola')), externo: true },
+  { id: 'telefono', texto: t(lang, 'redes.telefono'), detalle: tienda.telefono, href: telefonoEnlace() },
+  { id: 'email', texto: t(lang, 'redes.correo'), detalle: tienda.email, href: `mailto:${tienda.email}` },
+  tienda.redes.instagram && { id: 'instagram', texto: 'Instagram', detalle: t(lang, 'redes.siguenos'), href: tienda.redes.instagram, externo: true },
+  tienda.redes.facebook && { id: 'facebook', texto: 'Facebook', detalle: t(lang, 'redes.siguenos'), href: tienda.redes.facebook, externo: true },
+].filter(Boolean) as { id: string; texto: string; detalle: string; href: string; externo?: boolean }[];
 ---
 <ul class="redes">
   {enlaces.map((e) => (
-    <li>
+    <li data-aparecer>
       <a href={e.href} target={e.externo ? '_blank' : undefined} rel={e.externo ? 'noopener' : undefined}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={iconos[e.id]} /></svg>
+        <Icono nombre={e.id} />
         <span><strong>{e.texto}</strong><small>{e.detalle}</small></span>
       </a>
     </li>
