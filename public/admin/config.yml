@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 # ─────────────────────────────────────────────────────────────
 # Panel de edición de la web (Sveltia CMS). Se abre en /admin/.
-# Cada cambio que se guarda aquí se publica solo en la web en 1–2 minutos.
+# Cada cambio que se guarda aquí se publica solo en 1 minuto (los navegadores pueden tardar hasta 10 en verlo).
 # ─────────────────────────────────────────────────────────────
 
 backend:

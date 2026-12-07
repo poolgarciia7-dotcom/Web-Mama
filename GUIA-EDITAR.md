@@ -2,7 +2,7 @@
 
 La web tiene un **panel de edición** en `/admin/`. Desde ahí se cambian los productos, las fotos,
 los datos de la tienda, el horario, los servicios y las secciones del catálogo, rellenando
-formularios. Al pulsar **Guardar**, la web se actualiza sola en 1 o 2 minutos.
+formularios. Al pulsar **Guardar**, la web se actualiza sola en 1 minuto, aunque el navegador puede tardar **hasta 10 minutos** en enseñar el cambio (para verlo antes: Ctrl + F5, o Cmd + Shift + R en Mac).
 
 Dirección del panel (cuando la web esté publicada):
 **https://poolgarciia7-dotcom.github.io/Web-Mama/admin/**
@@ -37,7 +37,7 @@ Dirección del panel (cuando la web esté publicada):
 1. **Productos** → **Nuevo**.
 2. Escribe el nombre, elige la **sección**, pulsa **Añadir Fotos** y sube las fotos (la primera es la portada; se pueden arrastrar para ordenarlas).
 3. Pon el precio (vacío = "Consultar precio"), el estado y lo que quieras de medidas, material, colores y plazo de entrega.
-4. **Guardar**. En 1–2 minutos aparece en la web.
+4. **Guardar**. En 1 minuto está publicado; el navegador puede tardar hasta 10 minutos en enseñarlo.
 
 ### Marcar algo como vendido, rebajado o quitarlo
 - **Vendido**: abre el producto → *Estado* → **Vendido** → Guardar.
@@ -53,7 +53,7 @@ Los textos llevan casilla en castellano y en catalán. Si el catalán se deja va
 ---
 
 ## Dudas frecuentes
-- **No veo el cambio**: espera 2 minutos y recarga la página (en el móvil, desliza hacia abajo).
+- **No veo el cambio**: GitHub guarda las páginas hasta 10 minutos. Recarga sin caché (Ctrl + F5, o Cmd + Shift + R en Mac) o ábrela en una pestaña de incógnito.
 - **Me pide la llave otra vez**: ha caducado o se borró el navegador. Crea una nueva (paso 2) y vuelve a entrar.
 - **Fotos**: valen las del móvil tal cual; la web las reduce sola.
 - Todo cambio queda guardado en el historial de GitHub, así que cualquier error se puede deshacer.
