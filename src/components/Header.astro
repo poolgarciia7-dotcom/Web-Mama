@@ -2,11 +2,11 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import { tienda } from '../config/tienda';
-import { idiomaDe, t } from '../i18n';
+import { idiomaDe, t, type Idioma } from '../i18n';
 import { url, urlIdioma } from '../lib/util';
 
-interface Props { rutaEs: string; rutaCa: string | null }
-const { rutaEs, rutaCa } = Astro.props;
+interface Props { rutaEs: string; rutas: Partial<Record<Idioma, string>> }
+const { rutaEs, rutas } = Astro.props;
 const lang = idiomaDe(Astro.url);
 const enCatalogo = /\/catalogo(\/|$)/.test(rutaEs);
 const enInicio = rutaEs === '/';
@@ -27,8 +27,9 @@ const enInicio = rutaEs === '/';
       </a>
       <a class="cabecera__contacto" href={`${urlIdioma(lang, '/')}#contacto`}>{t(lang, 'nav.contacto')}</a>
       <div class="idiomas" aria-label={t(lang, 'pie.idioma')}>
-        <a href={url(rutaEs)} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
-        {rutaCa && <a href={url(rutaCa)} hreflang="ca" lang="ca" aria-current={lang === 'ca' ? 'true' : undefined}>CA</a>}
+        {Object.entries(rutas).map(([l, r]) => (
+          <a href={url(r)} hreflang={l} lang={l} aria-current={lang === l ? 'true' : undefined}>{l.toUpperCase()}</a>
+        ))}
       </div>
     </div>
   </div>

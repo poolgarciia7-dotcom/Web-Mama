@@ -21,6 +21,15 @@ app_title: Mobles Cerezales · Panel
 media_folder: /src/assets/tienda
 public_folder: /src/assets/tienda
 
+# Idiomas: se escribe en castellano y el botón "Traducir" rellena catalán e inglés,
+# que se pueden revisar antes de guardar. En los archivos, el castellano va en la raíz
+# y las traducciones dentro de "ca:" y "en:".
+i18n:
+  structure: single_file_default_root
+  locales: [es, ca, en]
+  default_locale: es
+  initial_locales: all
+
 slug:
   encoding: ascii
   clean_accents: true
@@ -37,6 +46,7 @@ collections:
     public_folder: ''
     extension: md
     format: frontmatter
+    i18n: true
     create: true
     delete: true
     slug: '{{nombre}}'
@@ -53,15 +63,16 @@ collections:
       - name: nombre
         label: Nombre del mueble
         widget: string
-        hint: 'Como lo diría un cliente. Ejemplo: *Sofá de 3 plazas en lino gris*'
+        i18n: true
+        hint: 'Como lo diría un cliente. Ejemplo: *Sofá de 3 plazas en lino gris*. Escríbelo todo en castellano y al final pulsa **Traducir** (arriba) para el catalán y el inglés.'
       - name: categoria
         label: Sección del catálogo
         widget: relation
         collection: ajustes
         file: secciones
         value_field: '{{secciones.*.id}}'
-        display_fields: ['{{secciones.*.nombre.es}}']
-        search_fields: ['{{secciones.*.nombre.es}}']
+        display_fields: ['{{secciones.*.nombre}}']
+        search_fields: ['{{secciones.*.nombre}}']
         hint: 'Las secciones se cambian en *La tienda › Secciones del catálogo*.'
       - name: fotos
         label: Fotos
@@ -107,19 +118,21 @@ collections:
 
       # 3 · Detalles
       - { name: medidas, label: Medidas, widget: string, required: false, hint: 'Ancho × fondo × alto. Ejemplo: *210 × 90 × 85 cm*' }
-      - { name: material, label: Material, widget: string, required: false, hint: 'Ejemplo: *Roble macizo con barniz mate*' }
+      - { name: material, label: Material, widget: string, required: false, i18n: true, hint: 'Ejemplo: *Roble macizo con barniz mate*' }
       - name: colores
         label: Colores disponibles
         label_singular: color
         widget: list
         required: false
+        i18n: true
         hint: 'Uno por fila. Ejemplo: *Gris perla*'
         field: { name: color, label: Color, widget: string }
-      - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, hint: 'Ejemplo: *Inmediato* o *3–4 semanas*' }
+      - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, i18n: true, hint: 'Ejemplo: *Inmediato* o *3–4 semanas*' }
       - name: body
         label: Descripción
         widget: markdown
         required: false
+        i18n: true
         buttons: [bold, italic, bulleted-list, link]
         editor_components: []
         modes: [rich_text]
@@ -145,20 +158,10 @@ collections:
         required: false
         hint: 'Se pone sola. Los más recientes salen primero y con la etiqueta **Nuevo** durante 45 días.'
 
-      # 5 · En catalán
-      - name: ca
-        label: Traducción al catalán (opcional)
-        widget: object
-        collapsed: true
-        required: false
-        hint: Si lo dejas vacío, en la web en catalán sale el texto en castellano.
-        fields:
-          - { name: nombre, label: Nombre en catalán, widget: string, required: false }
-          - { name: descripcion, label: Descripción en catalán, widget: text, required: false }
-
   # ───────────────────────── Ajustes de la web ─────────────────────────
   - name: ajustes
     label: La tienda
+    i18n: true
     description: Datos de la tienda, horario, servicios y secciones del catálogo.
     editor:
       preview: false
@@ -166,28 +169,14 @@ collections:
       - name: tienda
         label: Datos de la tienda
         file: /src/data/tienda.json
+        i18n: true
         media_folder: /src/assets/tienda
         public_folder: /src/assets/tienda
         fields:
           - { name: nombre, label: Nombre de la tienda, widget: string }
-          - name: eslogan
-            label: Eslogan
-            widget: object
-            fields:
-              - { name: es, label: Castellano, widget: string }
-              - { name: ca, label: Català, widget: string, required: false }
-          - name: descripcion
-            label: Presentación (sale en la portada)
-            widget: object
-            fields:
-              - { name: es, label: Castellano, widget: text }
-              - { name: ca, label: Català, widget: text, required: false }
-          - name: historia
-            label: Nuestra historia
-            widget: object
-            fields:
-              - { name: es, label: Castellano, widget: text }
-              - { name: ca, label: Català, widget: text, required: false }
+          - { name: eslogan, label: Eslogan, widget: string, i18n: true }
+          - { name: descripcion, label: Presentación (sale en la portada), widget: text, i18n: true }
+          - { name: historia, label: Nuestra historia, widget: text, i18n: true }
           - { name: anioFundacion, label: Año de fundación, widget: string, required: false, hint: 'Por ejemplo 1985. Sale como "Desde 1985". Déjalo vacío para ocultarlo.' }
           - name: fotos
             label: Fotos de la tienda
@@ -266,58 +255,43 @@ collections:
       - name: servicios
         label: Servicios
         file: /src/data/servicios.json
+        i18n: true
         fields:
           - name: servicios
             label: Servicios
             widget: list
-            summary: '{{fields.titulo.es}}'
+            i18n: true
+            summary: '{{fields.titulo}}'
             fields:
               - name: icono
                 label: Icono
                 widget: select
+                i18n: duplicate
                 options:
                   - { label: Furgoneta (transporte), value: transporte }
                   - { label: Herramienta (montaje), value: montaje }
                   - { label: Regla (a medida), value: medida }
                   - { label: Tarjeta (financiación), value: financiacion }
-              - name: titulo
-                label: Título
-                widget: object
-                fields:
-                  - { name: es, label: Castellano, widget: string }
-                  - { name: ca, label: Català, widget: string, required: false }
-              - name: texto
-                label: Texto
-                widget: object
-                fields:
-                  - { name: es, label: Castellano, widget: text }
-                  - { name: ca, label: Català, widget: text, required: false }
+              - { name: titulo, label: Título, widget: string, i18n: true }
+              - { name: texto, label: Texto, widget: text, i18n: true }
 
       - name: secciones
         label: Secciones del catálogo
         file: /src/data/secciones.json
+        i18n: true
         fields:
           - name: secciones
             label: Secciones
             hint: El orden de esta lista es el orden en la web. Una sección sin productos sale como "Próximamente".
             widget: list
-            summary: '{{fields.nombre.es}}'
+            i18n: true
+            summary: '{{fields.nombre}}'
             fields:
               - name: id
                 label: Código
                 widget: string
+                i18n: duplicate
                 pattern: ['^[a-z0-9-]+$', 'Solo minúsculas, números y guiones, sin espacios ni tildes. Ejemplo: dormitorio-juvenil']
                 hint: Corto y sin tildes. No lo cambies si la sección ya tiene productos.
-              - name: nombre
-                label: Nombre
-                widget: object
-                fields:
-                  - { name: es, label: Castellano, widget: string }
-                  - { name: ca, label: Català, widget: string, required: false }
-              - name: descripcion
-                label: Frase bajo el título
-                widget: object
-                required: false
-                fields:
-                  - { name: es, label: Castellano, widget: string, required: false }
-                  - { name: ca, label: Català, widget: string, required: false }
+              - { name: nombre, label: Nombre, widget: string, i18n: true }
+              - { name: descripcion, label: Frase bajo el título, widget: string, required: false, i18n: true }

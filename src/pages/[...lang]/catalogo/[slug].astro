@@ -6,12 +6,13 @@ import ProductoCard from '../../../components/ProductoCard.astro';
 import BotonFavorito from '../../../components/BotonFavorito.astro';
 import Etiquetas from '../../../components/Etiquetas.astro';
 import { disponibilidades, tienda, type Disponibilidad } from '../../../config/tienda';
-import { t, type Idioma } from '../../../i18n';
-import { enlaceWhatsApp, formatoPrecio, getProductos, nombreCategoria, nombreProducto, telefonoEnlace, urlIdioma } from '../../../lib/util';
+import { marked } from 'marked';
+import { listaIdiomas, t } from '../../../i18n';
+import { detallesProducto, enlaceWhatsApp, formatoPrecio, getProductos, nombreCategoria, nombreProducto, telefonoEnlace, traduccion, urlIdioma } from '../../../lib/util';
 
 export async function getStaticPaths() {
   const productos = await getProductos();
-  return (['es', 'ca'] as Idioma[]).flatMap((lang) =>
+  return listaIdiomas.flatMap((lang) =>
     productos.map((producto) => ({
       params: { lang: lang === 'es' ? undefined : lang, slug: producto.id },
       props: { producto, productos, lang },
@@ -23,7 +24,10 @@ const { producto, productos, lang } = Astro.props;
 const p = producto.data;
 const nombre = nombreProducto(producto, lang);
 const { Content } = await render(producto);
-const descripcionCa = lang === 'ca' ? p.ca?.descripcion : undefined;
+// Descripción traducida (Markdown escrito en el panel); si no hay, la de castellano.
+const descripcionTraducida = traduccion(producto, lang)?.body;
+const htmlTraducido = descripcionTraducida ? await marked.parse(descripcionTraducida) : undefined;
+const { material, colores, plazoEntrega } = detallesProducto(producto, lang);
 const disp = disponibilidades[p.disponibilidad as Disponibilidad];
 const rebajado = Boolean(p.precioAnterior && p.precio && p.precioAnterior > p.precio);
 
@@ -41,9 +45,9 @@ const enlace = new URL(urlIdioma(lang, `/catalogo/${producto.id}/`), Astro.site)
 const mensaje = `${t(lang, 'wa.producto')} ${nombre} – ${enlace}`;
 const detalles = [
   [t(lang, 'ficha.medidas'), p.medidas],
-  [t(lang, 'ficha.material'), p.material],
-  [t(lang, 'ficha.colores'), p.colores.join(', ')],
-  [t(lang, 'ficha.plazo'), p.plazoEntrega],
+  [t(lang, 'ficha.material'), material],
+  [t(lang, 'ficha.colores'), colores.join(', ')],
+  [t(lang, 'ficha.plazo'), plazoEntrega],
 ].filter(([, v]) => v);
 
 const jsonld = {
@@ -51,10 +55,10 @@ const jsonld = {
   '@type': 'Product',
   name: nombre,
   image: fotosGrandes.map((f) => new URL(f, Astro.site).href),
-  description: descripcionCa ?? producto.body?.trim().slice(0, 300),
+  description: (descripcionTraducida ?? producto.body)?.trim().slice(0, 300),
   category: nombreCategoria(p.categoria, lang),
-  ...(p.material && { material: p.material }),
-  ...(p.colores.length && { color: p.colores.join(', ') }),
+  ...(material && { material }),
+  ...(colores.length && { color: colores.join(', ') }),
   brand: { '@type': 'Brand', name: tienda.nombre },
   ...(p.precio && {
     offers: {
@@ -112,7 +116,7 @@ const jsonld = {
         </p>
 
         <div class="descripcion">
-          {descripcionCa ? descripcionCa.split(/\n\s*\n/).map((par) => <p>{par}</p>) : <Content />}
+          {htmlTraducido ? <Fragment set:html={htmlTraducido} /> : <Content />}
         </div>
 
         {detalles.length > 0 && (

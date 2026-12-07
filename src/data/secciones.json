@@ -1,48 +1,77 @@
 {
+  "lang": [
+    "es",
+    "ca",
+    "en"
+  ],
   "secciones": [
     {
       "id": "salon",
-      "nombre": {
-        "es": "Salón",
-        "ca": "Saló"
-      },
-      "descripcion": {
-        "es": "Sofás, mesas de centro y muebles de TV.",
-        "ca": "Sofàs, taules de centre i mobles de TV."
-      }
+      "nombre": "Salón",
+      "descripcion": "Sofás, mesas de centro y muebles de TV."
     },
     {
       "id": "comedor",
-      "nombre": {
-        "es": "Comedor",
-        "ca": "Menjador"
-      },
-      "descripcion": {
-        "es": "Mesas, sillas y aparadores.",
-        "ca": "Taules, cadires i bufets."
-      }
+      "nombre": "Comedor",
+      "descripcion": "Mesas, sillas y aparadores."
     },
     {
       "id": "dormitorio",
-      "nombre": {
-        "es": "Dormitorio",
-        "ca": "Dormitori"
-      },
-      "descripcion": {
-        "es": "Camas, cómodas y mesitas de noche.",
-        "ca": "Llits, calaixeres i tauletes de nit."
-      }
+      "nombre": "Dormitorio",
+      "descripcion": "Camas, cómodas y mesitas de noche."
     },
     {
       "id": "auxiliar",
-      "nombre": {
-        "es": "Auxiliares",
-        "ca": "Auxiliars"
-      },
-      "descripcion": {
-        "es": "Recibidores, estanterías y pequeño mueble.",
-        "ca": "Rebedors, prestatgeries i moble petit."
-      }
+      "nombre": "Auxiliares",
+      "descripcion": "Recibidores, estanterías y pequeño mueble."
     }
-  ]
+  ],
+  "ca": {
+    "secciones": [
+      {
+        "id": "salon",
+        "nombre": "Saló",
+        "descripcion": "Sofàs, taules de centre i mobles de TV."
+      },
+      {
+        "id": "comedor",
+        "nombre": "Menjador",
+        "descripcion": "Taules, cadires i bufets."
+      },
+      {
+        "id": "dormitorio",
+        "nombre": "Dormitori",
+        "descripcion": "Llits, calaixeres i tauletes de nit."
+      },
+      {
+        "id": "auxiliar",
+        "nombre": "Auxiliars",
+        "descripcion": "Rebedors, prestatgeries i moble petit."
+      }
+    ]
+  },
+  "en": {
+    "secciones": [
+      {
+        "id": "salon",
+        "nombre": "Living room",
+        "descripcion": "Sofas, coffee tables and TV units."
+      },
+      {
+        "id": "comedor",
+        "nombre": "Dining room",
+        "descripcion": "Tables, chairs and sideboards."
+      },
+      {
+        "id": "dormitorio",
+        "nombre": "Bedroom",
+        "descripcion": "Beds, chests of drawers and bedside tables."
+      },
+      {
+        "id": "auxiliar",
+        "nombre": "Occasional furniture",
+        "descripcion": "Hallway pieces, shelving and small furniture."
+      }
+    ]
+  }
 }

@@ -1,5 +1,6 @@
 ---
 # PRODUCTO DE EJEMPLO: bórralo (o pon publicado: false) cuando subas los reales.
+lang: [es, ca, en]
 nombre: Sofá tres plazas (ejemplo)
 categoria: salon
 precio: 890
@@ -16,11 +17,38 @@ colores:
   - Gris perla
   - Verde oliva
 plazoEntrega: Inmediato
-ca:
-  nombre: Sofà de tres places (exemple)
-  descripcion: Sofà còmode i resistent, ideal per al dia a dia. Coixins desenfundables.
 destacado: true
 fecha: 2026-12-01
+ca:
+  nombre: Sofà de tres places (exemple)
+  material: Tela antitaques i estructura de fusta massissa
+  colores:
+    - Marró torrat
+    - Gris perla
+    - Verd oliva
+  plazoEntrega: Immediat
+  body: |-
+    Sofà còmode i resistent, ideal per al dia a dia. Coixins desenfundables.
+
+    Aquí va la descripció del producte. Pot tenir diversos paràgrafs, **negretes** i llistes:
+
+    - Lliurament a domicili disponible
+    - Altres colors per encàrrec
+en:
+  nombre: Three-seater sofa (sample)
+  material: Stain-resistant fabric and solid wood frame
+  colores:
+    - Toasted brown
+    - Pearl grey
+    - Olive green
+  plazoEntrega: Immediate
+  body: |-
+    A comfortable, hard-wearing sofa for everyday use. Removable cushion covers.
+
+    The product description goes here. It can have several paragraphs, **bold text** and lists:
+
+    - Home delivery available
+    - Other colours to order
 ---
 Sofá cómodo y resistente, ideal para el día a día. Cojines desenfundables.
 

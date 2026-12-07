@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BotonFavorito from './BotonFavorito.astro';
 import Etiquetas from './Etiquetas.astro';
 import { idiomaDe, t } from '../i18n';
-import { formatoPrecio, nombreCategoria, nombreProducto, urlIdioma, type Producto } from '../lib/util';
+import { detallesProducto, formatoPrecio, nombreCategoria, nombreProducto, traduccion, urlIdioma, type Producto } from '../lib/util';
 
 interface Props { producto: Producto }
 const lang = idiomaDe(Astro.url);
@@ -12,7 +12,8 @@ const p = producto.data;
 const nombre = nombreProducto(producto, lang);
 const portada = p.fotos[0];
 // Texto en el que busca el buscador del catálogo
-const busqueda = [nombre, p.nombre, p.material, p.colores.join(' '), nombreCategoria(p.categoria, lang), producto.body?.slice(0, 400)]
+const { material, colores } = detallesProducto(producto, lang);
+const busqueda = [nombre, p.nombre, material, colores.join(' '), nombreCategoria(p.categoria, lang), (traduccion(producto, lang)?.body ?? producto.body)?.slice(0, 400)]
   .filter(Boolean)
   .join(' ');
 ---

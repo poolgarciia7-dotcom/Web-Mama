@@ -1,5 +1,6 @@
 ---
 # PRODUCTO DE EJEMPLO: bórralo (o pon publicado: false) cuando subas los reales.
+lang: [es, ca, en]
 nombre: Aparador de nogal (ejemplo)
 categoria: comedor
 precio: 450
@@ -17,5 +18,17 @@ plazoEntrega: Inmediato
 fecha: 2026-10-15
 ca:
   nombre: Bufet de noguera (exemple)
+  material: Noguera i tauler xapat
+  colores:
+    - Noguera natural
+  plazoEntrega: Immediat
+  body: "Bufet de liquidació d'exposició: exemple amb etiqueta d'oferta i últimes unitats."
+en:
+  nombre: Walnut sideboard (sample)
+  material: Walnut and veneered board
+  colores:
+    - Natural walnut
+  plazoEntrega: Immediate
+  body: 'Ex-display clearance sideboard: a sample with the offer and last units labels.'
 ---
 Aparador de liquidación de exposición: ejemplo con etiqueta de oferta y últimas unidades.
