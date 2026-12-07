@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { categorias, diasNovedad, tienda } from '../config/tienda';
-import { t, tx, type Idioma } from '../i18n';
+import { regionIdioma, t, tx, type Idioma } from '../i18n';
 
 export type Producto = CollectionEntry<'productos'>;
 
@@ -10,14 +10,14 @@ export function url(path = '/'): string {
   return `${base}/${path.replace(/^\//, '')}`;
 }
 
-/** Enlace interno en un idioma: el catalán va bajo /ca/. */
+/** Enlace interno en un idioma: el catalán va bajo /ca/ y el inglés bajo /en/. */
 export function urlIdioma(lang: Idioma, path = '/'): string {
-  return url(lang === 'ca' ? `/ca${path.startsWith('/') ? path : `/${path}`}` : path);
+  return url(lang === 'es' ? path : `/${lang}${path.startsWith('/') ? path : `/${path}`}`);
 }
 
 export function formatoPrecio(n: number | undefined, lang: Idioma = 'es'): string {
   if (n === undefined) return t(lang, 'precio.consultar');
-  return new Intl.NumberFormat(lang === 'ca' ? 'ca-ES' : 'es-ES', {
+  return new Intl.NumberFormat(regionIdioma[lang], {
     style: 'currency',
     currency: tienda.moneda,
     maximumFractionDigits: Number.isInteger(n) ? 0 : 2,
@@ -32,8 +32,23 @@ export async function getProductos(): Promise<Producto[]> {
   );
 }
 
+/** Traducción de un producto (lo escrito en "ca:" o "en:"), o nada en castellano. */
+export function traduccion(p: Producto, lang: Idioma) {
+  return lang === 'es' ? undefined : p.data[lang];
+}
+
 export function nombreProducto(p: Producto, lang: Idioma): string {
-  return (lang === 'ca' && p.data.ca?.nombre) || p.data.nombre;
+  return traduccion(p, lang)?.nombre || p.data.nombre;
+}
+
+/** Material, colores y plazo de entrega en el idioma pedido (si no están traducidos, en castellano). */
+export function detallesProducto(p: Producto, lang: Idioma) {
+  const tr = traduccion(p, lang);
+  return {
+    material: tr?.material || p.data.material,
+    colores: tr?.colores?.length ? tr.colores : p.data.colores,
+    plazoEntrega: tr?.plazoEntrega || p.data.plazoEntrega,
+  };
 }
 
 export function nombreCategoria(id: string, lang: Idioma): string {

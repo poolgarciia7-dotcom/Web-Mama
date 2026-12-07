@@ -35,9 +35,10 @@ Dirección del panel (cuando la web esté publicada):
 
 ### Añadir un mueble
 1. **Productos** → **Nuevo**.
-2. El formulario va por pasos: **1 · Lo básico** (nombre, sección y fotos con **Añadir foto**; la primera es la portada y se pueden arrastrar para ordenarlas), **2 · Precio y estado**, **3 · Detalles del mueble**, **4 · Dónde se ve** y **5 · En catalán**. Cada campo tiene debajo una ayuda con un ejemplo.
+2. El formulario va por pasos: **1 · Lo básico** (nombre, sección y fotos con **Añadir foto**; la primera es la portada y se pueden arrastrar para ordenarlas), **2 · Precio y estado**, **3 · Detalles del mueble**, y **4 · Dónde se ve**. Cada campo tiene debajo una ayuda con un ejemplo.
 3. A la derecha (en el móvil, con el botón del ojo 👁) ves la **vista previa**: cómo saldrá la tarjeta en el catálogo y la ficha del mueble, con sus etiquetas. Se actualiza mientras escribes.
-4. **Guardar**. En 1 minuto está publicado; el navegador puede tardar hasta 10 minutos en enseñarlo.
+4. **Traducir** al catalán y al inglés (ver abajo).
+5. **Guardar**. En 1 minuto está publicado; el navegador puede tardar hasta 10 minutos en enseñarlo.
 
 ### Marcar algo como vendido, rebajado o quitarlo
 - **Vendido**: abre el producto → *Estado* → **Vendido** → Guardar.
@@ -49,7 +50,19 @@ Dirección del panel (cuando la web esté publicada):
 **La tienda** → **Datos de la tienda**: teléfono, WhatsApp, dirección, horario, redes, fotos de la tienda, textos de portada e historia.
 **La tienda** → **Servicios** y **Secciones del catálogo** para esas partes.
 
-Los textos llevan casilla en castellano y en catalán. Si el catalán se deja vacío, sale el castellano.
+### Traducir al catalán y al inglés
+La web sale en castellano, catalán e inglés. Solo hay que escribir en castellano:
+1. Arriba de cada columna hay pestañas: **Español**, **Catalán**, **Inglés** y **Vista previa**. Deja la izquierda en *Español* y pon la derecha en **Catalán**.
+2. Pulsa el botón **Traducir** (el icono 文A arriba a la derecha de esa columna) → **Traducir desde Español**. Se rellenan los campos vacíos.
+3. Revisa y corrige lo que quieras. Repite con **Inglés**. Luego **Guardar**.
+- Si un texto ya traducido cambia en castellano, usa el botón **Traducir** pequeño de ese campo (el de la columna rellena solo los vacíos).
+- Lo que se deje sin traducir sale en castellano.
+- Lo mismo vale para **La tienda** (eslogan, presentación, historia, servicios y nombres de secciones).
+
+**La primera vez** el panel pide una llave para traducir:
+1. Entra en [Google AI Studio](https://aistudio.google.com/apikey) con tu cuenta de Google y pulsa **Create API key**. Es gratis y no pide tarjeta.
+2. En el panel, al pulsar *Traducir desde Español*, elige **Google Gemini** en la lista y pega la llave. Se queda guardada en ese navegador.
+- Con la llave gratuita, Google puede usar los textos para mejorar sus servicios. Para descripciones públicas de muebles no es un problema; no traduzcas datos privados.
 
 ---
 

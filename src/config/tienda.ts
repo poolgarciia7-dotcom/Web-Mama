@@ -6,12 +6,45 @@ import datosTienda from '../data/tienda.json';
 import datosServicios from '../data/servicios.json';
 import datosSecciones from '../data/secciones.json';
 
-export type Texto = { es: string; ca: string };
+// Idiomas de la web. El castellano es el principal; catalán e inglés son traducciones.
+export type Idioma = 'es' | 'ca' | 'en';
+export type Texto = { es: string; ca?: string; en?: string };
 export type CodigoDia = 'Mo' | 'Tu' | 'We' | 'Th' | 'Fr' | 'Sa' | 'Su';
 export type Franja = { abre: string; cierra: string };
 
+// En los JSON (formato del panel), el castellano va en la raíz y las
+// traducciones dentro de "ca" y "en". Aquí se juntan en objetos { es, ca, en }.
+type Traducciones<T> = { ca?: Partial<T>; en?: Partial<T> };
+const tr = <T,>(datos: Traducciones<T>, lang: 'ca' | 'en') => (datos[lang] ?? {}) as Partial<T>;
+function texto<T>(es: string | undefined, datos: Traducciones<T>, clave: keyof T, i?: number): Texto {
+  const valor = (lang: 'ca' | 'en') => {
+    const t = tr(datos, lang)[clave] as unknown;
+    const v = i === undefined ? t : (Array.isArray(t) ? t[i] : undefined);
+    return typeof v === 'string' ? v : undefined;
+  };
+  return { es: es ?? '', ca: valor('ca'), en: valor('en') };
+}
+function listaTraducida<T extends object>(lista: T[], datos: Traducciones<Record<string, T[]>>, nombreLista: string, claves: (keyof T)[]) {
+  return lista.map((item, i) => {
+    const res = { ...item } as Record<string, unknown>;
+    for (const c of claves) {
+      const de = (lang: 'ca' | 'en') => {
+        const l = tr(datos, lang)[nombreLista];
+        const v = Array.isArray(l) ? (l[i] as Record<string, unknown> | undefined)?.[c as string] : undefined;
+        return typeof v === 'string' ? v : undefined;
+      };
+      res[c as string] = { es: (item[c] as string) ?? '', ca: de('ca'), en: de('en') } satisfies Texto;
+    }
+    return res;
+  });
+}
+
+const dt = datosTienda as typeof datosTienda & Traducciones<typeof datosTienda>;
 export const tienda = {
   ...datosTienda,
+  eslogan: texto(dt.eslogan, dt, 'eslogan'),
+  descripcion: texto(dt.descripcion, dt, 'descripcion'),
+  historia: texto(dt.historia, dt, 'historia'),
   horario: (datosTienda.horario ?? []) as { dias: CodigoDia[]; franjas: Franja[] }[],
   fotos: (datosTienda.fotos ?? []) as string[],
   direccion: { ...datosTienda.direccion, pais: 'ES' },
@@ -19,16 +52,24 @@ export const tienda = {
 };
 
 export type IconoServicio = 'transporte' | 'montaje' | 'medida' | 'financiacion';
-export const servicios = (datosServicios.servicios ?? []) as { icono: IconoServicio; titulo: Texto; texto: Texto }[];
+export const servicios = listaTraducida(datosServicios.servicios ?? [], datosServicios as never, 'servicios', ['titulo', 'texto']) as unknown as {
+  icono: IconoServicio;
+  titulo: Texto;
+  texto: Texto;
+}[];
 
 // Secciones del catálogo, en el orden en que salen en la web.
-export const categorias = (datosSecciones.secciones ?? []) as { id: string; nombre: Texto; descripcion?: Texto }[];
+export const categorias = listaTraducida(datosSecciones.secciones ?? [], datosSecciones as never, 'secciones', ['nombre', 'descripcion']) as unknown as {
+  id: string;
+  nombre: Texto;
+  descripcion?: Texto;
+}[];
 
 export const disponibilidades = {
-  disponible: { es: 'Disponible', ca: 'Disponible', clase: 'ok' },
-  'bajo-pedido': { es: 'Bajo pedido', ca: 'Per encàrrec', clase: 'info' },
-  reservado: { es: 'Reservado', ca: 'Reservat', clase: 'warn' },
-  vendido: { es: 'Vendido', ca: 'Venut', clase: 'off' },
+  disponible: { es: 'Disponible', ca: 'Disponible', en: 'Available', clase: 'ok' },
+  'bajo-pedido': { es: 'Bajo pedido', ca: 'Per encàrrec', en: 'Made to order', clase: 'info' },
+  reservado: { es: 'Reservado', ca: 'Reservat', en: 'Reserved', clase: 'warn' },
+  vendido: { es: 'Vendido', ca: 'Venut', en: 'Sold', clase: 'off' },
 } as const;
 
 export type Disponibilidad = keyof typeof disponibilidades;
@@ -36,27 +77,27 @@ export type Disponibilidad = keyof typeof disponibilidades;
 // Un producto se marca "Nuevo" automáticamente durante estos días desde su "fecha".
 export const diasNovedad = 45;
 
-const nombresDias: Record<CodigoDia, Texto> = {
-  Mo: { es: 'Lunes', ca: 'Dilluns' },
-  Tu: { es: 'Martes', ca: 'Dimarts' },
-  We: { es: 'Miércoles', ca: 'Dimecres' },
-  Th: { es: 'Jueves', ca: 'Dijous' },
-  Fr: { es: 'Viernes', ca: 'Divendres' },
-  Sa: { es: 'Sábado', ca: 'Dissabte' },
-  Su: { es: 'Domingo', ca: 'Diumenge' },
+const nombresDias: Record<CodigoDia, Required<Texto>> = {
+  Mo: { es: 'Lunes', ca: 'Dilluns', en: 'Monday' },
+  Tu: { es: 'Martes', ca: 'Dimarts', en: 'Tuesday' },
+  We: { es: 'Miércoles', ca: 'Dimecres', en: 'Wednesday' },
+  Th: { es: 'Jueves', ca: 'Dijous', en: 'Thursday' },
+  Fr: { es: 'Viernes', ca: 'Divendres', en: 'Friday' },
+  Sa: { es: 'Sábado', ca: 'Dissabte', en: 'Saturday' },
+  Su: { es: 'Domingo', ca: 'Diumenge', en: 'Sunday' },
 };
 const ordenDias: CodigoDia[] = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
 /** "Lunes a viernes", "Sábado", "Lunes, miércoles y viernes"… a partir de los días marcados. */
-export function textoDias(dias: CodigoDia[], lang: 'es' | 'ca'): string {
+export function textoDias(dias: CodigoDia[], lang: Idioma): string {
   const idx = [...new Set(dias)].map((d) => ordenDias.indexOf(d)).filter((i) => i >= 0).sort((a, b) => a - b);
   if (!idx.length) return '';
   const nombre = (i: number, primero: boolean) => {
     const n = nombresDias[ordenDias[i]][lang];
-    return primero ? n : n.toLowerCase();
+    return primero || lang === 'en' ? n : n.toLowerCase();
   };
   const consecutivos = idx.every((v, k) => k === 0 || v === idx[k - 1] + 1);
-  if (idx.length > 2 && consecutivos) return `${nombre(idx[0], true)} ${lang === 'ca' ? 'a' : 'a'} ${nombre(idx.at(-1)!, false)}`;
+  if (idx.length > 2 && consecutivos) return `${nombre(idx[0], true)} ${lang === 'en' ? 'to' : 'a'} ${nombre(idx.at(-1)!, false)}`;
   const nombres = idx.map((i, k) => nombre(i, k === 0));
-  return nombres.length === 1 ? nombres[0] : `${nombres.slice(0, -1).join(', ')} ${lang === 'ca' ? 'i' : 'y'} ${nombres.at(-1)}`;
+  return nombres.length === 1 ? nombres[0] : `${nombres.slice(0, -1).join(', ')} ${{ es: 'y', ca: 'i', en: 'and' }[lang]} ${nombres.at(-1)}`;
 }

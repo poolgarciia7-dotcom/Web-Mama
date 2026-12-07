@@ -1,9 +1,13 @@
-// Textos fijos de la web en castellano (es, por defecto) y catalán (ca).
-// La versión en catalán vive bajo /ca/. [PENDIENTE] revisar la traducción al catalán.
-import type { Texto } from '../config/tienda';
+// Textos fijos de la web en castellano (es, por defecto), catalán (ca) e inglés (en).
+// Las versiones traducidas viven bajo /ca/ y /en/. [PENDIENTE] revisar la traducción al catalán.
+import type { Idioma, Texto } from '../config/tienda';
 
-export const idiomas = { es: 'Castellano', ca: 'Català' } as const;
-export type Idioma = keyof typeof idiomas;
+export type { Idioma };
+export const idiomas: Record<Idioma, string> = { es: 'Castellano', ca: 'Català', en: 'English' };
+/** Códigos de idioma, el principal primero. */
+export const listaIdiomas = Object.keys(idiomas) as Idioma[];
+/** Código regional (precios, fechas, og:locale). */
+export const regionIdioma: Record<Idioma, string> = { es: 'es-ES', ca: 'ca-ES', en: 'en-GB' };
 
 const es = {
   'nav.tienda': 'La tienda',
@@ -99,6 +103,8 @@ const es = {
   'error.titulo': 'No encontramos esta página',
   'error.texto': 'Puede que el producto ya no esté disponible.',
   'error.ir': 'Ir al catálogo',
+  'base.saltar': 'Ir al contenido',
+  'base.tiendaEn': 'Tienda de muebles en',
 };
 
 const ca: Record<keyof typeof es, string> = {
@@ -195,9 +201,109 @@ const ca: Record<keyof typeof es, string> = {
   'error.titulo': 'No trobem aquesta pàgina',
   'error.texto': 'Potser el producte ja no està disponible.',
   'error.ir': 'Anar al catàleg',
+  'base.saltar': 'Anar al contingut',
+  'base.tiendaEn': 'Botiga de mobles a',
+};
+const en: Record<keyof typeof es, string> = {
+  'nav.tienda': 'The shop',
+  'nav.catalogo': 'Catalogue',
+  'nav.contacto': 'Contact',
+  'nav.favoritos': 'Favourites',
+  'nav.principal': 'Main',
+  'inicio.verCatalogo': 'See the catalogue',
+  'inicio.comoLlegar': 'Get directions',
+  'inicio.desde': 'Since',
+  'inicio.direccion': 'Address',
+  'inicio.telefono': 'Phone',
+  'inicio.horario': 'Opening hours',
+  'inicio.tienda': 'Our shop',
+  'inicio.tiendaSub': 'Come and see the furniture in person. This is our showroom.',
+  'inicio.ampliar': 'Enlarge photo',
+  'inicio.fotoTienda': 'Photo of the shop',
+  'inicio.verTodo': 'See the whole catalogue',
+  'inicio.destacados': 'Featured',
+  'inicio.destacadosSub': 'A selection of pieces we love.',
+  'inicio.ofertas': 'Offers',
+  'inicio.ofertasSub': 'Sales and clearance pieces while stocks last.',
+  'inicio.servicios': 'Services',
+  'inicio.historia': 'Our story',
+  'inicio.opiniones': 'What our customers say',
+  'inicio.opinionesTexto': 'Read our customers’ reviews on Google or leave us yours.',
+  'inicio.verOpiniones': 'See reviews on Google',
+  'inicio.dondeEstamos': 'Find us',
+  'inicio.contactoSub': 'Interested in a piece or looking for something in particular? Message or call us.',
+  'inicio.cerrado': 'Closed',
+  'inicio.y': 'and',
+  'mapa.cargar': 'Show the map',
+  'mapa.aviso': 'The map is provided by Google, which may use its own cookies.',
+  'mapa.titulo': 'Map',
+  'redes.whatsapp': 'WhatsApp',
+  'redes.escribenos': 'Message us',
+  'redes.telefono': 'Phone',
+  'redes.correo': 'Email',
+  'redes.siguenos': 'Follow us',
+  'cat.buscar': 'Search furniture…',
+  'cat.buscarEtiqueta': 'Search the catalogue',
+  'cat.soloDisponibles': 'Available only',
+  'cat.ordenar': 'Sort by',
+  'cat.novedades': 'Newest',
+  'cat.precioAsc': 'Price: low to high',
+  'cat.precioDesc': 'Price: high to low',
+  'cat.todo': 'All',
+  'cat.secciones': 'Catalogue sections',
+  'cat.sinResultados': 'We couldn’t find any furniture for that search. Try another word or ask us.',
+  'cat.noDisponibles': 'There are no products available in this section right now.',
+  'cat.proximamente': 'Coming soon',
+  'cat.proximamenteTexto': 'Coming soon. In the meantime, ask us or come and see it in the shop.',
+  'cat.producto': 'product',
+  'cat.productos': 'products',
+  'cat.descripcion': 'Furniture catalogue by section',
+  'precio.consultar': 'Price on request',
+  'etiqueta.nuevo': 'New',
+  'etiqueta.oferta': 'Offer',
+  'etiqueta.ultimas': 'Last units',
+  'fav.anadir': 'Add to favourites',
+  'fav.quitar': 'Remove from favourites',
+  'fav.titulo': 'My favourites',
+  'fav.intro': 'Save the furniture you like here. It stays on this device, no sign-up needed. Show us the list in the shop or send it to us on WhatsApp.',
+  'fav.vacio': 'You haven’t saved any furniture yet. Tap the heart on any product to add it.',
+  'fav.enviar': 'Send my list on WhatsApp',
+  'fav.borrar': 'Clear list',
+  'fav.mensaje': 'Hello, these are the pieces I’m interested in:',
+  'ficha.medidas': 'Dimensions',
+  'ficha.material': 'Material',
+  'ficha.colores': 'Available colours',
+  'ficha.plazo': 'Delivery time',
+  'ficha.preguntar': 'Ask on WhatsApp',
+  'ficha.llamar': 'Call',
+  'ficha.verEnTienda': 'You can see it in the shop',
+  'ficha.relacionados': 'You may also like',
+  'ficha.verFoto': 'View photo',
+  'ficha.sinFoto': 'No photo',
+  'ficha.ruta': 'Breadcrumb',
+  'wa.hola': 'Hello, I’m writing from your website.',
+  'wa.producto': 'Hello, I’m interested in this piece I saw on your website:',
+  'wa.flotante': 'Message us on WhatsApp',
+  'pie.dondeEstamos': 'Find us',
+  'pie.verMapa': 'See map',
+  'pie.contacto': 'Contact',
+  'pie.idioma': 'Language',
+  'legal.aviso': 'Legal notice',
+  'legal.privacidad': 'Privacy',
+  'legal.cookies': 'Cookies',
+  'cookies.texto': 'This website doesn’t use tracking cookies. Only the Google map may use its own: do you want it to load automatically?',
+  'cookies.aceptar': 'Accept map',
+  'cookies.rechazar': 'No, thanks',
+  'cookies.mas': 'More information',
+  'error.titulo': 'We can’t find this page',
+  'error.texto': 'The product may no longer be available.',
+  'error.ir': 'Go to the catalogue',
+  'base.saltar': 'Skip to content',
+  'base.tiendaEn': 'Furniture shop in',
 };
 
-const textos = { es, ca };
+
+const textos = { es, ca, en };
 export type Clave = keyof typeof es;
 
 export function t(lang: Idioma, clave: Clave): string {
@@ -209,17 +315,14 @@ export function tx(texto: Texto, lang: Idioma): string {
   return texto[lang] || texto.es;
 }
 
-/** Idioma de la página según su URL (/ca/... es catalán). */
+/** Idioma de la página según su URL (/ca/... catalán, /en/... inglés). */
 export function idiomaDe(urlActual: URL): Idioma {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const resto = urlActual.pathname.slice(base.length);
-  return /^\/ca(\/|$)/.test(resto) ? 'ca' : 'es';
+  const primero = urlActual.pathname.slice(base.length).split('/')[1];
+  return listaIdiomas.find((l) => l !== 'es' && l === primero) ?? 'es';
 }
 
 /** Rutas estáticas para las páginas bajo src/pages/[...lang]/. */
 export function rutasIdioma() {
-  return [
-    { params: { lang: undefined }, props: { lang: 'es' as Idioma } },
-    { params: { lang: 'ca' }, props: { lang: 'ca' as Idioma } },
-  ];
+  return listaIdiomas.map((lang) => ({ params: { lang: lang === 'es' ? undefined : lang }, props: { lang } }));
 }

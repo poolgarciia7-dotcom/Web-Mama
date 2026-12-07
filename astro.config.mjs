@@ -11,7 +11,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (pagina) => !pagina.includes('/favoritos'),
-      i18n: { defaultLocale: 'es', locales: { es: 'es-ES', ca: 'ca-ES' } },
+      i18n: { defaultLocale: 'es', locales: { es: 'es-ES', ca: 'ca-ES', en: 'en-GB' } },
     }),
   ],
 });

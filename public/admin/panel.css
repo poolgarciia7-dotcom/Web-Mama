@@ -41,8 +41,7 @@
 [data-coleccion='productos'] section.field[data-key-path='nombre']::before,
 [data-coleccion='productos'] section.field[data-key-path='precio']::before,
 [data-coleccion='productos'] section.field[data-key-path='medidas']::before,
-[data-coleccion='productos'] section.field[data-key-path='publicado']::before,
-[data-coleccion='productos'] section.field[data-key-path='ca']::before {
+[data-coleccion='productos'] section.field[data-key-path='publicado']::before {
   display: block;
   margin: 0.5rem 0 1.1rem;
   padding: 0 0 0.6rem;
@@ -55,10 +54,8 @@
 [data-coleccion='productos'] section.field[data-key-path='precio']::before { content: '2 · Precio y estado'; }
 [data-coleccion='productos'] section.field[data-key-path='medidas']::before { content: '3 · Detalles del mueble'; }
 [data-coleccion='productos'] section.field[data-key-path='publicado']::before { content: '4 · Dónde se ve'; }
-[data-coleccion='productos'] section.field[data-key-path='ca']::before { content: '5 · En catalán'; }
 [data-coleccion='productos'] section.field[data-key-path='precio'],
 [data-coleccion='productos'] section.field[data-key-path='medidas'],
-[data-coleccion='productos'] section.field[data-key-path='publicado'],
-[data-coleccion='productos'] section.field[data-key-path='ca'] {
+[data-coleccion='productos'] section.field[data-key-path='publicado'] {
   margin-top: 1.75rem;
 }

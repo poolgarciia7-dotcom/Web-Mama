@@ -1,4 +1,5 @@
 ---
+lang: [es, ca, en]
 nombre: Mesa de prueba
 categoria: comedor
 fotos:
@@ -16,10 +17,12 @@ plazoEntrega: 1 semana
 fecha: 2026-12-07
 ca:
   nombre: Taula de prova
-  descripcion: |-
+  body: |-
     taula de `proba jsdiojsd
 
     sisisiisiss
+en:
+  nombre: Test table
 ---
 
 anjsxcihweouich

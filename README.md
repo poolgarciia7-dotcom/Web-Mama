@@ -16,7 +16,7 @@ y no necesita base de datos ni servidor.
 | Favoritos (se guardan en el móvil u ordenador de cada cliente, sin registro) | `/favoritos/` | `src/pages/[...lang]/favoritos.astro` |
 | Aviso legal, privacidad y cookies (plantillas a revisar) | `/legal/...` | `src/pages/legal/` |
 
-Todas las páginas (salvo las legales) existen también en catalán bajo `/ca/`. Los textos fijos
+Todas las páginas (salvo las legales) existen también en catalán bajo `/ca/` y en inglés bajo `/en/`. Los textos fijos
 están en [`src/i18n/index.ts`](src/i18n/index.ts).
 
 ## Datos de la tienda
@@ -57,9 +57,13 @@ colores:                  # opcional: colores disponibles
 plazoEntrega: Inmediato   # opcional
 ultimasUnidades: false    # true = etiqueta "Últimas unidades"
 destacado: false          # true = sale en la portada
-ca:                       # opcional: traducción al catalán
+ca:                       # opcional: traducción al catalán (el panel la rellena con "Traducir")
   nombre: Taula de centre de noguera
-  descripcion: Descripció en català.
+  material: Noguera massissa
+  body: Descripció en català (Markdown).
+en:                       # opcional: traducción al inglés
+  nombre: Walnut coffee table
+  body: English description (Markdown).
 publicado: true           # false = oculto
 fecha: 2026-12-07         # para ordenar (los más nuevos primero)
 ---

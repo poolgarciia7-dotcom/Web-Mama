@@ -77,7 +77,7 @@
         .then((e) => {
           const l = e.getIn(['data', 'secciones']);
           const mapa = {};
-          (l && l.toJS ? l.toJS() : []).forEach((s) => (mapa[s.id] = s.nombre?.es || s.id));
+          (l && l.toJS ? l.toJS() : []).forEach((s) => (mapa[s.id] = (typeof s.nombre === 'string' ? s.nombre : s.nombre?.es) || s.id));
           if (vivo) setSecciones(mapa);
         })
         .catch(() => {});

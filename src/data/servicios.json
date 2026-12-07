@@ -1,48 +1,77 @@
 {
+  "lang": [
+    "es",
+    "ca",
+    "en"
+  ],
   "servicios": [
     {
       "icono": "transporte",
-      "titulo": {
-        "es": "Transporte a domicilio",
-        "ca": "Transport a domicili"
-      },
-      "texto": {
-        "es": "Te lo llevamos a casa. Pregúntanos por la zona de reparto.",
-        "ca": "T'ho portem a casa. Pregunta'ns per la zona de repartiment."
-      }
+      "titulo": "Transporte a domicilio",
+      "texto": "Te lo llevamos a casa. Pregúntanos por la zona de reparto."
     },
     {
       "icono": "montaje",
-      "titulo": {
-        "es": "Montaje",
-        "ca": "Muntatge"
-      },
-      "texto": {
-        "es": "Montamos los muebles y retiramos el embalaje.",
-        "ca": "Muntem els mobles i retirem l'embalatge."
-      }
+      "titulo": "Montaje",
+      "texto": "Montamos los muebles y retiramos el embalaje."
     },
     {
       "icono": "medida",
-      "titulo": {
-        "es": "Muebles a medida",
-        "ca": "Mobles a mida"
-      },
-      "texto": {
-        "es": "Adaptamos medidas, acabados y colores a tu espacio.",
-        "ca": "Adaptem mides, acabats i colors al teu espai."
-      }
+      "titulo": "Muebles a medida",
+      "texto": "Adaptamos medidas, acabados y colores a tu espacio."
     },
     {
       "icono": "financiacion",
-      "titulo": {
-        "es": "Financiación",
-        "ca": "Finançament"
-      },
-      "texto": {
-        "es": "Paga tus muebles a plazos. Consulta condiciones.",
-        "ca": "Paga els teus mobles a terminis. Consulta condicions."
-      }
+      "titulo": "Financiación",
+      "texto": "Paga tus muebles a plazos. Consulta condiciones."
     }
-  ]
+  ],
+  "ca": {
+    "servicios": [
+      {
+        "icono": "transporte",
+        "titulo": "Transport a domicili",
+        "texto": "T'ho portem a casa. Pregunta'ns per la zona de repartiment."
+      },
+      {
+        "icono": "montaje",
+        "titulo": "Muntatge",
+        "texto": "Muntem els mobles i retirem l'embalatge."
+      },
+      {
+        "icono": "medida",
+        "titulo": "Mobles a mida",
+        "texto": "Adaptem mides, acabats i colors al teu espai."
+      },
+      {
+        "icono": "financiacion",
+        "titulo": "Finançament",
+        "texto": "Paga els teus mobles a terminis. Consulta condicions."
+      }
+    ]
+  },
+  "en": {
+    "servicios": [
+      {
+        "icono": "transporte",
+        "titulo": "Home delivery",
+        "texto": "We bring it to your door. Ask us about our delivery area."
+      },
+      {
+        "icono": "montaje",
+        "titulo": "Assembly",
+        "texto": "We assemble your furniture and take the packaging away."
+      },
+      {
+        "icono": "medida",
+        "titulo": "Made to measure",
+        "texto": "We adapt sizes, finishes and colours to your space."
+      },
+      {
+        "icono": "financiacion",
+        "titulo": "Financing",
+        "texto": "Pay for your furniture in instalments. Ask us for the terms."
+      }
+    ]
+  }
 }
