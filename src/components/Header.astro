@@ -1,27 +1,23 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
 import { tienda } from '../config/tienda';
 import { url } from '../lib/util';
 
-const enlaces = [
-  { href: url('/'), texto: 'Inicio' },
-  { href: url('/catalogo/'), texto: 'Catálogo' },
-  { href: url('/contacto/'), texto: 'Contacto' },
-];
-const actual = Astro.url.pathname.replace(/\/$/, '') || '/';
-const esActual = (href: string) => {
-  const h = href.replace(/\/$/, '') || '/';
-  return h === actual || (h !== (url('/').replace(/\/$/, '') || '/') && actual.startsWith(h));
-};
+// Pestañas principales: la información de la tienda y el catálogo.
+const ruta = Astro.url.pathname.replace(/\/$/, '');
+const base = url('/').replace(/\/$/, '');
+const enCatalogo = ruta.startsWith(`${base}/catalogo`);
 ---
 <header class="cabecera">
   <div class="contenedor cabecera__fila">
-    <a class="logo" href={url('/')}>{tienda.nombre}</a>
-    <nav aria-label="Principal">
-      <ul>
-        {enlaces.map((e) => (
-          <li><a href={e.href} aria-current={esActual(e.href) ? 'page' : undefined}>{e.texto}</a></li>
-        ))}
-      </ul>
+    <a class="logo" href={url('/')} aria-label={`${tienda.nombre}, inicio`}>
+      <Image src={logo} alt={tienda.nombre} height={44} densities={[1, 2]} loading="eager" />
+    </a>
+    <nav class="pestanas" aria-label="Principal">
+      <a href={url('/')} aria-current={!enCatalogo ? 'page' : undefined}>La tienda</a>
+      <a href={url('/catalogo/')} aria-current={enCatalogo ? 'page' : undefined}>Catálogo</a>
     </nav>
+    <a class="cabecera__contacto" href={url('/#contacto')}>Contacto</a>
   </div>
 </header>

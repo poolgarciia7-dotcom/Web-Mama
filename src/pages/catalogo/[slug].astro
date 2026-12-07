@@ -29,7 +29,7 @@ const detalles = [
   <div class="contenedor seccion">
     <nav class="migas" aria-label="Ruta">
       <a href={url('/catalogo/')}>Catálogo</a> /
-      {cat && <a href={url(`/catalogo/?categoria=${cat.id}`)}>{cat.nombre}</a>}
+      {cat && <a href={url(`/catalogo/#${cat.id}`)}>{cat.nombre}</a>}
     </nav>
 
     <div class="ficha">

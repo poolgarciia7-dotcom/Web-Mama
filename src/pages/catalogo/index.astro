@@ -1,107 +1,118 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductoCard from '../../components/ProductoCard.astro';
-import { categorias, disponibilidades } from '../../config/tienda';
+import { categorias } from '../../config/tienda';
 import { getProductos, url } from '../../lib/util';
 
 const productos = await getProductos();
-const conProductos = new Set(productos.map((p) => p.data.categoria));
-const cats = categorias.filter((c) => conProductos.has(c.id));
+// Una sección por categoría, en el orden de src/config/tienda.ts.
+const secciones = categorias.map((c) => ({ ...c, productos: productos.filter((p) => p.data.categoria === c.id) }));
 ---
-<Base titulo="Catálogo" descripcion="Catálogo de muebles disponibles en la tienda.">
+<Base titulo="Catálogo" descripcion="Catálogo de muebles por secciones.">
   <section class="contenedor seccion">
     <h1>Catálogo</h1>
 
-    {productos.length === 0 ? (
-      <div class="aviso">
-        <p>Estamos preparando el catálogo. Mientras tanto, <a href={url('/contacto/')}>ven a vernos o escríbenos</a>.</p>
-      </div>
-    ) : (
-      <>
-        <form class="filtros" id="filtros" aria-label="Filtrar productos">
-          <fieldset class="filtros__cats">
-            <legend class="sr-only">Categoría</legend>
-            <label><input type="radio" name="categoria" value="" checked /> Todo</label>
-            {cats.map((c) => (
-              <label><input type="radio" name="categoria" value={c.id} /> {c.nombre}</label>
-            ))}
-          </fieldset>
-          <div class="filtros__extra">
-            <label>
-              <input type="checkbox" name="solo-disponibles" /> Solo disponibles
-            </label>
-            <label>
-              Ordenar
-              <select name="orden">
-                <option value="">Novedades</option>
-                <option value="precio-asc">Precio: menor a mayor</option>
-                <option value="precio-desc">Precio: mayor a menor</option>
-              </select>
-            </label>
-          </div>
-        </form>
-        <p class="contador" id="contador" aria-live="polite">{productos.length} productos</p>
-        <div class="rejilla" id="rejilla">
-          {productos.map((p) => <ProductoCard producto={p} />)}
+    <nav class="tabs" aria-label="Secciones del catálogo">
+      <a href="#" data-tab="" aria-current="true">Todo</a>
+      {secciones.map((s) => (
+        <a href={`#${s.id}`} data-tab={s.id}>{s.nombre}<span>{s.productos.length}</span></a>
+      ))}
+    </nav>
+
+    <form class="filtros" id="filtros" aria-label="Filtrar productos">
+      <label><input type="checkbox" name="solo-disponibles" /> Solo disponibles</label>
+      <label>
+        Ordenar
+        <select name="orden">
+          <option value="">Novedades</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+        </select>
+      </label>
+    </form>
+
+    {secciones.map((s) => (
+      <section class="seccion-catalogo" id={s.id} data-seccion={s.id}>
+        <div class="seccion-catalogo__cabecera">
+          <h2>{s.nombre}</h2>
+          {s.descripcion && <p>{s.descripcion}</p>}
         </div>
-        <p class="aviso" id="vacio" hidden>No hay productos con estos filtros.</p>
-      </>
-    )}
+        {s.productos.length > 0 ? (
+          <>
+            <div class="rejilla">
+              {s.productos.map((p) => <ProductoCard producto={p} />)}
+            </div>
+            <p class="aviso aviso--suave" data-vacio hidden>No hay productos disponibles en esta sección ahora mismo.</p>
+          </>
+        ) : (
+          <p class="aviso aviso--suave">
+            Próximamente. Mientras tanto, <a href={url('/#contacto')}>pregúntanos</a> o ven a verlo a la tienda.
+          </p>
+        )}
+      </section>
+    ))}
   </section>
 </Base>
 
 <script>
-  const form = document.getElementById('filtros') as HTMLFormElement | null;
-  const rejilla = document.getElementById('rejilla');
-  if (form && rejilla) {
-    const tarjetas = Array.from(rejilla.querySelectorAll<HTMLElement>('.tarjeta'));
-    const contador = document.getElementById('contador')!;
-    const vacio = document.getElementById('vacio')!;
+  const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.tabs [data-tab]'));
+  const secciones = Array.from(document.querySelectorAll<HTMLElement>('[data-seccion]'));
+  const form = document.getElementById('filtros') as HTMLFormElement;
 
-    // Preseleccionar categoría desde la URL (?categoria=salon)
-    const inicial = new URLSearchParams(location.search).get('categoria');
-    if (inicial) {
-      const radio = form.querySelector<HTMLInputElement>(`input[name=categoria][value="${CSS.escape(inicial)}"]`);
-      if (radio) radio.checked = true;
-    }
+  const aplicar = () => {
+    const actual = decodeURIComponent(location.hash.slice(1));
+    const valida = secciones.some((s) => s.dataset.seccion === actual) ? actual : '';
+    for (const t of tabs) t.toggleAttribute('aria-current', t.dataset.tab === valida);
+    tabs.find((t) => t.dataset.tab === valida)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
-    const aplicar = () => {
-      const datos = new FormData(form);
-      const cat = String(datos.get('categoria') ?? '');
-      const soloDisp = datos.has('solo-disponibles');
-      const orden = String(datos.get('orden') ?? '');
+    const datos = new FormData(form);
+    const soloDisp = datos.has('solo-disponibles');
+    const orden = String(datos.get('orden') ?? '');
 
+    for (const s of secciones) {
+      s.hidden = Boolean(valida) && s.dataset.seccion !== valida;
+      const rejilla = s.querySelector<HTMLElement>('.rejilla');
+      if (!rejilla) continue;
+      const tarjetas = Array.from(rejilla.querySelectorAll<HTMLElement>('.tarjeta'));
       let visibles = 0;
       for (const t of tarjetas) {
-        const ok =
-          (!cat || t.dataset.categoria === cat) &&
-          (!soloDisp || t.dataset.disponibilidad === 'disponible' || t.dataset.disponibilidad === 'bajo-pedido');
+        const ok = !soloDisp || t.dataset.disponibilidad === 'disponible' || t.dataset.disponibilidad === 'bajo-pedido';
         t.hidden = !ok;
         if (ok) visibles++;
       }
-
       const precio = (t: HTMLElement) => (t.dataset.precio ? Number(t.dataset.precio) : NaN);
-      const ordenadas = [...tarjetas];
-      if (orden) {
-        const dir = orden === 'precio-asc' ? 1 : -1;
-        ordenadas.sort((a, b) => {
+      const orig = (t: HTMLElement) => Number(t.dataset.orden);
+      tarjetas
+        .sort((a, b) => {
+          if (!orden) return orig(a) - orig(b);
           const pa = precio(a), pb = precio(b);
           if (isNaN(pa)) return 1; // sin precio al final
           if (isNaN(pb)) return -1;
-          return (pa - pb) * dir;
-        });
+          return (pa - pb) * (orden === 'precio-asc' ? 1 : -1);
+        })
+        .forEach((t) => rejilla.appendChild(t));
+      const vacio = s.querySelector<HTMLElement>('[data-vacio]');
+      if (vacio) vacio.hidden = visibles > 0;
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>('.tarjeta').forEach((t, i) => (t.dataset.orden = String(i)));
+  tabs.forEach((t) =>
+    t.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = t.dataset.tab;
+      try {
+        history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
+      } catch {
+        location.hash = id ?? ''; // dispara hashchange → aplicar()
       }
-      ordenadas.forEach((t) => rejilla.appendChild(t));
-
-      contador.textContent = `${visibles} ${visibles === 1 ? 'producto' : 'productos'}`;
-      vacio.hidden = visibles > 0;
-
-      const u = new URL(location.href);
-      cat ? u.searchParams.set('categoria', cat) : u.searchParams.delete('categoria');
-      history.replaceState(null, '', u);
-    };
-
-    form.addEventListener('change', aplicar);
-    aplicar();
-  }
+      aplicar();
+      document.querySelector('h1')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }),
+  );
+  window.addEventListener('hashchange', aplicar);
+  form.addEventListener('change', aplicar);
+  aplicar();
+  // Al entrar con #seccion, empezar arriba: la sección elegida ya sale justo bajo las pestañas.
+  if (location.hash) requestAnimationFrame(() => window.scrollTo(0, 0));
 </script>

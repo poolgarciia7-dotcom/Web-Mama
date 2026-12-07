@@ -8,16 +8,21 @@ y no necesita base de datos ni servidor.
 
 | Página | Ruta | Archivo |
 |---|---|---|
-| Inicio | `/` | `src/pages/index.astro` |
-| Catálogo (filtros por estancia, disponibilidad y precio) | `/catalogo/` | `src/pages/catalogo/index.astro` |
+| La tienda (inicio): fotos de la tienda, accesos al catálogo, ubicación con mapa y horario, contacto y redes | `/` | `src/pages/index.astro` |
+| Catálogo, dividido en secciones con pestañas (`/catalogo/#salon` abre una sección) | `/catalogo/` | `src/pages/catalogo/index.astro` |
 | Ficha de producto | `/catalogo/<producto>/` | `src/pages/catalogo/[slug].astro` |
-| Sobre nosotros y contacto (horario, mapa, WhatsApp) | `/contacto/` | `src/pages/contacto.astro` |
 
 ## Datos de la tienda
 
-Nombre, teléfono, WhatsApp, dirección, horario, redes y **categorías** están en
+Nombre, teléfono, WhatsApp, dirección, horario, redes y **secciones del catálogo** están en
 [`src/config/tienda.ts`](src/config/tienda.ts). Todo lo marcado con `[PENDIENTE]` son datos
 de relleno. Los colores están al principio de [`src/styles/global.css`](src/styles/global.css).
+
+- **Fotos de la tienda**: mete las imágenes en `src/assets/tienda/`. Salen en la galería de inicio
+  ordenadas por nombre; la primera es la foto grande de portada. Las `tienda-*.jpg` actuales son de relleno.
+- **Logo**: `src/assets/logo.png`.
+- **Secciones del catálogo**: lista `categorias` en `src/config/tienda.ts` (orden, nombre y descripción).
+  Una sección sin productos aparece como "Próximamente".
 
 ## Cómo añadir un producto
 

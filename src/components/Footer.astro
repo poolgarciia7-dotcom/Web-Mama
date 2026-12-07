@@ -6,12 +6,13 @@ const d = tienda.direccion;
 <footer class="pie">
   <div class="contenedor pie__grid">
     <div>
-      <p class="logo">{tienda.nombre}</p>
+      <p class="pie__nombre">{tienda.nombre}</p>
       <p>{tienda.eslogan}</p>
     </div>
     <div>
-      <h2>Visítanos</h2>
+      <h2>Dónde estamos</h2>
       <p>{d.calle}<br />{d.codigoPostal} {d.ciudad} ({d.provincia})</p>
+      <p><a href={url('/#ubicacion')}>Ver mapa</a></p>
     </div>
     <div>
       <h2>Contacto</h2>
@@ -19,14 +20,14 @@ const d = tienda.direccion;
         <a href={`tel:${tienda.telefono.replace(/\s/g, '')}`}>{tienda.telefono}</a><br />
         <a href={`mailto:${tienda.email}`}>{tienda.email}</a>
       </p>
-      <p>
-        {tienda.redes.instagram && <a href={tienda.redes.instagram} rel="noopener">Instagram</a>}
-        {tienda.redes.facebook && <a href={tienda.redes.facebook} rel="noopener">Facebook</a>}
+      <p class="pie__redes">
+        {tienda.redes.instagram && <a href={tienda.redes.instagram} rel="noopener" target="_blank">Instagram</a>}
+        {tienda.redes.facebook && <a href={tienda.redes.facebook} rel="noopener" target="_blank">Facebook</a>}
       </p>
     </div>
   </div>
   <div class="contenedor pie__legal">
     <span>© {new Date().getFullYear()} {tienda.nombre}</span>
-    <a href={url('/contacto/')}>Cómo llegar</a>
+    <a href={url('/catalogo/')}>Catálogo</a>
   </div>
 </footer>

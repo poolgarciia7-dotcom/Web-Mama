@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const tienda = {
-  nombre: 'Muebles [PENDIENTE]', // [PENDIENTE] nombre real de la tienda
+  nombre: 'Mobles Cerezales',
   eslogan: 'Muebles con historia para tu hogar', // [PENDIENTE]
   descripcion:
     'Tienda de muebles familiar. Seleccionamos piezas de calidad para cada rincón de la casa.', // [PENDIENTE]
@@ -17,8 +17,8 @@ export const tienda = {
     codigoPostal: '00000', // [PENDIENTE]
     provincia: 'Provincia', // [PENDIENTE]
   },
-  // [PENDIENTE] búsqueda para el mapa de Google (dirección completa o nombre del negocio)
-  mapaBusqueda: 'Puerta del Sol, Madrid',
+  // Búsqueda para el mapa de Google (dirección completa o nombre del negocio)
+  mapaBusqueda: 'Mobles Cerezales', // [PENDIENTE] comprobar que el mapa marca la tienda correcta
   horario: [
     // [PENDIENTE]
     { dias: 'Lunes a viernes', horas: '10:00 – 14:00 y 17:00 – 20:30' },
@@ -26,22 +26,24 @@ export const tienda = {
     { dias: 'Domingo', horas: 'Cerrado' },
   ],
   redes: {
-    instagram: '', // [PENDIENTE] URL completa, o vacío para ocultarlo
-    facebook: '', // [PENDIENTE]
+    // [PENDIENTE] URL completa de cada red, o '' para ocultarla
+    instagram: 'https://www.instagram.com/',
+    facebook: 'https://www.facebook.com/',
   },
   moneda: 'EUR',
 };
 
-// Categorías del catálogo. El "id" es el que se usa en la ficha de cada
-// producto (campo "categoria"). Puedes añadir, quitar o renombrar.
+// Secciones del catálogo, en el orden en que salen en la web.
+// - id: lo que se pone en el campo "categoria" de cada producto (sin espacios ni tildes)
+// - nombre: lo que se ve en la web
+// - descripcion: frase opcional bajo el título de la sección
+// Una sección sin productos se muestra como "Próximamente".
+// [PENDIENTE] nombres definitivos de las secciones
 export const categorias = [
-  { id: 'salon', nombre: 'Salón' },
-  { id: 'comedor', nombre: 'Comedor' },
-  { id: 'dormitorio', nombre: 'Dormitorio' },
-  { id: 'recibidor', nombre: 'Recibidor' },
-  { id: 'auxiliar', nombre: 'Auxiliares' },
-  { id: 'exterior', nombre: 'Exterior' },
-  { id: 'decoracion', nombre: 'Decoración' },
+  { id: 'salon', nombre: 'Salón', descripcion: 'Sofás, mesas de centro y muebles de TV.' },
+  { id: 'comedor', nombre: 'Comedor', descripcion: 'Mesas, sillas y aparadores.' },
+  { id: 'dormitorio', nombre: 'Dormitorio', descripcion: 'Camas, cómodas y mesitas de noche.' },
+  { id: 'auxiliar', nombre: 'Auxiliares', descripcion: 'Recibidores, estanterías y pequeño mueble.' },
 ] as const;
 
 export type CategoriaId = (typeof categorias)[number]['id'];
