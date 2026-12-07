@@ -13,9 +13,15 @@ fotos:
 medidas: 210 × 90 × 85 cm
 material: Tela antimanchas y estructura de madera maciza
 colores:
-  - Marrón tostado
-  - Gris perla
-  - Verde oliva
+  - nombre: Marrón tostado
+    color: '#8a5a3b'
+    foto: ./foto-1.jpg
+  - nombre: Gris perla
+    color: '#b8b5b0'
+    foto: ./foto-2.jpg
+  - nombre: Verde oliva
+    color: '#6b6f45'
+    foto: ./foto-3.jpg
 plazoEntrega: Inmediato
 destacado: true
 fecha: 2026-12-01
@@ -23,9 +29,15 @@ ca:
   nombre: Sofà de tres places (exemple)
   material: Tela antitaques i estructura de fusta massissa
   colores:
-    - Marró torrat
-    - Gris perla
-    - Verd oliva
+    - nombre: Marró torrat
+      color: '#8a5a3b'
+      foto: ./foto-1.jpg
+    - nombre: Gris perla
+      color: '#b8b5b0'
+      foto: ./foto-2.jpg
+    - nombre: Verd oliva
+      color: '#6b6f45'
+      foto: ./foto-3.jpg
   plazoEntrega: Immediat
   body: |-
     Sofà còmode i resistent, ideal per al dia a dia. Coixins desenfundables.
@@ -38,9 +50,15 @@ en:
   nombre: Three-seater sofa (sample)
   material: Stain-resistant fabric and solid wood frame
   colores:
-    - Toasted brown
-    - Pearl grey
-    - Olive green
+    - nombre: Toasted brown
+      color: '#8a5a3b'
+      foto: ./foto-1.jpg
+    - nombre: Pearl grey
+      color: '#b8b5b0'
+      foto: ./foto-2.jpg
+    - nombre: Olive green
+      color: '#6b6f45'
+      foto: ./foto-3.jpg
   plazoEntrega: Immediate
   body: |-
     A comfortable, hard-wearing sofa for everyday use. Removable cushion covers.

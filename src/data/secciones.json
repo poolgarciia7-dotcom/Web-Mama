@@ -7,21 +7,25 @@
   "secciones": [
     {
       "id": "salon",
+      "icono": "sofa",
       "nombre": "Salón",
       "descripcion": "Sofás, mesas de centro y muebles de TV."
     },
     {
       "id": "comedor",
+      "icono": "mesa",
       "nombre": "Comedor",
       "descripcion": "Mesas, sillas y aparadores."
     },
     {
       "id": "dormitorio",
+      "icono": "cama",
       "nombre": "Dormitorio",
       "descripcion": "Camas, cómodas y mesitas de noche."
     },
     {
       "id": "auxiliar",
+      "icono": "estanteria",
       "nombre": "Auxiliares",
       "descripcion": "Recibidores, estanterías y pequeño mueble."
     }
@@ -30,21 +34,25 @@
     "secciones": [
       {
         "id": "salon",
+        "icono": "sofa",
         "nombre": "Saló",
         "descripcion": "Sofàs, taules de centre i mobles de TV."
       },
       {
         "id": "comedor",
+        "icono": "mesa",
         "nombre": "Menjador",
         "descripcion": "Taules, cadires i bufets."
       },
       {
         "id": "dormitorio",
+        "icono": "cama",
         "nombre": "Dormitori",
         "descripcion": "Llits, calaixeres i tauletes de nit."
       },
       {
         "id": "auxiliar",
+        "icono": "estanteria",
         "nombre": "Auxiliars",
         "descripcion": "Rebedors, prestatgeries i moble petit."
       }
@@ -54,21 +62,25 @@
     "secciones": [
       {
         "id": "salon",
+        "icono": "sofa",
         "nombre": "Living room",
         "descripcion": "Sofas, coffee tables and TV units."
       },
       {
         "id": "comedor",
+        "icono": "mesa",
         "nombre": "Dining room",
         "descripcion": "Tables, chairs and sideboards."
       },
       {
         "id": "dormitorio",
+        "icono": "cama",
         "nombre": "Bedroom",
         "descripcion": "Beds, chests of drawers and bedside tables."
       },
       {
         "id": "auxiliar",
+        "icono": "estanteria",
         "nombre": "Occasional furniture",
         "descripcion": "Hallway pieces, shelving and small furniture."
       }

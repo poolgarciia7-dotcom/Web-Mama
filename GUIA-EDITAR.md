@@ -2,7 +2,7 @@
 
 La web tiene un **panel de edición** en `/admin/`. Desde ahí se cambian los productos, las fotos,
 los datos de la tienda, el horario, los servicios y las secciones del catálogo, rellenando
-formularios. Al pulsar **Guardar**, la web se actualiza sola en 1 minuto, aunque el navegador puede tardar **hasta 10 minutos** en enseñar el cambio (para verlo antes: Ctrl + F5, o Cmd + Shift + R en Mac).
+formularios. Al pulsar **Guardar**, la web se actualiza sola en 2–3 minutos, aunque el navegador puede tardar **hasta 10 minutos** en enseñar el cambio (para verlo antes, añade `?v=2` al final de la dirección, y otro número la vez siguiente).
 
 Dirección del panel (cuando la web esté publicada):
 **https://poolgarciia7-dotcom.github.io/Web-Mama/admin/**
@@ -40,15 +40,43 @@ Dirección del panel (cuando la web esté publicada):
 4. **Traducir** al catalán y al inglés (ver abajo).
 5. **Guardar**. En 1 minuto está publicado; el navegador puede tardar hasta 10 minutos en enseñarlo.
 
-### Marcar algo como vendido, rebajado o quitarlo
-- **Vendido**: abre el producto → *Estado* → **Vendido** → Guardar.
-- **Oferta**: pon el precio nuevo en *Precio* y el antiguo en *Precio antes de la oferta*.
-- **Destacarlo**: activa *Destacar en la portada* y sale en "Destacados" en la página de inicio.
-- **Ocultarlo** sin borrarlo: desactiva *Visible en la web*. Para borrarlo del todo: botón de los tres puntos → *Eliminar*.
+### Marcar algo como vendido, rebajado u ocultarlo (Cambio rápido ⚡)
+El botón del **rayo ⚡** de la barra de arriba abre **Cambio rápido**: una lista con todos los muebles donde, con un clic y sin abrir la ficha:
+- Se cambia el estado: **Disponible / Bajo pedido / Reservado / Vendido**.
+- **% Oferta**: escribes el precio nuevo y el actual pasa a salir tachado. **Quitar oferta** lo deja como estaba.
+- **Ocultar / Publicar**: lo pasa a borrador o lo vuelve a sacar.
+Cada clic se guarda al momento (sale "✓ Guardado"). Al volver a *Productos*, el panel se recarga solo para leer los cambios.
+
+También se puede hacer desde la ficha: *Estado*, *Precio* y *Precio antes de la oferta*, *Destacar en la portada*.
+
+### Borradores
+Apaga **Publicado en la web** (paso 4 del formulario) para dejar un mueble a medias: se guarda pero no sale en la web hasta que lo enciendas. En la lista de productos, el botón **Filtrar** → *Borradores* los enseña todos (también hay filtros de Vendidos, En oferta, etc., y **Agrupar** por sección o estado).
+
+### Duplicar un mueble parecido
+Abre el producto → botón de los **tres puntos** (arriba a la derecha) → **Duplicar**. Se abre una copia con todo relleno: cambia el nombre, las fotos y lo que haga falta y guarda.
+
+### Fotos: recortar, girar y peso
+- Cada foto tiene los botones **✂ Recortar** y **↻ Girar**. *Recortar* abre una ventana donde mueves el recuadro y eliges la forma (para el catálogo, mejor *Horizontal 4:3*). Pulsa *Usar esta foto* y luego **Guardar** el producto.
+- Al subirlas, el panel las reduce solo a 2000 px y las convierte a WebP: una foto de móvil de 5 MB se queda en unos 400 KB. Puedes subirlas tal cual salen del móvil.
+
+### Colores y acabados
+En el paso 3, **Colores y acabados** → *Añadir color*: nombre (*Gris perla*), el color de la bolita y, si quieres, la **foto con ese acabado**. En la ficha salen bolitas de color; al pulsar una, cambia la foto grande. Así que lo ideal es tener **una foto por acabado**.
+
+### Últimas unidades
+*Unidades en la tienda* (paso 2): si pones 3 o menos, la ficha dice *"¡Solo quedan 2!"*. Vacío = no dice nada.
 
 ### Cambiar datos de la tienda
 **La tienda** → **Datos de la tienda**: teléfono, WhatsApp, dirección, horario, redes, fotos de la tienda, textos de portada e historia.
-**La tienda** → **Servicios** y **Secciones del catálogo** para esas partes.
+**La tienda** → **Servicios** y **Secciones del catálogo** para esas partes (cada sección puede llevar un **dibujo** en su pestaña: sofá, mesa, cama…).
+
+### Aviso en la portada
+**La tienda** → **Datos de la tienda** → **Aviso en la portada**: activa *Mostrar el aviso*, escribe el texto (*Cerrado del 1 al 15 de agosto*, *Rebajas de invierno*…), elige el color y, si quieres, a dónde lleva al pulsarlo. Sale como una franja arriba del todo. Apágalo cuando pase la fecha.
+
+### Vídeo de la portada
+En **Datos de la tienda** → **Vídeo de la portada** sube un vídeo corto de la tienda (10–20 segundos, sin sonido, MP4 de menos de 15 MB). Sustituye a la foto grande de la portada. Para quitarlo, pulsa *Quitar*.
+
+### Antes y después
+En **Datos de la tienda** → **Antes y después**, sube dos fotos del mismo rincón: vacío y ya amueblado. En la portada sale una foto partida con una barra que se arrastra para comparar.
 
 ### Traducir al catalán y al inglés
 La web sale en castellano, catalán e inglés. Solo hay que escribir en castellano:
@@ -66,8 +94,26 @@ La web sale en castellano, catalán e inglés. Solo hay que escribir en castella
 
 ---
 
+## Estadísticas de visitas (opcional, gratis, sin cookies)
+Usamos **Cloudflare Web Analytics**: cuenta visitas y páginas más vistas sin cookies ni banner extra.
+1. Crea una cuenta gratis en <https://dash.cloudflare.com/sign-up>.
+2. En el menú, **Analytics & Logs → Web Analytics → Add a site**. Escribe `poolgarciia7-dotcom.github.io` y pulsa *Done*.
+3. Te enseña un código con `"token": "…"`. Copia **solo lo de dentro de las comillas** del token.
+4. En el panel: **La tienda → Datos de la tienda → Estadísticas de visitas** → pégalo y guarda.
+Las visitas aparecen en ese mismo apartado de Cloudflare al rato. La política de cookies lo menciona sola cuando está activado.
+
+## Entrar con un botón en vez de pegar la llave (opcional)
+Ahora se entra pegando la llave (*token*). Se puede cambiar por un botón **Iniciar sesión con GitHub**. Hay que hacerlo una vez (unos 15 minutos) y lo hace Pol:
+1. Con la cuenta de Cloudflare del apartado anterior, abre <https://github.com/sveltia/sveltia-cms-auth> y pulsa **Deploy to Cloudflare Workers**. Al terminar, copia la dirección del *Worker* (algo como `https://sveltia-cms-auth.tunombre.workers.dev`).
+2. En GitHub: <https://github.com/settings/applications/new>. *Application name*: `Panel Mobles Cerezales`. *Homepage URL*: la de la web. *Authorization callback URL*: la dirección del Worker + `/callback`. Pulsa **Register**, luego **Generate a new client secret**. Copia el *Client ID* y el *Client secret*.
+3. En Cloudflare, en el Worker → **Settings → Variables**: añade `GITHUB_CLIENT_ID` (el Client ID), `GITHUB_CLIENT_SECRET` (el secreto, marcando *Encrypt*) y `ALLOWED_DOMAINS` = `poolgarciia7-dotcom.github.io`. Guarda y despliega.
+4. Pásale a Claude la dirección del Worker (solo la dirección, **nunca** el secreto) y la añade al panel.
+- Cada persona que edite necesita **su propia cuenta de GitHub** invitada al repositorio (**Settings → Collaborators**). Para tu madre es lo más cómodo: entra con su usuario y contraseña de GitHub.
+- La llave antigua sigue sirviendo mientras no caduque.
+
 ## Dudas frecuentes
-- **No veo el cambio**: GitHub guarda las páginas hasta 10 minutos. Recarga sin caché (Ctrl + F5, o Cmd + Shift + R en Mac) o ábrela en una pestaña de incógnito.
+- **No veo el cambio**: GitHub guarda las páginas hasta 10 minutos, y recargar no siempre basta. Añade `?v=2` al final de la dirección (y `?v=3` la siguiente vez) o espera un poco.
 - **Me pide la llave otra vez**: ha caducado o se borró el navegador. Crea una nueva (paso 2) y vuelve a entrar.
-- **Fotos**: valen las del móvil tal cual; la web las reduce sola.
+- **Fotos**: valen las del móvil tal cual; el panel las reduce al subirlas y la web prepara tamaños para cada pantalla.
+- **Modo oscuro**: la web se pone oscura sola si el móvil u ordenador del visitante está en modo oscuro.
 - Todo cambio queda guardado en el historial de GitHub, así que cualquier error se puede deshacer.

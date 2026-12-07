@@ -62,3 +62,6 @@ img { display: block; max-width: 100%; }
 .descripcion { color: #333; }
 .descripcion p:first-child { margin-top: 0; }
 .boton-whatsapp { display: inline-block; margin-top: .75rem; padding: .7rem 1.2rem; border-radius: 999px; background: var(--marca); color: #fff; font-weight: 600; font-size: .95rem; }
+.quedan { margin: .25rem 0; font-weight: 600; color: #a36a12; }
+.muestras { display: flex; gap: .5rem; margin: .5rem 0 1rem; }
+.muestra { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #ddd; }

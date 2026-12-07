@@ -1,10 +1,12 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import ProductoCard from '../../../components/ProductoCard.astro';
 import BotonFavorito from '../../../components/BotonFavorito.astro';
 import Etiquetas from '../../../components/Etiquetas.astro';
+import Galeria from '../../../components/Galeria.astro';
+import Medidas from '../../../components/Medidas.astro';
 import { disponibilidades, tienda, type Disponibilidad } from '../../../config/tienda';
 import { marked } from 'marked';
 import { listaIdiomas, t } from '../../../i18n';
@@ -40,13 +42,26 @@ const relacionados = [
     .sort((a, b) => Math.abs((a.data.precio ?? 0) - (p.precio ?? 0)) - Math.abs((b.data.precio ?? 0) - (p.precio ?? 0))),
 ].slice(0, 4);
 
+// Foto para la vista previa al compartir (WhatsApp, Facebook): 1200×630 en JPG, que todos admiten.
+const fotoCompartir = p.fotos[0] ? (await getImage({ src: p.fotos[0], width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src : undefined;
 const fotosGrandes = await Promise.all(p.fotos.map(async (f) => (await getImage({ src: f, width: 1200 })).src));
+// Muestras de color: al pulsar, la galería enseña la foto de ese acabado.
+const muestras = await Promise.all(
+  p.colores.map(async (c, i) => {
+    const indice = c.foto ? p.fotos.findIndex((f) => f.src === c.foto!.src) : -1;
+    const src = c.foto && indice < 0 ? (await getImage({ src: c.foto, width: 1400 })).src : undefined;
+    return { nombre: colores[i], color: c.color, indice, src, conFoto: Boolean(c.foto) };
+  }),
+);
+const conMuestras = muestras.some((m) => m.color || m.conFoto);
+// "¡Solo quedan N!" cuando quedan pocas unidades
+const quedan = p.disponibilidad !== 'vendido' && p.unidades !== undefined && p.unidades > 0 && p.unidades <= 3 ? p.unidades : undefined;
 const enlace = new URL(urlIdioma(lang, `/catalogo/${producto.id}/`), Astro.site).href;
 const mensaje = `${t(lang, 'wa.producto')} ${nombre} – ${enlace}`;
 const detalles = [
   [t(lang, 'ficha.medidas'), p.medidas],
   [t(lang, 'ficha.material'), material],
-  [t(lang, 'ficha.colores'), colores.join(', ')],
+  [t(lang, 'ficha.colores'), conMuestras ? '' : colores.join(', ')],
   [t(lang, 'ficha.plazo'), plazoEntrega],
 ].filter(([, v]) => v);
 
@@ -77,7 +92,7 @@ const jsonld = {
   }),
 };
 ---
-<Base titulo={nombre} descripcion={`${nombre} · ${formatoPrecio(p.precio, lang)}`} imagen={fotosGrandes[0]} jsonld={jsonld} mensajeWhatsApp={mensaje}>
+<Base titulo={nombre} descripcion={`${nombre} · ${formatoPrecio(p.precio, lang)}`} imagen={fotoCompartir} producto={{ precio: p.precio }} jsonld={jsonld} mensajeWhatsApp={mensaje}>
   <div class="contenedor seccion">
     <nav class="migas" aria-label={t(lang, 'ficha.ruta')}>
       <a href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'nav.catalogo')}</a>
@@ -86,26 +101,7 @@ const jsonld = {
     </nav>
 
     <div class="ficha">
-      <div class="galeria">
-        {p.fotos.length === 0 ? (
-          <div class="sin-foto galeria__principal">{t(lang, 'ficha.sinFoto')}</div>
-        ) : (
-          <>
-            <Image class="galeria__principal" id="foto-principal" src={p.fotos[0]} alt={nombre} widths={[600, 1000, 1400]} sizes="(max-width: 860px) 100vw, 55vw" loading="eager" />
-            {p.fotos.length > 1 && (
-              <ul class="galeria__miniaturas">
-                {p.fotos.map((f, i) => (
-                  <li>
-                    <button type="button" data-src={fotosGrandes[i]} aria-label={`${t(lang, 'ficha.verFoto')} ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'}>
-                      <Image src={f} alt="" width={120} densities={[1, 2]} />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </>
-        )}
-      </div>
+      <Galeria fotos={p.fotos} nombre={nombre} />
 
       <div class="ficha__info">
         <Etiquetas producto={producto} conDisponible />
@@ -114,6 +110,22 @@ const jsonld = {
           {rebajado && <s>{formatoPrecio(p.precioAnterior, lang)}</s>}
           <span class={rebajado ? 'precio--rebajado' : ''}>{formatoPrecio(p.precio, lang)}</span>
         </p>
+
+        {quedan && <p class="quedan">{quedan === 1 ? t(lang, 'ficha.quedaUna') : t(lang, 'ficha.quedan').replace('{n}', String(quedan))}</p>}
+
+        {conMuestras && (
+          <div class="muestras">
+            <p class="muestras__titulo">{t(lang, 'ficha.color')}: <strong data-color-nombre>{muestras[0].nombre}</strong></p>
+            <div class="muestras__lista" role="radiogroup" aria-label={t(lang, 'ficha.colores')}>
+              {muestras.map((m, i) => (
+                <button type="button" role="radio" class="muestra" aria-checked={i === 0 ? 'true' : 'false'} aria-label={m.nombre} title={m.nombre}
+                  style={m.color ? `--muestra:${m.color}` : undefined} data-nombre={m.nombre} data-indice={m.indice} data-src={m.src}>
+                  {!m.color && <span>{m.nombre.slice(0, 2)}</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div class="descripcion">
           {htmlTraducido ? <Fragment set:html={htmlTraducido} /> : <Content />}
@@ -132,6 +144,8 @@ const jsonld = {
           )}
           <BotonFavorito id={producto.id} clase="fav--grande" />
         </div>
+        <Medidas medidas={p.medidas} />
+
         <p class="nota">{t(lang, 'ficha.verEnTienda')}: {tienda.direccion.calle}, {tienda.direccion.ciudad}. <span class="sr-only">{disp[lang]}</span></p>
       </div>
     </div>
@@ -146,14 +160,17 @@ const jsonld = {
 </Base>
 
 <script>
-  const principal = document.getElementById('foto-principal') as HTMLImageElement | null;
-  const botones = document.querySelectorAll<HTMLButtonElement>('.galeria__miniaturas button');
-  botones.forEach((b) => {
+  // Muestras de color → cambian la foto de la galería
+  const muestras = [...document.querySelectorAll<HTMLButtonElement>('.muestra')];
+  const nombreColor = document.querySelector('[data-color-nombre]');
+  muestras.forEach((b) =>
     b.addEventListener('click', () => {
-      if (!principal || !b.dataset.src) return;
-      principal.removeAttribute('srcset');
-      principal.src = b.dataset.src;
-      botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-    });
-  });
+      muestras.forEach((o) => o.setAttribute('aria-checked', String(o === b)));
+      if (nombreColor) nombreColor.textContent = b.dataset.nombre ?? '';
+      const indice = Number(b.dataset.indice);
+      if (indice >= 0 || b.dataset.src) {
+        document.querySelector('[data-galeria]')?.dispatchEvent(new CustomEvent('galeria:mostrar', { detail: { indice, src: b.dataset.src } }));
+      }
+    }),
+  );
 </script>

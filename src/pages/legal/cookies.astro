@@ -1,14 +1,20 @@
 ---
 import Legal from '../../layouts/Legal.astro';
+import { tienda } from '../../config/tienda';
+const estadisticas = Boolean(tienda.estadisticas.cloudflareToken);
 ---
 <Legal titulo="Política de cookies">
   <h2>¿Usa cookies esta web?</h2>
-  <p>Esta web no instala cookies propias ni herramientas de analítica o publicidad.</p>
-  <p>Para funcionar guarda en tu navegador (almacenamiento local) dos datos técnicos, que no requieren consentimiento según el artículo 22.2 de la LSSI-CE:</p>
+  <p>Esta web no instala cookies propias ni herramientas de publicidad.</p>
+  {estadisticas && (
+    <p>Para saber cuántas personas la visitan usamos Cloudflare Web Analytics, que cuenta visitas de forma agregada <strong>sin cookies</strong>, sin guardar nada en tu navegador y sin identificarte ni seguirte entre webs. Más información en cloudflare.com/web-analytics.</p>
+  )}
+  <p>Para funcionar guarda en tu navegador (almacenamiento local) unos pocos datos técnicos, que no requieren consentimiento según el artículo 22.2 de la LSSI-CE:</p>
   <table class="tabla">
     <thead><tr><th>Nombre</th><th>Para qué sirve</th><th>Duración</th></tr></thead>
     <tbody>
       <tr><td><code>favoritos</code></td><td>Recordar los muebles que marcas como favoritos.</td><td>Hasta que lo borres</td></tr>
+      <tr><td><code>vista-catalogo</code></td><td>Recordar si prefieres ver el catálogo en cuadrícula o en lista.</td><td>Hasta que lo borres</td></tr>
       <tr><td><code>consentimiento-mapa</code></td><td>Recordar si aceptas cargar el mapa de Google.</td><td>Hasta que lo borres</td></tr>
     </tbody>
   </table>

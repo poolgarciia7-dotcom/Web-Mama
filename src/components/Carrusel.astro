@@ -1,0 +1,55 @@
+---
+// Carrusel de novedades de la portada: avanza solo cada pocos segundos, se para al pasar
+// el ratón o al tocarlo, y no se mueve si la persona prefiere menos movimiento.
+import ProductoCard from './ProductoCard.astro';
+import Icono from './Icono.astro';
+import { idiomaDe, t } from '../i18n';
+import type { Producto } from '../lib/util';
+
+interface Props { productos: Producto[] }
+const lang = idiomaDe(Astro.url);
+---
+<div class="carrusel" data-carrusel>
+  <div class="carrusel__pista" data-pista tabindex="0" aria-label={t(lang, 'inicio.novedades')}>
+    {Astro.props.productos.map((p) => <div class="carrusel__item"><ProductoCard producto={p} /></div>)}
+  </div>
+  <div class="carrusel__controles">
+    <button type="button" class="carrusel__boton" data-mover="-1" aria-label={t(lang, 'general.anterior')}><Icono nombre="izquierda" /></button>
+    <button type="button" class="carrusel__boton" data-pausa aria-pressed="false" aria-label={t(lang, 'general.pausar')} data-pausar={t(lang, 'general.pausar')} data-reanudar={t(lang, 'general.reanudar')}>
+      <span class="carrusel__pausa" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="carrusel__boton" data-mover="1" aria-label={t(lang, 'general.siguiente')}><Icono nombre="derecha" /></button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach((c) => {
+    const pista = c.querySelector<HTMLElement>('[data-pista]')!;
+    const pausa = c.querySelector<HTMLButtonElement>('[data-pausa]')!;
+    const paso = () => (pista.firstElementChild as HTMLElement | null)?.getBoundingClientRect().width ?? pista.clientWidth;
+    const mover = (dir: number) => {
+      const alFinal = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 8;
+      if (dir > 0 && alFinal) pista.scrollTo({ left: 0, behavior: 'smooth' });
+      else pista.scrollBy({ left: dir * (paso() + 16), behavior: 'smooth' });
+    };
+    c.querySelectorAll<HTMLButtonElement>('[data-mover]').forEach((b) => b.addEventListener('click', () => mover(Number(b.dataset.mover))));
+
+    let parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let encima = false;
+    const pintar = () => {
+      pausa.setAttribute('aria-pressed', String(parado));
+      pausa.setAttribute('aria-label', parado ? pausa.dataset.reanudar! : pausa.dataset.pausar!);
+      c.classList.toggle('carrusel--parado', parado);
+    };
+    pausa.addEventListener('click', () => { parado = !parado; pintar(); });
+    c.addEventListener('pointerenter', () => (encima = true));
+    c.addEventListener('pointerleave', () => (encima = false));
+    c.addEventListener('focusin', () => (encima = true));
+    c.addEventListener('focusout', () => (encima = false));
+    pista.addEventListener('touchstart', () => { parado = true; pintar(); }, { passive: true });
+    pintar();
+    setInterval(() => {
+      if (!parado && !encima && !document.hidden && pista.getBoundingClientRect().top < innerHeight) mover(1);
+    }, 5000);
+  });
+</script>

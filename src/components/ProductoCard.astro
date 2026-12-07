@@ -1,27 +1,50 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import Icono from './Icono.astro';
 import BotonFavorito from './BotonFavorito.astro';
 import Etiquetas from './Etiquetas.astro';
+import { disponibilidades, type Disponibilidad } from '../config/tienda';
 import { idiomaDe, t } from '../i18n';
 import { detallesProducto, formatoPrecio, nombreCategoria, nombreProducto, traduccion, urlIdioma, type Producto } from '../lib/util';
 
-interface Props { producto: Producto }
+interface Props { producto: Producto; vistaRapida?: boolean }
 const lang = idiomaDe(Astro.url);
-const { producto } = Astro.props;
+const { producto, vistaRapida = false } = Astro.props;
 const p = producto.data;
 const nombre = nombreProducto(producto, lang);
 const portada = p.fotos[0];
+const segunda = p.fotos[1]; // se ve al pasar el ratón
 // Texto en el que busca el buscador del catálogo
 const { material, colores } = detallesProducto(producto, lang);
 const busqueda = [nombre, p.nombre, material, colores.join(' '), nombreCategoria(p.categoria, lang), (traduccion(producto, lang)?.body ?? producto.body)?.slice(0, 400)]
   .filter(Boolean)
   .join(' ');
+const enlace = urlIdioma(lang, `/catalogo/${producto.id}/`);
+const rebajado = Boolean(p.precioAnterior && p.precio && p.precioAnterior > p.precio);
+// Datos para la "vista rápida" del catálogo
+const vista = vistaRapida
+  ? JSON.stringify({
+      nombre,
+      seccion: nombreCategoria(p.categoria, lang),
+      precio: formatoPrecio(p.precio, lang),
+      antes: rebajado ? formatoPrecio(p.precioAnterior, lang) : '',
+      estado: disponibilidades[p.disponibilidad as Disponibilidad][lang],
+      clase: disponibilidades[p.disponibilidad as Disponibilidad].clase,
+      medidas: p.medidas ?? '',
+      texto: ((traduccion(producto, lang)?.body ?? producto.body) || '').replace(/[*_#>`[\]()-]/g, '').trim().split(/\n\s*\n/)[0]?.slice(0, 220) ?? '',
+      fotos: await Promise.all(p.fotos.slice(0, 6).map(async (f) => (await getImage({ src: f, width: 900 })).src)),
+      url: enlace,
+    })
+  : undefined;
 ---
 <article class="tarjeta" data-aparecer data-disponibilidad={p.disponibilidad} data-precio={p.precio ?? ''} data-busqueda={busqueda}>
-  <a href={urlIdioma(lang, `/catalogo/${producto.id}/`)}>
-    <div class="tarjeta__foto">
+  <a href={enlace}>
+    <div class={`tarjeta__foto${segunda ? ' tarjeta__foto--doble' : ''}`}>
       {portada ? (
-        <Image src={portada} alt={nombre} widths={[400, 700]} sizes="(max-width: 600px) 100vw, 350px" />
+        <>
+          <Image src={portada} alt={nombre} widths={[400, 700]} sizes="(max-width: 600px) 100vw, 350px" />
+          {segunda && <Image class="tarjeta__segunda" src={segunda} alt="" widths={[400, 700]} sizes="(max-width: 600px) 100vw, 350px" loading="lazy" />}
+        </>
       ) : (
         <div class="sin-foto" aria-hidden="true">{t(lang, 'ficha.sinFoto')}</div>
       )}
@@ -31,10 +54,17 @@ const busqueda = [nombre, p.nombre, material, colores.join(' '), nombreCategoria
       <p class="tarjeta__cat">{nombreCategoria(p.categoria, lang)}</p>
       <h3>{nombre}</h3>
       <p class="precio">
-        {p.precioAnterior && p.precio && p.precioAnterior > p.precio && <s>{formatoPrecio(p.precioAnterior, lang)}</s>}
-        <span class={p.precioAnterior && p.precio && p.precioAnterior > p.precio ? 'precio--rebajado' : ''}>{formatoPrecio(p.precio, lang)}</span>
+        {rebajado && <s>{formatoPrecio(p.precioAnterior, lang)}</s>}
+        <span class={rebajado ? 'precio--rebajado' : ''}>{formatoPrecio(p.precio, lang)}</span>
       </p>
     </div>
   </a>
   <BotonFavorito id={producto.id} clase="tarjeta__fav" />
+  {vista && (
+    <div class="tarjeta__capa">
+      <button type="button" class="tarjeta__vista" data-vista={vista} aria-label={`${t(lang, 'cat.vistaRapida')}: ${nombre}`}>
+        <Icono nombre="ojo" /><span>{t(lang, 'cat.vistaRapida')}</span>
+      </button>
+    </div>
+  )}
 </article>

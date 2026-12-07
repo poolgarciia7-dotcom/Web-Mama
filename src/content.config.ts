@@ -9,7 +9,10 @@ const estados = Object.keys(disponibilidades) as [string, ...string[]];
 // El panel de edición puede dejar campos vacíos como "" o null: los tratamos como "sin valor".
 const vacio = (v: unknown) => (v === '' || v === null ? undefined : v);
 const texto = () => z.preprocess(vacio, z.string().optional());
-const lista = () => z.preprocess((v) => (Array.isArray(v) ? v.filter(Boolean) : v ?? []), z.array(z.string()).default([]));
+// Un color puede ser solo un nombre ("Gris perla") o { nombre, color: "#aabbcc", foto }.
+const nombreColor = (v: unknown) => (typeof v === 'string' ? v : (v as { nombre?: string } | null)?.nombre);
+const nombresColores = () =>
+  z.preprocess((v) => (Array.isArray(v) ? v.map(nombreColor).filter(Boolean) : v ?? []), z.array(z.string()).default([]));
 const traduccion = () =>
   z.preprocess(
     vacio,
@@ -17,7 +20,7 @@ const traduccion = () =>
       .object({
         nombre: texto(),
         material: texto(),
-        colores: lista(),
+        colores: nombresColores(),
         plazoEntrega: texto(),
         body: texto(), // descripción en Markdown
         descripcion: texto(), // formato antiguo (antes de "body")
@@ -41,7 +44,20 @@ const productos = defineCollection({
       fotos: z.preprocess((v) => (Array.isArray(v) ? v.filter(Boolean) : v ?? []), z.array(image()).default([])), // la primera es la portada
       medidas: texto(),
       material: texto(),
-      colores: lista(), // colores disponibles
+      // Colores disponibles. Con "color" sale una muestra redonda; con "foto", al pulsarla cambia la foto.
+      colores: z.preprocess(
+        (v) => (Array.isArray(v) ? v.filter(Boolean).map((c) => (typeof c === 'string' ? { nombre: c } : c)).filter((c) => c.nombre) : v ?? []),
+        z
+          .array(
+            z.object({
+              nombre: z.string(),
+              color: z.preprocess(vacio, z.string().regex(/^#[0-9a-f]{3,8}$/i).optional()),
+              foto: z.preprocess(vacio, image().optional()),
+            }),
+          )
+          .default([]),
+      ),
+      unidades: z.preprocess(vacio, z.coerce.number().int().min(0).optional()), // unidades en tienda (para "¡Quedan 2!")
       plazoEntrega: texto(), // p. ej. "Inmediato" o "3–4 semanas"
       ultimasUnidades: z.preprocess(vacio, z.boolean().default(false)), // etiqueta "Últimas unidades"
       nuevo: z.preprocess(vacio, z.boolean().optional()), // fuerza (true) o quita (false) la etiqueta "Nuevo"; si no, se calcula por la fecha

@@ -9,3 +9,8 @@ const porNombre = new Map(Object.entries(archivos).map(([ruta, m]) => [ruta.spli
 export const fotosTienda: ImageMetadata[] = tienda.fotos
   .map((f) => porNombre.get(f.split('/').pop() ?? ''))
   .filter((f): f is ImageMetadata => Boolean(f));
+
+/** Foto de src/assets/tienda a partir de la ruta que guarda el panel (o undefined). */
+export function fotoTienda(ruta?: string): ImageMetadata | undefined {
+  return ruta ? porNombre.get(ruta.split('/').pop() ?? '') : undefined;
+}

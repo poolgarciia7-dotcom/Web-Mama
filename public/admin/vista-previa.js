@@ -62,7 +62,8 @@
       medidas: dato('medidas'),
       material: dato('material'),
       plazoEntrega: dato('plazoEntrega'),
-      colores: lista('colores'),
+      colores: lista('colores').map((c) => (typeof c === 'string' ? { nombre: c } : c)).filter((c) => c.nombre),
+      unidades: numero(dato('unidades')),
       fotos: lista('fotos').map((f) => {
         const a = getAsset(String(f));
         return a ? a.toString() : '';
@@ -93,14 +94,14 @@
     const hueco = (texto) => h('div', { className: 'sin-foto' }, h('span', null, '📷'), texto);
 
     const avisos = [];
-    if (!d.publicado) avisos.push(h('p', { key: 'oculto', className: 'aviso aviso--oculto' }, '🙈 Oculto: este mueble no se ve en la web mientras "Visible en la web" esté apagado.'));
+    if (!d.publicado) avisos.push(h('p', { key: 'oculto', className: 'aviso aviso--oculto' }, '📝 Borrador: este mueble no se ve en la web mientras "Publicado en la web" esté apagado.'));
     if (!d.fotos.length) avisos.push(h('p', { key: 'foto', className: 'aviso' }, 'Consejo: añade al menos una foto. La primera es la que sale en el catálogo.'));
     if (d.destacado) avisos.push(h('p', { key: 'dest', className: 'aviso aviso--ok' }, '⭐ Sale en "Destacados" en la página de inicio.'));
 
     const detalles = [
       ['Medidas', d.medidas],
       ['Material', d.material],
-      ['Colores', d.colores.join(', ')],
+      ['Colores', d.colores.map((c) => c.nombre).join(', ')],
       ['Plazo de entrega', d.plazoEntrega],
     ].filter(([, v]) => v);
 
@@ -140,6 +141,16 @@
         h('h1', null, nombre),
         h(Precio, { d }),
         h('p', { className: `estado estado--${estado.clase}` }, h('span', { className: 'punto' }), estado.texto),
+        d.unidades !== undefined && d.unidades > 0 && d.unidades <= 3 && d.disponibilidad !== 'vendido'
+          ? h('p', { className: 'quedan' }, d.unidades === 1 ? '¡Solo queda una!' : `¡Solo quedan ${d.unidades}!`)
+          : null,
+        d.colores.some((c) => c.color)
+          ? h(
+              'div',
+              { className: 'muestras' },
+              d.colores.map((c, i) => h('span', { key: i, className: 'muestra', title: c.nombre, style: { background: c.color || '#ddd' } })),
+            )
+          : null,
         detalles.length ? h('dl', { className: 'detalles' }, detalles.map(([k, v]) => [h('dt', { key: k + 't' }, k), h('dd', { key: k + 'd' }, v)])) : null,
         h('div', { className: 'descripcion' }, widgetFor('body')),
         h('span', { className: 'boton-whatsapp' }, 'Preguntar por WhatsApp'),

@@ -1,0 +1,26 @@
+---
+// Foto "antes y después" con una barra que se desliza (ratón, dedo o teclado).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { idiomaDe, t } from '../i18n';
+
+interface Props { antes: ImageMetadata; despues: ImageMetadata }
+const lang = idiomaDe(Astro.url);
+const { antes, despues } = Astro.props;
+---
+<div class="antes-despues" data-antes-despues style="--corte: 50%">
+  <Image class="antes-despues__foto" src={despues} alt={t(lang, 'inicio.despues')} widths={[700, 1200, 1800]} sizes="(max-width: 1200px) 100vw, 1200px" />
+  <div class="antes-despues__antes">
+    <Image class="antes-despues__foto" src={antes} alt={t(lang, 'inicio.antes')} widths={[700, 1200, 1800]} sizes="(max-width: 1200px) 100vw, 1200px" />
+  </div>
+  <span class="antes-despues__rotulo antes-despues__rotulo--antes">{t(lang, 'inicio.antes')}</span>
+  <span class="antes-despues__rotulo antes-despues__rotulo--despues">{t(lang, 'inicio.despues')}</span>
+  <input class="antes-despues__barra" type="range" min="0" max="100" value="50" aria-label={t(lang, 'inicio.deslizar')} />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-antes-despues]').forEach((c) => {
+    const barra = c.querySelector<HTMLInputElement>('input')!;
+    barra.addEventListener('input', () => c.style.setProperty('--corte', `${barra.value}%`));
+  });
+</script>

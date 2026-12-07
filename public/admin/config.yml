@@ -34,6 +34,15 @@ slug:
   encoding: ascii
   clean_accents: true
 
+# Fotos más ligeras: al subirlas, el panel las reduce a 2000 px como máximo y las
+# pasa a WebP (una foto de móvil de 4–6 MB se queda en unos 300–500 KB).
+media_libraries:
+  default:
+    config:
+      max_file_size: 31457280
+      transformations:
+        raster_image: { format: webp, quality: 82, width: 2000, height: 2000 }
+
 collections:
   # ───────────────────────── Productos ─────────────────────────
   - name: productos
@@ -53,6 +62,18 @@ collections:
     identifier_field: nombre
     summary: '{{nombre}} · {{disponibilidad}}'
     sortable_fields: [nombre, fecha, precio]
+    # Botón "Filtrar" de la lista de productos
+    view_filters:
+      - { label: 'Borradores (no salen en la web)', field: publicado, pattern: false }
+      - { label: Publicados, field: publicado, pattern: true }
+      - { label: Disponibles, field: disponibilidad, pattern: disponible }
+      - { label: Reservados, field: disponibilidad, pattern: reservado }
+      - { label: Vendidos, field: disponibilidad, pattern: vendido }
+      - { label: En oferta, field: precioAnterior, empty: false }
+      - { label: Destacados en la portada, field: destacado, pattern: true }
+    view_groups:
+      - { label: Sección, field: categoria }
+      - { label: Estado, field: disponibilidad }
     # Vista previa a la derecha: así se verá en la web (plantilla en vista-previa.js)
     editor:
       preview: true
@@ -77,10 +98,10 @@ collections:
       - name: fotos
         label: Fotos
         label_singular: foto
-        hint: 'La **primera** es la portada. Arrástralas para cambiar el orden. Mejor en horizontal y con buena luz.'
+        hint: 'La **primera** es la portada. Arrástralas para cambiar el orden. Mejor en horizontal y con buena luz. Con **Recortar** y **Girar** puedes arreglar cada foto sin salir del panel.'
         widget: list
         required: false
-        field: { name: foto, label: Foto, widget: image }
+        field: { name: foto, label: Foto, widget: foto }
 
       # 2 · Precio y estado
       - name: precio
@@ -115,18 +136,34 @@ collections:
         default: false
         required: false
         after_input: 'Añade la etiqueta "Últimas unidades"'
+      - name: unidades
+        label: Unidades en la tienda
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: 'Opcional. Si pones 3 o menos, la ficha avisa *"¡Solo quedan 2!"*. Vacío = no se dice nada.'
 
       # 3 · Detalles
       - { name: medidas, label: Medidas, widget: string, required: false, hint: 'Ancho × fondo × alto. Ejemplo: *210 × 90 × 85 cm*' }
       - { name: material, label: Material, widget: string, required: false, i18n: true, hint: 'Ejemplo: *Roble macizo con barniz mate*' }
       - name: colores
-        label: Colores disponibles
+        label: Colores y acabados
         label_singular: color
         widget: list
         required: false
         i18n: true
-        hint: 'Uno por fila. Ejemplo: *Gris perla*'
-        field: { name: color, label: Color, widget: string }
+        summary: '{{fields.nombre}}'
+        hint: 'En la ficha salen como bolitas de color. Al pulsar una, cambia la foto grande si le pones su foto.'
+        fields:
+          - { name: nombre, label: Nombre, widget: string, i18n: true, hint: 'Ejemplo: *Gris perla*' }
+          - { name: color, label: Color de la bolita, widget: color, required: false, i18n: duplicate, hint: 'Elige el tono más parecido.' }
+          - name: foto
+            label: Foto con este acabado
+            widget: image
+            required: false
+            i18n: duplicate
+            hint: 'Opcional. Puede ser una de las fotos de arriba o una nueva.'
       - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, i18n: true, hint: 'Ejemplo: *Inmediato* o *3–4 semanas*' }
       - name: body
         label: Descripción
@@ -140,10 +177,10 @@ collections:
 
       # 4 · Dónde se ve
       - name: publicado
-        label: Visible en la web
+        label: Publicado en la web
         widget: boolean
         default: true
-        after_input: 'Apágalo para ocultarlo sin borrarlo'
+        after_input: 'Apagado = borrador: se guarda en el panel pero no sale en la web hasta que lo enciendas'
       - name: destacado
         label: Destacar en la portada
         widget: boolean
@@ -178,12 +215,47 @@ collections:
           - { name: descripcion, label: Presentación (sale en la portada), widget: text, i18n: true }
           - { name: historia, label: Nuestra historia, widget: text, i18n: true }
           - { name: anioFundacion, label: Año de fundación, widget: string, required: false, hint: 'Por ejemplo 1985. Sale como "Desde 1985". Déjalo vacío para ocultarlo.' }
+          - name: aviso
+            label: Aviso en la portada
+            hint: 'Una franja arriba del todo para rebajas, festivos o vacaciones. Apágalo cuando ya no haga falta.'
+            widget: object
+            i18n: true
+            fields:
+              - { name: activo, label: Mostrar el aviso, widget: boolean, default: false, required: false }
+              - { name: texto, label: Texto del aviso, widget: string, required: false, i18n: true, hint: 'Corto. Ejemplo: *Rebajas de invierno: hasta un 30 % en sofás*' }
+              - { name: enlace, label: Al pulsarlo lleva a…, widget: string, required: false, hint: 'Opcional. */catalogo/* para el catálogo, */catalogo/#salon* para una sección, o un enlace completo.' }
+              - name: estilo
+                label: Color
+                widget: select
+                default: info
+                options:
+                  - { label: Negro (información), value: info }
+                  - { label: Rojo (ofertas), value: oferta }
+                  - { label: 'Ámbar (cerrado o vacaciones)', value: cerrado }
           - name: fotos
             label: Fotos de la tienda
             hint: Salen en la galería del inicio. La primera es la foto grande de la portada.
             widget: list
             required: false
-            field: { name: foto, label: Foto, widget: image }
+            field: { name: foto, label: Foto, widget: foto }
+          - name: videoPortada
+            label: Vídeo de la portada
+            widget: file
+            required: false
+            media_folder: /public/media
+            public_folder: /media
+            accept: video/mp4,video/webm
+            hint: 'Opcional. Un vídeo corto de la tienda (10–20 s, sin sonido, MP4, menos de 15 MB) que sustituye a la foto grande. La primera foto de la tienda se ve mientras carga.'
+          - name: antesDespues
+            label: Antes y después
+            hint: 'Dos fotos del mismo sitio, antes y después de amueblarlo. La sección sale en la portada cuando están las dos.'
+            widget: object
+            collapsed: true
+            i18n: true
+            fields:
+              - { name: titulo, label: Título, widget: string, required: false, i18n: true }
+              - { name: antes, label: Foto de antes, widget: foto, required: false }
+              - { name: despues, label: Foto de después, widget: foto, required: false }
           - { name: telefono, label: Teléfono, widget: string, hint: 'Como quieres que se vea, por ejemplo +34 600 000 000' }
           - { name: whatsapp, label: Número de WhatsApp, widget: string, pattern: ['^[0-9]{9,15}$', 'Solo números, con el 34 delante y sin espacios. Ejemplo: 34600000000'] }
           - { name: email, label: Correo electrónico, widget: string }
@@ -243,6 +315,12 @@ collections:
             fields:
               - { name: lat, label: Latitud, widget: number, value_type: float, required: false }
               - { name: lng, label: Longitud, widget: number, value_type: float, required: false }
+          - name: estadisticas
+            label: Estadísticas de visitas
+            widget: object
+            collapsed: true
+            fields:
+              - { name: cloudflareToken, label: Código de Cloudflare Web Analytics, widget: string, required: false, hint: 'Lo da Cloudflare al dar de alta la web (ver la guía). Vacío = no se cuentan visitas.' }
           - name: legal
             label: Datos legales (aviso legal)
             widget: object
@@ -295,3 +373,23 @@ collections:
                 hint: Corto y sin tildes. No lo cambies si la sección ya tiene productos.
               - { name: nombre, label: Nombre, widget: string, i18n: true }
               - { name: descripcion, label: Frase bajo el título, widget: string, required: false, i18n: true }
+              - name: icono
+                label: Dibujo de la pestaña
+                widget: select
+                required: false
+                i18n: duplicate
+                options:
+                  - { label: Sofá, value: sofa }
+                  - { label: Mesa, value: mesa }
+                  - { label: Silla, value: silla }
+                  - { label: Cama, value: cama }
+                  - { label: Colchón, value: colchon }
+                  - { label: Armario, value: armario }
+                  - { label: Estantería, value: estanteria }
+                  - { label: Escritorio, value: escritorio }
+                  - { label: Lámpara, value: lampara }
+                  - { label: Cocina, value: cocina }
+                  - { label: Baño, value: bano }
+                  - { label: Infantil, value: infantil }
+                  - { label: Exterior, value: exterior }
+                  - { label: Decoración, value: decoracion }

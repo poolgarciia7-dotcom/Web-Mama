@@ -59,3 +59,67 @@
 [data-coleccion='productos'] section.field[data-key-path='publicado'] {
   margin-top: 1.75rem;
 }
+
+/* ── Campo de foto con recortar y girar (editor-fotos.js) ── */
+.foto-campo { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.foto-campo__vista { position: relative; width: 168px; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; display: grid; place-items: center; background: var(--sui-secondary-background-color, #f3f1ee); color: var(--sui-secondary-foreground-color, #777); font-size: .85rem; border: 1px solid var(--sui-primary-border-color, #ddd); }
+.foto-campo__vista img { width: 100%; height: 100%; object-fit: cover; }
+.foto-campo__ocupado { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / .5); color: #fff; font-weight: 600; }
+.foto-campo__botones, .foto-editor__herramientas, .foto-editor__proporciones, .foto-editor__botones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.foto-campo button, .foto-editor button, .rapido button { font: inherit; font-size: .9rem; font-weight: 600; padding: .45rem .9rem; min-height: 38px; border-radius: 999px; border: 1px solid var(--sui-primary-border-color, #ccc); background: var(--sui-primary-background-color, #fff); color: var(--sui-primary-foreground-color, #222); cursor: pointer; }
+.foto-campo button:hover, .foto-editor button:hover, .rapido button:hover { border-color: #c62828; color: var(--sui-primary-accent-color-text); }
+.foto-campo button.principal, .foto-editor button.principal, .rapido button.principal { background: #c62828; border-color: #c62828; color: #fff; }
+.foto-campo button.quitar { border-color: transparent; background: none; color: var(--sui-secondary-foreground-color, #777); }
+.foto-campo button:disabled, .foto-editor button:disabled, .rapido button:disabled { opacity: .5; cursor: default; }
+.foto-campo__error, .foto-editor__error, .rapido__error { color: #c62828; font-weight: 600; flex-basis: 100%; margin: 0; }
+
+.foto-editor { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 1rem; background: rgb(0 0 0 / .65); }
+.foto-editor__caja { width: min(860px, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: .9rem; padding: 1.25rem 1.5rem 1.5rem; border-radius: 16px; background: var(--sui-primary-background-color, #fff); color: var(--sui-primary-foreground-color, #222); box-shadow: 0 20px 60px rgb(0 0 0 / .35); }
+.foto-editor h2 { margin: 0; font: 600 1.4rem/1.2 'Fraunces Variable', Georgia, serif; }
+.foto-editor__marco { position: relative; align-self: center; max-width: 100%; touch-action: none; user-select: none; line-height: 0; }
+.foto-editor__marco img { display: block; max-width: 100%; max-height: 58vh; }
+.foto-editor__recorte { position: absolute; cursor: move; outline: 2px solid #fff; box-shadow: 0 0 0 9999px rgb(0 0 0 / .55); background-image: linear-gradient(rgb(255 255 255 / .35) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .35) 1px, transparent 1px); background-size: 33.333% 33.333%; background-position: -1px -1px; }
+.foto-editor__marco { overflow: hidden; }
+.foto-editor__asa { position: absolute; width: 22px; height: 22px; background: #fff; border: 2px solid #c62828; border-radius: 50%; }
+.foto-editor__asa--no { left: -11px; top: -11px; cursor: nwse-resize; }
+.foto-editor__asa--ne { right: -11px; top: -11px; cursor: nesw-resize; }
+.foto-editor__asa--so { left: -11px; bottom: -11px; cursor: nesw-resize; }
+.foto-editor__asa--se { right: -11px; bottom: -11px; cursor: nwse-resize; }
+.foto-editor__proporciones button[aria-checked='true'] { background: var(--sui-primary-foreground-color, #222); border-color: var(--sui-primary-foreground-color, #222); color: var(--sui-primary-background-color, #fff); }
+.foto-editor__ayuda { margin: 0; font-size: .9rem; color: var(--sui-secondary-foreground-color, #666); }
+.foto-editor__botones { justify-content: flex-end; }
+
+/* ── Página "Cambio rápido" (estado-rapido.js) ── */
+.rapido { max-width: 1100px; margin: 0 auto; padding: .5rem 1.5rem 4rem; overflow: auto; height: 100%; box-sizing: border-box; }
+.rapido h1 { margin: 0 0 .25rem; font: 600 1.8rem/1.2 'Fraunces Variable', Georgia, serif; }
+.rapido__intro { margin: 0 0 1.25rem; color: var(--sui-secondary-foreground-color, #666); }
+.rapido__barra { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.rapido__barra input, .rapido__barra select, .rapido-oferta input { font: inherit; padding: .5rem .8rem; min-height: 40px; border-radius: 10px; border: 1px solid var(--sui-primary-border-color, #ccc); background: var(--sui-primary-background-color, #fff); color: inherit; }
+.rapido__barra input { flex: 1 1 260px; }
+.rapido__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.rapido-fila { display: grid; grid-template-columns: minmax(180px, 1.4fr) 110px auto auto; grid-template-areas: 'nombre precio estados acciones' 'aviso aviso aviso aviso'; align-items: center; gap: .4rem 1rem; padding: .8rem 1rem; border: 1px solid var(--sui-primary-border-color, #ddd); border-radius: 12px; background: var(--sui-primary-background-color, #fff); }
+.rapido-fila--borrador { border-style: dashed; opacity: .8; }
+.rapido-fila__nombre { grid-area: nombre; display: flex; flex-direction: column; min-width: 0; }
+.rapido-fila__nombre a { font-weight: 600; color: inherit; text-decoration: none; }
+.rapido-fila__nombre a:hover { color: var(--sui-primary-accent-color-text); text-decoration: underline; }
+.rapido-fila__nombre small { color: var(--sui-secondary-foreground-color, #777); }
+.rapido-fila__precio { grid-area: precio; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+.rapido-fila__precio s { font-size: .85rem; color: var(--sui-secondary-foreground-color, #777); }
+.rapido-fila__precio .oferta { color: var(--sui-primary-accent-color-text); }
+.rapido-estados { grid-area: estados; display: inline-flex; border: 1px solid var(--sui-primary-border-color, #ccc); border-radius: 999px; overflow: hidden; }
+.rapido .rapido-estado { border: 0; border-radius: 0; min-height: 36px; padding: .35rem .75rem; font-size: .85rem; }
+.rapido .rapido-estado + .rapido-estado { border-left: 1px solid var(--sui-primary-border-color, #ccc); }
+.rapido .rapido-estado[aria-checked='true'] { color: #fff; background: #2e7d4f; }
+.rapido .rapido-estado--bajo-pedido[aria-checked='true'] { background: #35658f; }
+.rapido .rapido-estado--reservado[aria-checked='true'] { background: #a36a12; }
+.rapido .rapido-estado--vendido[aria-checked='true'] { background: #555; }
+.rapido-fila__acciones { grid-area: acciones; display: flex; gap: .4rem; justify-content: flex-end; flex-wrap: wrap; }
+.rapido-oferta { display: flex; gap: .35rem; }
+.rapido-oferta input { width: 120px; }
+.rapido-fila__aviso { grid-area: aviso; font-size: .85rem; font-weight: 600; color: var(--sui-secondary-foreground-color, #666); }
+.rapido-fila__aviso:empty { display: none; }
+@media (max-width: 900px) {
+  .rapido-fila { grid-template-columns: 1fr auto; grid-template-areas: 'nombre precio' 'estados estados' 'acciones acciones' 'aviso aviso'; }
+  .rapido-estados { justify-self: start; flex-wrap: wrap; }
+  .rapido-fila__acciones { justify-content: flex-start; }
+}

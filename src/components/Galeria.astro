@@ -1,0 +1,128 @@
+---
+// Galería de la ficha: foto grande con zoom al pasar el ratón, miniaturas y
+// visor a pantalla completa que se desliza con el dedo en el móvil.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icono from './Icono.astro';
+import { idiomaDe, t } from '../i18n';
+
+interface Props { fotos: ImageMetadata[]; nombre: string }
+const { fotos, nombre } = Astro.props;
+const lang = idiomaDe(Astro.url);
+const grandes = await Promise.all(fotos.map(async (f) => (await getImage({ src: f, width: 1400 })).src));
+const completas = await Promise.all(fotos.map(async (f) => (await getImage({ src: f, width: 2000 })).src));
+---
+<div class="galeria" data-galeria>
+  {fotos.length === 0 ? (
+    <div class="sin-foto galeria__principal">{t(lang, 'ficha.sinFoto')}</div>
+  ) : (
+    <>
+      <div class="galeria__marco" data-zoom>
+        <Image class="galeria__principal" id="foto-principal" src={fotos[0]} alt={nombre} widths={[600, 1000, 1400]} sizes="(max-width: 860px) 100vw, 55vw" loading="eager" />
+        <button type="button" class="galeria__ampliar" data-abrir-visor="0" aria-label={t(lang, 'ficha.ampliar')}>
+          <Icono nombre="ampliar" />
+        </button>
+      </div>
+      {fotos.length > 1 && (
+        <ul class="galeria__miniaturas">
+          {fotos.map((f, i) => (
+            <li>
+              <button type="button" data-indice={i} data-src={grandes[i]} aria-label={`${t(lang, 'ficha.verFoto')} ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <Image src={f} alt="" width={120} densities={[1, 2]} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <dialog class="pantalla" data-visor aria-label={nombre}>
+        <div class="pantalla__pista" data-pista>
+          {completas.map((src, i) => (
+            <figure class="pantalla__foto"><img src={src} alt={`${nombre} · ${i + 1}/${fotos.length}`} loading="lazy" decoding="async" /></figure>
+          ))}
+        </div>
+        <button type="button" class="pantalla__boton pantalla__cerrar" data-cerrar aria-label={t(lang, 'ficha.cerrar')}><Icono nombre="cerrar" /></button>
+        {fotos.length > 1 && (
+          <>
+            <button type="button" class="pantalla__boton pantalla__ant" data-mover="-1" aria-label={t(lang, 'ficha.anterior')}><Icono nombre="izquierda" /></button>
+            <button type="button" class="pantalla__boton pantalla__sig" data-mover="1" aria-label={t(lang, 'ficha.siguiente')}><Icono nombre="derecha" /></button>
+            <p class="pantalla__contador" data-contador aria-live="polite">1 / {fotos.length}</p>
+          </>
+        )}
+      </dialog>
+    </>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((galeria) => {
+    const principal = galeria.querySelector<HTMLImageElement>('#foto-principal');
+    const marco = galeria.querySelector<HTMLElement>('[data-zoom]');
+    const miniaturas = [...galeria.querySelectorAll<HTMLButtonElement>('.galeria__miniaturas button')];
+    const visor = galeria.querySelector<HTMLDialogElement>('[data-visor]');
+    const pista = galeria.querySelector<HTMLElement>('[data-pista]');
+    const contador = galeria.querySelector<HTMLElement>('[data-contador]');
+    const ampliar = galeria.querySelector<HTMLButtonElement>('[data-abrir-visor]');
+    let actual = 0;
+
+    const mostrar = (indice: number, src?: string) => {
+      if (!principal) return;
+      actual = indice;
+      const destino = src ?? miniaturas[indice]?.dataset.src;
+      if (destino) {
+        principal.removeAttribute('srcset');
+        principal.src = destino;
+      }
+      miniaturas.forEach((b, i) => b.setAttribute('aria-pressed', String(i === indice)));
+      if (ampliar) ampliar.dataset.abrirVisor = String(indice);
+    };
+    miniaturas.forEach((b, i) => b.addEventListener('click', () => mostrar(i)));
+    // Las muestras de color piden mostrar una foto concreta
+    galeria.addEventListener('galeria:mostrar', (e) => {
+      const { indice, src } = (e as CustomEvent<{ indice: number; src?: string }>).detail;
+      mostrar(indice >= 0 ? indice : actual, src);
+    });
+
+    // Zoom al pasar el ratón (solo con ratón de verdad)
+    if (marco && principal && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      marco.addEventListener('pointermove', (e) => {
+        const r = marco.getBoundingClientRect();
+        principal.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+        marco.classList.add('con-zoom');
+      });
+      marco.addEventListener('pointerleave', () => marco.classList.remove('con-zoom'));
+      principal.addEventListener('click', () => abrir(actual));
+    } else {
+      principal?.addEventListener('click', () => abrir(actual));
+    }
+
+    // Visor a pantalla completa
+    const fotosVisor = () => [...(pista?.children ?? [])] as HTMLElement[];
+    const ir = (i: number, suave = true) => {
+      const lista = fotosVisor();
+      const destino = lista[(i + lista.length) % lista.length];
+      destino?.scrollIntoView({ behavior: suave ? 'smooth' : 'instant', inline: 'start', block: 'nearest' });
+    };
+    const abrir = (i: number) => {
+      if (!visor) return;
+      visor.showModal();
+      ir(i, false);
+    };
+    ampliar?.addEventListener('click', () => abrir(Number(ampliar.dataset.abrirVisor) || 0));
+    visor?.querySelector('[data-cerrar]')?.addEventListener('click', () => visor.close());
+    visor?.addEventListener('click', (e) => {
+      if (e.target === visor || (e.target as HTMLElement).classList.contains('pantalla__foto')) visor.close();
+    });
+    visor?.querySelectorAll<HTMLButtonElement>('[data-mover]').forEach((b) =>
+      b.addEventListener('click', () => ir(indiceVisor() + Number(b.dataset.mover))),
+    );
+    const indiceVisor = () => (pista ? Math.round(pista.scrollLeft / pista.clientWidth) : 0);
+    pista?.addEventListener('scroll', () => {
+      if (contador) contador.textContent = `${indiceVisor() + 1} / ${fotosVisor().length}`;
+    }, { passive: true });
+    visor?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') ir(indiceVisor() + 1);
+      if (e.key === 'ArrowLeft') ir(indiceVisor() - 1);
+    });
+  });
+</script>

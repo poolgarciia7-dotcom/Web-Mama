@@ -22,6 +22,7 @@ const d = tienda.direccion;
 
   <h2>Destinatarios</h2>
   <p>No cedemos tus datos a terceros salvo obligación legal. Si nos escribes por WhatsApp, ese servicio lo presta WhatsApp Ireland Ltd. (Meta), con su propia política de privacidad. [PENDIENTE indicar gestoría, transportista u otros proveedores si acceden a datos]</p>
+  {tienda.estadisticas.cloudflareToken && <p>Para contar visitas de forma agregada usamos Cloudflare Web Analytics (Cloudflare, Inc.), que no usa cookies ni crea perfiles de visitantes.</p>}
 
   <h2>Tus derechos</h2>
   <p>Puedes pedir el acceso, la rectificación o la supresión de tus datos, así como oponerte a su tratamiento, limitarlo o solicitar su portabilidad, escribiendo a {tienda.email}. Si consideras que no hemos atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
