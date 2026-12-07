@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductoCard from '../../components/ProductoCard.astro';
+import { categorias, disponibilidades } from '../../config/tienda';
+import { getProductos, url } from '../../lib/util';
+
+const productos = await getProductos();
+const conProductos = new Set(productos.map((p) => p.data.categoria));
+const cats = categorias.filter((c) => conProductos.has(c.id));
+---
+<Base titulo="Catálogo" descripcion="Catálogo de muebles disponibles en la tienda.">
+  <section class="contenedor seccion">
+    <h1>Catálogo</h1>
+
+    {productos.length === 0 ? (
+      <div class="aviso">
+        <p>Estamos preparando el catálogo. Mientras tanto, <a href={url('/contacto/')}>ven a vernos o escríbenos</a>.</p>
+      </div>
+    ) : (
+      <>
+        <form class="filtros" id="filtros" aria-label="Filtrar productos">
+          <fieldset class="filtros__cats">
+            <legend class="sr-only">Categoría</legend>
+            <label><input type="radio" name="categoria" value="" checked /> Todo</label>
+            {cats.map((c) => (
+              <label><input type="radio" name="categoria" value={c.id} /> {c.nombre}</label>
+            ))}
+          </fieldset>
+          <div class="filtros__extra">
+            <label>
+              <input type="checkbox" name="solo-disponibles" /> Solo disponibles
+            </label>
+            <label>
+              Ordenar
+              <select name="orden">
+                <option value="">Novedades</option>
+                <option value="precio-asc">Precio: menor a mayor</option>
+                <option value="precio-desc">Precio: mayor a menor</option>
+              </select>
+            </label>
+          </div>
+        </form>
+        <p class="contador" id="contador" aria-live="polite">{productos.length} productos</p>
+        <div class="rejilla" id="rejilla">
+          {productos.map((p) => <ProductoCard producto={p} />)}
+        </div>
+        <p class="aviso" id="vacio" hidden>No hay productos con estos filtros.</p>
+      </>
+    )}
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('filtros') as HTMLFormElement | null;
+  const rejilla = document.getElementById('rejilla');
+  if (form && rejilla) {
+    const tarjetas = Array.from(rejilla.querySelectorAll<HTMLElement>('.tarjeta'));
+    const contador = document.getElementById('contador')!;
+    const vacio = document.getElementById('vacio')!;
+
+    // Preseleccionar categoría desde la URL (?categoria=salon)
+    const inicial = new URLSearchParams(location.search).get('categoria');
+    if (inicial) {
+      const radio = form.querySelector<HTMLInputElement>(`input[name=categoria][value="${CSS.escape(inicial)}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    const aplicar = () => {
+      const datos = new FormData(form);
+      const cat = String(datos.get('categoria') ?? '');
+      const soloDisp = datos.has('solo-disponibles');
+      const orden = String(datos.get('orden') ?? '');
+
+      let visibles = 0;
+      for (const t of tarjetas) {
+        const ok =
+          (!cat || t.dataset.categoria === cat) &&
+          (!soloDisp || t.dataset.disponibilidad === 'disponible' || t.dataset.disponibilidad === 'bajo-pedido');
+        t.hidden = !ok;
+        if (ok) visibles++;
+      }
+
+      const precio = (t: HTMLElement) => (t.dataset.precio ? Number(t.dataset.precio) : NaN);
+      const ordenadas = [...tarjetas];
+      if (orden) {
+        const dir = orden === 'precio-asc' ? 1 : -1;
+        ordenadas.sort((a, b) => {
+          const pa = precio(a), pb = precio(b);
+          if (isNaN(pa)) return 1; // sin precio al final
+          if (isNaN(pb)) return -1;
+          return (pa - pb) * dir;
+        });
+      }
+      ordenadas.forEach((t) => rejilla.appendChild(t));
+
+      contador.textContent = `${visibles} ${visibles === 1 ? 'producto' : 'productos'}`;
+      vacio.hidden = visibles > 0;
+
+      const u = new URL(location.href);
+      cat ? u.searchParams.set('categoria', cat) : u.searchParams.delete('categoria');
+      history.replaceState(null, '', u);
+    };
+
+    form.addEventListener('change', aplicar);
+    aplicar();
+  }
+</script>

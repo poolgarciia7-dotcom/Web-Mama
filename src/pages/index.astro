@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductoCard from '../components/ProductoCard.astro';
+import { categorias, tienda } from '../config/tienda';
+import { getProductos, url } from '../lib/util';
+
+const productos = await getProductos();
+const destacados = productos.filter((p) => p.data.destacado).slice(0, 6);
+const novedades = destacados.length ? destacados : productos.slice(0, 6);
+const conProductos = new Set(productos.map((p) => p.data.categoria));
+const cats = categorias.filter((c) => conProductos.has(c.id));
+---
+<Base>
+  <section class="portada">
+    <div class="contenedor">
+      <p class="antetitulo">{tienda.direccion.ciudad}</p>
+      <h1>{tienda.eslogan}</h1>
+      <p class="portada__texto">{tienda.descripcion}</p>
+      <div class="botones">
+        <a class="boton" href={url('/catalogo/')}>Ver catálogo</a>
+        <a class="boton boton--sec" href={url('/contacto/')}>Visita la tienda</a>
+      </div>
+    </div>
+  </section>
+
+  {novedades.length > 0 && (
+    <section class="contenedor seccion">
+      <div class="seccion__cabecera">
+        <h2>{destacados.length ? 'Destacados' : 'Novedades'}</h2>
+        <a href={url('/catalogo/')}>Ver todo →</a>
+      </div>
+      <div class="rejilla">
+        {novedades.map((p) => <ProductoCard producto={p} />)}
+      </div>
+    </section>
+  )}
+
+  {cats.length > 0 && (
+    <section class="contenedor seccion">
+      <h2>Explora por estancia</h2>
+      <ul class="categorias">
+        {cats.map((c) => (
+          <li><a href={url(`/catalogo/?categoria=${c.id}`)}>{c.nombre}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="contenedor seccion aviso">
+    <h2>¿Buscas algo concreto?</h2>
+    <p>No todo nuestro género está en la web. Escríbenos o pásate por la tienda y te ayudamos.</p>
+    <a class="boton" href={url('/contacto/')}>Contactar</a>
+  </section>
+</Base>

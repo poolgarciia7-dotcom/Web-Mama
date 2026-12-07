@@ -1,0 +1,36 @@
+---
+import { tienda } from '../config/tienda';
+import { url } from '../lib/util';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  imagen?: string;
+}
+const { titulo, descripcion = tienda.descripcion, imagen } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · ${tienda.nombre}` : `${tienda.nombre} · ${tienda.eslogan}`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    {imagen && <meta property="og:image" content={new URL(imagen, Astro.site)} />}
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

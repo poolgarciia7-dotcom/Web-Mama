@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/util';
+---
+<Base titulo="Página no encontrada">
+  <section class="contenedor seccion aviso">
+    <h1>No encontramos esta página</h1>
+    <p>Puede que el producto ya no esté disponible.</p>
+    <a class="boton" href={url('/catalogo/')}>Ir al catálogo</a>
+  </section>
+</Base>

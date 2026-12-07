@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { categorias, disponibilidades, type Disponibilidad } from '../config/tienda';
+import { formatoPrecio, url, type Producto } from '../lib/util';
+
+interface Props { producto: Producto }
+const { producto } = Astro.props;
+const p = producto.data;
+const disp = disponibilidades[p.disponibilidad as Disponibilidad];
+const cat = categorias.find((c) => c.id === p.categoria)?.nombre;
+const portada = p.fotos[0];
+---
+<article class="tarjeta" data-categoria={p.categoria} data-disponibilidad={p.disponibilidad} data-precio={p.precio ?? ''}>
+  <a href={url(`/catalogo/${producto.id}/`)}>
+    <div class="tarjeta__foto">
+      {portada ? (
+        <Image src={portada} alt={p.nombre} widths={[400, 700]} sizes="(max-width: 600px) 100vw, 350px" />
+      ) : (
+        <div class="sin-foto" aria-hidden="true">Sin foto</div>
+      )}
+      {p.disponibilidad !== 'disponible' && <span class={`etiqueta etiqueta--${disp.clase}`}>{disp.nombre}</span>}
+    </div>
+    <div class="tarjeta__texto">
+      <p class="tarjeta__cat">{cat}</p>
+      <h3>{p.nombre}</h3>
+      <p class="precio">
+        {p.precioAnterior && <s>{formatoPrecio(p.precioAnterior)}</s>}
+        {formatoPrecio(p.precio)}
+      </p>
+    </div>
+  </a>
+</article>

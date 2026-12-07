@@ -1,0 +1,67 @@
+# Web de la tienda de muebles
+
+Web del catálogo de la tienda. Hecha con [Astro](https://astro.build): genera páginas
+HTML estáticas, así que se puede alojar gratis (GitHub Pages, Netlify o Cloudflare Pages)
+y no necesita base de datos ni servidor.
+
+## Páginas
+
+| Página | Ruta | Archivo |
+|---|---|---|
+| Inicio | `/` | `src/pages/index.astro` |
+| Catálogo (filtros por estancia, disponibilidad y precio) | `/catalogo/` | `src/pages/catalogo/index.astro` |
+| Ficha de producto | `/catalogo/<producto>/` | `src/pages/catalogo/[slug].astro` |
+| Sobre nosotros y contacto (horario, mapa, WhatsApp) | `/contacto/` | `src/pages/contacto.astro` |
+
+## Datos de la tienda
+
+Nombre, teléfono, WhatsApp, dirección, horario, redes y **categorías** están en
+[`src/config/tienda.ts`](src/config/tienda.ts). Todo lo marcado con `[PENDIENTE]` son datos
+de relleno. Los colores están al principio de [`src/styles/global.css`](src/styles/global.css).
+
+## Cómo añadir un producto
+
+1. Crea una carpeta en `src/content/productos/` con un nombre corto, sin espacios ni tildes
+   (será la dirección web): por ejemplo `mesa-centro-nogal`.
+2. Mete dentro las fotos (`.jpg`, `.png` o `.webp`, del tamaño que salgan del móvil: la web
+   las optimiza sola).
+3. Crea dentro un archivo `index.md` así:
+
+```md
+---
+nombre: Mesa de centro de nogal
+categoria: salon          # una de las de src/config/tienda.ts
+precio: 240               # opcional: sin precio sale "Consultar precio"
+precioAnterior: 300       # opcional: muestra el precio tachado
+disponibilidad: disponible  # disponible | bajo-pedido | reservado | vendido
+fotos:
+  - ./foto-1.jpg          # la primera es la portada
+  - ./foto-2.jpg
+medidas: 110 × 60 × 45 cm # opcional
+material: Nogal macizo    # opcional
+color: Natural            # opcional
+destacado: false          # true = sale en la portada
+publicado: true           # false = oculto
+fecha: 2026-12-07         # para ordenar (los más nuevos primero)
+---
+Descripción del producto. Puede tener varios párrafos, **negritas** y listas.
+```
+
+Para quitar un producto: borra su carpeta o pon `publicado: false`.
+Para marcarlo vendido: `disponibilidad: vendido`.
+
+Los tres productos `ejemplo-*` son de muestra: bórralos al subir los reales.
+
+## Trabajar en local
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # genera la web en dist/
+```
+
+## Publicar
+
+`.github/workflows/deploy.yml` publica en GitHub Pages cada vez que se actualiza `main`.
+Hay que activarlo una vez en **Settings → Pages → Source: GitHub Actions**.
+Con dominio propio, se configura en esa misma pantalla.
