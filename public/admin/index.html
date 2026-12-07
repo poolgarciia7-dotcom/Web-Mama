@@ -6,9 +6,26 @@
     <meta name="robots" content="noindex" />
     <title>Editar la web · Mobles Cerezales</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <!-- Colores, letra y títulos de bloque del panel -->
+    <link rel="stylesheet" href="panel.css" />
+    <script>
+      window.CMS_MANUAL_INIT = true;
+    </script>
   </head>
   <body>
     <!-- Panel de edición: Sveltia CMS (https://sveltiacms.app). La configuración está en config.yml -->
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script src="vista-previa.js"></script>
+    <script>
+      // El logo necesita una dirección completa; se calcula aquí para que funcione con o sin /Web-Mama.
+      CMS.init({ config: { logo: { src: new URL('../favicon.svg', location.href).href } } });
+
+      // Marca en qué apartado estamos (productos, ajustes...) para que panel.css sepa dónde poner los títulos de bloque.
+      const marcarColeccion = () => {
+        document.documentElement.dataset.coleccion = location.hash.split('/')[2] || '';
+      };
+      window.addEventListener('hashchange', marcarColeccion);
+      marcarColeccion();
+    </script>
   </body>
 </html>

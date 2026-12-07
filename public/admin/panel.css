@@ -1,0 +1,64 @@
+/* Aspecto del panel de edición (/admin/) con los colores de Mobles Cerezales.
+   Sveltia CMS no tiene opciones de color: se cambian sus variables CSS. Si una
+   actualización del panel cambia esos nombres, el panel sigue funcionando igual,
+   solo vuelve a sus colores azules de serie. */
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fuentes/inter-latin-wght-normal.woff2) format('woff2-variations');
+}
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fuentes/fraunces-latin-wght-normal.woff2) format('woff2-variations');
+}
+
+/* :root repetido para ganar a los estilos del panel, que se cargan después. */
+:root:root:root {
+  /* Tono rojo en lugar del azul: tiñe de cálido los grises de fondo. */
+  --sui-base-hue: 0;
+  --sui-font-family-default: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sui-primary-accent-color: #c62828;
+  --sui-primary-accent-color-light: #d23a3a;
+  --sui-primary-accent-color-dark: #9f1d1d;
+  --sui-primary-accent-color-inverted: #fff;
+  --sui-primary-accent-color-translucent: rgb(198 40 40 / 55%);
+  --sui-primary-accent-color-translucent-light: rgb(198 40 40 / 30%);
+}
+:root:root:root:not([data-theme='dark']) {
+  --sui-primary-accent-color-text: #b42121;
+}
+:root:root:root[data-theme='dark'] {
+  --sui-primary-accent-color-text: #ff8a80;
+}
+
+/* ── Productos: títulos de bloque para separar el formulario en pasos ── */
+[data-coleccion='productos'] section.field[data-key-path='nombre']::before,
+[data-coleccion='productos'] section.field[data-key-path='precio']::before,
+[data-coleccion='productos'] section.field[data-key-path='medidas']::before,
+[data-coleccion='productos'] section.field[data-key-path='publicado']::before,
+[data-coleccion='productos'] section.field[data-key-path='ca']::before {
+  display: block;
+  margin: 0.5rem 0 1.1rem;
+  padding: 0 0 0.6rem;
+  border-bottom: 2px solid var(--sui-primary-accent-color);
+  font: 600 1.3rem/1.2 'Fraunces Variable', Georgia, serif;
+  letter-spacing: -0.01em;
+  color: var(--sui-primary-text-color, inherit);
+}
+[data-coleccion='productos'] section.field[data-key-path='nombre']::before { content: '1 · Lo básico'; }
+[data-coleccion='productos'] section.field[data-key-path='precio']::before { content: '2 · Precio y estado'; }
+[data-coleccion='productos'] section.field[data-key-path='medidas']::before { content: '3 · Detalles del mueble'; }
+[data-coleccion='productos'] section.field[data-key-path='publicado']::before { content: '4 · Dónde se ve'; }
+[data-coleccion='productos'] section.field[data-key-path='ca']::before { content: '5 · En catalán'; }
+[data-coleccion='productos'] section.field[data-key-path='precio'],
+[data-coleccion='productos'] section.field[data-key-path='medidas'],
+[data-coleccion='productos'] section.field[data-key-path='publicado'],
+[data-coleccion='productos'] section.field[data-key-path='ca'] {
+  margin-top: 1.75rem;
+}
