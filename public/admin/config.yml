@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 # ─────────────────────────────────────────────────────────────
 # Panel de edición de la web (Sveltia CMS). Se abre en /admin/.
-# Cada cambio que se guarda aquí se publica solo en la web en 1–2 minutos.
+# Cada cambio que se guarda aquí se publica solo en 1 minuto (los navegadores pueden tardar hasta 10 en verlo).
 # ─────────────────────────────────────────────────────────────
 
 backend:
@@ -14,6 +14,8 @@ backend:
     delete: 'Borrar {{collection}} "{{slug}}" (desde el panel)'
     uploadMedia: 'Subir foto "{{path}}" (desde el panel)'
     deleteMedia: 'Borrar foto "{{path}}" (desde el panel)'
+
+app_title: Mobles Cerezales · Panel
 
 # Fotos sueltas (si se suben fuera de un producto)
 media_folder: /src/assets/tienda
@@ -41,10 +43,17 @@ collections:
     identifier_field: nombre
     summary: '{{nombre}} · {{disponibilidad}}'
     sortable_fields: [nombre, fecha, precio]
+    # Vista previa a la derecha: así se verá en la web (plantilla en vista-previa.js)
     editor:
-      preview: false
+      preview: true
+    # Los campos van en el orden en que se rellenan. Los títulos de cada bloque
+    # (1 · Lo básico, 2 · Precio y estado...) se pintan desde panel.css.
     fields:
-      - { name: nombre, label: Nombre del mueble, widget: string }
+      # 1 · Lo básico
+      - name: nombre
+        label: Nombre del mueble
+        widget: string
+        hint: 'Como lo diría un cliente. Ejemplo: *Sofá de 3 plazas en lino gris*'
       - name: categoria
         label: Sección del catálogo
         widget: relation
@@ -53,14 +62,32 @@ collections:
         value_field: '{{secciones.*.id}}'
         display_fields: ['{{secciones.*.nombre.es}}']
         search_fields: ['{{secciones.*.nombre.es}}']
+        hint: 'Las secciones se cambian en *La tienda › Secciones del catálogo*.'
       - name: fotos
         label: Fotos
-        hint: La primera foto es la portada. Arrástralas para cambiar el orden.
+        label_singular: foto
+        hint: 'La **primera** es la portada. Arrástralas para cambiar el orden. Mejor en horizontal y con buena luz.'
         widget: list
         required: false
         field: { name: foto, label: Foto, widget: image }
-      - { name: precio, label: Precio (€), widget: number, value_type: float, min: 0, required: false, hint: 'Déjalo vacío para que salga "Consultar precio".' }
-      - { name: precioAnterior, label: Precio anterior (€), widget: number, value_type: float, min: 0, required: false, hint: 'Si lo pones y es mayor que el precio, sale tachado con la etiqueta "Oferta".' }
+
+      # 2 · Precio y estado
+      - name: precio
+        label: Precio
+        widget: number
+        value_type: float
+        min: 0
+        required: false
+        after_input: '€'
+        hint: 'Solo el número, por ejemplo *450*. Vacío = sale "Consultar precio".'
+      - name: precioAnterior
+        label: Precio antes de la oferta
+        widget: number
+        value_type: float
+        min: 0
+        required: false
+        after_input: '€'
+        hint: 'Opcional. Si es mayor que el precio, sale tachado con la etiqueta **Oferta**.'
       - name: disponibilidad
         label: Estado
         widget: select
@@ -70,21 +97,57 @@ collections:
           - { label: Bajo pedido, value: bajo-pedido }
           - { label: Reservado, value: reservado }
           - { label: Vendido, value: vendido }
-      - { name: ultimasUnidades, label: Últimas unidades, widget: boolean, default: false, required: false }
-      - { name: destacado, label: Destacar en la portada, widget: boolean, default: false, required: false }
-      - { name: publicado, label: Visible en la web, widget: boolean, default: true, hint: 'Desactívalo para ocultar el producto sin borrarlo.' }
-      - { name: medidas, label: Medidas, widget: string, required: false, hint: 'Por ejemplo: 210 × 90 × 85 cm' }
-      - { name: material, label: Material, widget: string, required: false }
+        hint: 'Un mueble vendido sigue en la web con la etiqueta **Vendido**, hasta que lo ocultes.'
+      - name: ultimasUnidades
+        label: Últimas unidades
+        widget: boolean
+        default: false
+        required: false
+        after_input: 'Añade la etiqueta "Últimas unidades"'
+
+      # 3 · Detalles
+      - { name: medidas, label: Medidas, widget: string, required: false, hint: 'Ancho × fondo × alto. Ejemplo: *210 × 90 × 85 cm*' }
+      - { name: material, label: Material, widget: string, required: false, hint: 'Ejemplo: *Roble macizo con barniz mate*' }
       - name: colores
         label: Colores disponibles
+        label_singular: color
         widget: list
         required: false
+        hint: 'Uno por fila. Ejemplo: *Gris perla*'
         field: { name: color, label: Color, widget: string }
-      - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, hint: 'Por ejemplo: Inmediato, o 3–4 semanas' }
-      - { name: fecha, label: Fecha de alta, widget: datetime, type: date, required: false, hint: 'Los productos con fecha reciente salen primero y con la etiqueta "Nuevo".' }
-      - { name: body, label: Descripción, widget: markdown, required: false }
+      - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, hint: 'Ejemplo: *Inmediato* o *3–4 semanas*' }
+      - name: body
+        label: Descripción
+        widget: markdown
+        required: false
+        buttons: [bold, italic, bulleted-list, link]
+        editor_components: []
+        modes: [rich_text]
+        hint: 'Lo que lo hace especial: estilo, comodidad, acabados... Con dos o tres frases basta.'
+
+      # 4 · Dónde se ve
+      - name: publicado
+        label: Visible en la web
+        widget: boolean
+        default: true
+        after_input: 'Apágalo para ocultarlo sin borrarlo'
+      - name: destacado
+        label: Destacar en la portada
+        widget: boolean
+        default: false
+        required: false
+        after_input: 'Sale entre los muebles de la página de inicio'
+      - name: fecha
+        label: Fecha de alta
+        widget: datetime
+        type: date
+        default: '{{now}}'
+        required: false
+        hint: 'Se pone sola. Los más recientes salen primero y con la etiqueta **Nuevo** durante 45 días.'
+
+      # 5 · En catalán
       - name: ca
-        label: En catalán (opcional)
+        label: Traducción al catalán (opcional)
         widget: object
         collapsed: true
         required: false

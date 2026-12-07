@@ -20,7 +20,8 @@ const secciones = categorias.map((c) => {
   const suyos = productos.filter((p) => p.data.categoria === c.id);
   return { ...c, total: suyos.length, portada: suyos.find((p) => p.data.fotos[0])?.data.fotos[0] };
 });
-const ofertas = productos.filter((p) => etiquetasProducto(p).includes('oferta')).slice(0, 4);
+const destacados = productos.filter((p) => p.data.destacado).slice(0, 4);
+const ofertas = productos.filter((p) => etiquetasProducto(p).includes('oferta') && !destacados.includes(p)).slice(0, 4);
 const portada = fotosTienda[0];
 const d = tienda.direccion;
 const comoLlegar = tienda.fichaGoogle || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(tienda.mapaBusqueda || `${d.calle}, ${d.ciudad}`)}`;
@@ -105,6 +106,18 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
   </section>
 
   <!-- Ofertas -->
+  {destacados.length > 0 && (
+    <section class="contenedor seccion" id="destacados">
+      <div class="seccion__cabecera">
+        <div>
+          <h2>{t(lang, 'inicio.destacados')}</h2>
+          <p class="subtitulo">{t(lang, 'inicio.destacadosSub')}</p>
+        </div>
+      </div>
+      <div class="rejilla">{destacados.map((p) => <ProductoCard producto={p} />)}</div>
+    </section>
+  )}
+
   {ofertas.length > 0 && (
     <section class="contenedor seccion" id="ofertas">
       <div class="seccion__cabecera">
