@@ -9,22 +9,33 @@
   "descripcion": "Tienda de muebles familiar. Seleccionamos piezas de calidad para cada rincón de la casa.",
   "historia": "Somos una tienda familiar. Aquí irá la historia de Mobles Cerezales: desde cuándo existe, quién la fundó y qué la hace especial.",
   "anioFundacion": "",
+  "aviso": {
+    "activo": true,
+    "texto": "Ejemplo de aviso: rebajas de invierno hasta el 31 de enero. Cámbialo o desactívalo en el panel.",
+    "enlace": "/catalogo/",
+    "estilo": "oferta"
+  },
+  "fotos": [
+    "/src/assets/tienda/tienda-1.jpg",
+    "/src/assets/tienda/tienda-2.jpg",
+    "/src/assets/tienda/tienda-3.jpg",
+    "/src/assets/tienda/tienda-4.jpg"
+  ],
+  "videoPortada": "",
+  "antesDespues": {
+    "titulo": "De una habitación vacía a un hogar",
+    "antes": "",
+    "despues": ""
+  },
   "telefono": "+34 600 000 000",
   "whatsapp": "34600000000",
   "email": "hola@ejemplo.com",
   "direccion": {
     "calle": "Calle Ejemplo, 1",
-    "ciudad": "Ciudad",
     "codigoPostal": "00000",
+    "ciudad": "Ciudad",
     "provincia": "Provincia"
   },
-  "coordenadas": {
-    "lat": 0,
-    "lng": 0
-  },
-  "mapaBusqueda": "Mobles Cerezales",
-  "fichaGoogle": "",
-  "opinionesGoogle": "",
   "horario": [
     {
       "dias": [
@@ -67,31 +78,20 @@
     "instagram": "https://www.instagram.com/",
     "facebook": "https://www.facebook.com/"
   },
+  "mapaBusqueda": "Mobles Cerezales",
+  "fichaGoogle": "",
+  "opinionesGoogle": "",
+  "coordenadas": {
+    "lat": 0,
+    "lng": 0
+  },
+  "estadisticas": {
+    "cloudflareToken": "36d7cab01d4042e0972347a6cf386175"
+  },
   "legal": {
     "titular": "[PENDIENTE] Nombre y apellidos o razón social",
     "nif": "[PENDIENTE] NIF / CIF",
     "registro": ""
-  },
-  "fotos": [
-    "/src/assets/tienda/tienda-1.jpg",
-    "/src/assets/tienda/tienda-2.jpg",
-    "/src/assets/tienda/tienda-3.jpg",
-    "/src/assets/tienda/tienda-4.jpg"
-  ],
-  "aviso": {
-    "activo": true,
-    "texto": "Ejemplo de aviso: rebajas de invierno hasta el 31 de enero. Cámbialo o desactívalo en el panel.",
-    "enlace": "/catalogo/",
-    "estilo": "oferta"
-  },
-  "antesDespues": {
-    "antes": "",
-    "despues": "",
-    "titulo": "De una habitación vacía a un hogar"
-  },
-  "videoPortada": "",
-  "estadisticas": {
-    "cloudflareToken": ""
   },
   "ca": {
     "eslogan": "Mobles amb història per a la teva llar",
