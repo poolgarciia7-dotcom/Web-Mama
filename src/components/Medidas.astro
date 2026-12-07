@@ -1,0 +1,85 @@
+---
+// Silueta del mueble con sus medidas dibujadas y la calculadora "¿Cabe en mi casa?".
+import Icono from './Icono.astro';
+import { idiomaDe, t } from '../i18n';
+import { medidasNumericas } from '../lib/util';
+
+interface Props { medidas?: string }
+const lang = idiomaDe(Astro.url);
+const m = medidasNumericas(Astro.props.medidas);
+
+// Caja en perspectiva caballera: frente (ancho × alto) y profundidad en diagonal.
+let dibujo: { w: number; h: number; d: number; vb: string } | undefined;
+if (m) {
+  const escala = 220 / Math.max(m.ancho, m.alto, m.fondo * 0.6);
+  const w = m.ancho * escala;
+  const h = m.alto * escala;
+  const d = m.fondo * escala * 0.45;
+  dibujo = { w, h, d, vb: `-40 ${-d - 20} ${w + d + 110} ${h + d + 70}` };
+}
+---
+{m && dibujo && (
+  <div class="medidas" data-medidas={JSON.stringify(m)}>
+    <svg class="medidas__silueta" viewBox={dibujo.vb} role="img" aria-label={`${t(lang, 'ficha.ancho')} ${m.ancho} cm, ${t(lang, 'ficha.fondo')} ${m.fondo} cm, ${t(lang, 'ficha.alto')} ${m.alto} cm`}>
+      <g class="caja">
+        <path class="caja__lado" d={`M${dibujo.w} 0 l${dibujo.d} ${-dibujo.d} v${dibujo.h} l${-dibujo.d} ${dibujo.d} z`} />
+        <path class="caja__tapa" d={`M0 0 l${dibujo.d} ${-dibujo.d} h${dibujo.w} l${-dibujo.d} ${dibujo.d} z`} />
+        <rect class="caja__frente" x="0" y="0" width={dibujo.w} height={dibujo.h} rx="3" />
+      </g>
+      <g class="cota">
+        <path d={`M0 ${dibujo.h + 18} h${dibujo.w} M0 ${dibujo.h + 12} v12 M${dibujo.w} ${dibujo.h + 12} v12`} />
+        <text x={dibujo.w / 2} y={dibujo.h + 40} text-anchor="middle">{m.ancho} cm</text>
+        <path d={`M-18 0 v${dibujo.h} M-24 0 h12 M-24 ${dibujo.h} h12`} />
+        <text x="-26" y={dibujo.h / 2} text-anchor="middle" transform={`rotate(-90 -26 ${dibujo.h / 2})`} dy="-6">{m.alto} cm</text>
+        <path d={`M${dibujo.w + 14} ${dibujo.h + 4} l${dibujo.d} ${-dibujo.d}`} />
+        <text x={dibujo.w + dibujo.d + 20} y={dibujo.h - dibujo.d + 4}>{m.fondo} cm</text>
+      </g>
+    </svg>
+
+    <details class="cabe">
+      <summary><Icono nombre="regla" /> {t(lang, 'ficha.cabe')}</summary>
+      <form class="cabe__form" data-cabe>
+        <p>{t(lang, 'ficha.cabeTexto')}</p>
+        <div class="cabe__campos">
+          <label>{t(lang, 'ficha.ancho')}<input type="number" name="ancho" min="1" inputmode="numeric" required /></label>
+          <label>{t(lang, 'ficha.fondo')}<input type="number" name="fondo" min="1" inputmode="numeric" required /></label>
+          <label>{t(lang, 'ficha.alto')}<input type="number" name="alto" min="1" inputmode="numeric" required /></label>
+          <button class="boton boton--sec" type="submit">{t(lang, 'ficha.comprobar')}</button>
+        </div>
+        <p class="cabe__resultado" data-resultado aria-live="polite" hidden></p>
+        <span hidden data-textos
+          data-si={t(lang, 'ficha.cabeSi')} data-no={t(lang, 'ficha.cabeNo')} data-justo={t(lang, 'ficha.cabeJusto')}
+          data-ancho={t(lang, 'ficha.ancho')} data-fondo={t(lang, 'ficha.fondo')} data-alto={t(lang, 'ficha.alto')}></span>
+      </form>
+    </details>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-medidas]').forEach((caja) => {
+    const m = JSON.parse(caja.dataset.medidas!) as Record<'ancho' | 'fondo' | 'alto', number>;
+    const form = caja.querySelector<HTMLFormElement>('[data-cabe]');
+    const salida = caja.querySelector<HTMLElement>('[data-resultado]');
+    const tx = caja.querySelector<HTMLElement>('[data-textos]')!.dataset;
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const datos = new FormData(form);
+      const dims = ['ancho', 'fondo', 'alto'] as const;
+      const sobra = Object.fromEntries(dims.map((k) => [k, Number(datos.get(k)) - m[k]])) as Record<(typeof dims)[number], number>;
+      const faltan = dims.filter((k) => sobra[k] < 0);
+      let texto: string;
+      let clase: string;
+      if (faltan.length) {
+        texto = tx.no!.replace('{faltan}', faltan.map((k) => `${tx[k]!.toLowerCase()} ${-sobra[k]} cm`).join(', '));
+        clase = 'no';
+      } else {
+        texto = dims.reduce((acc, k) => acc.replace(`{${k}}`, String(sobra[k])), tx.si!);
+        if (dims.some((k) => sobra[k] < 2)) texto += ' ' + tx.justo;
+        clase = 'si';
+      }
+      salida!.textContent = texto;
+      salida!.dataset.resultado = clase;
+      salida!.hidden = false;
+    });
+  });
+</script>

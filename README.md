@@ -51,11 +51,14 @@ fotos:
   - ./foto-2.jpg
 medidas: 110 × 60 × 45 cm # opcional
 material: Nogal macizo    # opcional
-colores:                  # opcional: colores disponibles
-  - Natural
-  - Blanco roto
+colores:                  # opcional: bolitas de color en la ficha
+  - nombre: Natural
+    color: '#b08a5a'      # opcional: tono de la bolita
+    foto: ./foto-2.jpg    # opcional: al pulsarla cambia la foto grande
+  - nombre: Blanco roto
 plazoEntrega: Inmediato   # opcional
 ultimasUnidades: false    # true = etiqueta "Últimas unidades"
+unidades: 2               # opcional: con 3 o menos la ficha dice "¡Solo quedan 2!"
 destacado: false          # true = sale en la portada
 ca:                       # opcional: traducción al catalán (el panel la rellena con "Traducir")
   nombre: Taula de centre de noguera
@@ -74,7 +77,10 @@ Etiquetas automáticas: **Oferta** si `precioAnterior` es mayor que `precio`; **
 desde `fecha` (o fuerza con `nuevo: true/false`); **Vendido** con `disponibilidad: vendido`.
 
 Para quitar un producto: borra su carpeta o pon `publicado: false`.
-Para marcarlo vendido: `disponibilidad: vendido`.
+Para marcarlo vendido: `disponibilidad: vendido` (o desde el panel, en **Cambio rápido ⚡**).
+
+Si las `medidas` tienen tres números (ancho × fondo × alto, en cm o m), la ficha dibuja la silueta
+con sus medidas y ofrece el comprobador "¿Cabe en mi casa?".
 
 Los tres productos `ejemplo-*` son de muestra: bórralos al subir los reales.
 

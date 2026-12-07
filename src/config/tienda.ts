@@ -45,6 +45,21 @@ export const tienda = {
   eslogan: texto(dt.eslogan, dt, 'eslogan'),
   descripcion: texto(dt.descripcion, dt, 'descripcion'),
   historia: texto(dt.historia, dt, 'historia'),
+  // Aviso de la portada (rebajas, festivos, vacaciones…)
+  aviso: {
+    activo: Boolean(dt.aviso?.activo && dt.aviso?.texto),
+    texto: { es: dt.aviso?.texto ?? '', ca: (dt.ca as any)?.aviso?.texto, en: (dt.en as any)?.aviso?.texto } as Texto,
+    enlace: dt.aviso?.enlace || '',
+    estilo: (dt.aviso?.estilo || 'info') as 'info' | 'oferta' | 'cerrado',
+  },
+  // Foto de "antes y después" (opcional)
+  antesDespues: {
+    antes: dt.antesDespues?.antes || '',
+    despues: dt.antesDespues?.despues || '',
+    titulo: { es: dt.antesDespues?.titulo ?? '', ca: (dt.ca as any)?.antesDespues?.titulo, en: (dt.en as any)?.antesDespues?.titulo } as Texto,
+  },
+  videoPortada: dt.videoPortada || '',
+  estadisticas: { cloudflareToken: dt.estadisticas?.cloudflareToken || '' },
   horario: (datosTienda.horario ?? []) as { dias: CodigoDia[]; franjas: Franja[] }[],
   fotos: (datosTienda.fotos ?? []) as string[],
   direccion: { ...datosTienda.direccion, pais: 'ES' },
@@ -59,8 +74,10 @@ export const servicios = listaTraducida(datosServicios.servicios ?? [], datosSer
 }[];
 
 // Secciones del catálogo, en el orden en que salen en la web.
+export type IconoSeccion = 'sofa' | 'mesa' | 'silla' | 'cama' | 'armario' | 'estanteria' | 'lampara' | 'escritorio' | 'cocina' | 'bano' | 'infantil' | 'exterior' | 'colchon' | 'decoracion';
 export const categorias = listaTraducida(datosSecciones.secciones ?? [], datosSecciones as never, 'secciones', ['nombre', 'descripcion']) as unknown as {
   id: string;
+  icono?: IconoSeccion;
   nombre: Texto;
   descripcion?: Texto;
 }[];

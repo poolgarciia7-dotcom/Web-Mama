@@ -1,0 +1,68 @@
+---
+// Ventana de "vista rápida" del catálogo: fotos, precio y lo básico sin salir de la lista.
+// La rellena el script con los datos que lleva cada tarjeta en data-vista.
+import Icono from './Icono.astro';
+import { idiomaDe, t } from '../i18n';
+const lang = idiomaDe(Astro.url);
+---
+<dialog class="vista-rapida" id="vista-rapida" aria-labelledby="vr-nombre">
+  <button type="button" class="pantalla__boton vista-rapida__cerrar" data-cerrar aria-label={t(lang, 'ficha.cerrar')}><Icono nombre="cerrar" /></button>
+  <div class="vista-rapida__grid">
+    <div class="vista-rapida__fotos">
+      <div class="vista-rapida__pista" data-pista></div>
+      <button type="button" class="pantalla__boton vista-rapida__ant" data-mover="-1" aria-label={t(lang, 'ficha.anterior')}><Icono nombre="izquierda" /></button>
+      <button type="button" class="pantalla__boton vista-rapida__sig" data-mover="1" aria-label={t(lang, 'ficha.siguiente')}><Icono nombre="derecha" /></button>
+    </div>
+    <div class="vista-rapida__info">
+      <p class="tarjeta__cat" data-seccion></p>
+      <h2 id="vr-nombre" data-nombre></h2>
+      <p class="precio precio--grande"><s data-antes></s> <span data-precio></span></p>
+      <p class="estado-punto" data-estado></p>
+      <p data-texto></p>
+      <p class="nota" data-medidas></p>
+      <a class="boton" data-url href="#">{t(lang, 'cat.verFicha')}</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialogo = document.getElementById('vista-rapida') as HTMLDialogElement | null;
+  if (dialogo) {
+    const $ = (sel: string) => dialogo.querySelector<HTMLElement>(sel)!;
+    const pista = $('[data-pista]');
+    const ir = (paso: number) => pista.scrollBy({ left: paso * pista.clientWidth, behavior: 'smooth' });
+    dialogo.querySelectorAll<HTMLButtonElement>('[data-mover]').forEach((b) => b.addEventListener('click', () => ir(Number(b.dataset.mover))));
+    $('[data-cerrar]').addEventListener('click', () => dialogo.close());
+    dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
+
+    document.addEventListener('click', (e) => {
+      const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-vista]');
+      if (!boton) return;
+      const d = JSON.parse(boton.dataset.vista!);
+      $('[data-seccion]').textContent = d.seccion;
+      $('[data-nombre]').textContent = d.nombre;
+      $('[data-antes]').textContent = d.antes;
+      const precio = $('[data-precio]');
+      precio.textContent = d.precio;
+      precio.className = d.antes ? 'precio--rebajado' : '';
+      const estado = $('[data-estado]');
+      estado.textContent = d.estado;
+      estado.dataset.clase = d.clase;
+      $('[data-texto]').textContent = d.texto;
+      $('[data-medidas]').textContent = d.medidas;
+      ($('[data-url]') as HTMLAnchorElement).href = d.url;
+      pista.replaceChildren(
+        ...(d.fotos as string[]).map((src, i) => {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = `${d.nombre} · ${i + 1}`;
+          img.decoding = 'async';
+          return img;
+        }),
+      );
+      dialogo.querySelectorAll<HTMLElement>('[data-mover]').forEach((b) => (b.hidden = d.fotos.length < 2));
+      pista.scrollLeft = 0;
+      dialogo.showModal();
+    });
+  }
+</script>

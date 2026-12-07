@@ -8,8 +8,11 @@ import Icono from '../../components/Icono.astro';
 import logo from '../../assets/logo.png';
 import { categorias, servicios, textoDias, tienda, type Franja } from '../../config/tienda';
 import { rutasIdioma, t, tx, type Idioma } from '../../i18n';
-import { etiquetasProducto, getProductos, telefonoEnlace, urlIdioma } from '../../lib/util';
-import { fotosTienda } from '../../lib/tienda-fotos';
+import { etiquetasProducto, getProductos, telefonoEnlace, url, urlIdioma } from '../../lib/util';
+import { fotoTienda, fotosTienda } from '../../lib/tienda-fotos';
+import AvisoPortada from '../../components/AvisoPortada.astro';
+import Carrusel from '../../components/Carrusel.astro';
+import AntesDespues from '../../components/AntesDespues.astro';
 import { jsonldTienda } from '../../lib/seo';
 
 export const getStaticPaths = rutasIdioma;
@@ -23,6 +26,11 @@ const secciones = categorias.map((c) => {
 const destacados = productos.filter((p) => p.data.destacado).slice(0, 4);
 const ofertas = productos.filter((p) => etiquetasProducto(p).includes('oferta') && !destacados.includes(p)).slice(0, 4);
 const portada = fotosTienda[0];
+// Novedades: los 8 más recientes con fecha (el carrusel de la portada)
+const novedades = productos.filter((p) => p.data.fecha && p.data.disponibilidad !== 'vendido').slice(0, 8);
+const antes = fotoTienda(tienda.antesDespues.antes);
+const despues = fotoTienda(tienda.antesDespues.despues);
+const posterVideo = portada ? (await getImage({ src: portada, width: 1300 })).src : undefined;
 const d = tienda.direccion;
 const comoLlegar = tienda.fichaGoogle || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(tienda.mapaBusqueda || `${d.calle}, ${d.ciudad}`)}`;
 const horasTexto = (f: Franja[]) =>
@@ -30,9 +38,12 @@ const horasTexto = (f: Franja[]) =>
 const primerHorario = tienda.horario[0];
 const logoUrl = (await getImage({ src: logo, format: 'png' })).src;
 const fotosUrl = await Promise.all(fotosTienda.slice(0, 3).map(async (f) => (await getImage({ src: f, width: 1200 })).src));
+const fotoCompartir = fotosTienda[0] ? (await getImage({ src: fotosTienda[0], width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src : undefined;
 const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl);
 ---
-<Base jsonld={jsonld} imagen={fotosUrl[0]}>
+<Base jsonld={jsonld} imagen={fotoCompartir}>
+  <AvisoPortada />
+
   <!-- Portada -->
   <section class="portada">
     <div class="contenedor portada__grid">
@@ -46,7 +57,9 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
           <a class="boton boton--sec" href="#ubicacion">{t(lang, 'inicio.comoLlegar')}</a>
         </div>
       </div>
-      {portada && (
+      {tienda.videoPortada ? (
+        <video class="portada__foto portada__video" src={url(tienda.videoPortada)} poster={posterVideo} autoplay muted loop playsinline preload="metadata" aria-label={t(lang, 'inicio.fotoTienda')} data-video-portada></video>
+      ) : portada && (
         <Image class="portada__foto" src={portada} alt={t(lang, 'inicio.fotoTienda')} widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 55vw" loading="eager" fetchpriority="high" />
       )}
     </div>
@@ -82,6 +95,13 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
     </section>
   )}
 
+  {antes && despues && (
+    <section class="contenedor seccion" id="antes-despues">
+      <h2>{tx(tienda.antesDespues.titulo, lang) || t(lang, 'inicio.antesDespues')}</h2>
+      <AntesDespues antes={antes} despues={despues} />
+    </section>
+  )}
+
   <!-- Acceso al catálogo por secciones -->
   <section class="banda" id="catalogo">
     <div class="contenedor seccion">
@@ -105,7 +125,20 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
     </div>
   </section>
 
-  <!-- Ofertas -->
+  <!-- Novedades -->
+  {novedades.length > 1 && (
+    <section class="contenedor seccion" id="novedades">
+      <div class="seccion__cabecera">
+        <div>
+          <h2>{t(lang, 'inicio.novedades')}</h2>
+          <p class="subtitulo">{t(lang, 'inicio.novedadesSub')}</p>
+        </div>
+      </div>
+      <Carrusel productos={novedades} />
+    </section>
+  )}
+
+  <!-- Destacados y ofertas -->
   {destacados.length > 0 && (
     <section class="contenedor seccion" id="destacados">
       <div class="seccion__cabecera">
@@ -205,4 +238,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
     });
   });
   visor?.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+  // Vídeo de portada: quieto si la persona prefiere menos movimiento
+  const video = document.querySelector<HTMLVideoElement>('[data-video-portada]');
+  if (video && matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
 </script>

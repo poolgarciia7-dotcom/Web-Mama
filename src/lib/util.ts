@@ -46,7 +46,8 @@ export function detallesProducto(p: Producto, lang: Idioma) {
   const tr = traduccion(p, lang);
   return {
     material: tr?.material || p.data.material,
-    colores: tr?.colores?.length ? tr.colores : p.data.colores,
+    // Nombres de los colores, traducidos por posición si hay traducción.
+    colores: p.data.colores.map((c, i) => tr?.colores?.[i] || c.nombre),
     plazoEntrega: tr?.plazoEntrega || p.data.plazoEntrega,
   };
 }
@@ -74,4 +75,18 @@ export function enlaceWhatsApp(texto: string): string {
 
 export function telefonoEnlace(): string {
   return `tel:${tienda.telefono.replace(/\s/g, '')}`;
+}
+
+/**
+ * Medidas en cm a partir del texto "ancho × fondo × alto" (p. ej. "210 × 90 × 85 cm").
+ * Acepta x, ×, * o comas decimales; si está en metros ("1,80 × 0,9 × 0,75 m") pasa a cm.
+ * Devuelve undefined si no hay exactamente tres números.
+ */
+export function medidasNumericas(texto?: string): { ancho: number; fondo: number; alto: number } | undefined {
+  if (!texto) return undefined;
+  const numeros = [...texto.matchAll(/\d+(?:[.,]\d+)?/g)].map((m) => Number(m[0].replace(',', '.')));
+  if (numeros.length !== 3) return undefined;
+  const enMetros = /\bm\b/i.test(texto) && !/cm/i.test(texto);
+  const [ancho, fondo, alto] = numeros.map((n) => Math.round(enMetros ? n * 100 : n));
+  return ancho && fondo && alto ? { ancho, fondo, alto } : undefined;
 }

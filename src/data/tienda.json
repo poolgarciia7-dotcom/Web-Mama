@@ -78,14 +78,41 @@
     "/src/assets/tienda/tienda-3.jpg",
     "/src/assets/tienda/tienda-4.jpg"
   ],
+  "aviso": {
+    "activo": true,
+    "texto": "Ejemplo de aviso: rebajas de invierno hasta el 31 de enero. Cámbialo o desactívalo en el panel.",
+    "enlace": "/catalogo/",
+    "estilo": "oferta"
+  },
+  "antesDespues": {
+    "antes": "",
+    "despues": "",
+    "titulo": "De una habitación vacía a un hogar"
+  },
+  "videoPortada": "",
+  "estadisticas": {
+    "cloudflareToken": ""
+  },
   "ca": {
     "eslogan": "Mobles amb història per a la teva llar",
     "descripcion": "Botiga de mobles familiar. Seleccionem peces de qualitat per a cada racó de casa.",
-    "historia": "Som una botiga familiar. Aquí anirà la història de Mobles Cerezales: des de quan existeix, qui la va fundar i què la fa especial."
+    "historia": "Som una botiga familiar. Aquí anirà la història de Mobles Cerezales: des de quan existeix, qui la va fundar i què la fa especial.",
+    "aviso": {
+      "texto": "Exemple d'avís: rebaixes d'hivern fins al 31 de gener. Canvia'l o desactiva'l al panell."
+    },
+    "antesDespues": {
+      "titulo": "D'una habitació buida a una llar"
+    }
   },
   "en": {
     "eslogan": "Furniture with history for your home",
     "descripcion": "A family-run furniture shop. We choose quality pieces for every corner of your home.",
-    "historia": "We are a family business. The story of Mobles Cerezales will go here: when it started, who founded it and what makes it special."
+    "historia": "We are a family business. The story of Mobles Cerezales will go here: when it started, who founded it and what makes it special.",
+    "aviso": {
+      "texto": "Sample notice: winter sale until 31 January. Change or turn it off in the panel."
+    },
+    "antesDespues": {
+      "titulo": "From an empty room to a home"
+    }
   }
 }

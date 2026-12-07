@@ -1,0 +1,36 @@
+---
+// Aviso de la portada (rebajas, festivos, vacaciones…). Se edita en el panel:
+// La tienda › Datos de la tienda › Aviso en la portada. Se puede cerrar y no vuelve
+// a salir en esa visita hasta que cambie el texto.
+import Icono from './Icono.astro';
+import { tienda } from '../config/tienda';
+import { idiomaDe, t, tx } from '../i18n';
+import { urlIdioma } from '../lib/util';
+
+const lang = idiomaDe(Astro.url);
+const { activo, texto, enlace, estilo } = tienda.aviso;
+const mensaje = tx(texto, lang);
+// Un enlace interno ("/catalogo/") se adapta al idioma; uno externo se deja igual.
+const destino = enlace ? (/^https?:/.test(enlace) ? enlace : urlIdioma(lang, enlace)) : '';
+const clave = `aviso:${mensaje.length}:${mensaje.slice(0, 40)}`;
+---
+{activo && mensaje && (
+  <div class={`anuncio anuncio--${estilo}`} data-anuncio={clave} role="status">
+    <div class="contenedor anuncio__fila">
+      <Icono nombre={estilo === 'cerrado' ? 'aviso' : estilo === 'oferta' ? 'estrella' : 'ubicacion'} />
+      {destino ? <a href={destino}>{mensaje} →</a> : <p>{mensaje}</p>}
+      <button type="button" class="anuncio__cerrar" aria-label={t(lang, 'general.cerrarAviso')}><Icono nombre="cerrar" /></button>
+    </div>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-anuncio]').forEach((a) => {
+    const clave = a.dataset.anuncio!;
+    try { if (sessionStorage.getItem(clave)) a.hidden = true; } catch {}
+    a.querySelector('.anuncio__cerrar')?.addEventListener('click', () => {
+      a.hidden = true;
+      try { sessionStorage.setItem(clave, '1'); } catch {}
+    });
+  });
+</script>

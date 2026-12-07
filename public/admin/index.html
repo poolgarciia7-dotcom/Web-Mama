@@ -16,6 +16,10 @@
     <!-- Panel de edición: Sveltia CMS (https://sveltiacms.app). La configuración está en config.yml -->
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
     <script src="vista-previa.js"></script>
+    <!-- Campo de foto con recortar y girar (widget: foto en config.yml) -->
+    <script src="editor-fotos.js"></script>
+    <!-- Página "Cambio rápido": vendido, oferta u ocultar con un clic -->
+    <script src="estado-rapido.js"></script>
     <script>
       // El logo necesita una dirección completa; se calcula aquí para que funcione con o sin /Web-Mama.
       CMS.init({ config: { logo: { src: new URL('../favicon.svg', location.href).href } } });
