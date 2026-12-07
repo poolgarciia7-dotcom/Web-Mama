@@ -1,0 +1,195 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProductoCard from '../../components/ProductoCard.astro';
+import Redes from '../../components/Redes.astro';
+import Mapa from '../../components/Mapa.astro';
+import Icono from '../../components/Icono.astro';
+import logo from '../../assets/logo.png';
+import { categorias, servicios, textoDias, tienda, type Franja } from '../../config/tienda';
+import { rutasIdioma, t, tx, type Idioma } from '../../i18n';
+import { etiquetasProducto, getProductos, telefonoEnlace, urlIdioma } from '../../lib/util';
+import { fotosTienda } from '../../lib/tienda-fotos';
+import { jsonldTienda } from '../../lib/seo';
+
+export const getStaticPaths = rutasIdioma;
+const { lang } = Astro.props as { lang: Idioma };
+
+const productos = await getProductos();
+const secciones = categorias.map((c) => {
+  const suyos = productos.filter((p) => p.data.categoria === c.id);
+  return { ...c, total: suyos.length, portada: suyos.find((p) => p.data.fotos[0])?.data.fotos[0] };
+});
+const ofertas = productos.filter((p) => etiquetasProducto(p).includes('oferta')).slice(0, 4);
+const portada = fotosTienda[0];
+const d = tienda.direccion;
+const comoLlegar = tienda.fichaGoogle || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(tienda.mapaBusqueda || `${d.calle}, ${d.ciudad}`)}`;
+const horasTexto = (f: Franja[]) =>
+  f.length ? f.map(({ abre, cierra }) => `${abre} – ${cierra}`).join(` ${t(lang, 'inicio.y')} `) : t(lang, 'inicio.cerrado');
+const primerHorario = tienda.horario[0];
+const logoUrl = (await getImage({ src: logo, format: 'png' })).src;
+const fotosUrl = await Promise.all(fotosTienda.slice(0, 3).map(async (f) => (await getImage({ src: f, width: 1200 })).src));
+const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl);
+---
+<Base jsonld={jsonld} imagen={fotosUrl[0]}>
+  <!-- Portada -->
+  <section class="portada">
+    <div class="contenedor portada__grid">
+      <div class="portada__texto">
+        {tienda.anioFundacion && <p class="antetitulo">{t(lang, 'inicio.desde')} {tienda.anioFundacion} · {d.ciudad}</p>}
+        <h1>{tienda.nombre}</h1>
+        <p class="portada__eslogan">{tx(tienda.eslogan, lang)}</p>
+        <p>{tx(tienda.descripcion, lang)}</p>
+        <div class="botones">
+          <a class="boton" href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'inicio.verCatalogo')}</a>
+          <a class="boton boton--sec" href="#ubicacion">{t(lang, 'inicio.comoLlegar')}</a>
+        </div>
+      </div>
+      {portada && (
+        <Image class="portada__foto" src={portada} alt={t(lang, 'inicio.fotoTienda')} widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 55vw" loading="eager" fetchpriority="high" />
+      )}
+    </div>
+  </section>
+
+  <!-- Datos rápidos -->
+  <section class="datos">
+    <div class="contenedor datos__grid">
+      <a href="#ubicacion"><small>{t(lang, 'inicio.direccion')}</small><strong>{d.calle}, {d.ciudad}</strong></a>
+      <a href={telefonoEnlace()}><small>{t(lang, 'inicio.telefono')}</small><strong class="num">{tienda.telefono}</strong></a>
+      {primerHorario && <a href="#ubicacion"><small>{t(lang, 'inicio.horario')}</small><strong>{textoDias(primerHorario.dias, lang)}: {horasTexto(primerHorario.franjas)}</strong></a>}
+    </div>
+  </section>
+
+  <!-- Galería de la tienda -->
+  {fotosTienda.length > 1 && (
+    <section class="contenedor seccion" id="tienda">
+      <h2>{t(lang, 'inicio.tienda')}</h2>
+      <p class="subtitulo">{t(lang, 'inicio.tiendaSub')}</p>
+      <ul class="galeria-tienda">
+        {fotosTienda.map((f, i) => (
+          <li data-aparecer>
+            <button type="button" data-ampliar aria-label={`${t(lang, 'inicio.ampliar')} ${i + 1}`}>
+              <Image src={f} alt={`${t(lang, 'inicio.fotoTienda')} ${i + 1}`} widths={[400, 800, 1400]} sizes={i === 0 ? '(max-width: 860px) 100vw, 50vw' : '(max-width: 860px) 50vw, 25vw'} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <dialog class="visor" id="visor">
+        <form method="dialog"><button class="visor__cerrar" aria-label="×">×</button></form>
+        <img alt="" />
+      </dialog>
+    </section>
+  )}
+
+  <!-- Acceso al catálogo por secciones -->
+  <section class="banda" id="catalogo">
+    <div class="contenedor seccion">
+      <div class="seccion__cabecera">
+        <h2>{t(lang, 'nav.catalogo')}</h2>
+        <a class="enlace-flecha" href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'inicio.verTodo')} →</a>
+      </div>
+      <ul class="secciones">
+        {secciones.map((s) => (
+          <li data-aparecer>
+            <a href={`${urlIdioma(lang, '/catalogo/')}#${s.id}`}>
+              <div class="secciones__foto">
+                {s.portada ? <Image src={s.portada} alt="" widths={[400, 700]} sizes="(max-width: 600px) 100vw, 25vw" /> : <div class="sin-foto" />}
+              </div>
+              <strong>{tx(s.nombre, lang)}</strong>
+              <small>{s.total > 0 ? `${s.total} ${s.total === 1 ? t(lang, 'cat.producto') : t(lang, 'cat.productos')}` : t(lang, 'cat.proximamente')}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Ofertas -->
+  {ofertas.length > 0 && (
+    <section class="contenedor seccion" id="ofertas">
+      <div class="seccion__cabecera">
+        <div>
+          <h2>{t(lang, 'inicio.ofertas')}</h2>
+          <p class="subtitulo">{t(lang, 'inicio.ofertasSub')}</p>
+        </div>
+      </div>
+      <div class="rejilla">{ofertas.map((p) => <ProductoCard producto={p} />)}</div>
+    </section>
+  )}
+
+  <!-- Servicios -->
+  <section class="banda" id="servicios">
+    <div class="contenedor seccion">
+      <h2>{t(lang, 'inicio.servicios')}</h2>
+      <ul class="servicios">
+        {servicios.map((s) => (
+          <li data-aparecer>
+            <Icono nombre={s.icono} />
+            <h3>{tx(s.titulo, lang)}</h3>
+            <p>{tx(s.texto, lang)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Historia y opiniones -->
+  <section class="contenedor seccion historia">
+    <div data-aparecer>
+      <h2>{t(lang, 'inicio.historia')}</h2>
+      <p class="historia__texto">{tx(tienda.historia, lang)}</p>
+    </div>
+    <div class="opiniones" data-aparecer>
+      <div class="opiniones__estrellas" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map(() => <Icono nombre="estrella" />)}
+      </div>
+      <h3>{t(lang, 'inicio.opiniones')}</h3>
+      <p>{t(lang, 'inicio.opinionesTexto')}</p>
+      {tienda.opinionesGoogle && (
+        <a class="boton boton--sec" href={tienda.opinionesGoogle} target="_blank" rel="noopener">{t(lang, 'inicio.verOpiniones')}</a>
+      )}
+    </div>
+  </section>
+
+  <!-- Ubicación -->
+  <section class="banda" id="ubicacion">
+    <div class="contenedor seccion ubicacion">
+      <div>
+        <h2>{t(lang, 'inicio.dondeEstamos')}</h2>
+        <address class="direccion">{tienda.nombre}<br />{d.calle}<br />{d.codigoPostal} {d.ciudad} ({d.provincia})</address>
+        <a class="boton" href={comoLlegar} rel="noopener" target="_blank">{t(lang, 'inicio.comoLlegar')}</a>
+        <h3>{t(lang, 'inicio.horario')}</h3>
+        <table class="horario">
+          <tbody>
+            {tienda.horario.map((h) => (<tr><th scope="row">{textoDias(h.dias, lang)}</th><td class="num">{horasTexto(h.franjas)}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
+      <Mapa />
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="contenedor seccion" id="contacto">
+    <h2>{t(lang, 'nav.contacto')}</h2>
+    <p class="subtitulo">{t(lang, 'inicio.contactoSub')}</p>
+    <Redes />
+  </section>
+</Base>
+
+<script>
+  const visor = document.getElementById('visor') as HTMLDialogElement | null;
+  const img = visor?.querySelector('img');
+  document.querySelectorAll<HTMLButtonElement>('[data-ampliar]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const original = b.querySelector('img');
+      if (!visor || !img || !original) return;
+      img.srcset = original.srcset;
+      img.sizes = '90vw';
+      img.src = original.currentSrc || original.src;
+      img.alt = original.alt;
+      visor.showModal();
+    });
+  });
+  visor?.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+</script>

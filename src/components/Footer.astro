@@ -1,0 +1,39 @@
+---
+import { tienda } from '../config/tienda';
+import { idiomaDe, t, tx } from '../i18n';
+import { telefonoEnlace, url, urlIdioma } from '../lib/util';
+const lang = idiomaDe(Astro.url);
+const d = tienda.direccion;
+---
+<footer class="pie">
+  <div class="contenedor pie__grid">
+    <div>
+      <p class="pie__nombre">{tienda.nombre}</p>
+      <p>{tx(tienda.eslogan, lang)}</p>
+    </div>
+    <div>
+      <h2>{t(lang, 'pie.dondeEstamos')}</h2>
+      <p>{d.calle}<br />{d.codigoPostal} {d.ciudad} ({d.provincia})</p>
+      <p><a href={`${urlIdioma(lang, '/')}#ubicacion`}>{t(lang, 'pie.verMapa')}</a></p>
+    </div>
+    <div>
+      <h2>{t(lang, 'pie.contacto')}</h2>
+      <p>
+        <a href={telefonoEnlace()}>{tienda.telefono}</a><br />
+        <a href={`mailto:${tienda.email}`}>{tienda.email}</a>
+      </p>
+      <p class="pie__redes">
+        {tienda.redes.instagram && <a href={tienda.redes.instagram} rel="noopener" target="_blank">Instagram</a>}
+        {tienda.redes.facebook && <a href={tienda.redes.facebook} rel="noopener" target="_blank">Facebook</a>}
+      </p>
+    </div>
+  </div>
+  <div class="contenedor pie__legal">
+    <span>© {new Date().getFullYear()} {tienda.nombre}</span>
+    <nav aria-label="Legal">
+      <a href={url('/legal/aviso-legal/')}>{t(lang, 'legal.aviso')}</a>
+      <a href={url('/legal/privacidad/')}>{t(lang, 'legal.privacidad')}</a>
+      <a href={url('/legal/cookies/')}>{t(lang, 'legal.cookies')}</a>
+    </nav>
+  </div>
+</footer>

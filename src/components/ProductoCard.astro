@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import BotonFavorito from './BotonFavorito.astro';
+import Etiquetas from './Etiquetas.astro';
+import { idiomaDe, t } from '../i18n';
+import { formatoPrecio, nombreCategoria, nombreProducto, urlIdioma, type Producto } from '../lib/util';
+
+interface Props { producto: Producto }
+const lang = idiomaDe(Astro.url);
+const { producto } = Astro.props;
+const p = producto.data;
+const nombre = nombreProducto(producto, lang);
+const portada = p.fotos[0];
+// Texto en el que busca el buscador del catálogo
+const busqueda = [nombre, p.nombre, p.material, p.colores.join(' '), nombreCategoria(p.categoria, lang), producto.body?.slice(0, 400)]
+  .filter(Boolean)
+  .join(' ');
+---
+<article class="tarjeta" data-aparecer data-disponibilidad={p.disponibilidad} data-precio={p.precio ?? ''} data-busqueda={busqueda}>
+  <a href={urlIdioma(lang, `/catalogo/${producto.id}/`)}>
+    <div class="tarjeta__foto">
+      {portada ? (
+        <Image src={portada} alt={nombre} widths={[400, 700]} sizes="(max-width: 600px) 100vw, 350px" />
+      ) : (
+        <div class="sin-foto" aria-hidden="true">{t(lang, 'ficha.sinFoto')}</div>
+      )}
+      <Etiquetas producto={producto} />
+    </div>
+    <div class="tarjeta__texto">
+      <p class="tarjeta__cat">{nombreCategoria(p.categoria, lang)}</p>
+      <h3>{nombre}</h3>
+      <p class="precio">
+        {p.precioAnterior && p.precio && p.precioAnterior > p.precio && <s>{formatoPrecio(p.precioAnterior, lang)}</s>}
+        <span class={p.precioAnterior && p.precio && p.precioAnterior > p.precio ? 'precio--rebajado' : ''}>{formatoPrecio(p.precio, lang)}</span>
+      </p>
+    </div>
+  </a>
+  <BotonFavorito id={producto.id} clase="tarjeta__fav" />
+</article>

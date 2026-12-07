@@ -1,0 +1,89 @@
+# Web de la tienda de muebles
+
+> **Para editar la web sin tocar código**, usa el panel `/admin/`. Instrucciones en [GUIA-EDITAR.md](GUIA-EDITAR.md).
+
+Web del catálogo de la tienda. Hecha con [Astro](https://astro.build): genera páginas
+HTML estáticas, así que se puede alojar gratis (GitHub Pages, Netlify o Cloudflare Pages)
+y no necesita base de datos ni servidor.
+
+## Páginas
+
+| Página | Ruta | Archivo |
+|---|---|---|
+| La tienda (inicio): fotos, secciones del catálogo, ofertas, servicios, historia, opiniones, mapa, horario y contacto | `/` | `src/pages/[...lang]/index.astro` |
+| Catálogo por secciones con pestañas, buscador y orden (`/catalogo/#salon` abre una sección) | `/catalogo/` | `src/pages/[...lang]/catalogo/index.astro` |
+| Ficha de producto | `/catalogo/<producto>/` | `src/pages/[...lang]/catalogo/[slug].astro` |
+| Favoritos (se guardan en el móvil u ordenador de cada cliente, sin registro) | `/favoritos/` | `src/pages/[...lang]/favoritos.astro` |
+| Aviso legal, privacidad y cookies (plantillas a revisar) | `/legal/...` | `src/pages/legal/` |
+
+Todas las páginas (salvo las legales) existen también en catalán bajo `/ca/`. Los textos fijos
+están en [`src/i18n/index.ts`](src/i18n/index.ts).
+
+## Datos de la tienda
+
+Nombre, teléfono, WhatsApp, dirección, horario, redes, fotos de la tienda, servicios y
+**secciones del catálogo** están en `src/data/*.json` y se editan desde el panel `/admin/`. Todo lo marcado con `[PENDIENTE]` son datos
+de relleno. Los colores están al principio de [`src/styles/global.css`](src/styles/global.css).
+
+- **Fotos de la tienda**: panel → La tienda → Datos de la tienda → Fotos de la tienda (se guardan en
+  `src/assets/tienda/`). La primera es la foto grande de portada. Las `tienda-*.jpg` actuales son de relleno.
+- **Logo**: `src/assets/logo.png`.
+- **Secciones del catálogo**: panel → La tienda → Secciones del catálogo (o `src/data/secciones.json`).
+  Una sección sin productos aparece como "Próximamente".
+
+## Cómo añadir un producto
+
+1. Crea una carpeta en `src/content/productos/` con un nombre corto, sin espacios ni tildes
+   (será la dirección web): por ejemplo `mesa-centro-nogal`.
+2. Mete dentro las fotos (`.jpg`, `.png` o `.webp`, del tamaño que salgan del móvil: la web
+   las optimiza sola).
+3. Crea dentro un archivo `index.md` así:
+
+```md
+---
+nombre: Mesa de centro de nogal
+categoria: salon          # el código de una sección (src/data/secciones.json)
+precio: 240               # opcional: sin precio sale "Consultar precio"
+precioAnterior: 300       # opcional: muestra el precio tachado
+disponibilidad: disponible  # disponible | bajo-pedido | reservado | vendido
+fotos:
+  - ./foto-1.jpg          # la primera es la portada
+  - ./foto-2.jpg
+medidas: 110 × 60 × 45 cm # opcional
+material: Nogal macizo    # opcional
+colores:                  # opcional: colores disponibles
+  - Natural
+  - Blanco roto
+plazoEntrega: Inmediato   # opcional
+ultimasUnidades: false    # true = etiqueta "Últimas unidades"
+destacado: false          # true = sale en la portada
+ca:                       # opcional: traducción al catalán
+  nombre: Taula de centre de noguera
+  descripcion: Descripció en català.
+publicado: true           # false = oculto
+fecha: 2026-12-07         # para ordenar (los más nuevos primero)
+---
+Descripción del producto. Puede tener varios párrafos, **negritas** y listas.
+```
+
+Etiquetas automáticas: **Oferta** si `precioAnterior` es mayor que `precio`; **Nuevo** durante 45 días
+desde `fecha` (o fuerza con `nuevo: true/false`); **Vendido** con `disponibilidad: vendido`.
+
+Para quitar un producto: borra su carpeta o pon `publicado: false`.
+Para marcarlo vendido: `disponibilidad: vendido`.
+
+Los tres productos `ejemplo-*` son de muestra: bórralos al subir los reales.
+
+## Trabajar en local
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # genera la web en dist/
+```
+
+## Publicar
+
+`.github/workflows/deploy.yml` publica en GitHub Pages cada vez que se actualiza `main`.
+Hay que activarlo una vez en **Settings → Pages → Source: GitHub Actions**.
+Con dominio propio, se configura en esa misma pantalla.

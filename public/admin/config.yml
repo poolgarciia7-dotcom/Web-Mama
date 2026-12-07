@@ -1,0 +1,260 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# ─────────────────────────────────────────────────────────────
+# Panel de edición de la web (Sveltia CMS). Se abre en /admin/.
+# Cada cambio que se guarda aquí se publica solo en la web en 1–2 minutos.
+# ─────────────────────────────────────────────────────────────
+
+backend:
+  name: github
+  repo: poolgarciia7-dotcom/Web-Mama
+  branch: main
+  commit_messages:
+    create: 'Añadir {{collection}} "{{slug}}" (desde el panel)'
+    update: 'Actualizar {{collection}} "{{slug}}" (desde el panel)'
+    delete: 'Borrar {{collection}} "{{slug}}" (desde el panel)'
+    uploadMedia: 'Subir foto "{{path}}" (desde el panel)'
+    deleteMedia: 'Borrar foto "{{path}}" (desde el panel)'
+
+# Fotos sueltas (si se suben fuera de un producto)
+media_folder: /src/assets/tienda
+public_folder: /src/assets/tienda
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ───────────────────────── Productos ─────────────────────────
+  - name: productos
+    label: Productos
+    label_singular: Producto
+    description: Muebles del catálogo. Cada producto lleva sus fotos dentro.
+    folder: /src/content/productos
+    path: '{{slug}}/index'
+    media_folder: ''
+    public_folder: ''
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{nombre}}'
+    identifier_field: nombre
+    summary: '{{nombre}} · {{disponibilidad}}'
+    sortable_fields: [nombre, fecha, precio]
+    editor:
+      preview: false
+    fields:
+      - { name: nombre, label: Nombre del mueble, widget: string }
+      - name: categoria
+        label: Sección del catálogo
+        widget: relation
+        collection: ajustes
+        file: secciones
+        value_field: '{{secciones.*.id}}'
+        display_fields: ['{{secciones.*.nombre.es}}']
+        search_fields: ['{{secciones.*.nombre.es}}']
+      - name: fotos
+        label: Fotos
+        hint: La primera foto es la portada. Arrástralas para cambiar el orden.
+        widget: list
+        required: false
+        field: { name: foto, label: Foto, widget: image }
+      - { name: precio, label: Precio (€), widget: number, value_type: float, min: 0, required: false, hint: 'Déjalo vacío para que salga "Consultar precio".' }
+      - { name: precioAnterior, label: Precio anterior (€), widget: number, value_type: float, min: 0, required: false, hint: 'Si lo pones y es mayor que el precio, sale tachado con la etiqueta "Oferta".' }
+      - name: disponibilidad
+        label: Estado
+        widget: select
+        default: disponible
+        options:
+          - { label: Disponible, value: disponible }
+          - { label: Bajo pedido, value: bajo-pedido }
+          - { label: Reservado, value: reservado }
+          - { label: Vendido, value: vendido }
+      - { name: ultimasUnidades, label: Últimas unidades, widget: boolean, default: false, required: false }
+      - { name: destacado, label: Destacar en la portada, widget: boolean, default: false, required: false }
+      - { name: publicado, label: Visible en la web, widget: boolean, default: true, hint: 'Desactívalo para ocultar el producto sin borrarlo.' }
+      - { name: medidas, label: Medidas, widget: string, required: false, hint: 'Por ejemplo: 210 × 90 × 85 cm' }
+      - { name: material, label: Material, widget: string, required: false }
+      - name: colores
+        label: Colores disponibles
+        widget: list
+        required: false
+        field: { name: color, label: Color, widget: string }
+      - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, hint: 'Por ejemplo: Inmediato, o 3–4 semanas' }
+      - { name: fecha, label: Fecha de alta, widget: datetime, type: date, required: false, hint: 'Los productos con fecha reciente salen primero y con la etiqueta "Nuevo".' }
+      - { name: body, label: Descripción, widget: markdown, required: false }
+      - name: ca
+        label: En catalán (opcional)
+        widget: object
+        collapsed: true
+        required: false
+        hint: Si lo dejas vacío, en la web en catalán sale el texto en castellano.
+        fields:
+          - { name: nombre, label: Nombre en catalán, widget: string, required: false }
+          - { name: descripcion, label: Descripción en catalán, widget: text, required: false }
+
+  # ───────────────────────── Ajustes de la web ─────────────────────────
+  - name: ajustes
+    label: La tienda
+    description: Datos de la tienda, horario, servicios y secciones del catálogo.
+    editor:
+      preview: false
+    files:
+      - name: tienda
+        label: Datos de la tienda
+        file: /src/data/tienda.json
+        media_folder: /src/assets/tienda
+        public_folder: /src/assets/tienda
+        fields:
+          - { name: nombre, label: Nombre de la tienda, widget: string }
+          - name: eslogan
+            label: Eslogan
+            widget: object
+            fields:
+              - { name: es, label: Castellano, widget: string }
+              - { name: ca, label: Català, widget: string, required: false }
+          - name: descripcion
+            label: Presentación (sale en la portada)
+            widget: object
+            fields:
+              - { name: es, label: Castellano, widget: text }
+              - { name: ca, label: Català, widget: text, required: false }
+          - name: historia
+            label: Nuestra historia
+            widget: object
+            fields:
+              - { name: es, label: Castellano, widget: text }
+              - { name: ca, label: Català, widget: text, required: false }
+          - { name: anioFundacion, label: Año de fundación, widget: string, required: false, hint: 'Por ejemplo 1985. Sale como "Desde 1985". Déjalo vacío para ocultarlo.' }
+          - name: fotos
+            label: Fotos de la tienda
+            hint: Salen en la galería del inicio. La primera es la foto grande de la portada.
+            widget: list
+            required: false
+            field: { name: foto, label: Foto, widget: image }
+          - { name: telefono, label: Teléfono, widget: string, hint: 'Como quieres que se vea, por ejemplo +34 600 000 000' }
+          - { name: whatsapp, label: Número de WhatsApp, widget: string, pattern: ['^[0-9]{9,15}$', 'Solo números, con el 34 delante y sin espacios. Ejemplo: 34600000000'] }
+          - { name: email, label: Correo electrónico, widget: string }
+          - name: direccion
+            label: Dirección
+            widget: object
+            fields:
+              - { name: calle, label: Calle y número, widget: string }
+              - { name: codigoPostal, label: Código postal, widget: string }
+              - { name: ciudad, label: Población, widget: string }
+              - { name: provincia, label: Provincia, widget: string }
+          - name: horario
+            label: Horario
+            hint: Añade una fila por cada grupo de días con el mismo horario. Sin franjas = cerrado.
+            widget: list
+            summary: '{{fields.dias}}'
+            fields:
+              - name: dias
+                label: Días
+                widget: select
+                multiple: true
+                options:
+                  - { label: Lunes, value: Mo }
+                  - { label: Martes, value: Tu }
+                  - { label: Miércoles, value: We }
+                  - { label: Jueves, value: Th }
+                  - { label: Viernes, value: Fr }
+                  - { label: Sábado, value: Sa }
+                  - { label: Domingo, value: Su }
+              - name: franjas
+                label: Franjas horarias
+                widget: list
+                required: false
+                summary: '{{fields.abre}} – {{fields.cierra}}'
+                fields:
+                  - { name: abre, label: Abre, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 09:30'] }
+                  - { name: cierra, label: Cierra, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 20:00'] }
+          - name: redes
+            label: Redes sociales
+            hint: Pega el enlace completo. Déjalo vacío para que no salga.
+            widget: object
+            fields:
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: facebook, label: Facebook, widget: string, required: false }
+          - name: mapaBusqueda
+            label: Búsqueda para el mapa
+            widget: string
+            required: false
+            hint: Lo que se busca en Google Maps para el mapa (nombre de la tienda o dirección completa). Vacío = usa la dirección.
+          - { name: fichaGoogle, label: Enlace a la ficha de Google, widget: string, required: false, hint: 'En Google Maps: busca la tienda → Compartir → Copiar enlace.' }
+          - { name: opinionesGoogle, label: Enlace a las opiniones de Google, widget: string, required: false }
+          - name: coordenadas
+            label: Coordenadas de la tienda
+            hint: 'En Google Maps, clic derecho sobre la tienda y pulsa los números para copiarlos. Ayudan a salir en Google.'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: lat, label: Latitud, widget: number, value_type: float, required: false }
+              - { name: lng, label: Longitud, widget: number, value_type: float, required: false }
+          - name: legal
+            label: Datos legales (aviso legal)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titular, label: Titular (nombre y apellidos o razón social), widget: string }
+              - { name: nif, label: NIF / CIF, widget: string }
+              - { name: registro, label: Datos del Registro Mercantil (solo sociedades), widget: string, required: false }
+
+      - name: servicios
+        label: Servicios
+        file: /src/data/servicios.json
+        fields:
+          - name: servicios
+            label: Servicios
+            widget: list
+            summary: '{{fields.titulo.es}}'
+            fields:
+              - name: icono
+                label: Icono
+                widget: select
+                options:
+                  - { label: Furgoneta (transporte), value: transporte }
+                  - { label: Herramienta (montaje), value: montaje }
+                  - { label: Regla (a medida), value: medida }
+                  - { label: Tarjeta (financiación), value: financiacion }
+              - name: titulo
+                label: Título
+                widget: object
+                fields:
+                  - { name: es, label: Castellano, widget: string }
+                  - { name: ca, label: Català, widget: string, required: false }
+              - name: texto
+                label: Texto
+                widget: object
+                fields:
+                  - { name: es, label: Castellano, widget: text }
+                  - { name: ca, label: Català, widget: text, required: false }
+
+      - name: secciones
+        label: Secciones del catálogo
+        file: /src/data/secciones.json
+        fields:
+          - name: secciones
+            label: Secciones
+            hint: El orden de esta lista es el orden en la web. Una sección sin productos sale como "Próximamente".
+            widget: list
+            summary: '{{fields.nombre.es}}'
+            fields:
+              - name: id
+                label: Código
+                widget: string
+                pattern: ['^[a-z0-9-]+$', 'Solo minúsculas, números y guiones, sin espacios ni tildes. Ejemplo: dormitorio-juvenil']
+                hint: Corto y sin tildes. No lo cambies si la sección ya tiene productos.
+              - name: nombre
+                label: Nombre
+                widget: object
+                fields:
+                  - { name: es, label: Castellano, widget: string }
+                  - { name: ca, label: Català, widget: string, required: false }
+              - name: descripcion
+                label: Frase bajo el título
+                widget: object
+                required: false
+                fields:
+                  - { name: es, label: Castellano, widget: string, required: false }
+                  - { name: ca, label: Català, widget: string, required: false }

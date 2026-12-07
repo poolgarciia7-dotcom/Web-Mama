@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+interface Props { titulo: string }
+const { titulo } = Astro.props;
+---
+<Base titulo={titulo} soloCastellano>
+  <article class="contenedor seccion legal">
+    <p class="legal__aviso">
+      Texto de plantilla: revísalo (idealmente con un asesor o gestoría) y completa los datos marcados [PENDIENTE] antes de publicar la web.
+    </p>
+    <h1>{titulo}</h1>
+    <slot />
+    <p class="legal__fecha">Última actualización: [PENDIENTE fecha de publicación]</p>
+  </article>
+</Base>

@@ -1,0 +1,10 @@
+---
+import { idiomaDe, t } from '../i18n';
+import { enlaceWhatsApp } from '../lib/util';
+interface Props { mensaje: string }
+const lang = idiomaDe(Astro.url);
+---
+<a class="wa-flotante" href={enlaceWhatsApp(Astro.props.mensaje)} target="_blank" rel="noopener" aria-label={t(lang, 'wa.flotante')}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.4-.13-.56.12-.64.8-.79.97-.29.19-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.44.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.35-.77-1.85s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.85 4.85 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.25 3.76c1.58.68 2.2.74 2.99.62a2.55 2.55 0 0 0 1.68-1.18 2.07 2.07 0 0 0 .15-1.18c-.06-.11-.23-.17-.48-.3z" /></svg>
+  <span>WhatsApp</span>
+</a>

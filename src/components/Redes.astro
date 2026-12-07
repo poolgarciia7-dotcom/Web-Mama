@@ -1,0 +1,25 @@
+---
+import { tienda } from '../config/tienda';
+import { idiomaDe, t } from '../i18n';
+import { enlaceWhatsApp, telefonoEnlace } from '../lib/util';
+import Icono from './Icono.astro';
+
+const lang = idiomaDe(Astro.url);
+const enlaces = [
+  { id: 'whatsapp', texto: t(lang, 'redes.whatsapp'), detalle: t(lang, 'redes.escribenos'), href: enlaceWhatsApp(t(lang, 'wa.hola')), externo: true },
+  { id: 'telefono', texto: t(lang, 'redes.telefono'), detalle: tienda.telefono, href: telefonoEnlace() },
+  { id: 'email', texto: t(lang, 'redes.correo'), detalle: tienda.email, href: `mailto:${tienda.email}` },
+  tienda.redes.instagram && { id: 'instagram', texto: 'Instagram', detalle: t(lang, 'redes.siguenos'), href: tienda.redes.instagram, externo: true },
+  tienda.redes.facebook && { id: 'facebook', texto: 'Facebook', detalle: t(lang, 'redes.siguenos'), href: tienda.redes.facebook, externo: true },
+].filter(Boolean) as { id: string; texto: string; detalle: string; href: string; externo?: boolean }[];
+---
+<ul class="redes">
+  {enlaces.map((e) => (
+    <li data-aparecer>
+      <a href={e.href} target={e.externo ? '_blank' : undefined} rel={e.externo ? 'noopener' : undefined}>
+        <Icono nombre={e.id} />
+        <span><strong>{e.texto}</strong><small>{e.detalle}</small></span>
+      </a>
+    </li>
+  ))}
+</ul>

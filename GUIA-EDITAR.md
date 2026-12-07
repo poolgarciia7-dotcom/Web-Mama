@@ -1,0 +1,59 @@
+# Cómo editar la web (sin tocar código)
+
+La web tiene un **panel de edición** en `/admin/`. Desde ahí se cambian los productos, las fotos,
+los datos de la tienda, el horario, los servicios y las secciones del catálogo, rellenando
+formularios. Al pulsar **Guardar**, la web se actualiza sola en 1 o 2 minutos.
+
+Dirección del panel (cuando la web esté publicada):
+**https://poolgarciia7-dotcom.github.io/Web-Mama/admin/**
+(si más adelante ponéis un dominio propio, será `https://vuestrodominio/admin/`).
+
+---
+
+## Preparación (solo una vez, la hace Pol)
+
+1. **Publicar la web**: en GitHub, abre el repositorio → **Settings** → **Pages** → en
+   *Source* elige **GitHub Actions**. Y fusiona el PR con la web.
+2. **Crear una llave de acceso** (token) para el panel:
+   1. Entra en <https://github.com/settings/personal-access-tokens/new>.
+   2. *Token name*: `Panel web`. *Expiration*: la más larga que te deje (hasta 1 año; ponte un recordatorio para renovarla).
+   3. *Repository access*: **Only select repositories** → elige **Web-Mama**.
+   4. *Permissions* → *Repository permissions* → **Contents: Read and write**.
+   5. Pulsa **Generate token** y copia la llave (empieza por `github_pat_`). Guárdala en un sitio seguro: es como una contraseña.
+3. **Entrar en el panel** desde cada ordenador o móvil donde se vaya a editar:
+   abre la dirección del panel → **Iniciar sesión con un token de acceso** → pega la llave.
+   El navegador la recuerda; no hay que volver a ponerla en ese dispositivo.
+
+> Para tu madre: lo más sencillo es hacer el paso 3 en su móvil u ordenador con la misma llave.
+> Si prefieres que tenga la suya propia (para poder quitarle el acceso por separado), créale una
+> cuenta de GitHub, invítala al repositorio en **Settings → Collaborators**, y que cree su llave
+> con los mismos pasos.
+
+---
+
+## Uso diario
+
+### Añadir un mueble
+1. **Productos** → **Nuevo**.
+2. Escribe el nombre, elige la **sección**, pulsa **Añadir Fotos** y sube las fotos (la primera es la portada; se pueden arrastrar para ordenarlas).
+3. Pon el precio (vacío = "Consultar precio"), el estado y lo que quieras de medidas, material, colores y plazo de entrega.
+4. **Guardar**. En 1–2 minutos aparece en la web.
+
+### Marcar algo como vendido, rebajado o quitarlo
+- **Vendido**: abre el producto → *Estado* → **Vendido** → Guardar.
+- **Oferta**: pon el precio nuevo en *Precio* y el antiguo en *Precio anterior*.
+- **Ocultarlo** sin borrarlo: desactiva *Visible en la web*. Para borrarlo del todo: botón de los tres puntos → *Eliminar*.
+
+### Cambiar datos de la tienda
+**La tienda** → **Datos de la tienda**: teléfono, WhatsApp, dirección, horario, redes, fotos de la tienda, textos de portada e historia.
+**La tienda** → **Servicios** y **Secciones del catálogo** para esas partes.
+
+Los textos llevan casilla en castellano y en catalán. Si el catalán se deja vacío, sale el castellano.
+
+---
+
+## Dudas frecuentes
+- **No veo el cambio**: espera 2 minutos y recarga la página (en el móvil, desliza hacia abajo).
+- **Me pide la llave otra vez**: ha caducado o se borró el navegador. Crea una nueva (paso 2) y vuelve a entrar.
+- **Fotos**: valen las del móvil tal cual; la web las reduce sola.
+- Todo cambio queda guardado en el historial de GitHub, así que cualquier error se puede deshacer.

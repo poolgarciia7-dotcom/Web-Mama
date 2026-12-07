@@ -1,0 +1,24 @@
+---
+import { disponibilidades, type Disponibilidad } from '../config/tienda';
+import { idiomaDe, t } from '../i18n';
+import { etiquetasProducto, type Producto } from '../lib/util';
+interface Props { producto: Producto; conDisponible?: boolean }
+const lang = idiomaDe(Astro.url);
+const { producto, conDisponible = false } = Astro.props;
+const disp = producto.data.disponibilidad as Disponibilidad;
+const lista: { texto: string; clase: string }[] = [];
+for (const e of etiquetasProducto(producto)) {
+  if (e === 'vendido') lista.push({ texto: disponibilidades.vendido[lang], clase: 'off' });
+  if (e === 'oferta') lista.push({ texto: t(lang, 'etiqueta.oferta'), clase: 'oferta' });
+  if (e === 'ultimas') lista.push({ texto: t(lang, 'etiqueta.ultimas'), clase: 'warn' });
+  if (e === 'nuevo') lista.push({ texto: t(lang, 'etiqueta.nuevo'), clase: 'nuevo' });
+}
+if (disp === 'bajo-pedido' || disp === 'reservado' || (conDisponible && disp === 'disponible')) {
+  lista.push({ texto: disponibilidades[disp][lang], clase: disponibilidades[disp].clase });
+}
+---
+{lista.length > 0 && (
+  <ul class="etiquetas">
+    {lista.map((e) => <li class={`etiqueta etiqueta--${e.clase}`}>{e.texto}</li>)}
+  </ul>
+)}

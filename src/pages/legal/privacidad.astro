@@ -1,0 +1,28 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { tienda } from '../../config/tienda';
+const d = tienda.direccion;
+---
+<Legal titulo="Política de privacidad">
+  <h2>Responsable del tratamiento</h2>
+  <p>{tienda.legal.titular} ({tienda.nombre}), NIF {tienda.legal.nif}, {d.calle}, {d.codigoPostal} {d.ciudad}. Contacto: {tienda.email} · {tienda.telefono}.</p>
+
+  <h2>Qué datos tratamos</h2>
+  <p>Esta web no tiene formularios, registro de usuarios ni herramientas de analítica. Solo tratamos los datos que tú nos facilitas al contactar con nosotros por teléfono, correo electrónico o WhatsApp (nombre, teléfono, correo y el contenido de tu consulta).</p>
+  <p>Tu lista de favoritos se guarda únicamente en tu propio dispositivo: no nos llega salvo que decidas enviárnosla.</p>
+
+  <h2>Para qué y con qué base legal</h2>
+  <ul>
+    <li>Atender tus consultas y, en su caso, preparar un presupuesto o pedido (medidas precontractuales a petición tuya, art. 6.1.b RGPD).</li>
+    <li>Responder a tu mensaje cuando nos escribes por iniciativa propia (consentimiento, art. 6.1.a RGPD).</li>
+  </ul>
+
+  <h2>Cuánto tiempo los conservamos</h2>
+  <p>Durante el tiempo necesario para atender tu consulta y, si llegas a comprar, durante los plazos que exige la normativa fiscal y mercantil. [PENDIENTE confirmar plazos]</p>
+
+  <h2>Destinatarios</h2>
+  <p>No cedemos tus datos a terceros salvo obligación legal. Si nos escribes por WhatsApp, ese servicio lo presta WhatsApp Ireland Ltd. (Meta), con su propia política de privacidad. [PENDIENTE indicar gestoría, transportista u otros proveedores si acceden a datos]</p>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir el acceso, la rectificación o la supresión de tus datos, así como oponerte a su tratamiento, limitarlo o solicitar su portabilidad, escribiendo a {tienda.email}. Si consideras que no hemos atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+</Legal>

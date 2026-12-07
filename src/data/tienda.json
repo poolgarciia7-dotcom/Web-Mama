@@ -1,0 +1,85 @@
+{
+  "nombre": "Mobles Cerezales",
+  "eslogan": {
+    "es": "Muebles con historia para tu hogar",
+    "ca": "Mobles amb història per a la teva llar"
+  },
+  "descripcion": {
+    "es": "Tienda de muebles familiar. Seleccionamos piezas de calidad para cada rincón de la casa.",
+    "ca": "Botiga de mobles familiar. Seleccionem peces de qualitat per a cada racó de casa."
+  },
+  "historia": {
+    "es": "Somos una tienda familiar. Aquí irá la historia de Mobles Cerezales: desde cuándo existe, quién la fundó y qué la hace especial.",
+    "ca": "Som una botiga familiar. Aquí anirà la història de Mobles Cerezales: des de quan existeix, qui la va fundar i què la fa especial."
+  },
+  "anioFundacion": "",
+  "telefono": "+34 600 000 000",
+  "whatsapp": "34600000000",
+  "email": "hola@ejemplo.com",
+  "direccion": {
+    "calle": "Calle Ejemplo, 1",
+    "ciudad": "Ciudad",
+    "codigoPostal": "00000",
+    "provincia": "Provincia"
+  },
+  "coordenadas": {
+    "lat": 0,
+    "lng": 0
+  },
+  "mapaBusqueda": "Mobles Cerezales",
+  "fichaGoogle": "",
+  "opinionesGoogle": "",
+  "horario": [
+    {
+      "dias": [
+        "Mo",
+        "Tu",
+        "We",
+        "Th",
+        "Fr"
+      ],
+      "franjas": [
+        {
+          "abre": "10:00",
+          "cierra": "14:00"
+        },
+        {
+          "abre": "17:00",
+          "cierra": "20:30"
+        }
+      ]
+    },
+    {
+      "dias": [
+        "Sa"
+      ],
+      "franjas": [
+        {
+          "abre": "10:00",
+          "cierra": "14:00"
+        }
+      ]
+    },
+    {
+      "dias": [
+        "Su"
+      ],
+      "franjas": []
+    }
+  ],
+  "redes": {
+    "instagram": "https://www.instagram.com/",
+    "facebook": "https://www.facebook.com/"
+  },
+  "legal": {
+    "titular": "[PENDIENTE] Nombre y apellidos o razón social",
+    "nif": "[PENDIENTE] NIF / CIF",
+    "registro": ""
+  },
+  "fotos": [
+    "/src/assets/tienda/tienda-1.jpg",
+    "/src/assets/tienda/tienda-2.jpg",
+    "/src/assets/tienda/tienda-3.jpg",
+    "/src/assets/tienda/tienda-4.jpg"
+  ]
+}

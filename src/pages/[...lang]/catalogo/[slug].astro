@@ -1,0 +1,155 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ProductoCard from '../../../components/ProductoCard.astro';
+import BotonFavorito from '../../../components/BotonFavorito.astro';
+import Etiquetas from '../../../components/Etiquetas.astro';
+import { disponibilidades, tienda, type Disponibilidad } from '../../../config/tienda';
+import { t, type Idioma } from '../../../i18n';
+import { enlaceWhatsApp, formatoPrecio, getProductos, nombreCategoria, nombreProducto, telefonoEnlace, urlIdioma } from '../../../lib/util';
+
+export async function getStaticPaths() {
+  const productos = await getProductos();
+  return (['es', 'ca'] as Idioma[]).flatMap((lang) =>
+    productos.map((producto) => ({
+      params: { lang: lang === 'es' ? undefined : lang, slug: producto.id },
+      props: { producto, productos, lang },
+    })),
+  );
+}
+
+const { producto, productos, lang } = Astro.props;
+const p = producto.data;
+const nombre = nombreProducto(producto, lang);
+const { Content } = await render(producto);
+const descripcionCa = lang === 'ca' ? p.ca?.descripcion : undefined;
+const disp = disponibilidades[p.disponibilidad as Disponibilidad];
+const rebajado = Boolean(p.precioAnterior && p.precio && p.precioAnterior > p.precio);
+
+// "Te puede interesar": misma sección primero, luego otros parecidos de precio
+const otros = productos.filter((o) => o.id !== producto.id && o.data.disponibilidad !== 'vendido');
+const relacionados = [
+  ...otros.filter((o) => o.data.categoria === p.categoria),
+  ...otros
+    .filter((o) => o.data.categoria !== p.categoria)
+    .sort((a, b) => Math.abs((a.data.precio ?? 0) - (p.precio ?? 0)) - Math.abs((b.data.precio ?? 0) - (p.precio ?? 0))),
+].slice(0, 4);
+
+const fotosGrandes = await Promise.all(p.fotos.map(async (f) => (await getImage({ src: f, width: 1200 })).src));
+const enlace = new URL(urlIdioma(lang, `/catalogo/${producto.id}/`), Astro.site).href;
+const mensaje = `${t(lang, 'wa.producto')} ${nombre} – ${enlace}`;
+const detalles = [
+  [t(lang, 'ficha.medidas'), p.medidas],
+  [t(lang, 'ficha.material'), p.material],
+  [t(lang, 'ficha.colores'), p.colores.join(', ')],
+  [t(lang, 'ficha.plazo'), p.plazoEntrega],
+].filter(([, v]) => v);
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: nombre,
+  image: fotosGrandes.map((f) => new URL(f, Astro.site).href),
+  description: descripcionCa ?? producto.body?.trim().slice(0, 300),
+  category: nombreCategoria(p.categoria, lang),
+  ...(p.material && { material: p.material }),
+  ...(p.colores.length && { color: p.colores.join(', ') }),
+  brand: { '@type': 'Brand', name: tienda.nombre },
+  ...(p.precio && {
+    offers: {
+      '@type': 'Offer',
+      price: p.precio,
+      priceCurrency: tienda.moneda,
+      url: enlace,
+      availability: {
+        disponible: 'https://schema.org/InStock',
+        'bajo-pedido': 'https://schema.org/PreOrder',
+        reservado: 'https://schema.org/LimitedAvailability',
+        vendido: 'https://schema.org/SoldOut',
+      }[p.disponibilidad],
+      seller: { '@type': 'FurnitureStore', name: tienda.nombre },
+    },
+  }),
+};
+---
+<Base titulo={nombre} descripcion={`${nombre} · ${formatoPrecio(p.precio, lang)}`} imagen={fotosGrandes[0]} jsonld={jsonld} mensajeWhatsApp={mensaje}>
+  <div class="contenedor seccion">
+    <nav class="migas" aria-label={t(lang, 'ficha.ruta')}>
+      <a href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'nav.catalogo')}</a>
+      <span aria-hidden="true">/</span>
+      <a href={`${urlIdioma(lang, '/catalogo/')}#${p.categoria}`}>{nombreCategoria(p.categoria, lang)}</a>
+    </nav>
+
+    <div class="ficha">
+      <div class="galeria">
+        {p.fotos.length === 0 ? (
+          <div class="sin-foto galeria__principal">{t(lang, 'ficha.sinFoto')}</div>
+        ) : (
+          <>
+            <Image class="galeria__principal" id="foto-principal" src={p.fotos[0]} alt={nombre} widths={[600, 1000, 1400]} sizes="(max-width: 860px) 100vw, 55vw" loading="eager" />
+            {p.fotos.length > 1 && (
+              <ul class="galeria__miniaturas">
+                {p.fotos.map((f, i) => (
+                  <li>
+                    <button type="button" data-src={fotosGrandes[i]} aria-label={`${t(lang, 'ficha.verFoto')} ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+                      <Image src={f} alt="" width={120} densities={[1, 2]} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+      </div>
+
+      <div class="ficha__info">
+        <Etiquetas producto={producto} conDisponible />
+        <h1>{nombre}</h1>
+        <p class="precio precio--grande">
+          {rebajado && <s>{formatoPrecio(p.precioAnterior, lang)}</s>}
+          <span class={rebajado ? 'precio--rebajado' : ''}>{formatoPrecio(p.precio, lang)}</span>
+        </p>
+
+        <div class="descripcion">
+          {descripcionCa ? descripcionCa.split(/\n\s*\n/).map((par) => <p>{par}</p>) : <Content />}
+        </div>
+
+        {detalles.length > 0 && (
+          <dl class="detalles">
+            {detalles.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+          </dl>
+        )}
+
+        <div class="botones">
+          {p.disponibilidad !== 'vendido' && (
+            <a class="boton" href={enlaceWhatsApp(mensaje)} rel="noopener" target="_blank">{t(lang, 'ficha.preguntar')}</a>
+            <a class="boton boton--sec" href={telefonoEnlace()}>{t(lang, 'ficha.llamar')}</a>
+          )}
+          <BotonFavorito id={producto.id} clase="fav--grande" />
+        </div>
+        <p class="nota">{t(lang, 'ficha.verEnTienda')}: {tienda.direccion.calle}, {tienda.direccion.ciudad}. <span class="sr-only">{disp[lang]}</span></p>
+      </div>
+    </div>
+
+    {relacionados.length > 0 && (
+      <section class="seccion">
+        <h2>{t(lang, 'ficha.relacionados')}</h2>
+        <div class="rejilla">{relacionados.map((r) => <ProductoCard producto={r} />)}</div>
+      </section>
+    )}
+  </div>
+</Base>
+
+<script>
+  const principal = document.getElementById('foto-principal') as HTMLImageElement | null;
+  const botones = document.querySelectorAll<HTMLButtonElement>('.galeria__miniaturas button');
+  botones.forEach((b) => {
+    b.addEventListener('click', () => {
+      if (!principal || !b.dataset.src) return;
+      principal.removeAttribute('srcset');
+      principal.src = b.dataset.src;
+      botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    });
+  });
+</script>
