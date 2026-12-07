@@ -3,7 +3,7 @@
 import { tienda } from '../config/tienda';
 import { idiomaDe, t } from '../i18n';
 const lang = idiomaDe(Astro.url);
-const src = `https://www.google.com/maps?q=${encodeURIComponent(tienda.mapaBusqueda)}&hl=${lang}&output=embed`;
+const src = `https://www.google.com/maps?q=${encodeURIComponent(tienda.mapaBusqueda || `${tienda.direccion.calle}, ${tienda.direccion.ciudad}`)}&hl=${lang}&output=embed`;
 ---
 <div class="mapa" data-mapa={src} data-titulo={`${t(lang, 'mapa.titulo')}: ${tienda.nombre}`}>
   <div class="mapa__aviso">

@@ -1,5 +1,7 @@
 # Web de la tienda de muebles
 
+> **Para editar la web sin tocar código**, usa el panel `/admin/`. Instrucciones en [GUIA-EDITAR.md](GUIA-EDITAR.md).
+
 Web del catálogo de la tienda. Hecha con [Astro](https://astro.build): genera páginas
 HTML estáticas, así que se puede alojar gratis (GitHub Pages, Netlify o Cloudflare Pages)
 y no necesita base de datos ni servidor.
@@ -19,14 +21,14 @@ están en [`src/i18n/index.ts`](src/i18n/index.ts).
 
 ## Datos de la tienda
 
-Nombre, teléfono, WhatsApp, dirección, horario, redes y **secciones del catálogo** están en
-[`src/config/tienda.ts`](src/config/tienda.ts). Todo lo marcado con `[PENDIENTE]` son datos
+Nombre, teléfono, WhatsApp, dirección, horario, redes, fotos de la tienda, servicios y
+**secciones del catálogo** están en `src/data/*.json` y se editan desde el panel `/admin/`. Todo lo marcado con `[PENDIENTE]` son datos
 de relleno. Los colores están al principio de [`src/styles/global.css`](src/styles/global.css).
 
 - **Fotos de la tienda**: mete las imágenes en `src/assets/tienda/`. Salen en la galería de inicio
   ordenadas por nombre; la primera es la foto grande de portada. Las `tienda-*.jpg` actuales son de relleno.
 - **Logo**: `src/assets/logo.png`.
-- **Secciones del catálogo**: lista `categorias` en `src/config/tienda.ts` (orden, nombre y descripción).
+- **Secciones del catálogo**: panel → La tienda → Secciones del catálogo (o `src/data/secciones.json`).
   Una sección sin productos aparece como "Próximamente".
 
 ## Cómo añadir un producto
@@ -40,7 +42,7 @@ de relleno. Los colores están al principio de [`src/styles/global.css`](src/sty
 ```md
 ---
 nombre: Mesa de centro de nogal
-categoria: salon          # una de las de src/config/tienda.ts
+categoria: salon          # el código de una sección (src/data/secciones.json)
 precio: 240               # opcional: sin precio sale "Consultar precio"
 precioAnterior: 300       # opcional: muestra el precio tachado
 disponibilidad: disponible  # disponible | bajo-pedido | reservado | vendido
