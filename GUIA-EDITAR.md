@@ -47,7 +47,9 @@ El botón del **rayo ⚡** de la barra de arriba abre **Cambio rápido**: una li
 - **Ocultar / Publicar**: lo pasa a borrador o lo vuelve a sacar.
 Cada clic se guarda al momento (sale "✓ Guardado"). Al volver a *Productos*, el panel se recarga solo para leer los cambios.
 
-También se puede hacer desde la ficha: *Estado*, *Precio* y *Precio antes de la oferta*, *Destacar en la portada*.
+También se puede hacer desde la ficha: *Estado*, *Precio* y *Precio antes de la oferta*, *Destacar* (sale en la pestaña **Novedades**, en «Nuestra selección»).
+
+La pestaña **Novedades** de la web se rellena sola: las **ofertas** (precio tachado), lo **recién llegado** (según la fecha de alta) y los **destacados**.
 
 ### Borradores
 Apaga **Publicado en la web** (paso 4 del formulario) para dejar un mueble a medias: se guarda pero no sale en la web hasta que lo enciendas. En la lista de productos, el botón **Filtrar** → *Borradores* los enseña todos (también hay filtros de Vendidos, En oferta, etc., y **Agrupar** por sección o estado).
@@ -83,6 +85,8 @@ La web sale en castellano, catalán e inglés. Solo hay que escribir en castella
 1. Arriba de cada columna hay pestañas: **Español**, **Catalán**, **Inglés** y **Vista previa**. Deja la izquierda en *Español* y pon la derecha en **Catalán**.
 2. Pulsa el botón **Traducir** (el icono 文A arriba a la derecha de esa columna) → **Traducir desde Español**. Se rellenan los campos vacíos.
 3. Revisa y corrige lo que quieras. Repite con **Inglés**. Luego **Guardar**.
+- En **La tienda** hay una sola columna: cambia de idioma con las pestañas de arriba (*Español*, *Catalán*, *Inglés*) y usa el botón 文A en cada una.
+- En los productos, la **vista previa** de la derecha enseña el idioma que tengas a la izquierda.
 - Si un texto ya traducido cambia en castellano, usa el botón **Traducir** pequeño de ese campo (el de la columna rellena solo los vacíos).
 - Lo que se deje sin traducir sale en castellano.
 - Lo mismo vale para **La tienda** (eslogan, presentación, historia, servicios y nombres de secciones).
@@ -97,7 +101,7 @@ La web sale en castellano, catalán e inglés. Solo hay que escribir en castella
 ## Estadísticas de visitas (opcional, gratis, sin cookies)
 Usamos **Cloudflare Web Analytics**: cuenta visitas y páginas más vistas sin cookies ni banner extra.
 1. Crea una cuenta gratis en <https://dash.cloudflare.com/sign-up>.
-2. En el menú, **Analytics & Logs → Web Analytics → Add a site**. Escribe `poolgarciia7-dotcom.github.io` y pulsa *Done*.
+2. Abre <https://dash.cloudflare.com/?to=/:account/web-analytics> (o escribe *Web Analytics* en el buscador de arriba del panel de Cloudflare) y pulsa **Add a site**. Escribe `poolgarciia7-dotcom.github.io` y pulsa *Done*.
 3. Te enseña un código con `"token": "…"`. Copia **solo lo de dentro de las comillas** del token.
 4. En el panel: **La tienda → Datos de la tienda → Estadísticas de visitas** → pégalo y guarda.
 Las visitas aparecen en ese mismo apartado de Cloudflare al rato. La política de cookies lo menciona sola cuando está activado.

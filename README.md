@@ -59,7 +59,7 @@ colores:                  # opcional: bolitas de color en la ficha
 plazoEntrega: Inmediato   # opcional
 ultimasUnidades: false    # true = etiqueta "Últimas unidades"
 unidades: 2               # opcional: con 3 o menos la ficha dice "¡Solo quedan 2!"
-destacado: false          # true = sale en la portada
+destacado: false          # true = sale en la pestaña Novedades (Nuestra selección)
 ca:                       # opcional: traducción al catalán (el panel la rellena con "Traducir")
   nombre: Taula de centre de noguera
   material: Noguera massissa

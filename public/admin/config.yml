@@ -70,7 +70,7 @@ collections:
       - { label: Reservados, field: disponibilidad, pattern: reservado }
       - { label: Vendidos, field: disponibilidad, pattern: vendido }
       - { label: En oferta, field: precioAnterior, empty: false }
-      - { label: Destacados en la portada, field: destacado, pattern: true }
+      - { label: Destacados, field: destacado, pattern: true }
     view_groups:
       - { label: Sección, field: categoria }
       - { label: Estado, field: disponibilidad }
@@ -182,11 +182,11 @@ collections:
         default: true
         after_input: 'Apagado = borrador: se guarda en el panel pero no sale en la web hasta que lo enciendas'
       - name: destacado
-        label: Destacar en la portada
+        label: Destacar
         widget: boolean
         default: false
         required: false
-        after_input: 'Sale entre los muebles de la página de inicio'
+        after_input: 'Sale en la pestaña Novedades, en «Nuestra selección»'
       - name: fecha
         label: Fecha de alta
         widget: datetime
@@ -200,8 +200,10 @@ collections:
     label: La tienda
     i18n: true
     description: Datos de la tienda, horario, servicios y secciones del catálogo.
+    # Una sola columna: el idioma se cambia con las pestañas de arriba (Español, Catalán, Inglés)
     editor:
       preview: false
+      second_pane: false
     files:
       - name: tienda
         label: Datos de la tienda
