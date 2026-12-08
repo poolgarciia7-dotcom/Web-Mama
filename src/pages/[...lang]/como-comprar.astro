@@ -23,7 +23,7 @@ const jsonld = conRespuesta.length
 <Base titulo={t(lang, 'comprar.titulo')} descripcion={tx(comprar.intro, lang)} jsonld={jsonld} pagina="comprar">
   <section class="contenedor seccion comprar">
     <h1>{t(lang, 'comprar.titulo')}</h1>
-    <p class="subtitulo">{tx(comprar.intro, lang)}</p>
+    <p class="subtitulo texto-libre">{tx(comprar.intro, lang)}</p>
 
     {comprar.pasos.length > 0 && (
       <>
@@ -32,7 +32,7 @@ const jsonld = conRespuesta.length
           {comprar.pasos.map((p) => (
             <li data-aparecer>
               <h3>{tx(p.titulo, lang)}</h3>
-              <p>{tx(p.texto, lang)}</p>
+              <p class="texto-libre">{tx(p.texto, lang)}</p>
             </li>
           ))}
         </ol>
@@ -48,7 +48,7 @@ const jsonld = conRespuesta.length
           {preguntas.map((p) => (
             <details>
               <summary>{tx(p.pregunta, lang)}</summary>
-              <p>{tx(p.respuesta, lang)}</p>
+              <p class="texto-libre">{tx(p.respuesta, lang)}</p>
             </details>
           ))}
         </div>
