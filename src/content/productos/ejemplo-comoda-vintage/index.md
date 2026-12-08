@@ -3,6 +3,11 @@
 lang: [es, ca, en]
 nombre: Cómoda vintage (ejemplo)
 categoria: dormitorio
+estancias:
+  - dormitorio
+  - recibidor
+expuesto: true
+configurable: false
 precio: 320
 disponibilidad: vendido
 fotos:

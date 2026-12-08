@@ -789,3 +789,33 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 .portada--banner .datos__celda > .icono { background: rgb(255 255 255 / .14); fill: #fff; }
 .portada--banner .datos__celda a:hover, .portada--banner a.datos__celda:hover strong { color: #ffb4ab; }
 .portada--banner .abierto[data-estado='no'] { color: rgb(255 255 255 / .75); }
+
+/* --- Portada: estancias (inspiración, grandes) y tipos de mueble (pequeñas) --- */
+.secciones--estancias { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.secciones--estancias .seccion-tile { aspect-ratio: 4 / 5; }
+.secciones--estancias .seccion-tile__texto strong { font-size: 1.45rem; }
+.secciones__titulo { margin: 2.5rem 0 1rem; font-size: 1.15rem; }
+.secciones--tipos { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .75rem; }
+.secciones--tipos .seccion-tile { aspect-ratio: 4 / 3; }
+.secciones--tipos .seccion-tile__texto { padding: .7rem .85rem; }
+.secciones--tipos .seccion-tile__texto strong { font-size: 1.02rem; }
+.secciones--tipos .seccion-tile__icono .icono { width: 40px; height: 40px; }
+@media (max-width: 640px) {
+  .secciones--estancias { grid-template-columns: 1fr 1fr; }
+  .secciones--estancias .seccion-tile { aspect-ratio: 3 / 4; }
+  .secciones--estancias .seccion-tile__texto strong { font-size: 1.1rem; }
+  .secciones--tipos { grid-template-columns: 1fr 1fr; }
+}
+.seccion__cabecera .subtitulo { margin: .4rem 0 0; }
+
+/* --- Ficha: configurable, exposición y botón de WhatsApp --- */
+.etiqueta--expo { background: #fff; color: #1a1a1a; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+.configurable { display: flex; gap: .8rem; align-items: flex-start; margin: 0 0 1.25rem; padding: .9rem 1rem; border-radius: var(--radio); background: var(--marca-clara); border: 1px solid color-mix(in srgb, var(--marca) 25%, transparent); }
+.configurable .icono { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: var(--superficie); fill: var(--marca); flex: none; }
+.configurable p { margin: 0; display: flex; flex-direction: column; gap: .15rem; }
+.configurable span { color: var(--suave); }
+.expuesto { display: flex; align-items: center; gap: .55rem; margin: 1rem 0 0; font-weight: 600; color: var(--ok); }
+.expuesto .icono { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.expuesto--no { color: var(--warn); font-weight: 500; }
+.boton--wa .icono { width: 20px; height: 20px; fill: currentColor; margin-right: .45rem; }
+.filtros__tienda { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; padding: 0; margin: 0; }

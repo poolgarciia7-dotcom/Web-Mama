@@ -2,7 +2,12 @@
 # PRODUCTO DE EJEMPLO: bórralo (o pon publicado: false) cuando subas los reales.
 lang: [es, ca, en]
 nombre: Sofá tres plazas (ejemplo)
-categoria: salon
+categoria: sofas
+estancias:
+  - salon-comedor
+expuesto: true
+configurable: true
+configuracion: 3 medidas y más de 40 telas a elegir
 precio: 890
 precioAnterior: 1050
 disponibilidad: disponible

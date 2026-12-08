@@ -6,6 +6,7 @@ import datosTienda from '../data/tienda.json';
 import datosServicios from '../data/servicios.json';
 import datosSecciones from '../data/secciones.json';
 import datosComprar from '../data/comprar.json';
+import datosEstancias from '../data/estancias.json';
 
 // Idiomas de la web. El castellano es el principal; catalán e inglés son traducciones.
 export type Idioma = 'es' | 'ca' | 'en';
@@ -101,6 +102,13 @@ export const categorias = listaTraducida(datosSecciones.secciones ?? [], datosSe
   descripcion?: Texto;
 }[];
 
+// Estancias (salón y comedor, dormitorio…): bloques de inspiración de la portada.
+export const estancias = listaTraducida(datosEstancias.estancias ?? [], datosEstancias as never, 'estancias', ['nombre']) as unknown as {
+  id: string;
+  nombre: Texto;
+  foto?: string;
+}[];
+
 // Página "Cómo comprar": pasos y preguntas frecuentes (se editan en el panel)
 const dc = datosComprar as typeof datosComprar & Traducciones<typeof datosComprar>;
 export const comprar = {
@@ -110,7 +118,8 @@ export const comprar = {
 };
 
 export const disponibilidades = {
-  disponible: { es: 'Disponible', ca: 'Disponible', en: 'Available', clase: 'ok' },
+  disponible: { es: 'Disponible en tienda', ca: 'Disponible a la botiga', en: 'Available in store', clase: 'ok' },
+  'entrega-inmediata': { es: 'Entrega inmediata', ca: 'Entrega immediata', en: 'Ready to deliver', clase: 'ok' },
   'bajo-pedido': { es: 'Bajo pedido', ca: 'Per encàrrec', en: 'Made to order', clase: 'info' },
   reservado: { es: 'Reservado', ca: 'Reservat', en: 'Reserved', clase: 'warn' },
   vendido: { es: 'Vendido', ca: 'Venut', en: 'Sold', clase: 'off' },

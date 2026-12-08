@@ -2,7 +2,11 @@
 # PRODUCTO DE EJEMPLO: bórralo (o pon publicado: false) cuando subas los reales.
 lang: [es, ca, en]
 nombre: Mesa de comedor de roble (ejemplo)
-categoria: comedor
+categoria: mesas
+estancias:
+  - salon-comedor
+expuesto: true
+configurable: true
 disponibilidad: bajo-pedido
 fotos:
   - ./foto-1.jpg

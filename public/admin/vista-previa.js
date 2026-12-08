@@ -5,7 +5,8 @@
   const { createElement: h, useEffect, useState } = CMS.React;
   const DIAS_NOVEDAD = 45; // igual que diasNovedad en src/config/tienda.ts
   const ESTADOS = {
-    disponible: { texto: 'Disponible', clase: 'ok' },
+    disponible: { texto: 'Disponible en tienda', clase: 'ok' },
+    'entrega-inmediata': { texto: 'Entrega inmediata', clase: 'ok' },
     'bajo-pedido': { texto: 'Bajo pedido', clase: 'info' },
     reservado: { texto: 'Reservado', clase: 'warn' },
     vendido: { texto: 'Vendido', clase: 'off' },
@@ -26,7 +27,8 @@
     if (d.ultimasUnidades) res.push({ texto: 'Últimas unidades', clase: 'warn' });
     const fecha = d.fecha ? new Date(d.fecha) : undefined;
     if (fecha && !Number.isNaN(fecha.getTime()) && Date.now() - fecha.getTime() < DIAS_NOVEDAD * 86400000) res.push({ texto: 'Nuevo', clase: 'nuevo' });
-    if (estado === 'bajo-pedido' || estado === 'reservado') res.push(ESTADOS[estado]);
+    if (estado === 'bajo-pedido' || estado === 'reservado' || estado === 'entrega-inmediata') res.push(ESTADOS[estado]);
+    if (d.expuesto) res.push({ texto: 'En exposición', clase: 'expo' });
     return res;
   }
 
@@ -62,6 +64,7 @@
       precioAnterior: numero(dato('precioAnterior')),
       disponibilidad: dato('disponibilidad') || 'disponible',
       ultimasUnidades: !!dato('ultimasUnidades'),
+      expuesto: !!dato('expuesto'),
       publicado: dato('publicado') !== false,
       destacado: !!dato('destacado'),
       fecha: dato('fecha'),

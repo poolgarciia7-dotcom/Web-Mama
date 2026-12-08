@@ -13,9 +13,11 @@ for (const e of etiquetasProducto(producto)) {
   if (e === 'ultimas') lista.push({ texto: t(lang, 'etiqueta.ultimas'), clase: 'warn' });
   if (e === 'nuevo') lista.push({ texto: t(lang, 'etiqueta.nuevo'), clase: 'nuevo' });
 }
-if (disp === 'bajo-pedido' || disp === 'reservado' || (conDisponible && disp === 'disponible')) {
+if (disp === 'bajo-pedido' || disp === 'reservado' || disp === 'entrega-inmediata' || (conDisponible && disp === 'disponible')) {
   lista.push({ texto: disponibilidades[disp][lang], clase: disponibilidades[disp].clase });
 }
+// Se puede ver y probar en la exposición (evita ir a la tienda a por algo que no está expuesto)
+if (disp !== 'vendido' && producto.data.expuesto) lista.push({ texto: t(lang, 'etiqueta.expuesto'), clase: 'expo' });
 ---
 {lista.length > 0 && (
   <ul class="etiquetas">

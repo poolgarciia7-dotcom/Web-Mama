@@ -2,7 +2,11 @@
 # PRODUCTO DE EJEMPLO: bórralo (o pon publicado: false) cuando subas los reales.
 lang: [es, ca, en]
 nombre: Aparador de nogal (ejemplo)
-categoria: comedor
+categoria: salon-almacenaje
+estancias:
+  - salon-comedor
+expuesto: true
+configurable: false
 precio: 450
 precioAnterior: 590
 disponibilidad: disponible

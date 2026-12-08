@@ -1,7 +1,11 @@
 ---
 lang: [es, ca, en]
 nombre: Mesa de prueba
-categoria: comedor
+categoria: mesas
+estancias:
+  - salon-comedor
+expuesto: false
+configurable: false
 fotos:
   - pasted-image-1796664979656.png
 precio: 150

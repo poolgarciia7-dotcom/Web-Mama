@@ -6,83 +6,119 @@
   ],
   "secciones": [
     {
-      "id": "salon",
-      "nombre": "Salón",
-      "descripcion": "Sofás, mesas de centro y muebles de TV.",
-      "icono": "escritorio"
+      "id": "sofas",
+      "nombre": "Sofás y sillones",
+      "descripcion": "Sofás, chaiselongues, sofás cama, sillones relax y butacas.",
+      "icono": "sofa"
     },
     {
-      "id": "comedor",
-      "nombre": "Comedor",
-      "descripcion": "Mesas, sillas y aparadores.",
-      "icono": "lampara"
+      "id": "mesas",
+      "nombre": "Mesas",
+      "descripcion": "De comedor, de centro, auxiliares, escritorios y consolas.",
+      "icono": "mesa"
+    },
+    {
+      "id": "sillas",
+      "nombre": "Sillas y taburetes",
+      "descripcion": "Sillas de comedor, de escritorio, taburetes y bancos.",
+      "icono": "silla"
     },
     {
       "id": "dormitorio",
-      "nombre": "Dormitorio",
-      "descripcion": "Camas, cómodas y mesitas de noche.",
+      "nombre": "Dormitorio y descanso",
+      "descripcion": "Camas, cabeceros, mesitas, cómodas, colchones y canapés.",
       "icono": "cama"
     },
     {
-      "id": "auxiliar",
-      "nombre": "Auxiliares",
-      "descripcion": "Recibidores, estanterías y pequeño mueble.",
-      "icono": "estanteria"
+      "id": "salon-almacenaje",
+      "nombre": "Salón y almacenaje",
+      "descripcion": "Muebles de TV, aparadores, estanterías, librerías, vitrinas y armarios.",
+      "icono": "armario"
+    },
+    {
+      "id": "iluminacion-decoracion",
+      "nombre": "Iluminación y decoración",
+      "descripcion": "Lámparas, cuadros, espejos, alfombras y complementos.",
+      "icono": "lampara"
     }
   ],
   "ca": {
     "secciones": [
       {
-        "id": "salon",
-        "nombre": "Saló",
-        "descripcion": "Sofàs, taules de centre i mobles de TV.",
-        "icono": "escritorio"
+        "id": "sofas",
+        "nombre": "Sofàs i butaques",
+        "descripcion": "Sofàs, xaislongs, sofàs llit, butaques relax i butaques.",
+        "icono": "sofa"
       },
       {
-        "id": "comedor",
-        "nombre": "Menjador",
-        "descripcion": "Taules, cadires i bufets.",
-        "icono": "lampara"
+        "id": "mesas",
+        "nombre": "Taules",
+        "descripcion": "De menjador, de centre, auxiliars, escriptoris i consoles.",
+        "icono": "mesa"
+      },
+      {
+        "id": "sillas",
+        "nombre": "Cadires i tamborets",
+        "descripcion": "Cadires de menjador, d'escriptori, tamborets i bancs.",
+        "icono": "silla"
       },
       {
         "id": "dormitorio",
-        "nombre": "Dormitori",
-        "descripcion": "Llits, calaixeres i tauletes de nit.",
+        "nombre": "Dormitori i descans",
+        "descripcion": "Llits, capçals, tauletes, calaixeres, matalassos i canapès.",
         "icono": "cama"
       },
       {
-        "id": "auxiliar",
-        "nombre": "Auxiliars",
-        "descripcion": "Rebedors, prestatgeries i moble petit.",
-        "icono": "estanteria"
+        "id": "salon-almacenaje",
+        "nombre": "Saló i emmagatzematge",
+        "descripcion": "Mobles de TV, bufets, prestatgeries, llibreries, vitrines i armaris.",
+        "icono": "armario"
+      },
+      {
+        "id": "iluminacion-decoracion",
+        "nombre": "Il·luminació i decoració",
+        "descripcion": "Làmpades, quadres, miralls, catifes i complements.",
+        "icono": "lampara"
       }
     ]
   },
   "en": {
     "secciones": [
       {
-        "id": "salon",
-        "nombre": "Living room",
-        "descripcion": "Sofas, coffee tables and TV units.",
-        "icono": "escritorio"
+        "id": "sofas",
+        "nombre": "Sofas & armchairs",
+        "descripcion": "Sofas, chaise longues, sofa beds, recliners and armchairs.",
+        "icono": "sofa"
       },
       {
-        "id": "comedor",
-        "nombre": "Dining room",
-        "descripcion": "Tables, chairs and sideboards.",
-        "icono": "lampara"
+        "id": "mesas",
+        "nombre": "Tables",
+        "descripcion": "Dining, coffee and side tables, desks and consoles.",
+        "icono": "mesa"
+      },
+      {
+        "id": "sillas",
+        "nombre": "Chairs & stools",
+        "descripcion": "Dining and desk chairs, stools and benches.",
+        "icono": "silla"
       },
       {
         "id": "dormitorio",
-        "nombre": "Bedroom",
-        "descripcion": "Beds, chests of drawers and bedside tables.",
+        "nombre": "Bedroom & sleep",
+        "descripcion": "Beds, headboards, bedside tables, chests of drawers, mattresses and storage beds.",
         "icono": "cama"
       },
       {
-        "id": "auxiliar",
-        "nombre": "Occasional furniture",
-        "descripcion": "Hallway pieces, shelving and small furniture.",
-        "icono": "estanteria"
+        "id": "salon-almacenaje",
+        "nombre": "Living room & storage",
+        "descripcion": "TV units, sideboards, shelving, bookcases, display cabinets and wardrobes.",
+        "icono": "armario"
+      },
+      {
+        "id": "iluminacion-decoracion",
+        "nombre": "Lighting & decor",
+        "descripcion": "Lamps, artwork, mirrors, rugs and accessories.",
+        "icono": "lampara"
       }
     ]
   }

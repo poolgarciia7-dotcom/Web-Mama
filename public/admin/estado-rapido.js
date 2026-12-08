@@ -12,7 +12,8 @@
   const API = 'https://api.github.com';
 
   const ESTADOS = [
-    { valor: 'disponible', texto: 'Disponible' },
+    { valor: 'disponible', texto: 'Disponible en tienda' },
+    { valor: 'entrega-inmediata', texto: 'Entrega inmediata' },
     { valor: 'bajo-pedido', texto: 'Bajo pedido' },
     { valor: 'reservado', texto: 'Reservado' },
     { valor: 'vendido', texto: 'Vendido' },
