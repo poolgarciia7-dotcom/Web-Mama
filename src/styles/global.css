@@ -760,3 +760,15 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
   .portada--banner::before { background: linear-gradient(0deg, rgb(15 12 10 / .85) 0%, rgb(15 12 10 / .55) 60%, rgb(15 12 10 / .3) 100%); }
   .portada--banner .portada__grid { align-self: end; }
 }
+
+/* --- Franjas a todo lo ancho: galería de la tienda en oscuro y contacto con foto de fondo --- */
+.franja-oscura { background: #1c1916; color: #f3efe9; }
+.franja-oscura h2 { color: #fff; }
+.franja-oscura .subtitulo { color: rgb(255 255 255 / .75); }
+.contacto--banner { position: relative; isolation: isolate; background: #1c1916 var(--fondo-contacto) center / cover no-repeat; }
+.contacto--banner::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(15 12 10 / .78), rgb(15 12 10 / .62)); }
+.contacto--banner .seccion { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.contacto--banner h2 { color: #fff; }
+.contacto--banner .subtitulo { color: rgb(255 255 255 / .82); }
+.contacto--banner .redes a { border-color: transparent; box-shadow: 0 10px 30px rgb(0 0 0 / .25); }
+.contacto--banner .redes a:hover { border-color: var(--marca); }

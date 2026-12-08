@@ -39,6 +39,8 @@ const mostrarProvincia = d.provincia && d.provincia.trim().toLowerCase() !== d.c
 const logoUrl = (await getImage({ src: logo, format: 'png' })).src;
 const fotosUrl = await Promise.all(fotosTienda.slice(0, 3).map(async (f) => (await getImage({ src: f, width: 1200 })).src));
 const fotoCompartir = fotosTienda[0] ? (await getImage({ src: fotosTienda[0], width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src : undefined;
+const fotoContacto = fotosTienda[1] ?? fotosTienda[0];
+const fondoContacto = fotoContacto ? (await getImage({ src: fotoContacto, width: 1800, format: 'webp', quality: 70 })).src : undefined;
 const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl);
 ---
 <Base jsonld={jsonld} imagen={fotoCompartir}>
@@ -95,22 +97,24 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
 
   <!-- Galería de la tienda -->
   {fotosTienda.length > 1 && (
-    <section class="contenedor seccion" id="tienda">
-      <h2>{t(lang, 'inicio.tienda')}</h2>
-      <p class="subtitulo">{t(lang, 'inicio.tiendaSub')}</p>
-      <ul class="galeria-tienda">
-        {fotosTienda.map((f, i) => (
-          <li data-aparecer>
-            <button type="button" data-ampliar aria-label={`${t(lang, 'inicio.ampliar')} ${i + 1}`}>
-              <Image src={f} alt={`${t(lang, 'inicio.fotoTienda')} ${i + 1}`} widths={[400, 800, 1400]} sizes={i === 0 ? '(max-width: 860px) 100vw, 50vw' : '(max-width: 860px) 50vw, 25vw'} />
-            </button>
-          </li>
-        ))}
-      </ul>
-      <dialog class="visor" id="visor">
-        <form method="dialog"><button class="visor__cerrar" aria-label="×">×</button></form>
-        <img alt="" />
-      </dialog>
+    <section class="franja-oscura" id="tienda">
+      <div class="contenedor seccion">
+        <h2>{t(lang, 'inicio.tienda')}</h2>
+        <p class="subtitulo">{t(lang, 'inicio.tiendaSub')}</p>
+        <ul class="galeria-tienda">
+          {fotosTienda.map((f, i) => (
+            <li data-aparecer>
+              <button type="button" data-ampliar aria-label={`${t(lang, 'inicio.ampliar')} ${i + 1}`}>
+                <Image src={f} alt={`${t(lang, 'inicio.fotoTienda')} ${i + 1}`} widths={[400, 800, 1400]} sizes={i === 0 ? '(max-width: 860px) 100vw, 50vw' : '(max-width: 860px) 50vw, 25vw'} />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <dialog class="visor" id="visor">
+          <form method="dialog"><button class="visor__cerrar" aria-label="×">×</button></form>
+          <img alt="" />
+        </dialog>
+      </div>
     </section>
   )}
 
@@ -214,11 +218,13 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
     </div>
   </section>
 
-  <!-- Contacto -->
-  <section class="contenedor seccion" id="contacto">
-    <h2>{t(lang, 'nav.contacto')}</h2>
-    <p class="subtitulo">{t(lang, 'inicio.contactoSub')}</p>
-    <Redes />
+  <!-- Contacto: banner con una foto de la tienda de fondo -->
+  <section class:list={['contacto', { 'contacto--banner': fondoContacto }]} id="contacto" style={fondoContacto ? `--fondo-contacto: url(${fondoContacto})` : undefined}>
+    <div class="contenedor seccion">
+      <h2>{t(lang, 'nav.contacto')}</h2>
+      <p class="subtitulo">{t(lang, 'inicio.contactoSub')}</p>
+      <Redes />
+    </div>
   </section>
 </Base>
 
