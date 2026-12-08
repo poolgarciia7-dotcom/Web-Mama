@@ -61,14 +61,14 @@
   "fichaGoogle": "https://maps.app.goo.gl/naxm4hTK1aBFdY1b7",
   "opinionesGoogle": "",
   "coordenadas": {
-    "lat": 0,
-    "lng": 0
+    "lat": 41.40124502501408,
+    "lng": 2.1858504576697584
   },
   "estadisticas": {
     "cloudflareToken": "36d7cab01d4042e0972347a6cf386175"
   },
   "legal": {
-    "titular": "[PENDIENTE] Nombre y apellidos o razón social",
+    "titular": "Pilar Cerezales Castro",
     "nif": "[PENDIENTE] NIF / CIF",
     "registro": ""
   },
