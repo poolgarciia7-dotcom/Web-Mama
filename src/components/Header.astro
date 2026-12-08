@@ -11,6 +11,7 @@ const lang = idiomaDe(Astro.url);
 const enCatalogo = /\/catalogo(\/|$)/.test(rutaEs);
 const enInicio = rutaEs === '/';
 const enNovedades = /\/novedades(\/|$)/.test(rutaEs);
+const enComparar = /\/comparar(\/|$)/.test(rutaEs);
 ---
 <header class="cabecera">
   <div class="contenedor cabecera__fila">
@@ -21,6 +22,7 @@ const enNovedades = /\/novedades(\/|$)/.test(rutaEs);
       <a href={urlIdioma(lang, '/')} aria-current={enInicio ? 'page' : undefined}>{t(lang, 'nav.tienda')}</a>
       <a href={urlIdioma(lang, '/catalogo/')} aria-current={enCatalogo ? 'page' : undefined}>{t(lang, 'nav.catalogo')}</a>
       <a href={urlIdioma(lang, '/novedades/')} aria-current={enNovedades ? 'page' : undefined}>{t(lang, 'nav.novedades')}</a>
+      <a href={urlIdioma(lang, '/comparar/')} aria-current={enComparar ? 'page' : undefined}>{t(lang, 'comp.ver')}<span class="pestanas__num" data-comparar-num hidden></span></a>
     </nav>
     <div class="cabecera__extra">
       <div class="busca" data-busca={urlIdioma(lang, '/buscar.json')} data-catalogo={urlIdioma(lang, '/catalogo/')} data-nada={t(lang, 'busca.nada')}>

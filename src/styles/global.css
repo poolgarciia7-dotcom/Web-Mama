@@ -646,3 +646,7 @@ body:has(.cookies:not([hidden])) .arriba { display: none; }
 .filtros__material select { max-width: 16rem; }
 .rejilla--lista .tarjeta .tarjeta__texto { padding-bottom: 1rem; padding-right: 11rem; }
 @media (max-width: 640px) { .rejilla--lista .tarjeta .tarjeta__texto { padding-right: 1rem; padding-bottom: 3.4rem; } .rejilla--lista .tarjeta__comparar { top: auto; bottom: .75rem; right: .75rem; } }
+.pestanas__num { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; margin-left: .35rem; padding: 0 .3rem; border-radius: 999px; background: var(--marca); color: #fff; font-size: .75rem; font-weight: 700; vertical-align: 1px; }
+.pestanas__num[hidden] { display: none; }
+.pestanas a[aria-current='page'] .pestanas__num { background: #fff; color: var(--marca); }
+@media (max-width: 640px) { .pestanas { gap: 0; } .pestanas a { padding-inline: .45rem; font-size: .88rem; } .pestanas__num { margin-left: .2rem; } }
