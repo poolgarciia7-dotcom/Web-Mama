@@ -61,6 +61,10 @@
   "mapaBusqueda": "Mobles Cerezales",
   "fichaGoogle": "https://maps.app.goo.gl/naxm4hTK1aBFdY1b7",
   "opinionesGoogle": "",
+  "fondos": {
+    "historia": "/src/assets/tienda/pexels-tima-miroshnichenko-6830012.webp",
+    "contacto": "/src/assets/tienda/pexels-cottonbro-6114339.webp"
+  },
   "resenas": [
     {
       "autor": "Mario Herrero Gallardo",
