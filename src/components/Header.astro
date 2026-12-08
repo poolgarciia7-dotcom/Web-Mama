@@ -38,6 +38,10 @@ const enComparar = /\/comparar(\/|$)/.test(rutaEs);
           <a class="busca__todos" href={urlIdioma(lang, '/catalogo/')} hidden>{t(lang, 'busca.verTodos')} →</a>
         </div>
       </div>
+      <button type="button" class="cabecera__tema" data-tema-boton data-a-oscuro={t(lang, 'general.modoOscuro')} data-a-claro={t(lang, 'general.modoClaro')} aria-label={t(lang, 'general.modoOscuro')} aria-pressed="false">
+        <svg class="tema__luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3a7 7 0 1 0 11.5 11.5z" /></svg>
+        <svg class="tema__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" /></svg>
+      </button>
       <a class="cabecera__fav" href={urlIdioma(lang, '/favoritos/')} aria-label={t(lang, 'nav.favoritos')}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" /></svg>
         <span class="cabecera__fav-num" data-fav-contador hidden></span>

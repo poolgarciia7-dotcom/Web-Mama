@@ -313,14 +313,14 @@ collections:
             widget: object
             fields:
               - { name: instagram, label: Instagram, widget: string, required: false }
-              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: tiktok, label: TikTok, widget: string, required: false, hint: "Opcional. Enlace al perfil, p. ej. https://www.tiktok.com/@mueblescerezales. Si se deja vacío no aparece en la web." }
           - name: mapaBusqueda
             label: Búsqueda para el mapa
             widget: string
             required: false
             hint: Lo que se busca en Google Maps para el mapa (nombre de la tienda o dirección completa). Vacío = usa la dirección.
           - { name: fichaGoogle, label: Enlace a la ficha de Google, widget: string, required: false, hint: 'En Google Maps: busca la tienda → Compartir → Copiar enlace.' }
-          - { name: opinionesGoogle, label: Enlace a las opiniones de Google, widget: string, required: false }
+          - { name: opinionesGoogle, label: Enlace a las opiniones de Google, widget: string, required: false, hint: 'Opcional. Si se deja vacío, el botón «Ver opiniones» usa el enlace de la ficha de Google de arriba. Para un enlace que abra directamente «Escribir una reseña»: Perfil de Empresa de Google → Pedir reseñas → Copiar enlace.' }
           - name: coordenadas
             label: Coordenadas de la tienda
             hint: 'En Google Maps, clic derecho sobre la tienda y pulsa los números para copiarlos. Ayudan a salir en Google.'

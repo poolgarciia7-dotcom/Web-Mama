@@ -10,7 +10,7 @@ const enlaces = [
   { id: 'telefono', texto: t(lang, 'redes.telefono'), detalle: tienda.telefono, href: telefonoEnlace() },
   { id: 'email', texto: t(lang, 'redes.correo'), detalle: tienda.email, href: `mailto:${tienda.email}` },
   tienda.redes.instagram && { id: 'instagram', texto: 'Instagram', detalle: t(lang, 'redes.siguenos'), href: tienda.redes.instagram, externo: true },
-  tienda.redes.facebook && { id: 'facebook', texto: 'Facebook', detalle: t(lang, 'redes.siguenos'), href: tienda.redes.facebook, externo: true },
+  tienda.redes.tiktok && { id: 'tiktok', texto: 'TikTok', detalle: t(lang, 'redes.siguenos'), href: tienda.redes.tiktok, externo: true },
 ].filter(Boolean) as { id: string; texto: string; detalle: string; href: string; externo?: boolean }[];
 ---
 <ul class="redes">
