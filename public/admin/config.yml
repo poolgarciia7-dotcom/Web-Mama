@@ -321,6 +321,18 @@ collections:
             hint: Lo que se busca en Google Maps para el mapa (nombre de la tienda o dirección completa). Vacío = usa la dirección.
           - { name: fichaGoogle, label: Enlace a la ficha de Google, widget: string, required: false, hint: 'En Google Maps: busca la tienda → Compartir → Copiar enlace.' }
           - { name: opinionesGoogle, label: Enlace a las opiniones de Google, widget: string, required: false, hint: 'Opcional. Si se deja vacío, el botón «Ver opiniones» usa el enlace de la ficha de Google de arriba. Para un enlace que abra directamente «Escribir una reseña»: Perfil de Empresa de Google → Pedir reseñas → Copiar enlace.' }
+          - name: resenas
+            label: Opiniones destacadas
+            label_singular: opinión
+            hint: 'Copia aquí 2 o 3 opiniones buenas y REALES de Google (no inventadas: es ilegal). Salen en la portada, en el recuadro «Lo que dicen nuestros clientes», tal cual, sin traducir.'
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.autor}} · {{fields.estrellas}}★'
+            fields:
+              - { name: autor, label: 'Nombre (como sale en Google)', widget: string, hint: 'Ejemplo: María G.' }
+              - { name: texto, label: Texto de la opinión, widget: text }
+              - { name: estrellas, label: Estrellas, widget: number, value_type: int, min: 1, max: 5, default: 5 }
           - name: coordenadas
             label: Coordenadas de la tienda
             hint: 'En Google Maps, clic derecho sobre la tienda y pulsa los números para copiarlos. Ayudan a salir en Google.'
