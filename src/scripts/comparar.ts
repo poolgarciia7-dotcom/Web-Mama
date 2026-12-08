@@ -25,6 +25,11 @@ function pintar(ids: string[]) {
     b.setAttribute('aria-pressed', String(activo));
     b.title = activo ? b.dataset.quitar! : b.dataset.anadir!;
   });
+  // Contador de la pestaña "Comparar" de la cabecera
+  document.querySelectorAll<HTMLElement>('.pestanas [data-comparar-num]').forEach((n) => {
+    n.textContent = String(ids.length);
+    n.hidden = ids.length === 0;
+  });
   const barra = document.querySelector<HTMLElement>('[data-barra-comparar]');
   if (barra) {
     barra.hidden = ids.length === 0 || document.body.dataset.pagina === 'comparar';
