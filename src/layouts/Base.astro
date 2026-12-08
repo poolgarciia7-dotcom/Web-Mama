@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
 import AvisoCookies from '../components/AvisoCookies.astro';
 import Icono from '../components/Icono.astro';
+import BarraComparar from '../components/BarraComparar.astro';
 import { tienda } from '../config/tienda';
 import { idiomaDe, listaIdiomas, regionIdioma, t, tx, type Idioma } from '../i18n';
 import { url } from '../lib/util';
@@ -21,10 +22,12 @@ interface Props {
   mensajeWhatsApp?: string;
   /** Página solo en castellano (sin versiones traducidas) */
   soloCastellano?: boolean;
+  /** Marca la página (por ejemplo "comparar") para los scripts */
+  pagina?: string;
   /** Ficha de producto: WhatsApp/Facebook muestran precio en la vista previa */
   producto?: { precio?: number };
 }
-const { titulo, descripcion, imagen, jsonld, mensajeWhatsApp, soloCastellano = false, producto } = Astro.props;
+const { titulo, descripcion, imagen, jsonld, mensajeWhatsApp, soloCastellano = false, producto, pagina } = Astro.props;
 const tokenEstadisticas = tienda.estadisticas.cloudflareToken;
 const lang = idiomaDe(Astro.url);
 const ciudad = tienda.direccion.ciudad;
@@ -71,7 +74,7 @@ const jsonlds = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     {producto?.precio != null && <meta property="product:price:currency" content="EUR" />}
     {jsonlds.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   </head>
-  <body data-base={url('/')} data-lang={lang}>
+  <body data-base={url('/')} data-lang={lang} data-pagina={pagina}>
     <a class="saltar" href="#contenido">{t(lang, 'base.saltar')}</a>
     <Header rutaEs={rutaEs} rutas={rutas} />
     <main id="contenido">
@@ -80,14 +83,17 @@ const jsonlds = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     <Footer />
     <WhatsAppFlotante mensaje={mensajeWhatsApp ?? t(lang, 'wa.hola')} />
     <AvisoCookies />
+    <BarraComparar />
     <button type="button" class="arriba" data-arriba aria-label={t(lang, 'general.arriba')} title={t(lang, 'general.arriba')}><Icono nombre="arriba" /></button>
     <script>
       import { iniciarFavoritos } from '../scripts/favoritos';
       import { iniciarAnimaciones } from '../scripts/animaciones';
       import { iniciarDesplazamiento } from '../scripts/desplazamiento';
+      import { iniciarComparar } from '../scripts/comparar';
       iniciarFavoritos();
       iniciarAnimaciones();
       iniciarDesplazamiento();
+      iniciarComparar();
     </script>
     {/* Estadísticas de visitas sin cookies (Cloudflare Web Analytics). Solo si hay token en el panel. */}
     {tokenEstadisticas && (

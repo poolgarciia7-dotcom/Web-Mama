@@ -1,0 +1,67 @@
+---
+// Página "Cómo comprar": pasos y preguntas frecuentes. Se edita en el panel
+// (La tienda › Cómo comprar), datos en src/data/comprar.json.
+import Base from '../../layouts/Base.astro';
+import { comprar } from '../../config/tienda';
+import { rutasIdioma, t, tx, type Idioma } from '../../i18n';
+import { enlaceWhatsApp, telefonoEnlace } from '../../lib/util';
+
+export const getStaticPaths = rutasIdioma;
+const { lang } = Astro.props as { lang: Idioma };
+
+const preguntas = comprar.preguntas.filter((p) => tx(p.pregunta, lang));
+// Preguntas con respuesta de verdad (no las de ejemplo) para Google
+const conRespuesta = preguntas.filter((p) => !/^\[(PENDIENTE|PENDENT|PENDING)/.test(tx(p.respuesta, lang)));
+const jsonld = conRespuesta.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: conRespuesta.map((p) => ({ '@type': 'Question', name: tx(p.pregunta, lang), acceptedAnswer: { '@type': 'Answer', text: tx(p.respuesta, lang) } })),
+    }
+  : undefined;
+---
+<Base titulo={t(lang, 'comprar.titulo')} descripcion={tx(comprar.intro, lang)} jsonld={jsonld}>
+  <section class="contenedor seccion comprar">
+    <h1>{t(lang, 'comprar.titulo')}</h1>
+    <p class="subtitulo">{tx(comprar.intro, lang)}</p>
+
+    {comprar.pasos.length > 0 && (
+      <>
+        <h2 class="sr-only">{t(lang, 'comprar.pasos')}</h2>
+        <ol class="pasos">
+          {comprar.pasos.map((p) => (
+            <li data-aparecer>
+              <h3>{tx(p.titulo, lang)}</h3>
+              <p>{tx(p.texto, lang)}</p>
+            </li>
+          ))}
+        </ol>
+      </>
+    )}
+  </section>
+
+  {preguntas.length > 0 && (
+    <section class="banda">
+      <div class="contenedor seccion">
+        <h2>{t(lang, 'comprar.preguntas')}</h2>
+        <div class="faq">
+          {preguntas.map((p) => (
+            <details>
+              <summary>{tx(p.pregunta, lang)}</summary>
+              <p>{tx(p.respuesta, lang)}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="contenedor seccion comprar__final">
+    <h2>{t(lang, 'comprar.otra')}</h2>
+    <p class="subtitulo">{t(lang, 'comprar.escribenos')}</p>
+    <div class="botones">
+      <a class="boton" href={enlaceWhatsApp(t(lang, 'comprar.whatsapp'))} rel="noopener" target="_blank">WhatsApp</a>
+      <a class="boton boton--sec" href={telefonoEnlace()}>{t(lang, 'ficha.llamar')}</a>
+    </div>
+  </section>
+</Base>

@@ -15,6 +15,7 @@ const d = tienda.direccion;
       <h2>{t(lang, 'pie.dondeEstamos')}</h2>
       <p>{d.calle}<br />{d.codigoPostal} {d.ciudad} ({d.provincia})</p>
       <p><a href={`${urlIdioma(lang, '/')}#ubicacion`}>{t(lang, 'pie.verMapa')}</a></p>
+      <p><a href={urlIdioma(lang, '/como-comprar/')}>{t(lang, 'nav.comprar')}</a></p>
     </div>
     <div>
       <h2>{t(lang, 'pie.contacto')}</h2>

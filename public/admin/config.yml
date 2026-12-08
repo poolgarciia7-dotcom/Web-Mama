@@ -120,6 +120,12 @@ collections:
         required: false
         after_input: '€'
         hint: 'Opcional. Si es mayor que el precio, sale tachado con la etiqueta **Oferta**.'
+      - name: ofertaHasta
+        label: La oferta acaba el…
+        widget: datetime
+        type: date
+        required: false
+        hint: 'Opcional. Último día de la oferta. Al día siguiente la web quita la oferta sola y vuelve a mostrar el precio de antes.'
       - name: disponibilidad
         label: Estado
         widget: select
@@ -165,6 +171,11 @@ collections:
             i18n: duplicate
             hint: 'Opcional. Puede ser una de las fotos de arriba o una nueva.'
       - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, i18n: true, hint: 'Ejemplo: *Inmediato* o *3–4 semanas*' }
+      - name: notasIA
+        label: Ayuda para escribir la descripción
+        widget: descripcion-ia
+        required: false
+        hint: 'La IA propone un texto con lo que has rellenado arriba. Revísalo y pégalo en «Descripción». Estas notas no salen en la web.'
       - name: body
         label: Descripción
         widget: markdown
@@ -225,6 +236,7 @@ collections:
             fields:
               - { name: activo, label: Mostrar el aviso, widget: boolean, default: false, required: false }
               - { name: texto, label: Texto del aviso, widget: string, required: false, i18n: true, hint: 'Corto. Ejemplo: *Rebajas de invierno: hasta un 30 % en sofás*' }
+              - { name: hasta, label: Mostrar hasta el…, widget: datetime, type: date, required: false, hint: 'Opcional. Último día que se ve. Al día siguiente se quita solo.' }
               - { name: enlace, label: Al pulsarlo lleva a…, widget: string, required: false, hint: 'Opcional. */catalogo/* para el catálogo, */catalogo/#salon* para una sección, o un enlace completo.' }
               - name: estilo
                 label: Color
@@ -354,6 +366,31 @@ collections:
                   - { label: Tarjeta (financiación), value: financiacion }
               - { name: titulo, label: Título, widget: string, i18n: true }
               - { name: texto, label: Texto, widget: text, i18n: true }
+
+      - name: comprar
+        label: Cómo comprar
+        file: /src/data/comprar.json
+        i18n: true
+        fields:
+          - { name: intro, label: Texto de entrada, widget: text, i18n: true }
+          - name: pasos
+            label: Pasos
+            hint: 'Salen numerados. Con 3 o 4 basta.'
+            widget: list
+            i18n: true
+            summary: '{{fields.titulo}}'
+            fields:
+              - { name: titulo, label: Título, widget: string, i18n: true }
+              - { name: texto, label: Texto, widget: text, i18n: true }
+          - name: preguntas
+            label: Preguntas frecuentes
+            hint: 'Entregas, montaje, pagos, garantía… Las que tengan "[PENDIENTE]" no se enseñan a Google hasta que las rellenes.'
+            widget: list
+            i18n: true
+            summary: '{{fields.pregunta}}'
+            fields:
+              - { name: pregunta, label: Pregunta, widget: string, i18n: true }
+              - { name: respuesta, label: Respuesta, widget: text, i18n: true }
 
       - name: secciones
         label: Secciones del catálogo

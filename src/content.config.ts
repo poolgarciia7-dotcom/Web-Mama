@@ -40,6 +40,7 @@ const productos = defineCollection({
       categoria: z.enum(ids),
       precio: numero(), // sin precio → "Consultar precio"
       precioAnterior: numero(), // para mostrar rebaja
+      ofertaHasta: z.preprocess(vacio, z.coerce.date().optional()), // último día de la oferta; después vuelve sola al precio anterior
       disponibilidad: z.preprocess(vacio, z.enum(estados).default('disponible')),
       fotos: z.preprocess((v) => (Array.isArray(v) ? v.filter(Boolean) : v ?? []), z.array(image()).default([])), // la primera es la portada
       medidas: texto(),

@@ -11,8 +11,12 @@ y no necesita base de datos ni servidor.
 | Página | Ruta | Archivo |
 |---|---|---|
 | La tienda (inicio): fotos, secciones del catálogo, ofertas, servicios, historia, opiniones, mapa, horario y contacto | `/` | `src/pages/[...lang]/index.astro` |
-| Catálogo por secciones con pestañas, buscador y orden (`/catalogo/#salon` abre una sección) | `/catalogo/` | `src/pages/[...lang]/catalogo/index.astro` |
+| Catálogo por secciones con pestañas, buscador, orden y más filtros (precio, material, color); `/catalogo/#salon` abre una sección y `?q=` busca | `/catalogo/` | `src/pages/[...lang]/catalogo/index.astro` |
 | Ficha de producto | `/catalogo/<producto>/` | `src/pages/[...lang]/catalogo/[slug].astro` |
+| Novedades: ofertas, recién llegados y «Nuestra selección» | `/novedades/` | `src/pages/[...lang]/novedades.astro` |
+| Cómo comprar: pasos y preguntas frecuentes (se edita en el panel, `src/data/comprar.json`) | `/como-comprar/` | `src/pages/[...lang]/como-comprar.astro` |
+| Comparar hasta 3 muebles (se eligen con el botón *Comparar* de cada tarjeta; se guardan en el navegador) | `/comparar/` | `src/pages/[...lang]/comparar.astro` |
+| Índice del buscador de la cabecera (JSON) | `/buscar.json` | `src/pages/[...lang]/buscar.json.ts` |
 | Favoritos (se guardan en el móvil u ordenador de cada cliente, sin registro) | `/favoritos/` | `src/pages/[...lang]/favoritos.astro` |
 | Aviso legal, privacidad y cookies (plantillas a revisar) | `/legal/...` | `src/pages/legal/` |
 
@@ -45,6 +49,7 @@ nombre: Mesa de centro de nogal
 categoria: salon          # el código de una sección (src/data/secciones.json)
 precio: 240               # opcional: sin precio sale "Consultar precio"
 precioAnterior: 300       # opcional: muestra el precio tachado
+ofertaHasta: 2027-01-31   # opcional: último día de la oferta; después vuelve sola al precio anterior
 disponibilidad: disponible  # disponible | bajo-pedido | reservado | vendido
 fotos:
   - ./foto-1.jpg          # la primera es la portada

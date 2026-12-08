@@ -1,0 +1,11 @@
+---
+import Icono from './Icono.astro';
+import { idiomaDe, t } from '../i18n';
+import { urlIdioma } from '../lib/util';
+const lang = idiomaDe(Astro.url);
+---
+<div class="barra-comparar" data-barra-comparar hidden>
+  <a class="boton boton--peq" href={urlIdioma(lang, '/comparar/')}><Icono nombre="comparar" /> <span>{t(lang, 'comp.ver')} (<span data-comparar-num>0</span>)</span></a>
+  <button type="button" class="barra-comparar__vaciar" data-comparar-vaciar>{t(lang, 'comp.vaciar')}</button>
+</div>
+<p class="comparar-aviso" data-comparar-aviso role="status" hidden></p>

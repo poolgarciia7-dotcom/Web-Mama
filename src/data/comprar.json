@@ -1,0 +1,52 @@
+{
+  "lang": ["es", "ca", "en"],
+  "intro": "Comprar en Mobles Cerezales es sencillo: ves el mueble aquí o en la tienda, nos preguntas lo que quieras y te lo preparamos.",
+  "pasos": [
+    { "titulo": "Elige", "texto": "Mira el catálogo o ven a la tienda. Guarda en favoritos lo que te guste." },
+    { "titulo": "Pregúntanos", "texto": "Escríbenos por WhatsApp, llámanos o pásate. Te confirmamos precio, medidas, colores y plazo." },
+    { "titulo": "Resérvalo", "texto": "Te explicamos cómo reservarlo y las formas de pago." },
+    { "titulo": "Recíbelo", "texto": "Te lo llevas o te lo llevamos a casa, según lo que acordemos." }
+  ],
+  "preguntas": [
+    { "pregunta": "¿Hacéis entregas a domicilio?", "respuesta": "[PENDIENTE] Explica aquí la zona de reparto, el precio y los plazos." },
+    { "pregunta": "¿Montáis los muebles?", "respuesta": "[PENDIENTE] Explica si el montaje está incluido o cuánto cuesta." },
+    { "pregunta": "¿Qué formas de pago aceptáis?", "respuesta": "[PENDIENTE] Efectivo, tarjeta, transferencia, financiación…" },
+    { "pregunta": "¿Puedo reservar un mueble?", "respuesta": "[PENDIENTE] Explica cómo se reserva y si hace falta una señal." },
+    { "pregunta": "¿Qué garantía tienen?", "respuesta": "[PENDIENTE] Indica la garantía de los muebles." },
+    { "pregunta": "¿Puedo devolver o cambiar un mueble?", "respuesta": "[PENDIENTE] Explica las condiciones de cambio o devolución." }
+  ],
+  "ca": {
+    "intro": "Comprar a Mobles Cerezales és senzill: veus el moble aquí o a la botiga, ens preguntes el que vulguis i te'l preparem.",
+    "pasos": [
+      { "titulo": "Tria", "texto": "Mira el catàleg o vine a la botiga. Desa als preferits el que t'agradi." },
+      { "titulo": "Pregunta'ns", "texto": "Escriu-nos per WhatsApp, truca'ns o passa-hi. Et confirmem preu, mides, colors i termini." },
+      { "titulo": "Reserva'l", "texto": "T'expliquem com reservar-lo i les formes de pagament." },
+      { "titulo": "Rep-lo", "texto": "Te l'emportes o te'l portem a casa, segons el que acordem." }
+    ],
+    "preguntas": [
+      { "pregunta": "Feu lliuraments a domicili?", "respuesta": "[PENDENT]" },
+      { "pregunta": "Munteu els mobles?", "respuesta": "[PENDENT]" },
+      { "pregunta": "Quines formes de pagament accepteu?", "respuesta": "[PENDENT]" },
+      { "pregunta": "Puc reservar un moble?", "respuesta": "[PENDENT]" },
+      { "pregunta": "Quina garantia tenen?", "respuesta": "[PENDENT]" },
+      { "pregunta": "Puc tornar o canviar un moble?", "respuesta": "[PENDENT]" }
+    ]
+  },
+  "en": {
+    "intro": "Buying from Mobles Cerezales is easy: see the piece here or in the shop, ask us anything and we'll get it ready for you.",
+    "pasos": [
+      { "titulo": "Choose", "texto": "Browse the catalogue or visit the shop. Save what you like to your favourites." },
+      { "titulo": "Ask us", "texto": "Message us on WhatsApp, call or drop by. We'll confirm price, size, colours and lead time." },
+      { "titulo": "Reserve it", "texto": "We'll explain how to reserve it and the payment options." },
+      { "titulo": "Get it", "texto": "Take it with you or we deliver it, as agreed." }
+    ],
+    "preguntas": [
+      { "pregunta": "Do you deliver?", "respuesta": "[PENDING]" },
+      { "pregunta": "Do you assemble the furniture?", "respuesta": "[PENDING]" },
+      { "pregunta": "Which payment methods do you accept?", "respuesta": "[PENDING]" },
+      { "pregunta": "Can I reserve a piece?", "respuesta": "[PENDING]" },
+      { "pregunta": "What warranty do they have?", "respuesta": "[PENDING]" },
+      { "pregunta": "Can I return or exchange a piece?", "respuesta": "[PENDING]" }
+    ]
+  }
+}

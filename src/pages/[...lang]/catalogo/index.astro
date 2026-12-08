@@ -5,7 +5,7 @@ import VistaRapida from '../../../components/VistaRapida.astro';
 import Icono from '../../../components/Icono.astro';
 import { categorias } from '../../../config/tienda';
 import { rutasIdioma, t, tx, type Idioma } from '../../../i18n';
-import { getProductos, urlIdioma } from '../../../lib/util';
+import { detallesProducto, getProductos, urlIdioma } from '../../../lib/util';
 
 export const getStaticPaths = rutasIdioma;
 const { lang } = Astro.props as { lang: Idioma };
@@ -13,6 +13,18 @@ const { lang } = Astro.props as { lang: Idioma };
 const productos = await getProductos();
 // Una sección por categoría, en el orden de src/config/tienda.ts.
 const secciones = categorias.map((c) => ({ ...c, productos: productos.filter((p) => p.data.categoria === c.id) }));
+
+// Valores para los filtros extra (sacados de los propios productos).
+const ordenar = (a: string, b: string) => a.localeCompare(b, lang);
+const materiales = [...new Set(productos.map((p) => detallesProducto(p, lang).material?.trim()).filter((m): m is string => Boolean(m)))].sort(ordenar);
+const muestras = new Map<string, string | undefined>();
+for (const p of productos) {
+  detallesProducto(p, lang).colores.forEach((nombre, i) => {
+    if (nombre && !muestras.has(nombre)) muestras.set(nombre, p.data.colores[i]?.color);
+  });
+}
+const colores = [...muestras].sort((a, b) => ordenar(a[0], b[0]));
+const hayExtras = productos.some((p) => p.data.precio != null) || materiales.length > 0 || colores.length > 0;
 ---
 <Base titulo={t(lang, 'nav.catalogo')} descripcion={t(lang, 'cat.descripcion')}>
   <section class="contenedor seccion seccion--catalogo">
@@ -43,11 +55,44 @@ const secciones = categorias.map((c) => ({ ...c, productos: productos.filter((p)
             <option value="precio-desc">{t(lang, 'cat.precioDesc')}</option>
           </select>
         </label>
+        {hayExtras && <button type="button" class="filtros__boton" aria-expanded="false" aria-controls="filtros-mas" data-mas-filtros><Icono nombre="filtros" />{t(lang, 'cat.masFiltros')}<span data-num-filtros hidden></span></button>}
         <div class="vista-selector" role="group" aria-label={t(lang, 'cat.vista')}>
           <button type="button" data-vista-modo="cuadricula" aria-pressed="true" aria-label={t(lang, 'cat.cuadricula')} title={t(lang, 'cat.cuadricula')}><Icono nombre="cuadricula" /></button>
           <button type="button" data-vista-modo="lista" aria-pressed="false" aria-label={t(lang, 'cat.lista')} title={t(lang, 'cat.lista')}><Icono nombre="lista" /></button>
         </div>
       </div>
+      {hayExtras && (
+        <div class="filtros__mas" id="filtros-mas" hidden>
+          <fieldset class="filtros__precio">
+            <legend>{t(lang, 'cat.precioDesde')}</legend>
+            <label><span class="sr-only">{t(lang, 'cat.precioDesde')}</span><input type="number" name="desde" min="0" step="10" inputmode="numeric" placeholder="0 €" /></label>
+            <span>{t(lang, 'cat.precioHasta')}</span>
+            <label><span class="sr-only">{t(lang, 'cat.precioHasta')}</span><input type="number" name="hasta" min="0" step="10" inputmode="numeric" placeholder="∞ €" /></label>
+          </fieldset>
+          {materiales.length > 0 && (
+            <label class="filtros__material">
+              {t(lang, 'cat.material')}
+              <select name="material">
+                <option value="">{t(lang, 'cat.todos')}</option>
+                {materiales.map((m) => <option value={m}>{m}</option>)}
+              </select>
+            </label>
+          )}
+          {colores.length > 0 && (
+            <fieldset class="filtros__colores">
+              <legend>{t(lang, 'cat.color')}</legend>
+              {colores.map(([nombre, color]) => (
+                <label class="chip-color">
+                  <input type="checkbox" name="color" value={nombre} />
+                  {color && <span class="chip-color__muestra" style={`background:${color}`} aria-hidden="true"></span>}
+                  {nombre}
+                </label>
+              ))}
+            </fieldset>
+          )}
+          <button type="button" class="boton boton--sec boton--peq" data-limpiar>{t(lang, 'cat.limpiar')}</button>
+        </div>
+      )}
     </form>
 
     <p class="aviso aviso--suave" id="sin-resultados" hidden>{t(lang, 'cat.sinResultados')}</p>
@@ -88,6 +133,18 @@ const secciones = categorias.map((c) => ({ ...c, productos: productos.filter((p)
     t.dataset.busqueda = normalizar(t.dataset.busqueda ?? '');
   });
 
+  const numFiltros = document.querySelector<HTMLElement>('[data-num-filtros]');
+  const pasaPrecio = (t: HTMLElement, desde: number, hasta: number) => {
+    if (isNaN(desde) && isNaN(hasta)) return true;
+    if (!t.dataset.precio) return false; // "Consultar precio" no entra en un rango
+    const p = Number(t.dataset.precio);
+    return (isNaN(desde) || p >= desde) && (isNaN(hasta) || p <= hasta);
+  };
+
+  // Búsqueda que llega desde el buscador de la cabecera (?q=...)
+  const qInicial = new URLSearchParams(location.search).get('q');
+  if (qInicial) (form.elements.namedItem('q') as HTMLInputElement).value = qInicial;
+
   const aplicar = () => {
     const actual = decodeURIComponent(location.hash.slice(1));
     const datos = new FormData(form);
@@ -97,6 +154,20 @@ const secciones = categorias.map((c) => ({ ...c, productos: productos.filter((p)
     for (const t of tabs) t.toggleAttribute('aria-current', t.dataset.tab === seccion);
 
     const soloDisp = datos.has('solo-disponibles');
+    const numero = (k: string) => {
+      const v = String(datos.get(k) ?? '').trim();
+      return v === '' ? NaN : Number(v);
+    };
+    const desde = numero('desde');
+    const hasta = numero('hasta');
+    const material = String(datos.get('material') ?? '');
+    const coloresElegidos = datos.getAll('color').map(String);
+    const extras = [!isNaN(desde) || !isNaN(hasta), Boolean(material), coloresElegidos.length > 0].filter(Boolean).length;
+    if (numFiltros) {
+      numFiltros.hidden = extras === 0;
+      numFiltros.textContent = String(extras);
+    }
+    const filtrando = Boolean(q) || extras > 0;
     const orden = String(datos.get('orden') ?? '');
     const palabras = q.split(/\s+/).filter(Boolean);
     let total = 0;
@@ -109,7 +180,10 @@ const secciones = categorias.map((c) => ({ ...c, productos: productos.filter((p)
         for (const t of tarjetas) {
           const ok =
             (!soloDisp || t.dataset.disponibilidad === 'disponible' || t.dataset.disponibilidad === 'bajo-pedido') &&
-            palabras.every((p) => t.dataset.busqueda!.includes(p));
+            palabras.every((p) => t.dataset.busqueda!.includes(p)) &&
+            pasaPrecio(t, desde, hasta) &&
+            (!material || t.dataset.material === material) &&
+            (coloresElegidos.length === 0 || (t.dataset.colores ?? '').split('|').some((c) => coloresElegidos.includes(c)));
           t.hidden = !ok;
           if (ok) visibles++;
         }
@@ -124,12 +198,12 @@ const secciones = categorias.map((c) => ({ ...c, productos: productos.filter((p)
           })
           .forEach((t) => rejilla.appendChild(t));
         const vacio = s.querySelector<HTMLElement>('[data-vacio]');
-        if (vacio) vacio.hidden = visibles > 0 || Boolean(q);
+        if (vacio) vacio.hidden = visibles > 0 || filtrando;
       }
       total += visibles;
-      s.hidden = (Boolean(seccion) && s.dataset.seccion !== seccion) || (Boolean(q) && visibles === 0);
+      s.hidden = (Boolean(seccion) && s.dataset.seccion !== seccion) || (filtrando && visibles === 0);
     }
-    sinResultados.hidden = !q || total > 0;
+    sinResultados.hidden = !filtrando || total > 0;
   };
 
   tabs.forEach((t) =>
@@ -146,6 +220,21 @@ const secciones = categorias.map((c) => ({ ...c, productos: productos.filter((p)
       document.querySelector('h1')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }),
   );
+  // Panel "Más filtros"
+  const botonMas = document.querySelector<HTMLButtonElement>('[data-mas-filtros]');
+  const panelMas = document.getElementById('filtros-mas');
+  botonMas?.addEventListener('click', () => {
+    const abrir = botonMas.getAttribute('aria-expanded') !== 'true';
+    botonMas.setAttribute('aria-expanded', String(abrir));
+    if (panelMas) panelMas.hidden = !abrir;
+  });
+  document.querySelector('[data-limpiar]')?.addEventListener('click', () => {
+    panelMas?.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach((el) => {
+      if (el instanceof HTMLInputElement && el.type === 'checkbox') el.checked = false;
+      else el.value = '';
+    });
+    aplicar();
+  });
   window.addEventListener('hashchange', aplicar);
   form.addEventListener('change', aplicar);
   form.addEventListener('input', aplicar);

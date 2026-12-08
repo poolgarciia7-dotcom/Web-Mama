@@ -1,0 +1,72 @@
+---
+// "Abierto ahora · cierra a las 20:30" o "Cerrado ahora · abre mañana a las 10:00".
+// Se calcula en el navegador con la hora de Madrid y el horario del panel.
+// No sabe de festivos: para eso está el aviso de la portada.
+import { tienda } from '../config/tienda';
+import { idiomaDe, regionIdioma, t } from '../i18n';
+
+const lang = idiomaDe(Astro.url);
+const textos = Object.fromEntries(
+  ['abierto', 'cierraA', 'cierraPronto', 'cerrado', 'abreHoy', 'abreManana', 'abreDia'].map((k) => [k, t(lang, `horario.${k}` as never)]),
+);
+---
+{tienda.horario.length > 0 && (
+  <p class="abierto" data-abierto={JSON.stringify(tienda.horario)} data-textos={JSON.stringify(textos)} data-region={regionIdioma[lang]} hidden aria-live="polite"></p>
+)}
+
+<script>
+  const DIAS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  type Horario = { dias: string[]; franjas: { abre: string; cierra: string }[] }[];
+  const min = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+
+  /** Día de la semana (0 = domingo) y minutos del día en Madrid */
+  function ahoraMadrid() {
+    const partes = Object.fromEntries(
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date()).map((p) => [p.type, p.value]),
+    );
+    return { dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(partes.weekday), minutos: Number(partes.hour) * 60 + Number(partes.minute) };
+  }
+
+  function pintar(el: HTMLElement) {
+    const horario = JSON.parse(el.dataset.abierto!) as Horario;
+    const tx = JSON.parse(el.dataset.textos!) as Record<string, string>;
+    const franjasDe = (d: number) => horario.filter((h) => h.dias.includes(DIAS[d])).flatMap((h) => h.franjas).sort((a, b) => min(a.abre) - min(b.abre));
+    const { dia, minutos } = ahoraMadrid();
+    const hoy = franjasDe(dia);
+    const actual = hoy.find((f) => minutos >= min(f.abre) && minutos < min(f.cierra));
+    let estado: 'si' | 'pronto' | 'no';
+    let texto: string;
+    if (actual) {
+      const quedan = min(actual.cierra) - minutos;
+      estado = quedan <= 30 ? 'pronto' : 'si';
+      texto = estado === 'pronto' ? tx.cierraPronto.replace('{h}', actual.cierra) : `${tx.abierto} · ${tx.cierraA.replace('{h}', actual.cierra)}`;
+    } else {
+      estado = 'no';
+      texto = tx.cerrado;
+      const luego = hoy.find((f) => min(f.abre) > minutos);
+      if (luego) texto += ` · ${tx.abreHoy.replace('{h}', luego.abre)}`;
+      else {
+        for (let i = 1; i <= 7; i++) {
+          const f = franjasDe((dia + i) % 7)[0];
+          if (!f) continue;
+          if (i === 1) texto += ` · ${tx.abreManana.replace('{h}', f.abre)}`;
+          else {
+            const fecha = new Date(Date.now() + i * 86400000);
+            const nombre = new Intl.DateTimeFormat(el.dataset.region, { weekday: 'long', timeZone: 'Europe/Madrid' }).format(fecha);
+            texto += ` · ${tx.abreDia.replace('{dia}', nombre).replace('{h}', f.abre)}`;
+          }
+          break;
+        }
+      }
+    }
+    el.textContent = texto;
+    el.dataset.estado = estado;
+    el.hidden = false;
+  }
+
+  const todos = document.querySelectorAll<HTMLElement>('[data-abierto]');
+  const actualizar = () => todos.forEach(pintar);
+  actualizar();
+  setInterval(actualizar, 60000);
+</script>
