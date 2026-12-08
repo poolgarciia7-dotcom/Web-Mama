@@ -324,7 +324,7 @@ collections:
           - name: resenas
             label: Opiniones destacadas
             label_singular: opinión
-            hint: 'Copia aquí 2 o 3 opiniones buenas y REALES de Google (no inventadas: es ilegal). Salen en la portada, en el recuadro «Lo que dicen nuestros clientes», tal cual, sin traducir.'
+            hint: 'Copia aquí opiniones buenas y REALES de Google (no inventadas: es ilegal). Salen en la portada, en el recuadro «Lo que dicen nuestros clientes», pasando una detrás de otra (hasta 10), tal cual, sin traducir.'
             widget: list
             required: false
             collapsed: true
