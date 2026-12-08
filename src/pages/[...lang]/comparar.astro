@@ -32,6 +32,12 @@ const datos = await Promise.all(
     };
   }),
 );
+const pasos = [
+  ['comp.paso1', 'comp.paso1t'],
+  ['comp.paso2', 'comp.paso2t'],
+  ['comp.paso3', 'comp.paso3t'],
+  ['comp.paso4', 'comp.paso4t'],
+] as const;
 const filas = [
   ['precio', t(lang, 'comp.precio')],
   ['estado', t(lang, 'comp.estado')],
@@ -53,6 +59,18 @@ const filas = [
     <div class="botones" id="comp-acciones" hidden>
       <button type="button" class="boton boton--sec" data-comparar-vaciar>{t(lang, 'comp.vaciar')}</button>
     </div>
+
+    <section class="como-comparar" aria-labelledby="como-comparar">
+      <h2 id="como-comparar">{t(lang, 'comp.comoTitulo')}</h2>
+      <ol class="pasos">
+        {pasos.map(([titulo, texto]) => (
+          <li>
+            <h3>{t(lang, titulo)}</h3>
+            <p>{t(lang, texto)}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   </section>
   <script type="application/json" id="comp-datos" set:html={JSON.stringify({ datos, filas, verFicha: t(lang, 'cat.verFicha'), quitar: t(lang, 'comp.quitarUno') })} />
 </Base>

@@ -650,3 +650,5 @@ body:has(.cookies:not([hidden])) .arriba { display: none; }
 .pestanas__num[hidden] { display: none; }
 .pestanas a[aria-current='page'] .pestanas__num { background: #fff; color: var(--marca); }
 @media (max-width: 640px) { .pestanas { gap: 0; } .pestanas a { padding-inline: .45rem; font-size: .88rem; } .pestanas__num { margin-left: .2rem; } }
+.como-comparar { margin-top: 3rem; }
+.como-comparar h2 { margin-bottom: 1rem; }
