@@ -24,6 +24,10 @@
     "/src/assets/tienda/pexels-dale-38935137.webp"
   ],
   "videoPortada": "/media/10959786-hd_1280_720_30fps.mp4",
+  "fondos": {
+    "historia": "/src/assets/tienda/pexels-robertgrantnet-33360831.webp",
+    "contacto": "/src/assets/tienda/pexels-cottonbro-6114339.webp"
+  },
   "antesDespues": {
     "titulo": "De una habitación vacía a un hogar",
     "antes": "",
@@ -61,10 +65,6 @@
   "mapaBusqueda": "Mobles Cerezales",
   "fichaGoogle": "https://maps.app.goo.gl/naxm4hTK1aBFdY1b7",
   "opinionesGoogle": "",
-  "fondos": {
-    "historia": "/src/assets/tienda/pexels-tima-miroshnichenko-6830012.webp",
-    "contacto": "/src/assets/tienda/pexels-cottonbro-6114339.webp"
-  },
   "resenas": [
     {
       "autor": "Mario Herrero Gallardo",
