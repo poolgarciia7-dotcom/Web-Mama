@@ -13,7 +13,7 @@
     { archivo: 'src/data/secciones.json', entrada: 'secciones', nombre: 'Secciones del catálogo' },
   ];
   // Textos de relleno que dejó la plantilla (o marcados a mano con [PENDIENTE])
-  const MARCA = /\[(PENDIENTE|PENDENT|PENDING)\]|ejemplo\.com|600 ?000 ?000|^34600000000$|^Calle Ejemplo|^0{5}$|^(Ciudad|Provincia)$|^Aquí irá|^Ejemplo de|^https:\/\/www\.(instagram|facebook)\.com\/?$/i;
+  const MARCA = /\[(PENDIENTE|PENDENT|PENDING)\]|ejemplo\.com|600 ?000 ?000|^34600000000$|^Calle Ejemplo|^0{5}$|^(Ciudad|Provincia)$|^Aquí irá|^Ejemplo de|^https:\/\/www\.(instagram|facebook|tiktok)\.com\/?$/i;
   // Nombres en castellano de los campos, para decir dónde está lo pendiente
   const CAMPOS = { telefono: 'Teléfono', whatsapp: 'WhatsApp', email: 'Correo', direccion: 'Dirección', calle: 'Calle', codigoPostal: 'Código postal', ciudad: 'Ciudad', provincia: 'Provincia', redes: 'Redes sociales', legal: 'Datos legales', titular: 'Titular', nif: 'NIF', historia: 'Nuestra historia', aviso: 'Aviso', texto: 'Texto', preguntas: 'Preguntas', respuesta: 'Respuesta', pregunta: 'Pregunta', pasos: 'Pasos', titulo: 'Título', intro: 'Introducción', coordenadas: 'Coordenadas del mapa' };
 

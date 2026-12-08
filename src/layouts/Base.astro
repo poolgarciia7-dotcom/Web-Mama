@@ -48,6 +48,8 @@ const jsonlds = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    {/* Modo claro u oscuro elegido con el botón de la cabecera (antes de pintar, para que no parpadee) */}
+    <script is:inline>try{var t=localStorage.getItem('tema');if(t==='claro'||t==='oscuro')document.documentElement.dataset.tema=t}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={desc} />
@@ -88,10 +90,12 @@ const jsonlds = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
       import { iniciarAnimaciones } from '../scripts/animaciones';
       import { iniciarDesplazamiento } from '../scripts/desplazamiento';
       import { iniciarComparar } from '../scripts/comparar';
+      import { iniciarTema } from '../scripts/tema';
       iniciarFavoritos();
       iniciarAnimaciones();
       iniciarDesplazamiento();
       iniciarComparar();
+      iniciarTema();
     </script>
     {/* Estadísticas de visitas sin cookies (Cloudflare Web Analytics). Solo si hay token en el panel. */}
     {tokenEstadisticas && (

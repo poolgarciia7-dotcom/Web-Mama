@@ -30,7 +30,10 @@ const d = tienda.direccion;
 const comoLlegar = tienda.fichaGoogle || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(tienda.mapaBusqueda || `${d.calle}, ${d.ciudad}`)}`;
 const horasTexto = (f: Franja[]) =>
   f.length ? f.map(({ abre, cierra }) => `${abre} – ${cierra}`).join(` ${t(lang, 'inicio.y')} `) : t(lang, 'inicio.cerrado');
-const primerHorario = tienda.horario[0];
+// Si no hay enlace propio a las opiniones, la ficha de Google Maps también las muestra
+const enlaceOpiniones = tienda.opinionesGoogle || tienda.fichaGoogle;
+const horarioAbierto = tienda.horario.filter((h) => h.franjas.length > 0);
+const mostrarProvincia = d.provincia && d.provincia.trim().toLowerCase() !== d.ciudad.trim().toLowerCase();
 const logoUrl = (await getImage({ src: logo, format: 'png' })).src;
 const fotosUrl = await Promise.all(fotosTienda.slice(0, 3).map(async (f) => (await getImage({ src: f, width: 1200 })).src));
 const fotoCompartir = fotosTienda[0] ? (await getImage({ src: fotosTienda[0], width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src : undefined;
@@ -63,9 +66,28 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
   <!-- Datos rápidos -->
   <section class="datos">
     <div class="contenedor datos__grid">
-      <a href="#ubicacion"><small>{t(lang, 'inicio.direccion')}</small><strong>{d.calle}, {d.ciudad}</strong></a>
-      <a href={telefonoEnlace()}><small>{t(lang, 'inicio.telefono')}</small><strong class="num">{tienda.telefono}</strong></a>
-      {primerHorario && <a href="#ubicacion"><small>{t(lang, 'inicio.horario')}</small><strong>{textoDias(primerHorario.dias, lang)}: {horasTexto(primerHorario.franjas)}</strong><AbiertoAhora /></a>}
+      <a class="datos__celda" href="#ubicacion">
+        <Icono nombre="ubicacion" />
+        <span><small>{t(lang, 'inicio.direccion')}</small><strong>{d.calle}</strong><span>{d.codigoPostal} {d.ciudad}</span></span>
+      </a>
+      <div class="datos__celda">
+        <Icono nombre="telefono" />
+        <span>
+          <small>{t(lang, 'inicio.contacto')}</small>
+          <a class="num" href={telefonoEnlace()}><strong>{tienda.telefono}</strong></a>
+          {tienda.email && <a class="datos__correo" href={`mailto:${tienda.email}`}>{tienda.email}</a>}
+        </span>
+      </div>
+      {horarioAbierto.length > 0 && (
+        <a class="datos__celda" href="#ubicacion">
+          <Icono nombre="reloj" />
+          <span>
+            <small>{t(lang, 'inicio.horario')}</small>
+            {horarioAbierto.map((h) => (<span class="datos__horas"><strong>{textoDias(h.dias, lang)}</strong> <span class="num">{horasTexto(h.franjas)}</span></span>))}
+            <AbiertoAhora />
+          </span>
+        </a>
+      )}
     </div>
   </section>
 
@@ -107,12 +129,12 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
       <ul class="secciones">
         {secciones.map((s) => (
           <li data-aparecer>
-            <a href={`${urlIdioma(lang, '/catalogo/')}#${s.id}`}>
-              <div class="secciones__foto">
-                {s.portada ? <Image src={s.portada} alt="" widths={[400, 700]} sizes="(max-width: 600px) 100vw, 25vw" /> : <div class="sin-foto" />}
-              </div>
-              <strong>{tx(s.nombre, lang)}</strong>
-              <small>{s.total > 0 ? `${s.total} ${s.total === 1 ? t(lang, 'cat.producto') : t(lang, 'cat.productos')}` : t(lang, 'cat.proximamente')}</small>
+            <a class:list={['seccion-tile', { 'seccion-tile--vacia': !s.portada }]} href={`${urlIdioma(lang, '/catalogo/')}#${s.id}`}>
+              {s.portada ? <Image class="seccion-tile__foto" src={s.portada} alt="" widths={[400, 700]} sizes="(max-width: 600px) 100vw, 25vw" /> : <span class="seccion-tile__icono"><Icono nombre={s.icono || 'todo'} /></span>}
+              <span class="seccion-tile__texto">
+                <strong>{tx(s.nombre, lang)}</strong>
+                <small>{s.total > 0 ? `${s.total} ${s.total === 1 ? t(lang, 'cat.producto') : t(lang, 'cat.productos')}` : t(lang, 'cat.proximamente')}</small>
+              </span>
             </a>
           </li>
         ))}
@@ -148,28 +170,33 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
       </div>
       <h3>{t(lang, 'inicio.opiniones')}</h3>
       <p>{t(lang, 'inicio.opinionesTexto')}</p>
-      {tienda.opinionesGoogle && (
-        <a class="boton boton--sec" href={tienda.opinionesGoogle} target="_blank" rel="noopener">{t(lang, 'inicio.verOpiniones')}</a>
+      {enlaceOpiniones && (
+        <a class="boton boton--sec" href={enlaceOpiniones} target="_blank" rel="noopener">{t(lang, 'inicio.verOpiniones')}</a>
       )}
     </div>
   </section>
 
   <!-- Ubicación -->
   <section class="banda" id="ubicacion">
-    <div class="contenedor seccion ubicacion">
-      <div>
-        <h2>{t(lang, 'inicio.dondeEstamos')}</h2>
-        <address class="direccion">{tienda.nombre}<br />{d.calle}<br />{d.codigoPostal} {d.ciudad} ({d.provincia})</address>
-        <a class="boton" href={comoLlegar} rel="noopener" target="_blank">{t(lang, 'inicio.comoLlegar')}</a>
-        <h3>{t(lang, 'inicio.horario')}</h3>
-        <AbiertoAhora />
-        <table class="horario">
-          <tbody>
-            {tienda.horario.map((h) => (<tr><th scope="row">{textoDias(h.dias, lang)}</th><td class="num">{horasTexto(h.franjas)}</td></tr>))}
-          </tbody>
-        </table>
+    <div class="contenedor seccion">
+      <h2>{t(lang, 'inicio.dondeEstamos')}</h2>
+      <div class="ubicacion">
+        <div class="ubicacion__datos">
+          <div class="ficha-dato">
+            <h3><Icono nombre="ubicacion" />{t(lang, 'inicio.direccion')}</h3>
+            <address class="direccion"><strong>{tienda.nombre}</strong><br />{d.calle}<br />{d.codigoPostal} {d.ciudad}{mostrarProvincia && ` (${d.provincia})`}</address>
+            <a class="boton" href={comoLlegar} rel="noopener" target="_blank">{t(lang, 'inicio.comoLlegar')}</a>
+          </div>
+          <div class="ficha-dato">
+            <h3><Icono nombre="reloj" />{t(lang, 'inicio.horario')}</h3>
+            <AbiertoAhora />
+            <dl class="horario">
+              {tienda.horario.map((h) => (<div><dt>{textoDias(h.dias, lang)}</dt><dd class="num">{horasTexto(h.franjas)}</dd></div>))}
+            </dl>
+          </div>
+        </div>
+        <Mapa />
       </div>
-      <Mapa />
     </div>
   </section>
 

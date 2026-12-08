@@ -84,6 +84,9 @@ En el paso 3, **Colores y acabados** → *Añadir color*: nombre (*Gris perla*),
 
 ### Cambiar datos de la tienda
 **La tienda** → **Datos de la tienda**: teléfono, WhatsApp, dirección, horario, redes, fotos de la tienda, textos de portada e historia. Con el horario puesto, la web dice sola *"Abierto ahora · cierra a las 14:00"* o *"Cerrado ahora · abre mañana a las 10:00"* (hora de España).
+
+- **Redes:** Instagram y TikTok. Si un campo se deja vacío, esa red no sale en la web.
+- **Opiniones de Google:** el botón «Ver opiniones» de la portada usa el *Enlace a las opiniones de Google*; si está vacío, usa el *Enlace a la ficha de Google* (en la ficha de Maps ya se ven las opiniones). Para que el botón abra directamente «Escribir una reseña», copia el enlace de **Perfil de Empresa de Google → Pedir reseñas** y pégalo en *Enlace a las opiniones de Google*. Nunca pongas opiniones inventadas en la web.
 **La tienda** → **Cómo comprar**: la página con los pasos para comprar y las preguntas frecuentes (entregas, montaje, pagos, garantía…). Cambia las respuestas que pone *[PENDIENTE]*: mientras lo pongan, Google no las usa.
 **La tienda** → **Servicios** y **Secciones del catálogo** para esas partes (cada sección puede llevar un **dibujo** en su pestaña: sofá, mesa, cama…).
 

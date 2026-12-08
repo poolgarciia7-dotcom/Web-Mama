@@ -26,7 +26,7 @@ export function jsonldTienda(sitio: URL, urlInicio: string, logo?: string, fotos
     openingHoursSpecification: tienda.horario.flatMap((h) =>
       h.franjas.map(({ abre, cierra }) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.dias.map((c) => dias[c]), opens: abre, closes: cierra })),
     ),
-    sameAs: [tienda.redes.instagram, tienda.redes.facebook, tienda.fichaGoogle].filter((u) => u && !/^https:\/\/www\.(instagram|facebook)\.com\/$/.test(u)),
+    sameAs: [tienda.redes.instagram, tienda.redes.tiktok, tienda.fichaGoogle].filter((u) => u && !/^https:\/\/www\.(instagram|tiktok)\.com\/$/.test(u)),
   };
 }
 
