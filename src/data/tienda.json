@@ -30,53 +30,31 @@
   },
   "telefono": "+34 600 000 000",
   "whatsapp": "34600000000",
-  "email": "hola@ejemplo.com",
+  "email": "moblescerezales@hotmail.com",
   "direccion": {
-    "calle": "Calle Ejemplo, 1",
-    "codigoPostal": "00000",
-    "ciudad": "Ciudad",
-    "provincia": "Provincia"
+    "calle": "Carrer Castillejos, 158 (Paradas B776-B779)",
+    "codigoPostal": "08013",
+    "ciudad": "Barcelona",
+    "provincia": "Barcelona"
   },
   "horario": [
     {
       "dias": [
         "Mo",
-        "Tu",
         "We",
-        "Th",
-        "Fr"
-      ],
-      "franjas": [
-        {
-          "abre": "10:00",
-          "cierra": "14:00"
-        },
-        {
-          "abre": "17:00",
-          "cierra": "20:30"
-        }
-      ]
-    },
-    {
-      "dias": [
+        "Fr",
         "Sa"
       ],
       "franjas": [
         {
-          "abre": "10:00",
-          "cierra": "14:00"
+          "abre": "09:00",
+          "cierra": "20:00"
         }
       ]
-    },
-    {
-      "dias": [
-        "Su"
-      ],
-      "franjas": []
     }
   ],
   "redes": {
-    "instagram": "https://www.instagram.com/",
+    "instagram": "https://www.instagram.com/mueblescerezales/?hl=es",
     "facebook": "https://www.facebook.com/"
   },
   "mapaBusqueda": "Mobles Cerezales",
