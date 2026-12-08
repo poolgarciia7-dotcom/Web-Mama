@@ -71,6 +71,11 @@ export const tienda = {
   resenas: (((dt as { resenas?: unknown }).resenas ?? []) as { autor?: string; texto?: string; estrellas?: number }[])
     .filter((r) => r?.autor && r?.texto)
     .map((r) => ({ autor: r.autor!.trim(), texto: r.texto!.trim(), estrellas: Math.min(5, Math.max(1, Number(r.estrellas) || 5)) })),
+  // Fotos de fondo de los banners de la portada (historia y contacto), independientes de la galería
+  fondos: {
+    historia: ((dt as { fondos?: { historia?: string } }).fondos?.historia || '') as string,
+    contacto: ((dt as { fondos?: { contacto?: string } }).fondos?.contacto || '') as string,
+  },
   videoPortada: dt.videoPortada || '',
   estadisticas: { cloudflareToken: dt.estadisticas?.cloudflareToken || '' },
   horario: (datosTienda.horario ?? []) as { dias: CodigoDia[]; franjas: Franja[] }[],

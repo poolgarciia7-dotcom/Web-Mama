@@ -39,7 +39,10 @@ const mostrarProvincia = d.provincia && d.provincia.trim().toLowerCase() !== d.c
 const logoUrl = (await getImage({ src: logo, format: 'png' })).src;
 const fotosUrl = await Promise.all(fotosTienda.slice(0, 3).map(async (f) => (await getImage({ src: f, width: 1200 })).src));
 const fotoCompartir = fotosTienda[0] ? (await getImage({ src: fotosTienda[0], width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src : undefined;
-const fotoContacto = fotosTienda[1] ?? fotosTienda[0];
+// Fotos de fondo de los banners: se eligen en el panel; contacto usa la 2.ª foto de la tienda si no hay
+const fotoContacto = fotoTienda(tienda.fondos.contacto) ?? fotosTienda[1] ?? fotosTienda[0];
+const fotoHistoria = fotoTienda(tienda.fondos.historia);
+const fondoHistoria = fotoHistoria ? (await getImage({ src: fotoHistoria, width: 1800, format: 'webp', quality: 70 })).src : undefined;
 const fondoContacto = fotoContacto ? (await getImage({ src: fotoContacto, width: 1800, format: 'webp', quality: 70 })).src : undefined;
 const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl);
 ---
@@ -65,35 +68,35 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
         <Image class="portada__foto" src={portada} alt={t(lang, 'inicio.fotoTienda')} widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 55vw" loading="eager" fetchpriority="high" />
       )}
     </div>
-  </section>
-
-  <!-- Datos rápidos -->
-  <section class="datos">
-    <div class="contenedor datos__grid">
-      <a class="datos__celda" href="#ubicacion">
-        <Icono nombre="ubicacion" />
-        <span><small>{t(lang, 'inicio.direccion')}</small><strong>{d.calle}</strong><span>{d.codigoPostal} {d.ciudad}</span></span>
-      </a>
-      <div class="datos__celda">
-        <Icono nombre="telefono" />
-        <span>
-          <small>{t(lang, 'inicio.contacto')}</small>
-          <a class="num" href={telefonoEnlace()}><strong>{tienda.telefono}</strong></a>
-          {tienda.email && <a class="datos__correo" href={`mailto:${tienda.email}`}>{tienda.email}</a>}
-        </span>
-      </div>
-      {horarioAbierto.length > 0 && (
+    <!-- Datos rápidos -->
+    <div class="datos">
+      <div class="contenedor datos__grid">
         <a class="datos__celda" href="#ubicacion">
-          <Icono nombre="reloj" />
-          <span>
-            <small>{t(lang, 'inicio.horario')}</small>
-            {horarioAbierto.map((h) => (<span class="datos__horas"><strong>{textoDias(h.dias, lang)}</strong> <span class="num">{horasTexto(h.franjas)}</span></span>))}
-            <AbiertoAhora />
-          </span>
+          <Icono nombre="ubicacion" />
+          <span><small>{t(lang, 'inicio.direccion')}</small><strong>{d.calle}</strong><span>{d.codigoPostal} {d.ciudad}</span></span>
         </a>
-      )}
+        <div class="datos__celda">
+          <Icono nombre="telefono" />
+          <span>
+            <small>{t(lang, 'inicio.contacto')}</small>
+            <a class="num" href={telefonoEnlace()}><strong>{tienda.telefono}</strong></a>
+            {tienda.email && <a class="datos__correo" href={`mailto:${tienda.email}`}>{tienda.email}</a>}
+          </span>
+        </div>
+        {horarioAbierto.length > 0 && (
+          <a class="datos__celda" href="#ubicacion">
+            <Icono nombre="reloj" />
+            <span>
+              <small>{t(lang, 'inicio.horario')}</small>
+              {horarioAbierto.map((h) => (<span class="datos__horas"><strong>{textoDias(h.dias, lang)}</strong> <span class="num">{horasTexto(h.franjas)}</span></span>))}
+              <AbiertoAhora />
+            </span>
+          </a>
+        )}
+      </div>
     </div>
   </section>
+
 
   <!-- Galería de la tienda -->
   {fotosTienda.length > 1 && (
@@ -165,7 +168,8 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
   </section>
 
   <!-- Historia y opiniones -->
-  <section class="contenedor seccion historia">
+  <section class:list={['historia-fondo', { 'historia-fondo--banner': fondoHistoria }]} style={fondoHistoria ? `--fondo-banner: url(${fondoHistoria})` : undefined}>
+  <div class="contenedor seccion historia">
     <div data-aparecer>
       <h2>{t(lang, 'inicio.historia')}</h2>
       <div class="historia__texto">{parrafos(tx(tienda.historia, lang)).map((p) => <p class="texto-libre">{p}</p>)}</div>
@@ -201,6 +205,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
         <a class="boton boton--sec" href={enlaceOpiniones} target="_blank" rel="noopener">{t(lang, 'inicio.verOpiniones')}</a>
       )}
     </div>
+  </div>
   </section>
 
   <!-- Ubicación -->
@@ -228,7 +233,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
   </section>
 
   <!-- Contacto: banner con una foto de la tienda de fondo -->
-  <section class:list={['contacto', { 'contacto--banner': fondoContacto }]} id="contacto" style={fondoContacto ? `--fondo-contacto: url(${fondoContacto})` : undefined}>
+  <section class:list={['contacto', { 'contacto--banner': fondoContacto }]} id="contacto" style={fondoContacto ? `--fondo-banner: url(${fondoContacto})` : undefined}>
     <div class="contenedor seccion">
       <h2>{t(lang, 'nav.contacto')}</h2>
       <p class="subtitulo">{t(lang, 'inicio.contactoSub')}</p>
