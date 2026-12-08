@@ -277,7 +277,11 @@ h3 { font-size: 1.1rem; margin: 1.5em 0 .5em; }
 
 /* Historia y opiniones */
 .historia { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
-.historia__texto { font-family: var(--serif); font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.5; margin: 0; }
+.historia__texto { font-family: var(--serif); font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.5; }
+.historia__texto p { margin: 0 0 .8em; }
+.historia__texto p:last-child { margin-bottom: 0; }
+/* Textos largos del panel: respetar los saltos de línea que escribe la persona */
+.texto-libre { white-space: pre-line; }
 .opiniones { border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.75rem; }
 .opiniones h3 { margin-top: .5rem; }
 .opiniones p { color: var(--suave); }

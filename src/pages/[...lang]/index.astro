@@ -18,6 +18,8 @@ export const getStaticPaths = rutasIdioma;
 const { lang } = Astro.props as { lang: Idioma };
 
 const productos = await getProductos();
+// Los saltos de línea del panel se respetan: una línea en blanco separa párrafos
+const parrafos = (texto: string) => texto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const secciones = categorias.map((c) => {
   const suyos = productos.filter((p) => p.data.categoria === c.id);
   return { ...c, total: suyos.length, portada: suyos.find((p) => p.data.fotos[0])?.data.fotos[0] };
@@ -49,7 +51,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
         {tienda.anioFundacion && <p class="antetitulo">{t(lang, 'inicio.desde')} {tienda.anioFundacion} · {d.ciudad}</p>}
         <h1>{tienda.nombre}</h1>
         <p class="portada__eslogan">{tx(tienda.eslogan, lang)}</p>
-        <p>{tx(tienda.descripcion, lang)}</p>
+        <p class="texto-libre">{tx(tienda.descripcion, lang)}</p>
         <div class="botones">
           <a class="boton" href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'inicio.verCatalogo')}</a>
           <a class="boton boton--sec" href="#ubicacion">{t(lang, 'inicio.comoLlegar')}</a>
@@ -151,7 +153,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
           <li data-aparecer>
             <Icono nombre={s.icono} />
             <h3>{tx(s.titulo, lang)}</h3>
-            <p>{tx(s.texto, lang)}</p>
+            <p class="texto-libre">{tx(s.texto, lang)}</p>
           </li>
         ))}
       </ul>
@@ -162,7 +164,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
   <section class="contenedor seccion historia">
     <div data-aparecer>
       <h2>{t(lang, 'inicio.historia')}</h2>
-      <p class="historia__texto">{tx(tienda.historia, lang)}</p>
+      <div class="historia__texto">{parrafos(tx(tienda.historia, lang)).map((p) => <p class="texto-libre">{p}</p>)}</div>
     </div>
     <div class="opiniones" data-aparecer>
       <div class="opiniones__estrellas" aria-hidden="true">
