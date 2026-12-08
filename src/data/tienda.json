@@ -22,7 +22,7 @@
     "/src/assets/tienda/tienda-3.jpg",
     "/src/assets/tienda/tienda-4.jpg"
   ],
-  "videoPortada": "",
+  "videoPortada": "/media/10959786-hd_1280_720_30fps.mp4",
   "antesDespues": {
     "titulo": "De una habitación vacía a un hogar",
     "antes": "",
@@ -60,7 +60,6 @@
   "mapaBusqueda": "Mobles Cerezales",
   "fichaGoogle": "https://maps.app.goo.gl/naxm4hTK1aBFdY1b7",
   "opinionesGoogle": "",
-  "resenas": [],
   "coordenadas": {
     "lat": 41.40124502501408,
     "lng": 2.1858504576697584
@@ -73,6 +72,7 @@
     "nif": "[PENDIENTE] NIF / CIF",
     "registro": ""
   },
+  "resenas": [],
   "ca": {
     "eslogan": "Mobles amb història per a la teva llar",
     "descripcion": "Botiga de mobles familiar. Seleccionem peces de qualitat per a cada racó de casa.",
