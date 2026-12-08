@@ -123,3 +123,8 @@
   .rapido-estados { justify-self: start; flex-wrap: wrap; }
   .rapido-fila__acciones { justify-content: flex-start; }
 }
+
+/* ── Editor de muebles: izquierda = idiomas, derecha = solo vista previa (pantallas.js) ── */
+html.editor-fijo #second-pane-header [role='radiogroup'] { display: none; }
+html.editor-fijo #first-pane-header .pestana-previa { display: none; }
+html.editor-fijo .swap-button { display: none; }
