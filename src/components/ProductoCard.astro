@@ -6,7 +6,7 @@ import BotonComparar from './BotonComparar.astro';
 import Etiquetas from './Etiquetas.astro';
 import { disponibilidades, type Disponibilidad } from '../config/tienda';
 import { idiomaDe, t } from '../i18n';
-import { detallesProducto, formatoPrecio, nombreCategoria, nombreProducto, traduccion, urlIdioma, type Producto } from '../lib/util';
+import { detallesProducto, formatoPrecio, medidasNumericas, nombreCategoria, nombreProducto, traduccion, urlIdioma, type Producto } from '../lib/util';
 
 interface Props { producto: Producto; vistaRapida?: boolean }
 const lang = idiomaDe(Astro.url);
@@ -21,6 +21,7 @@ const busqueda = [nombre, p.nombre, material, colores.join(' '), nombreCategoria
   .filter(Boolean)
   .join(' ');
 const enlace = urlIdioma(lang, `/catalogo/${producto.id}/`);
+const ancho = medidasNumericas(p.medidas)?.ancho;
 const rebajado = Boolean(p.precioAnterior && p.precio && p.precioAnterior > p.precio);
 // Datos para la "vista rápida" del catálogo
 const vista = vistaRapida
@@ -38,7 +39,7 @@ const vista = vistaRapida
     })
   : undefined;
 ---
-<article class="tarjeta" data-aparecer data-disponibilidad={p.disponibilidad} data-precio={p.precio ?? ''} data-busqueda={busqueda} data-material={material ?? ''} data-colores={colores.join('|')}>
+<article class="tarjeta" data-aparecer data-disponibilidad={p.disponibilidad} data-precio={p.precio ?? ''} data-busqueda={busqueda} data-material={material ?? ''} data-colores={colores.join('|')} data-estancias={p.estancias.join('|')} data-ancho={ancho ?? ''} data-expuesto={p.expuesto ? '1' : undefined} data-configurable={p.configurable ? '1' : undefined}>
   <a href={enlace}>
     <div class={`tarjeta__foto${segunda ? ' tarjeta__foto--doble' : ''}`}>
       {portada ? (

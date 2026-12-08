@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import ProductoCard from '../../../components/ProductoCard.astro';
 import VistaRapida from '../../../components/VistaRapida.astro';
 import Icono from '../../../components/Icono.astro';
-import { categorias } from '../../../config/tienda';
+import { categorias, estancias } from '../../../config/tienda';
 import { rutasIdioma, t, tx, type Idioma } from '../../../i18n';
 import { detallesProducto, getProductos, urlIdioma } from '../../../lib/util';
 
@@ -24,7 +24,10 @@ for (const p of productos) {
   });
 }
 const colores = [...muestras].sort((a, b) => ordenar(a[0], b[0]));
-const hayExtras = productos.some((p) => p.data.precio != null) || materiales.length > 0 || colores.length > 0;
+const estanciasUsadas = estancias.filter((e) => productos.some((p) => p.data.estancias.includes(e.id)));
+const hayExpuestos = productos.some((p) => p.data.expuesto);
+const hayConfigurables = productos.some((p) => p.data.configurable);
+const hayExtras = productos.some((p) => p.data.precio != null) || materiales.length > 0 || colores.length > 0 || estanciasUsadas.length > 0 || hayExpuestos || hayConfigurables;
 ---
 <Base titulo={t(lang, 'nav.catalogo')} descripcion={t(lang, 'cat.descripcion')}>
   <section class="contenedor seccion seccion--catalogo">
@@ -68,6 +71,26 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
             <label><span class="sr-only">{t(lang, 'cat.precioDesde')}</span><input type="number" name="desde" min="0" step="10" inputmode="numeric" placeholder="0 €" /></label>
             <span>{t(lang, 'cat.precioHasta')}</span>
             <label><span class="sr-only">{t(lang, 'cat.precioHasta')}</span><input type="number" name="hasta" min="0" step="10" inputmode="numeric" placeholder="∞ €" /></label>
+          </fieldset>
+          {(hayExpuestos || hayConfigurables) && (
+            <fieldset class="filtros__tienda">
+              <legend>{t(lang, 'cat.tienda')}</legend>
+              {hayExpuestos && <label class="chip-color"><input type="checkbox" name="expuesto" />{t(lang, 'cat.soloExpuestos')}</label>}
+              {hayConfigurables && <label class="chip-color"><input type="checkbox" name="configurable" />{t(lang, 'cat.soloConfigurables')}</label>}
+            </fieldset>
+          )}
+          {estanciasUsadas.length > 0 && (
+            <label class="filtros__material">
+              {t(lang, 'cat.estancia')}
+              <select name="estancia">
+                <option value="">{t(lang, 'cat.todos')}</option>
+                {estanciasUsadas.map((e) => <option value={e.id}>{tx(e.nombre, lang)}</option>)}
+              </select>
+            </label>
+          )}
+          <fieldset class="filtros__precio">
+            <legend>{t(lang, 'cat.anchoMax')}</legend>
+            <label><span class="sr-only">{t(lang, 'cat.anchoMax')}</span><input type="number" name="ancho" min="0" step="5" inputmode="numeric" placeholder="cm" /></label>
           </fieldset>
           {materiales.length > 0 && (
             <label class="filtros__material">
@@ -142,8 +165,17 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
   };
 
   // Búsqueda que llega desde el buscador de la cabecera (?q=...)
-  const qInicial = new URLSearchParams(location.search).get('q');
+  const params = new URLSearchParams(location.search);
+  const qInicial = params.get('q');
   if (qInicial) (form.elements.namedItem('q') as HTMLInputElement).value = qInicial;
+  // Estancia elegida en la portada (?estancia=dormitorio): se aplica como filtro y se enseña abierto
+  const estanciaInicial = params.get('estancia');
+  const selectEstancia = form.elements.namedItem('estancia') as HTMLSelectElement | null;
+  if (estanciaInicial && selectEstancia && [...selectEstancia.options].some((o) => o.value === estanciaInicial)) {
+    selectEstancia.value = estanciaInicial;
+    document.getElementById('filtros-mas')?.removeAttribute('hidden');
+    document.querySelector('[data-mas-filtros]')?.setAttribute('aria-expanded', 'true');
+  }
 
   const aplicar = () => {
     const actual = decodeURIComponent(location.hash.slice(1));
@@ -162,7 +194,11 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
     const hasta = numero('hasta');
     const material = String(datos.get('material') ?? '');
     const coloresElegidos = datos.getAll('color').map(String);
-    const extras = [!isNaN(desde) || !isNaN(hasta), Boolean(material), coloresElegidos.length > 0].filter(Boolean).length;
+    const estancia = String(datos.get('estancia') ?? '');
+    const anchoMax = numero('ancho');
+    const soloExpuestos = datos.has('expuesto');
+    const soloConfigurables = datos.has('configurable');
+    const extras = [!isNaN(desde) || !isNaN(hasta), Boolean(material), coloresElegidos.length > 0, Boolean(estancia), !isNaN(anchoMax), soloExpuestos, soloConfigurables].filter(Boolean).length;
     if (numFiltros) {
       numFiltros.hidden = extras === 0;
       numFiltros.textContent = String(extras);
@@ -179,7 +215,11 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
         const tarjetas = Array.from(rejilla.querySelectorAll<HTMLElement>('.tarjeta'));
         for (const t of tarjetas) {
           const ok =
-            (!soloDisp || t.dataset.disponibilidad === 'disponible' || t.dataset.disponibilidad === 'bajo-pedido') &&
+            (!soloDisp || ['disponible', 'entrega-inmediata', 'bajo-pedido'].includes(t.dataset.disponibilidad ?? '')) &&
+            (!estancia || (t.dataset.estancias ?? '').split('|').includes(estancia)) &&
+            (isNaN(anchoMax) || (Boolean(t.dataset.ancho) && Number(t.dataset.ancho) <= anchoMax)) &&
+            (!soloExpuestos || t.dataset.expuesto === '1') &&
+            (!soloConfigurables || t.dataset.configurable === '1') &&
             palabras.every((p) => t.dataset.busqueda!.includes(p)) &&
             pasaPrecio(t, desde, hasta) &&
             (!material || t.dataset.material === material) &&

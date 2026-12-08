@@ -1,0 +1,77 @@
+{
+  "lang": [
+    "es",
+    "ca",
+    "en"
+  ],
+  "estancias": [
+    {
+      "id": "salon-comedor",
+      "nombre": "Salón y comedor",
+      "foto": "/src/assets/tienda/pexels-cottonbro-6127386.webp"
+    },
+    {
+      "id": "dormitorio",
+      "nombre": "Dormitorio",
+      "foto": "/src/assets/tienda/pexels-cottonbro-6114339.webp"
+    },
+    {
+      "id": "trabajo",
+      "nombre": "Zona de trabajo",
+      "foto": "/src/assets/tienda/pexels-blackcurrant-great-2016663774-35378675.webp"
+    },
+    {
+      "id": "recibidor",
+      "nombre": "Recibidor",
+      "foto": "/src/assets/tienda/pexels-dale-38935137.webp"
+    }
+  ],
+  "ca": {
+    "estancias": [
+      {
+        "id": "salon-comedor",
+        "nombre": "Saló i menjador",
+        "foto": "/src/assets/tienda/pexels-cottonbro-6127386.webp"
+      },
+      {
+        "id": "dormitorio",
+        "nombre": "Dormitori",
+        "foto": "/src/assets/tienda/pexels-cottonbro-6114339.webp"
+      },
+      {
+        "id": "trabajo",
+        "nombre": "Zona de treball",
+        "foto": "/src/assets/tienda/pexels-blackcurrant-great-2016663774-35378675.webp"
+      },
+      {
+        "id": "recibidor",
+        "nombre": "Rebedor",
+        "foto": "/src/assets/tienda/pexels-dale-38935137.webp"
+      }
+    ]
+  },
+  "en": {
+    "estancias": [
+      {
+        "id": "salon-comedor",
+        "nombre": "Living & dining room",
+        "foto": "/src/assets/tienda/pexels-cottonbro-6127386.webp"
+      },
+      {
+        "id": "dormitorio",
+        "nombre": "Bedroom",
+        "foto": "/src/assets/tienda/pexels-cottonbro-6114339.webp"
+      },
+      {
+        "id": "trabajo",
+        "nombre": "Home office",
+        "foto": "/src/assets/tienda/pexels-blackcurrant-great-2016663774-35378675.webp"
+      },
+      {
+        "id": "recibidor",
+        "nombre": "Entrance hall",
+        "foto": "/src/assets/tienda/pexels-dale-38935137.webp"
+      }
+    ]
+  }
+}

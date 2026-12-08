@@ -1,10 +1,11 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { categorias, disponibilidades } from './config/tienda';
+import { categorias, disponibilidades, estancias } from './config/tienda';
 
 const ids = categorias.map((c) => c.id) as [string, ...string[]];
 const estados = Object.keys(disponibilidades) as [string, ...string[]];
+const idsEstancias = new Set(estancias.map((e) => e.id));
 
 // El panel de edición puede dejar campos vacíos como "" o null: los tratamos como "sin valor".
 const vacio = (v: unknown) => (v === '' || v === null ? undefined : v);
@@ -22,6 +23,7 @@ const traduccion = () =>
         material: texto(),
         colores: nombresColores(),
         plazoEntrega: texto(),
+        configuracion: texto(),
         body: texto(), // descripción en Markdown
         descripcion: texto(), // formato antiguo (antes de "body")
       })
@@ -38,6 +40,14 @@ const productos = defineCollection({
     z.object({
       nombre: z.string(),
       categoria: z.enum(ids),
+      // Estancias donde encaja (para los bloques de inspiración de la portada). Las que ya no existan se ignoran.
+      estancias: z.preprocess(
+        (v) => (Array.isArray(v) ? v.filter((e) => typeof e === 'string' && idsEstancias.has(e)) : typeof v === 'string' && idsEstancias.has(v) ? [v] : []),
+        z.array(z.string()).default([]),
+      ),
+      expuesto: z.preprocess(vacio, z.boolean().default(false)), // se puede ver en la exposición de la tienda
+      configurable: z.preprocess(vacio, z.boolean().default(false)), // en tienda se puede pedir en otras medidas/telas/acabados
+      configuracion: texto(), // qué se puede cambiar (opcional)
       precio: numero(), // sin precio → "Consultar precio"
       precioAnterior: numero(), // para mostrar rebaja
       ofertaHasta: z.preprocess(vacio, z.coerce.date().optional()), // último día de la oferta; después vuelve sola al precio anterior

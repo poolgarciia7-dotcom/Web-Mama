@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { categorias, diasNovedad, tienda } from '../config/tienda';
+import { categorias, diasNovedad, estancias, tienda } from '../config/tienda';
 import { regionIdioma, t, tx, type Idioma } from '../i18n';
 
 export type Producto = CollectionEntry<'productos'>;
@@ -74,7 +74,13 @@ export function detallesProducto(p: Producto, lang: Idioma) {
     // Nombres de los colores, traducidos por posición si hay traducción.
     colores: p.data.colores.map((c, i) => tr?.colores?.[i] || c.nombre),
     plazoEntrega: tr?.plazoEntrega || p.data.plazoEntrega,
+    configuracion: tr?.configuracion || p.data.configuracion,
   };
+}
+
+export function nombreEstancia(id: string, lang: Idioma): string {
+  const e = estancias.find((e) => e.id === id);
+  return e ? tx(e.nombre, lang) : id;
 }
 
 export function nombreCategoria(id: string, lang: Idioma): string {

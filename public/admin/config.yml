@@ -95,6 +95,18 @@ collections:
         display_fields: ['{{secciones.*.nombre}}']
         search_fields: ['{{secciones.*.nombre}}']
         hint: 'Las secciones se cambian en *La tienda › Secciones del catálogo*.'
+      - name: estancias
+        label: Estancias donde encaja
+        widget: relation
+        collection: ajustes
+        file: estancias
+        value_field: '{{estancias.*.id}}'
+        display_fields: ['{{estancias.*.nombre}}']
+        search_fields: ['{{estancias.*.nombre}}']
+        multiple: true
+        required: false
+        i18n: duplicate
+        hint: 'Opcional. Al pulsar una estancia en la portada (por ejemplo *Dormitorio*) salen los muebles marcados aquí. Puedes marcar varias.'
       - name: fotos
         label: Fotos
         label_singular: foto
@@ -131,11 +143,19 @@ collections:
         widget: select
         default: disponible
         options:
-          - { label: Disponible, value: disponible }
+          - { label: Disponible en tienda, value: disponible }
+          - { label: Entrega inmediata, value: entrega-inmediata }
           - { label: Bajo pedido, value: bajo-pedido }
           - { label: Reservado, value: reservado }
           - { label: Vendido, value: vendido }
         hint: 'Un mueble vendido sigue en la web con la etiqueta **Vendido**, hasta que lo ocultes.'
+      - name: expuesto
+        label: Expuesto en la tienda
+        widget: boolean
+        default: false
+        required: false
+        i18n: duplicate
+        hint: 'Actívalo solo si el mueble se puede ver y probar ahora mismo en la exposición. Sale la etiqueta **En exposición**.'
       - name: ultimasUnidades
         label: Últimas unidades
         widget: boolean
@@ -171,6 +191,14 @@ collections:
             i18n: duplicate
             hint: 'Opcional. Puede ser una de las fotos de arriba o una nueva.'
       - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, i18n: true, hint: 'Ejemplo: *Inmediato* o *3–4 semanas*' }
+      - name: configurable
+        label: Configurable en tienda
+        widget: boolean
+        default: false
+        required: false
+        i18n: duplicate
+        hint: 'Actívalo si en la tienda se puede pedir en otras medidas, telas, colores o acabados. En la ficha sale un aviso destacado.'
+      - { name: configuracion, label: Qué se puede cambiar, widget: string, required: false, i18n: true, hint: 'Opcional. Ejemplo: *3 medidas y más de 40 telas*. Vacío = sale un texto general.' }
       - name: notasIA
         label: Ayuda para escribir la descripción
         widget: descripcion-ia
@@ -412,6 +440,28 @@ collections:
               - { name: pregunta, label: Pregunta, widget: string, i18n: true }
               - { name: respuesta, label: Respuesta, widget: text, i18n: true }
 
+      - name: estancias
+        label: Estancias (inspiración)
+        file: /src/data/estancias.json
+        i18n: true
+        media_folder: /src/assets/tienda
+        public_folder: /src/assets/tienda
+        fields:
+          - name: estancias
+            label: Estancias
+            hint: 'Tarjetas con foto de la portada, por ambientes. Al pulsarlas salen los muebles que tengan marcada esa estancia. Mejor fotos reales de vuestra exposición.'
+            widget: list
+            i18n: true
+            summary: '{{fields.nombre}}'
+            fields:
+              - name: id
+                label: Código
+                widget: string
+                i18n: duplicate
+                pattern: ['^[a-z0-9-]+$', 'Solo minúsculas, números y guiones, sin espacios ni tildes. Ejemplo: zona-de-trabajo']
+                hint: Corto y sin tildes. No lo cambies si ya hay muebles con esta estancia.
+              - { name: nombre, label: Nombre, widget: string, i18n: true }
+              - { name: foto, label: Foto, widget: foto, required: false, i18n: duplicate, hint: 'Una foto real del ambiente montado en la tienda.' }
       - name: secciones
         label: Secciones del catálogo
         file: /src/data/secciones.json

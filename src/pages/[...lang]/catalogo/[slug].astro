@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
+import Icono from '../../../components/Icono.astro';
 import Base from '../../../layouts/Base.astro';
 import ProductoCard from '../../../components/ProductoCard.astro';
 import BotonComparar from '../../../components/BotonComparar.astro';
@@ -30,7 +31,7 @@ const { Content } = await render(producto);
 // Descripción traducida (Markdown escrito en el panel); si no hay, la de castellano.
 const descripcionTraducida = traduccion(producto, lang)?.body;
 const htmlTraducido = descripcionTraducida ? await marked.parse(descripcionTraducida) : undefined;
-const { material, colores, plazoEntrega } = detallesProducto(producto, lang);
+const { material, colores, plazoEntrega, configuracion } = detallesProducto(producto, lang);
 const disp = disponibilidades[p.disponibilidad as Disponibilidad];
 const rebajado = Boolean(p.precioAnterior && p.precio && p.precioAnterior > p.precio);
 
@@ -84,6 +85,7 @@ const jsonld = {
       url: enlace,
       availability: {
         disponible: 'https://schema.org/InStock',
+        'entrega-inmediata': 'https://schema.org/InStock',
         'bajo-pedido': 'https://schema.org/PreOrder',
         reservado: 'https://schema.org/LimitedAvailability',
         vendido: 'https://schema.org/SoldOut',
@@ -130,6 +132,13 @@ const jsonld = {
           </div>
         )}
 
+        {p.configurable && p.disponibilidad !== 'vendido' && (
+          <div class="configurable">
+            <Icono nombre="medida" />
+            <p><strong>{t(lang, 'ficha.configurable')}</strong><span>{configuracion || t(lang, 'ficha.configurableTexto')}</span></p>
+          </div>
+        )}
+
         <div class="descripcion">
           {htmlTraducido ? <Fragment set:html={htmlTraducido} /> : <Content />}
         </div>
@@ -142,7 +151,8 @@ const jsonld = {
 
         <div class="botones">
           {p.disponibilidad !== 'vendido' && (
-            <a class="boton" href={enlaceWhatsApp(mensaje)} rel="noopener" target="_blank">{t(lang, 'ficha.preguntar')}</a>
+            <a class="boton boton--wa" href={enlaceWhatsApp(`${t(lang, 'wa.disponibilidad')} ${nombre} – ${enlace}`)} rel="noopener" target="_blank"><Icono nombre="whatsapp" />{t(lang, 'ficha.consultarDisp')}</a>
+            <a class="boton boton--sec" href={enlaceWhatsApp(`${t(lang, 'wa.cita')} ${nombre} – ${enlace}`)} rel="noopener" target="_blank">{t(lang, 'ficha.pedirCita')}</a>
             <a class="boton boton--sec" href={telefonoEnlace()}>{t(lang, 'ficha.llamar')}</a>
           )}
           <BotonFavorito id={producto.id} clase="fav--grande" />
@@ -150,6 +160,9 @@ const jsonld = {
         </div>
         <Medidas medidas={p.medidas} />
 
+        {p.disponibilidad !== 'vendido' && (
+          <p class:list={['expuesto', { 'expuesto--no': !p.expuesto }]}><Icono nombre={p.expuesto ? 'ubicacion' : 'aviso'} />{p.expuesto ? t(lang, 'ficha.expuestoSi') : t(lang, 'ficha.expuestoNo')}</p>
+        )}
         <p class="nota">{t(lang, 'ficha.verEnTienda')}: {tienda.direccion.calle}, {tienda.direccion.ciudad}. <span class="sr-only">{disp[lang]}</span> <a href={urlIdioma(lang, '/como-comprar/')}>{t(lang, 'nav.comprar')} →</a></p>
       </div>
     </div>
