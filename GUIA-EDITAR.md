@@ -82,11 +82,11 @@ En **Datos de la tienda** → **Antes y después**, sube dos fotos del mismo rin
 
 ### Traducir al catalán y al inglés
 La web sale en castellano, catalán e inglés. Solo hay que escribir en castellano:
-1. Arriba de cada columna hay pestañas: **Español**, **Catalán**, **Inglés** y **Vista previa**. Deja la izquierda en *Español* y pon la derecha en **Catalán**.
+1. Escribe primero todo en **Español**. Luego pulsa la pestaña **Catalán** de arriba a la izquierda.
 2. Pulsa el botón **Traducir** (el icono 文A arriba a la derecha de esa columna) → **Traducir desde Español**. Se rellenan los campos vacíos.
 3. Revisa y corrige lo que quieras. Repite con **Inglés**. Luego **Guardar**.
 - En **La tienda** hay una sola columna: cambia de idioma con las pestañas de arriba (*Español*, *Catalán*, *Inglés*) y usa el botón 文A en cada una.
-- En los productos, la **vista previa** de la derecha enseña el idioma que tengas a la izquierda.
+- En los muebles, la columna de la **izquierda** es para escribir (pestañas *Español*, *Catalán*, *Inglés*) y la de la **derecha** es siempre la **vista previa**, en el idioma que tengas elegido a la izquierda. En el móvil hay una sola columna: el botón del ojo 👁 enseña la vista previa.
 - Si un texto ya traducido cambia en castellano, usa el botón **Traducir** pequeño de ese campo (el de la columna rellena solo los vacíos).
 - Lo que se deje sin traducir sale en castellano.
 - Lo mismo vale para **La tienda** (eslogan, presentación, historia, servicios y nombres de secciones).
