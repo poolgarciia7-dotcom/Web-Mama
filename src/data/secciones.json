@@ -9,36 +9,42 @@
       "id": "sofas",
       "nombre": "Sofás y sillones",
       "descripcion": "Sofás, chaiselongues, sofás cama, sillones relax y butacas.",
+      "foto": "/src/assets/tienda/pexels-artbovich-8135269.webp",
       "icono": "sofa"
     },
     {
       "id": "mesas",
       "nombre": "Mesas",
       "descripcion": "De comedor, de centro, auxiliares, escritorios y consolas.",
+      "foto": "/src/assets/tienda/pexels-pavel-danilyuk-7180275.webp",
       "icono": "mesa"
     },
     {
       "id": "sillas",
       "nombre": "Sillas y taburetes",
       "descripcion": "Sillas de comedor, de escritorio, taburetes y bancos.",
+      "foto": "/src/assets/tienda/pexels-maru-garcia-sanchez-9518741-28529915.webp",
       "icono": "silla"
     },
     {
       "id": "dormitorio",
       "nombre": "Dormitorio y descanso",
       "descripcion": "Camas, cabeceros, mesitas, cómodas, colchones y canapés.",
+      "foto": "/src/assets/tienda/pexels-faheem-ahamad-422934800-40624417.webp",
       "icono": "cama"
     },
     {
       "id": "salon-almacenaje",
       "nombre": "Salón y almacenaje",
       "descripcion": "Muebles de TV, aparadores, estanterías, librerías, vitrinas y armarios.",
+      "foto": "/src/assets/tienda/pexels-browncakee-6032162.webp",
       "icono": "armario"
     },
     {
       "id": "iluminacion-decoracion",
       "nombre": "Iluminación y decoración",
       "descripcion": "Lámparas, cuadros, espejos, alfombras y complementos.",
+      "foto": "/src/assets/tienda/pexels-punttim-139764.webp",
       "icono": "lampara"
     }
   ],
@@ -48,36 +54,42 @@
         "id": "sofas",
         "nombre": "Sofàs i butaques",
         "descripcion": "Sofàs, xaislongs, sofàs llit, butaques relax i butaques.",
+        "foto": "/src/assets/tienda/pexels-artbovich-8135269.webp",
         "icono": "sofa"
       },
       {
         "id": "mesas",
         "nombre": "Taules",
         "descripcion": "De menjador, de centre, auxiliars, escriptoris i consoles.",
+        "foto": "/src/assets/tienda/pexels-pavel-danilyuk-7180275.webp",
         "icono": "mesa"
       },
       {
         "id": "sillas",
         "nombre": "Cadires i tamborets",
         "descripcion": "Cadires de menjador, d'escriptori, tamborets i bancs.",
+        "foto": "/src/assets/tienda/pexels-maru-garcia-sanchez-9518741-28529915.webp",
         "icono": "silla"
       },
       {
         "id": "dormitorio",
         "nombre": "Dormitori i descans",
         "descripcion": "Llits, capçals, tauletes, calaixeres, matalassos i canapès.",
+        "foto": "/src/assets/tienda/pexels-faheem-ahamad-422934800-40624417.webp",
         "icono": "cama"
       },
       {
         "id": "salon-almacenaje",
         "nombre": "Saló i emmagatzematge",
         "descripcion": "Mobles de TV, bufets, prestatgeries, llibreries, vitrines i armaris.",
+        "foto": "/src/assets/tienda/pexels-browncakee-6032162.webp",
         "icono": "armario"
       },
       {
         "id": "iluminacion-decoracion",
         "nombre": "Il·luminació i decoració",
         "descripcion": "Làmpades, quadres, miralls, catifes i complements.",
+        "foto": "/src/assets/tienda/pexels-punttim-139764.webp",
         "icono": "lampara"
       }
     ]
@@ -88,36 +100,42 @@
         "id": "sofas",
         "nombre": "Sofas & armchairs",
         "descripcion": "Sofas, chaise longues, sofa beds, recliners and armchairs.",
+        "foto": "/src/assets/tienda/pexels-artbovich-8135269.webp",
         "icono": "sofa"
       },
       {
         "id": "mesas",
         "nombre": "Tables",
         "descripcion": "Dining, coffee and side tables, desks and consoles.",
+        "foto": "/src/assets/tienda/pexels-pavel-danilyuk-7180275.webp",
         "icono": "mesa"
       },
       {
         "id": "sillas",
         "nombre": "Chairs & stools",
         "descripcion": "Dining and desk chairs, stools and benches.",
+        "foto": "/src/assets/tienda/pexels-maru-garcia-sanchez-9518741-28529915.webp",
         "icono": "silla"
       },
       {
         "id": "dormitorio",
         "nombre": "Bedroom & sleep",
         "descripcion": "Beds, headboards, bedside tables, chests of drawers, mattresses and storage beds.",
+        "foto": "/src/assets/tienda/pexels-faheem-ahamad-422934800-40624417.webp",
         "icono": "cama"
       },
       {
         "id": "salon-almacenaje",
         "nombre": "Living room & storage",
         "descripcion": "TV units, sideboards, shelving, bookcases, display cabinets and wardrobes.",
+        "foto": "/src/assets/tienda/pexels-browncakee-6032162.webp",
         "icono": "armario"
       },
       {
         "id": "iluminacion-decoracion",
         "nombre": "Lighting & decor",
         "descripcion": "Lamps, artwork, mirrors, rugs and accessories.",
+        "foto": "/src/assets/tienda/pexels-punttim-139764.webp",
         "icono": "lampara"
       }
     ]
