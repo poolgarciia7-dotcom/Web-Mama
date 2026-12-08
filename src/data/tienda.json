@@ -12,8 +12,9 @@
   "aviso": {
     "activo": true,
     "texto": "Ejemplo de aviso: rebajas de invierno hasta el 31 de enero. Cámbialo o desactívalo en el panel.",
+    "hasta": "",
     "enlace": "/catalogo/",
-    "estilo": "oferta"
+    "estilo": "cerrado"
   },
   "fotos": [
     "/src/assets/tienda/tienda-1.jpg",
