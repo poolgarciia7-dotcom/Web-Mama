@@ -96,6 +96,7 @@ export type IconoSeccion = 'sofa' | 'mesa' | 'silla' | 'cama' | 'armario' | 'est
 export const categorias = listaTraducida(datosSecciones.secciones ?? [], datosSecciones as never, 'secciones', ['nombre', 'descripcion']) as unknown as {
   id: string;
   icono?: IconoSeccion;
+  foto?: string;
   nombre: Texto;
   descripcion?: Texto;
 }[];

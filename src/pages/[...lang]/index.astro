@@ -22,7 +22,8 @@ const productos = await getProductos();
 const parrafos = (texto: string) => texto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const secciones = categorias.map((c) => {
   const suyos = productos.filter((p) => p.data.categoria === c.id);
-  return { ...c, total: suyos.length, portada: suyos.find((p) => p.data.fotos[0])?.data.fotos[0] };
+  // Foto elegida en el panel para la sección; si no hay, la del primer mueble con foto
+  return { ...c, total: suyos.length, portada: fotoTienda(c.foto) ?? suyos.find((p) => p.data.fotos[0])?.data.fotos[0] };
 });
 const portada = fotosTienda[0];
 const antes = fotoTienda(tienda.antesDespues.antes);
