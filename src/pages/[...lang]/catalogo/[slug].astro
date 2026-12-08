@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import ProductoCard from '../../../components/ProductoCard.astro';
+import BotonComparar from '../../../components/BotonComparar.astro';
 import BotonFavorito from '../../../components/BotonFavorito.astro';
 import Etiquetas from '../../../components/Etiquetas.astro';
 import Galeria from '../../../components/Galeria.astro';
@@ -10,7 +11,7 @@ import Medidas from '../../../components/Medidas.astro';
 import { disponibilidades, tienda, type Disponibilidad } from '../../../config/tienda';
 import { marked } from 'marked';
 import { listaIdiomas, t } from '../../../i18n';
-import { detallesProducto, enlaceWhatsApp, formatoPrecio, getProductos, nombreCategoria, nombreProducto, telefonoEnlace, traduccion, urlIdioma } from '../../../lib/util';
+import { detallesProducto, enlaceWhatsApp, formatoFecha, formatoPrecio, getProductos, nombreCategoria, nombreProducto, telefonoEnlace, traduccion, urlIdioma } from '../../../lib/util';
 
 export async function getStaticPaths() {
   const productos = await getProductos();
@@ -111,6 +112,8 @@ const jsonld = {
           <span class={rebajado ? 'precio--rebajado' : ''}>{formatoPrecio(p.precio, lang)}</span>
         </p>
 
+        {rebajado && p.ofertaHasta && <p class="oferta-hasta">{t(lang, 'ficha.ofertaHasta').replace('{fecha}', formatoFecha(p.ofertaHasta, lang))}</p>}
+
         {quedan && <p class="quedan">{quedan === 1 ? t(lang, 'ficha.quedaUna') : t(lang, 'ficha.quedan').replace('{n}', String(quedan))}</p>}
 
         {conMuestras && (
@@ -143,10 +146,11 @@ const jsonld = {
             <a class="boton boton--sec" href={telefonoEnlace()}>{t(lang, 'ficha.llamar')}</a>
           )}
           <BotonFavorito id={producto.id} clase="fav--grande" />
+          <BotonComparar id={producto.id} clase="comparar--grande" />
         </div>
         <Medidas medidas={p.medidas} />
 
-        <p class="nota">{t(lang, 'ficha.verEnTienda')}: {tienda.direccion.calle}, {tienda.direccion.ciudad}. <span class="sr-only">{disp[lang]}</span></p>
+        <p class="nota">{t(lang, 'ficha.verEnTienda')}: {tienda.direccion.calle}, {tienda.direccion.ciudad}. <span class="sr-only">{disp[lang]}</span> <a href={urlIdioma(lang, '/como-comprar/')}>{t(lang, 'nav.comprar')} →</a></p>
       </div>
     </div>
 

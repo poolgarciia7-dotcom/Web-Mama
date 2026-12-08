@@ -37,19 +37,34 @@ Dirección del panel (cuando la web esté publicada):
 1. **Productos** → **Nuevo**.
 2. El formulario va por pasos: **1 · Lo básico** (nombre, sección y fotos con **Añadir foto**; la primera es la portada y se pueden arrastrar para ordenarlas), **2 · Precio y estado**, **3 · Detalles del mueble**, y **4 · Dónde se ve**. Cada campo tiene debajo una ayuda con un ejemplo.
 3. A la derecha (en el móvil, con el botón del ojo 👁) ves la **vista previa**: cómo saldrá la tarjeta en el catálogo y la ficha del mueble, con sus etiquetas. Se actualiza mientras escribes.
-4. **Traducir** al catalán y al inglés (ver abajo).
-5. **Guardar**. En 1 minuto está publicado; el navegador puede tardar hasta 10 minutos en enseñarlo.
+4. ¿No sabes qué poner en *Descripción*? Justo encima está **Ayuda para escribir la descripción** (ver abajo).
+5. **Traducir** al catalán y al inglés (ver abajo).
+6. **Guardar**. En 1 minuto está publicado; el navegador puede tardar hasta 10 minutos en enseñarlo.
 
 ### Marcar algo como vendido, rebajado u ocultarlo (Cambio rápido ⚡)
 El botón del **rayo ⚡** de la barra de arriba abre **Cambio rápido**: una lista con todos los muebles donde, con un clic y sin abrir la ficha:
 - Se cambia el estado: **Disponible / Bajo pedido / Reservado / Vendido**.
-- **% Oferta**: escribes el precio nuevo y el actual pasa a salir tachado. **Quitar oferta** lo deja como estaba.
+- **% Oferta**: escribes el precio nuevo y el actual pasa a salir tachado. Si pones fecha en **Hasta**, la oferta se quita sola al día siguiente (y en la ficha sale *"Oferta válida hasta el…"*). **Quitar oferta** lo deja como estaba.
 - **Ocultar / Publicar**: lo pasa a borrador o lo vuelve a sacar.
 Cada clic se guarda al momento (sale "✓ Guardado"). Al volver a *Productos*, el panel se recarga solo para leer los cambios.
 
-También se puede hacer desde la ficha: *Estado*, *Precio* y *Precio antes de la oferta*, *Destacar* (sale en la pestaña **Novedades**, en «Nuestra selección»).
+También se puede hacer desde la ficha: *Estado*, *Precio*, *Precio antes de la oferta* y *La oferta acaba el…*, *Destacar* (sale en la pestaña **Novedades**, en «Nuestra selección»).
 
 La pestaña **Novedades** de la web se rellena sola: las **ofertas** (precio tachado), lo **recién llegado** (según la fecha de alta) y los **destacados**.
+
+### Qué falta por completar (Pendientes ☑)
+El botón **☑ Pendientes** de la barra de arriba (al lado del rayo) repasa toda la web y enseña qué falta:
+- En cada mueble: sin fotos, sin descripción, sin precio, sin medidas o sin traducir. Y avisa de los muebles de ejemplo que hay que borrar.
+- En los datos de la tienda: los textos de ejemplo que siguen sin cambiar (teléfono, dirección, NIF, respuestas de *Cómo comprar*…).
+Pulsa un nombre para abrirlo y completarlo. Con la casilla *Mostrar traducciones que faltan* puedes esconder lo de los idiomas.
+
+### Ayuda para escribir la descripción (IA)
+En el paso 3 de cada mueble, encima de *Descripción*:
+1. Rellena antes el nombre, material, medidas y colores. Si quieres, escribe en el recuadro algún detalle (*"hecho a mano, cajones con cierre suave"*).
+2. Pulsa **✨ Proponer descripción**. En unos segundos sale un texto propuesto. Si no te convence, **↻ Otra propuesta**.
+3. Revísalo (la IA se puede equivocar), pulsa **Copiar** y pégalo en *Descripción*. Cámbialo a tu gusto y **Guardar**.
+- Usa la misma llave gratuita de Google Gemini que el botón de traducir (ver *Traducir*). Si el panel aún no la tiene, te la pide ahí mismo.
+- Lo que escribas en el recuadro de detalles no sale en la web.
 
 ### Borradores
 Apaga **Publicado en la web** (paso 4 del formulario) para dejar un mueble a medias: se guarda pero no sale en la web hasta que lo enciendas. En la lista de productos, el botón **Filtrar** → *Borradores* los enseña todos (también hay filtros de Vendidos, En oferta, etc., y **Agrupar** por sección o estado).
@@ -68,11 +83,14 @@ En el paso 3, **Colores y acabados** → *Añadir color*: nombre (*Gris perla*),
 *Unidades en la tienda* (paso 2): si pones 3 o menos, la ficha dice *"¡Solo quedan 2!"*. Vacío = no dice nada.
 
 ### Cambiar datos de la tienda
-**La tienda** → **Datos de la tienda**: teléfono, WhatsApp, dirección, horario, redes, fotos de la tienda, textos de portada e historia.
+**La tienda** → **Datos de la tienda**: teléfono, WhatsApp, dirección, horario, redes, fotos de la tienda, textos de portada e historia. Con el horario puesto, la web dice sola *"Abierto ahora · cierra a las 14:00"* o *"Cerrado ahora · abre mañana a las 10:00"* (hora de España).
+**La tienda** → **Cómo comprar**: la página con los pasos para comprar y las preguntas frecuentes (entregas, montaje, pagos, garantía…). Cambia las respuestas que pone *[PENDIENTE]*: mientras lo pongan, Google no las usa.
 **La tienda** → **Servicios** y **Secciones del catálogo** para esas partes (cada sección puede llevar un **dibujo** en su pestaña: sofá, mesa, cama…).
 
 ### Aviso en la portada
-**La tienda** → **Datos de la tienda** → **Aviso en la portada**: activa *Mostrar el aviso*, escribe el texto (*Cerrado del 1 al 15 de agosto*, *Rebajas de invierno*…), elige el color y, si quieres, a dónde lleva al pulsarlo. Sale como una franja arriba del todo. Apágalo cuando pase la fecha.
+**La tienda** → **Datos de la tienda** → **Aviso en la portada**: activa *Mostrar el aviso*, escribe el texto (*Cerrado del 1 al 15 de agosto*, *Rebajas de invierno*…), elige el color y, si quieres, a dónde lleva al pulsarlo. Sale como una franja arriba del todo. Si pones fecha en **Mostrar hasta el…**, desaparece solo al día siguiente; si no, apágalo tú cuando pase.
+
+> La web se vuelve a publicar sola cada noche (sobre las 00:05), para que las ofertas y avisos con fecha se quiten a tiempo y la etiqueta *Nuevo* caduque.
 
 ### Vídeo de la portada
 En **Datos de la tienda** → **Vídeo de la portada** sube un vídeo corto de la tienda (10–20 segundos, sin sonido, MP4 de menos de 15 MB). Sustituye a la foto grande de la portada. Para quitarlo, pulsa *Quitar*.

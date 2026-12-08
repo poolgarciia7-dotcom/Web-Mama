@@ -3,7 +3,7 @@
    oferta y publicar u ocultar con un clic, sin abrir cada ficha.
    Lee y guarda los productos directamente en GitHub con la misma llave con la que
    se ha entrado al panel. Solo toca estas líneas del principio de index.md:
-   disponibilidad, precio, precioAnterior y publicado. Estilos en panel.css (.rapido-*). */
+   disponibilidad, precio, precioAnterior, ofertaHasta y publicado. Estilos en panel.css (.rapido-*). */
 (() => {
   const { createElement: h, useEffect, useState, useMemo } = CMS.React;
   const REPO = 'poolgarciia7-dotcom/Web-Mama'; // igual que backend.repo en config.yml
@@ -83,6 +83,7 @@
       disponibilidad: leer(c, 'disponibilidad') || 'disponible',
       precio: numero(leer(c, 'precio')),
       precioAnterior: numero(leer(c, 'precioAnterior')),
+      ofertaHasta: (leer(c, 'ofertaHasta') || '').slice(0, 10),
       publicado: leer(c, 'publicado') !== 'false',
       fecha: leer(c, 'fecha') || '',
     };
@@ -123,6 +124,7 @@
   function Fila({ prod, alCambiar }) {
     const [ofertando, setOfertando] = useState(false);
     const [nuevoPrecio, setNuevoPrecio] = useState('');
+    const [hasta, setHasta] = useState('');
     const [estado, setEstado] = useState('');
     const enOferta = prod.precioAnterior !== undefined && prod.precio !== undefined && prod.precioAnterior > prod.precio;
 
@@ -144,7 +146,7 @@
       const anterior = enOferta ? prod.precioAnterior : prod.precio;
       if (anterior !== undefined && n >= anterior) return setEstado('✗ El precio de oferta tiene que ser más bajo');
       setOfertando(false);
-      aplicar({ precio: n, precioAnterior: anterior }, 'Poner oferta en');
+      aplicar({ precio: n, precioAnterior: anterior, ofertaHasta: hasta || null }, 'Poner oferta en');
     };
 
     return h(
@@ -161,6 +163,7 @@
         { className: 'rapido-fila__precio' },
         enOferta ? h('s', null, euros(prod.precioAnterior)) : null,
         h('strong', { className: enOferta ? 'oferta' : '' }, euros(prod.precio)),
+        enOferta && prod.ofertaHasta ? h('small', null, `hasta el ${prod.ofertaHasta.split('-').reverse().join('/')}`) : null,
       ),
       h(
         'div',
@@ -188,12 +191,13 @@
               'form',
               { className: 'rapido-oferta', onSubmit: ponerOferta },
               h('input', { type: 'number', min: 0, step: 'any', placeholder: 'Nuevo precio', value: nuevoPrecio, autoFocus: true, onChange: (e) => setNuevoPrecio(e.target.value), 'aria-label': 'Precio de oferta en euros' }),
+              h('label', { className: 'rapido-oferta__hasta' }, 'Hasta', h('input', { type: 'date', value: hasta, onChange: (e) => setHasta(e.target.value), title: 'Opcional: último día de la oferta. Al día siguiente se quita sola.' })),
               h('button', { type: 'submit', className: 'principal' }, 'Aplicar'),
               h('button', { type: 'button', onClick: () => setOfertando(false) }, '✕'),
             )
           : enOferta
-            ? h('button', { type: 'button', onClick: () => aplicar({ precio: prod.precioAnterior, precioAnterior: null }, 'Quitar oferta de') }, 'Quitar oferta')
-            : h('button', { type: 'button', onClick: () => { setNuevoPrecio(''); setOfertando(true); }, disabled: prod.precio === undefined, title: prod.precio === undefined ? 'Pon antes un precio en la ficha' : '' }, '% Oferta'),
+            ? h('button', { type: 'button', onClick: () => aplicar({ precio: prod.precioAnterior, precioAnterior: null, ofertaHasta: null }, 'Quitar oferta de') }, 'Quitar oferta')
+            : h('button', { type: 'button', onClick: () => { setNuevoPrecio(''); setHasta(''); setOfertando(true); }, disabled: prod.precio === undefined, title: prod.precio === undefined ? 'Pon antes un precio en la ficha' : '' }, '% Oferta'),
         h(
           'button',
           { type: 'button', onClick: () => aplicar({ publicado: prod.publicado ? 'false' : 'true' }, prod.publicado ? 'Pasar a borrador' : 'Publicar') },
@@ -264,6 +268,9 @@
         : null,
     );
   }
+
+  // Lo comparten otras páginas del panel (pendientes.js)
+  window.panelGitHub = { REPO, RAMA, CARPETA, llave, gh, deBase64, partes, leer };
 
   CMS.registerCustomPage({ id: 'cambio-rapido', label: 'Cambio rápido', icon: 'bolt', component: CambioRapido });
 })();

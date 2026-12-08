@@ -25,8 +25,33 @@ export function formatoPrecio(n: number | undefined, lang: Idioma = 'es'): strin
 }
 
 /** Productos publicados, los más nuevos primero. */
+/** Fecha de hoy en la tienda (hora de Madrid) como "AAAA-MM-DD". */
+export function hoyTienda(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+}
+
+/** true si la fecha "hasta" (incluida) ya pasó. Sin fecha nunca caduca. */
+export function caducado(hasta?: Date | string): boolean {
+  if (!hasta) return false;
+  const dia = typeof hasta === 'string' ? hasta.slice(0, 10) : hasta.toISOString().slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(dia) && dia < hoyTienda();
+}
+
+/** Fecha corta en el idioma de la página ("31 de enero"). */
+export function formatoFecha(fecha: Date, lang: Idioma): string {
+  return new Intl.DateTimeFormat(regionIdioma[lang], { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(fecha);
+}
+
+/** Si la oferta ya terminó, el producto vuelve a su precio de antes (la web se reconstruye cada noche). */
+function sinOfertaCaducada(p: Producto): Producto {
+  const d = p.data;
+  if (!caducado(d.ofertaHasta)) return p;
+  const enOferta = d.precioAnterior && d.precio && d.precioAnterior > d.precio;
+  return { ...p, data: { ...d, precio: enOferta ? d.precioAnterior : d.precio, precioAnterior: undefined, ofertaHasta: undefined } };
+}
+
 export async function getProductos(): Promise<Producto[]> {
-  const todos = await getCollection('productos', ({ data }) => data.publicado);
+  const todos = (await getCollection('productos', ({ data }) => data.publicado)).map(sinOfertaCaducada);
   return todos.sort(
     (a, b) => (b.data.fecha?.getTime() ?? 0) - (a.data.fecha?.getTime() ?? 0) || a.data.nombre.localeCompare(b.data.nombre, 'es'),
   );

@@ -2,6 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import Icono from './Icono.astro';
 import BotonFavorito from './BotonFavorito.astro';
+import BotonComparar from './BotonComparar.astro';
 import Etiquetas from './Etiquetas.astro';
 import { disponibilidades, type Disponibilidad } from '../config/tienda';
 import { idiomaDe, t } from '../i18n';
@@ -37,7 +38,7 @@ const vista = vistaRapida
     })
   : undefined;
 ---
-<article class="tarjeta" data-aparecer data-disponibilidad={p.disponibilidad} data-precio={p.precio ?? ''} data-busqueda={busqueda}>
+<article class="tarjeta" data-aparecer data-disponibilidad={p.disponibilidad} data-precio={p.precio ?? ''} data-busqueda={busqueda} data-material={material ?? ''} data-colores={colores.join('|')}>
   <a href={enlace}>
     <div class={`tarjeta__foto${segunda ? ' tarjeta__foto--doble' : ''}`}>
       {portada ? (
@@ -60,6 +61,7 @@ const vista = vistaRapida
     </div>
   </a>
   <BotonFavorito id={producto.id} clase="tarjeta__fav" />
+  <BotonComparar id={producto.id} clase="tarjeta__comparar" />
   {vista && (
     <div class="tarjeta__capa">
       <button type="button" class="tarjeta__vista" data-vista={vista} aria-label={`${t(lang, 'cat.vistaRapida')}: ${nombre}`}>

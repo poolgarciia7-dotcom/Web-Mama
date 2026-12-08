@@ -10,6 +10,7 @@ import { rutasIdioma, t, tx, type Idioma } from '../../i18n';
 import { getProductos, telefonoEnlace, url, urlIdioma } from '../../lib/util';
 import { fotoTienda, fotosTienda } from '../../lib/tienda-fotos';
 import AvisoPortada from '../../components/AvisoPortada.astro';
+import AbiertoAhora from '../../components/AbiertoAhora.astro';
 import AntesDespues from '../../components/AntesDespues.astro';
 import { jsonldTienda } from '../../lib/seo';
 
@@ -64,7 +65,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
     <div class="contenedor datos__grid">
       <a href="#ubicacion"><small>{t(lang, 'inicio.direccion')}</small><strong>{d.calle}, {d.ciudad}</strong></a>
       <a href={telefonoEnlace()}><small>{t(lang, 'inicio.telefono')}</small><strong class="num">{tienda.telefono}</strong></a>
-      {primerHorario && <a href="#ubicacion"><small>{t(lang, 'inicio.horario')}</small><strong>{textoDias(primerHorario.dias, lang)}: {horasTexto(primerHorario.franjas)}</strong></a>}
+      {primerHorario && <a href="#ubicacion"><small>{t(lang, 'inicio.horario')}</small><strong>{textoDias(primerHorario.dias, lang)}: {horasTexto(primerHorario.franjas)}</strong><AbiertoAhora /></a>}
     </div>
   </section>
 
@@ -161,6 +162,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
         <address class="direccion">{tienda.nombre}<br />{d.calle}<br />{d.codigoPostal} {d.ciudad} ({d.provincia})</address>
         <a class="boton" href={comoLlegar} rel="noopener" target="_blank">{t(lang, 'inicio.comoLlegar')}</a>
         <h3>{t(lang, 'inicio.horario')}</h3>
+        <AbiertoAhora />
         <table class="horario">
           <tbody>
             {tienda.horario.map((h) => (<tr><th scope="row">{textoDias(h.dias, lang)}</th><td class="num">{horasTexto(h.franjas)}</td></tr>))}

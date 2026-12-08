@@ -1,0 +1,10 @@
+---
+import Icono from './Icono.astro';
+import { idiomaDe, t } from '../i18n';
+interface Props { id: string; clase?: string }
+const lang = idiomaDe(Astro.url);
+const { id, clase = '' } = Astro.props;
+---
+<button type="button" class={`comparar ${clase}`} data-comparar={id} data-anadir={t(lang, 'comp.anadir')} data-quitar={t(lang, 'comp.quitar')} data-maximo={t(lang, 'comp.max')} aria-pressed="false" title={t(lang, 'comp.anadir')}>
+  <Icono nombre="comparar" /><span>{t(lang, 'comp.anadir')}</span>
+</button>

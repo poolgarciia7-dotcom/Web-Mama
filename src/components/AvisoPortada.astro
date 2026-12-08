@@ -8,14 +8,14 @@ import { idiomaDe, t, tx } from '../i18n';
 import { urlIdioma } from '../lib/util';
 
 const lang = idiomaDe(Astro.url);
-const { activo, texto, enlace, estilo } = tienda.aviso;
+const { activo, texto, enlace, estilo, hasta } = tienda.aviso;
 const mensaje = tx(texto, lang);
 // Un enlace interno ("/catalogo/") se adapta al idioma; uno externo se deja igual.
 const destino = enlace ? (/^https?:/.test(enlace) ? enlace : urlIdioma(lang, enlace)) : '';
 const clave = `aviso:${mensaje.length}:${mensaje.slice(0, 40)}`;
 ---
 {activo && mensaje && (
-  <div class={`anuncio anuncio--${estilo}`} data-anuncio={clave} role="status">
+  <div class={`anuncio anuncio--${estilo}`} data-anuncio={clave} data-hasta={hasta || undefined} role="status">
     <div class="contenedor anuncio__fila">
       <Icono nombre={estilo === 'cerrado' ? 'aviso' : estilo === 'oferta' ? 'estrella' : 'ubicacion'} />
       {destino ? <a href={destino}>{mensaje} →</a> : <p>{mensaje}</p>}
@@ -28,6 +28,9 @@ const clave = `aviso:${mensaje.length}:${mensaje.slice(0, 40)}`;
   document.querySelectorAll<HTMLElement>('[data-anuncio]').forEach((a) => {
     const clave = a.dataset.anuncio!;
     try { if (sessionStorage.getItem(clave)) a.hidden = true; } catch {}
+    // Por si la página está en caché de antes de que caducara
+    const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+    if (a.dataset.hasta && a.dataset.hasta < hoy) a.hidden = true;
     a.querySelector('.anuncio__cerrar')?.addEventListener('click', () => {
       a.hidden = true;
       try { sessionStorage.setItem(clave, '1'); } catch {}

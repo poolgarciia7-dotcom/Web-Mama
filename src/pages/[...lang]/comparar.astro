@@ -1,0 +1,99 @@
+---
+// Comparar hasta 3 muebles. La lista elegida está en el navegador (localStorage),
+// así que aquí van los datos de todos los productos y la tabla se monta allí.
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { disponibilidades, type Disponibilidad } from '../../config/tienda';
+import { rutasIdioma, t, type Idioma } from '../../i18n';
+import { detallesProducto, formatoPrecio, getProductos, nombreCategoria, nombreProducto, urlIdioma } from '../../lib/util';
+
+export const getStaticPaths = rutasIdioma;
+const { lang } = Astro.props as { lang: Idioma };
+
+const productos = await getProductos();
+const datos = await Promise.all(
+  productos.map(async (p) => {
+    const d = detallesProducto(p, lang);
+    const rebajado = Boolean(p.data.precioAnterior && p.data.precio && p.data.precioAnterior > p.data.precio);
+    return {
+      id: p.id,
+      nombre: nombreProducto(p, lang),
+      url: urlIdioma(lang, `/catalogo/${p.id}/`),
+      foto: p.data.fotos[0] ? (await getImage({ src: p.data.fotos[0], width: 600 })).src : '',
+      filas: {
+        precio: (rebajado ? `${formatoPrecio(p.data.precioAnterior, lang)} → ` : '') + formatoPrecio(p.data.precio, lang),
+        estado: disponibilidades[p.data.disponibilidad as Disponibilidad][lang],
+        seccion: nombreCategoria(p.data.categoria, lang),
+        medidas: p.data.medidas ?? '',
+        material: d.material ?? '',
+        colores: d.colores.join(', '),
+        plazo: d.plazoEntrega ?? '',
+      },
+    };
+  }),
+);
+const filas = [
+  ['precio', t(lang, 'comp.precio')],
+  ['estado', t(lang, 'comp.estado')],
+  ['seccion', t(lang, 'comp.seccion')],
+  ['medidas', t(lang, 'ficha.medidas')],
+  ['material', t(lang, 'ficha.material')],
+  ['colores', t(lang, 'ficha.colores')],
+  ['plazo', t(lang, 'ficha.plazo')],
+];
+---
+<Base titulo={t(lang, 'comp.titulo')} pagina="comparar">
+  <section class="contenedor seccion">
+    <h1>{t(lang, 'comp.titulo')}</h1>
+    <p class="subtitulo">{t(lang, 'comp.intro')}</p>
+    <p class="aviso aviso--suave" id="comp-vacio">
+      {t(lang, 'comp.vacio')} <a href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'inicio.verCatalogo')} →</a>
+    </p>
+    <div class="comparativa" id="comp-tabla" hidden></div>
+    <div class="botones" id="comp-acciones" hidden>
+      <button type="button" class="boton boton--sec" data-comparar-vaciar>{t(lang, 'comp.vaciar')}</button>
+    </div>
+  </section>
+  <script type="application/json" id="comp-datos" set:html={JSON.stringify({ datos, filas, verFicha: t(lang, 'cat.verFicha'), quitar: t(lang, 'comp.quitarUno') })} />
+</Base>
+
+<script>
+  import { leerComparar, guardarComparar } from '../../scripts/comparar';
+  type Dato = { id: string; nombre: string; url: string; foto: string; filas: Record<string, string> };
+  const { datos, filas, verFicha, quitar } = JSON.parse(document.getElementById('comp-datos')!.textContent || '{}') as {
+    datos: Dato[]; filas: [string, string][]; verFicha: string; quitar: string;
+  };
+  const porId = new Map(datos.map((d) => [d.id, d]));
+  const tabla = document.getElementById('comp-tabla')!;
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...hijos: (Node | string)[]) => {
+    const e = Object.assign(document.createElement(tag), props);
+    e.append(...hijos);
+    return e;
+  };
+
+  const pintar = () => {
+    const elegidos = leerComparar().map((id) => porId.get(id)).filter((d): d is Dato => Boolean(d));
+    document.getElementById('comp-vacio')!.hidden = elegidos.length > 0;
+    document.getElementById('comp-acciones')!.hidden = elegidos.length === 0;
+    tabla.hidden = elegidos.length === 0;
+    tabla.style.setProperty('--columnas', String(elegidos.length));
+    const cabecera = elegidos.map((d) =>
+      el('div', { className: 'comparativa__mueble' },
+        el('a', { href: d.url, className: 'comparativa__foto' }, d.foto ? el('img', { src: d.foto, alt: '' }) : el('div', { className: 'sin-foto' })),
+        el('a', { href: d.url, className: 'comparativa__nombre' }, d.nombre),
+      ),
+    );
+    const cuerpo = filas.flatMap(([clave, titulo]) => [
+      el('div', { className: 'comparativa__titulo' }, titulo),
+      ...elegidos.map((d) => el('div', { className: 'comparativa__dato' }, d.filas[clave] || '—')),
+    ]);
+    const pie = elegidos.map((d) => {
+      const b = el('button', { type: 'button', className: 'boton boton--sec boton--peq' }, quitar);
+      b.addEventListener('click', () => guardarComparar(leerComparar().filter((x) => x !== d.id)));
+      return el('div', { className: 'comparativa__acciones' }, el('a', { href: d.url, className: 'boton boton--peq' }, verFicha), b);
+    });
+    tabla.replaceChildren(el('div', { className: 'comparativa__titulo' }), ...cabecera, ...cuerpo, el('div'), ...pie);
+  };
+  document.addEventListener('comparar', pintar);
+  pintar();
+</script>

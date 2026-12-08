@@ -5,6 +5,7 @@
 import datosTienda from '../data/tienda.json';
 import datosServicios from '../data/servicios.json';
 import datosSecciones from '../data/secciones.json';
+import datosComprar from '../data/comprar.json';
 
 // Idiomas de la web. El castellano es el principal; catalán e inglés son traducciones.
 export type Idioma = 'es' | 'ca' | 'en';
@@ -39,6 +40,12 @@ function listaTraducida<T extends object>(lista: T[], datos: Traducciones<Record
   });
 }
 
+// true si el día "hasta" (AAAA-MM-DD, incluido) ya pasó en Madrid.
+function avisoCaducado(hasta?: string): boolean {
+  const dia = (hasta || '').slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(dia) && dia < new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+}
+
 const dt = datosTienda as typeof datosTienda & Traducciones<typeof datosTienda>;
 export const tienda = {
   ...datosTienda,
@@ -47,7 +54,9 @@ export const tienda = {
   historia: texto(dt.historia, dt, 'historia'),
   // Aviso de la portada (rebajas, festivos, vacaciones…)
   aviso: {
-    activo: Boolean(dt.aviso?.activo && dt.aviso?.texto),
+    // Se apaga solo pasado el día "hasta" (la web se reconstruye cada noche).
+    activo: Boolean(dt.aviso?.activo && dt.aviso?.texto) && !avisoCaducado((dt.aviso as { hasta?: string })?.hasta),
+    hasta: ((dt.aviso as { hasta?: string })?.hasta || '').slice(0, 10),
     texto: { es: dt.aviso?.texto ?? '', ca: (dt.ca as any)?.aviso?.texto, en: (dt.en as any)?.aviso?.texto } as Texto,
     enlace: dt.aviso?.enlace || '',
     estilo: (dt.aviso?.estilo || 'info') as 'info' | 'oferta' | 'cerrado',
@@ -81,6 +90,14 @@ export const categorias = listaTraducida(datosSecciones.secciones ?? [], datosSe
   nombre: Texto;
   descripcion?: Texto;
 }[];
+
+// Página "Cómo comprar": pasos y preguntas frecuentes (se editan en el panel)
+const dc = datosComprar as typeof datosComprar & Traducciones<typeof datosComprar>;
+export const comprar = {
+  intro: texto(dc.intro, dc, 'intro'),
+  pasos: listaTraducida(dc.pasos ?? [], dc as never, 'pasos', ['titulo', 'texto']) as unknown as { titulo: Texto; texto: Texto }[],
+  preguntas: listaTraducida(dc.preguntas ?? [], dc as never, 'preguntas', ['pregunta', 'respuesta']) as unknown as { pregunta: Texto; respuesta: Texto }[],
+};
 
 export const disponibilidades = {
   disponible: { es: 'Disponible', ca: 'Disponible', en: 'Available', clase: 'ok' },
