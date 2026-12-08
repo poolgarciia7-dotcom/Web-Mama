@@ -167,11 +167,23 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
       <div class="historia__texto">{parrafos(tx(tienda.historia, lang)).map((p) => <p class="texto-libre">{p}</p>)}</div>
     </div>
     <div class="opiniones" data-aparecer>
-      <div class="opiniones__estrellas" aria-hidden="true">
+      {tienda.resenas.length === 0 && (<div class="opiniones__estrellas" aria-hidden="true">
         {[1, 2, 3, 4, 5].map(() => <Icono nombre="estrella" />)}
-      </div>
+      </div>)}
       <h3>{t(lang, 'inicio.opiniones')}</h3>
-      <p>{t(lang, 'inicio.opinionesTexto')}</p>
+      {tienda.resenas.length > 0 ? (
+        <ul class="resenas">
+          {tienda.resenas.slice(0, 3).map((r) => (
+            <li>
+              <span class="resenas__estrellas" role="img" aria-label={`${r.estrellas}/5`}>{'★'.repeat(r.estrellas)}<span aria-hidden="true">{'★'.repeat(5 - r.estrellas)}</span></span>
+              <blockquote class="texto-libre">{r.texto}</blockquote>
+              <cite>{r.autor} · Google</cite>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>{t(lang, 'inicio.opinionesTexto')}</p>
+      )}
       {enlaceOpiniones && (
         <a class="boton boton--sec" href={enlaceOpiniones} target="_blank" rel="noopener">{t(lang, 'inicio.verOpiniones')}</a>
       )}

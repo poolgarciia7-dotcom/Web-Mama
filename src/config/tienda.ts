@@ -67,6 +67,10 @@ export const tienda = {
     despues: dt.antesDespues?.despues || '',
     titulo: { es: dt.antesDespues?.titulo ?? '', ca: (dt.ca as any)?.antesDespues?.titulo, en: (dt.en as any)?.antesDespues?.titulo } as Texto,
   },
+  // Opiniones reales copiadas de Google por la tienda (nunca inventadas). Se muestran tal cual.
+  resenas: (((dt as { resenas?: unknown }).resenas ?? []) as { autor?: string; texto?: string; estrellas?: number }[])
+    .filter((r) => r?.autor && r?.texto)
+    .map((r) => ({ autor: r.autor!.trim(), texto: r.texto!.trim(), estrellas: Math.min(5, Math.max(1, Number(r.estrellas) || 5)) })),
   videoPortada: dt.videoPortada || '',
   estadisticas: { cloudflareToken: dt.estadisticas?.cloudflareToken || '' },
   horario: (datosTienda.horario ?? []) as { dias: CodigoDia[]; franjas: Franja[] }[],
