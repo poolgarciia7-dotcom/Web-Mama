@@ -32,7 +32,7 @@
   "whatsapp": "34600000000",
   "email": "moblescerezales@hotmail.com",
   "direccion": {
-    "calle": "Carrer Castillejos, 158 (Paradas B776-B779)",
+    "calle": "Carrer Castillejos, 158 (Paradas B776-B779) - Mercat dels Encants",
     "codigoPostal": "08013",
     "ciudad": "Barcelona",
     "provincia": "Barcelona"
@@ -47,8 +47,8 @@
       ],
       "franjas": [
         {
-          "abre": "09:00",
-          "cierra": "20:00"
+          "abre": "09:30",
+          "cierra": "19:30"
         }
       ]
     }
