@@ -44,7 +44,13 @@
     );
 
   function Producto({ entry, getAsset, widgetFor, getCollection }) {
-    const dato = (k) => entry.getIn(['data', k]);
+    // En catalán o inglés solo vienen los campos traducidos; el resto (fotos, precio,
+    // sección...) se toma del castellano para que la vista previa salga completa.
+    const vacio = (v) => v === undefined || v === null || v === '' || (v && v.size === 0);
+    const dato = (k) => {
+      const v = entry.getIn(['data', k]);
+      return vacio(v) ? entry.getIn(['i18n', 'es', 'data', k]) : v;
+    };
     const lista = (k) => {
       const v = dato(k);
       return v && v.toJS ? v.toJS().filter(Boolean) : [];
@@ -96,7 +102,7 @@
     const avisos = [];
     if (!d.publicado) avisos.push(h('p', { key: 'oculto', className: 'aviso aviso--oculto' }, '📝 Borrador: este mueble no se ve en la web mientras "Publicado en la web" esté apagado.'));
     if (!d.fotos.length) avisos.push(h('p', { key: 'foto', className: 'aviso' }, 'Consejo: añade al menos una foto. La primera es la que sale en el catálogo.'));
-    if (d.destacado) avisos.push(h('p', { key: 'dest', className: 'aviso aviso--ok' }, '⭐ Sale en "Destacados" en la página de inicio.'));
+    if (d.destacado) avisos.push(h('p', { key: 'dest', className: 'aviso aviso--ok' }, '⭐ Sale en la pestaña Novedades, en "Nuestra selección".'));
 
     const detalles = [
       ['Medidas', d.medidas],

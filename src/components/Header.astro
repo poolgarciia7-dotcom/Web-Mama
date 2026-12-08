@@ -10,6 +10,7 @@ const { rutaEs, rutas } = Astro.props;
 const lang = idiomaDe(Astro.url);
 const enCatalogo = /\/catalogo(\/|$)/.test(rutaEs);
 const enInicio = rutaEs === '/';
+const enNovedades = /\/novedades(\/|$)/.test(rutaEs);
 ---
 <header class="cabecera">
   <div class="contenedor cabecera__fila">
@@ -19,6 +20,7 @@ const enInicio = rutaEs === '/';
     <nav class="pestanas" aria-label={t(lang, 'nav.principal')}>
       <a href={urlIdioma(lang, '/')} aria-current={enInicio ? 'page' : undefined}>{t(lang, 'nav.tienda')}</a>
       <a href={urlIdioma(lang, '/catalogo/')} aria-current={enCatalogo ? 'page' : undefined}>{t(lang, 'nav.catalogo')}</a>
+      <a href={urlIdioma(lang, '/novedades/')} aria-current={enNovedades ? 'page' : undefined}>{t(lang, 'nav.novedades')}</a>
     </nav>
     <div class="cabecera__extra">
       <a class="cabecera__fav" href={urlIdioma(lang, '/favoritos/')} aria-label={t(lang, 'nav.favoritos')}>
