@@ -176,15 +176,24 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
       </div>)}
       <h3>{t(lang, 'inicio.opiniones')}</h3>
       {tienda.resenas.length > 0 ? (
-        <ul class="resenas">
-          {tienda.resenas.slice(0, 3).map((r) => (
-            <li>
-              <span class="resenas__estrellas" role="img" aria-label={`${r.estrellas}/5`}>{'★'.repeat(r.estrellas)}<span aria-hidden="true">{'★'.repeat(5 - r.estrellas)}</span></span>
-              <blockquote class="texto-libre">{r.texto}</blockquote>
-              <cite>{r.autor} · Google</cite>
-            </li>
-          ))}
-        </ul>
+        <div class="resenas" data-resenas>
+          <ul class="resenas__pista">
+            {tienda.resenas.slice(0, 10).map((r, i) => (
+              <li class={i === 0 ? 'activa' : undefined} aria-hidden={i === 0 ? undefined : 'true'}>
+                <span class="resenas__estrellas" role="img" aria-label={`${r.estrellas}/5`}>{'★'.repeat(r.estrellas)}<span aria-hidden="true">{'★'.repeat(5 - r.estrellas)}</span></span>
+                <blockquote class="texto-libre">{r.texto}</blockquote>
+                <cite>{r.autor} · Google</cite>
+              </li>
+            ))}
+          </ul>
+          {tienda.resenas.length > 1 && (
+            <div class="resenas__puntos">
+              {tienda.resenas.slice(0, 10).map((r, i) => (
+                <button type="button" aria-label={`${i + 1} / ${Math.min(tienda.resenas.length, 10)}`} aria-current={i === 0 ? 'true' : undefined}></button>
+              ))}
+            </div>
+          )}
+        </div>
       ) : (
         <p>{t(lang, 'inicio.opinionesTexto')}</p>
       )}
@@ -244,6 +253,25 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
   });
   visor?.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
   // Vídeo de portada: quieto si la persona prefiere menos movimiento
+  // Opiniones: pasan solas una detrás de otra (se paran al pasar el ratón o al tocar un punto)
+  document.querySelectorAll<HTMLElement>('[data-resenas]').forEach((caja) => {
+    const items = [...caja.querySelectorAll<HTMLLIElement>('.resenas__pista > li')];
+    const puntos = [...caja.querySelectorAll<HTMLButtonElement>('.resenas__puntos button')];
+    if (items.length < 2) return;
+    let actual = 0;
+    let parado = false;
+    const mostrar = (n: number) => {
+      actual = (n + items.length) % items.length;
+      items.forEach((li, i) => { li.classList.toggle('activa', i === actual); li.toggleAttribute('aria-hidden', i !== actual); });
+      puntos.forEach((b, i) => (i === actual ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    };
+    puntos.forEach((b, i) => b.addEventListener('click', () => { parado = true; mostrar(i); }));
+    caja.addEventListener('mouseenter', () => (parado = true));
+    caja.addEventListener('mouseleave', () => (parado = false));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => { if (!parado && !document.hidden) mostrar(actual + 1); }, 7000);
+    }
+  });
   const video = document.querySelector<HTMLVideoElement>('[data-video-portada]');
   if (video && matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
 </script>

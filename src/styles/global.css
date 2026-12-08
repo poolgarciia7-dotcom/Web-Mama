@@ -287,13 +287,18 @@ h3 { font-size: 1.1rem; margin: 1.5em 0 .5em; }
 .opiniones p { color: var(--suave); }
 .opiniones__estrellas { display: flex; gap: .15rem; }
 .opiniones__estrellas .icono { fill: #e0a526; width: 22px; height: 22px; }
-.resenas { list-style: none; padding: 0; margin: 1rem 0 1.25rem; display: grid; gap: 1rem; }
-.resenas li { padding-bottom: 1rem; border-bottom: 1px solid var(--borde); }
-.resenas li:last-child { border-bottom: 0; padding-bottom: 0; }
+.resenas { margin: 1rem 0 1.25rem; }
+/* Todas las opiniones en la misma celda: la caja mide lo que la más larga y se cambia con un fundido */
+.resenas__pista { list-style: none; padding: 0; margin: 0; display: grid; }
+.resenas__pista > li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(16px); transition: opacity .5s ease, transform .5s ease, visibility .5s; }
+.resenas__pista > li.activa { opacity: 1; visibility: visible; transform: none; }
 .resenas__estrellas { color: #e0a526; letter-spacing: .1em; font-size: .9rem; }
 .resenas__estrellas span { color: var(--borde); }
-.resenas blockquote { margin: .3rem 0 .4rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; color: var(--texto); }
+.resenas blockquote { margin: .3rem 0 .4rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; color: var(--texto); display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 .resenas cite { font-style: normal; font-size: .88rem; font-weight: 600; color: var(--suave); }
+.resenas__puntos { display: flex; gap: .4rem; margin-top: .9rem; }
+.resenas__puntos button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: var(--borde); cursor: pointer; transition: width .3s, background-color .3s; }
+.resenas__puntos button[aria-current='true'] { width: 24px; background: var(--marca); }
 
 /* Buscador del catálogo */
 .tabs-barra { position: sticky; top: 72px; z-index: 10; background: var(--superficie); border-bottom: 1px solid var(--borde); }
