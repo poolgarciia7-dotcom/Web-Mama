@@ -45,7 +45,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
   <AvisoPortada />
 
   <!-- Portada -->
-  <section class="portada">
+  <section class:list={['portada', { 'portada--banner': tienda.videoPortada || portada }]}>
     <div class="contenedor portada__grid">
       <div class="portada__texto">
         {tienda.anioFundacion && <p class="antetitulo">{t(lang, 'inicio.desde')} {tienda.anioFundacion} · {d.ciudad}</p>}

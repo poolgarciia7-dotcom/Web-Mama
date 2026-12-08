@@ -741,3 +741,22 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
   html:not([data-tema='claro']) .tema__sol { display: block; }
   html:not([data-tema='claro']) .tema__luna { display: none; }
 }
+
+/* --- Portada como banner a todo lo ancho: la foto o el vídeo ocupan el fondo
+   y el texto va encima, en blanco, sobre un degradado oscuro --- */
+.portada--banner { position: relative; isolation: isolate; overflow: hidden; min-height: min(78vh, 640px); display: grid; align-items: center; padding-block: clamp(3rem, 8vw, 6rem); }
+.portada--banner .portada__grid { grid-template-columns: minmax(0, 1fr); }
+.portada--banner .portada__foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: cover; order: 0; }
+.portada--banner::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(15 12 10 / .78) 0%, rgb(15 12 10 / .55) 45%, rgb(15 12 10 / .15) 100%); }
+.portada--banner .portada__texto { max-width: 44rem; color: #fff; }
+.portada--banner h1 { color: #fff; font-size: clamp(2.6rem, 6vw, 4.5rem); }
+.portada--banner .portada__eslogan { color: #ff8a80; }
+.portada--banner .portada__texto > p:not(.portada__eslogan), .portada--banner .antetitulo { color: rgb(255 255 255 / .88); }
+.portada--banner .portada__texto > p:not(.portada__eslogan) { max-width: 40ch; }
+.portada.portada--banner .boton--sec { color: #fff; border-color: #fff; background: transparent; }
+.portada.portada--banner .boton--sec:hover { background: #fff; color: #1a1a1a; }
+@media (max-width: 860px) {
+  .portada--banner { min-height: 70vh; }
+  .portada--banner::before { background: linear-gradient(0deg, rgb(15 12 10 / .85) 0%, rgb(15 12 10 / .55) 60%, rgb(15 12 10 / .3) 100%); }
+  .portada--banner .portada__grid { align-self: end; }
+}
