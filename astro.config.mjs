@@ -8,6 +8,10 @@ export default defineConfig({
   site: process.env.SITE_URL || 'http://localhost:4321',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
+  // Tras cada publicación, GitHub Pages puede seguir sirviendo unos minutos el HTML viejo
+  // (caché de 10 min). Si ese HTML apuntaba a un CSS con un nombre que ya no existe, la
+  // página salía sin estilos. Con el CSS dentro de cada página eso no puede pasar.
+  build: { inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       filter: (pagina) => !pagina.includes('/favoritos'),

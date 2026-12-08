@@ -38,7 +38,7 @@ There are no tests or linter. To check a GitHub Pages-style subpath build locall
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds on push to `main` and deploys to GitHub Pages, passing `SITE_URL` and `BASE_PATH` from `actions/configure-pages` into `astro.config.mjs`. Pages must be set to "GitHub Actions" in repo settings.
+`.github/workflows/deploy.yml` builds on push to `main` and deploys to GitHub Pages, passing `SITE_URL` and `BASE_PATH` from `actions/configure-pages` into `astro.config.mjs`. CSS is inlined into every page (`build.inlineStylesheets: 'always'`): Pages' CDN keeps old HTML for about 10 min after a deploy, and old HTML pointing at a removed hashed CSS file rendered the site unstyled. Don't revert that. Pages must be set to "GitHub Actions" in repo settings.
 
 ## Sample content
 
