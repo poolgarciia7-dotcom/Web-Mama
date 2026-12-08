@@ -61,6 +61,23 @@
   "mapaBusqueda": "Mobles Cerezales",
   "fichaGoogle": "https://maps.app.goo.gl/naxm4hTK1aBFdY1b7",
   "opinionesGoogle": "",
+  "resenas": [
+    {
+      "autor": "Mario Herrero Gallardo",
+      "texto": "Compré un sofá en esta tienda de muebles y la experiencia fue excelente de principio a fin. Desde el primer momento, el personal fue muy amable y atento, ayudándome a elegir el modelo que mejor se adaptaba a mi espacio.\n\nLa calidad del sofá superó mis expectativas: es cómodo, resistente y los acabados son impecables. Además, los tiempos de entrega se cumplieron tal como me indicaron, y el equipo de reparto fue puntual y profesional.\n\nSin duda volvería a comprar aquí y la recomiendo a cualquiera que esté buscando muebles de buena calidad.",
+      "estrellas": 5
+    },
+    {
+      "autor": "Salva Enbcn",
+      "texto": "Atención estupenda. He comprado un sofá y Pilar me ha ayudado mucho y ha tenido toda la paciencia del mundo hasta que me he decido. Es el segundo que les compro. Una tienda a tener siempre en cuenta. 100% en todo.",
+      "estrellas": 5
+    },
+    {
+      "autor": "Pilar Alvira Arteto",
+      "texto": "Compré un sofá con brazos a medida. La chica de las tienda fue muy amable y los transportistas también. Todo perfecto. Estoy encantada con el sofá.",
+      "estrellas": 5
+    }
+  ],
   "coordenadas": {
     "lat": 41.40124502501408,
     "lng": 2.1858504576697584
@@ -73,7 +90,6 @@
     "nif": "[PENDIENTE] NIF / CIF",
     "registro": ""
   },
-  "resenas": [],
   "ca": {
     "eslogan": "Mobles amb història per a la teva llar",
     "descripcion": "Botiga de mobles familiar. Seleccionem peces de qualitat per a cada racó de casa.",
