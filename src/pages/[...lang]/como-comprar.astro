@@ -20,7 +20,7 @@ const jsonld = conRespuesta.length
     }
   : undefined;
 ---
-<Base titulo={t(lang, 'comprar.titulo')} descripcion={tx(comprar.intro, lang)} jsonld={jsonld}>
+<Base titulo={t(lang, 'comprar.titulo')} descripcion={tx(comprar.intro, lang)} jsonld={jsonld} pagina="comprar">
   <section class="contenedor seccion comprar">
     <h1>{t(lang, 'comprar.titulo')}</h1>
     <p class="subtitulo">{tx(comprar.intro, lang)}</p>
@@ -41,7 +41,7 @@ const jsonld = conRespuesta.length
   </section>
 
   {preguntas.length > 0 && (
-    <section class="banda">
+    <section class="banda" id="preguntas">
       <div class="contenedor seccion">
         <h2>{t(lang, 'comprar.preguntas')}</h2>
         <div class="faq">
