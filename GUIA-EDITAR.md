@@ -87,6 +87,7 @@ En el paso 3, **Colores y acabados** → *Añadir color*: nombre (*Gris perla*),
 
 - **Redes:** Instagram y TikTok. Si un campo se deja vacío, esa red no sale en la web.
 - **Opiniones de Google:** el botón «Ver opiniones» de la portada usa el *Enlace a las opiniones de Google*; si está vacío, usa el *Enlace a la ficha de Google* (en la ficha de Maps ya se ven las opiniones). Para que el botón abra directamente «Escribir una reseña», copia el enlace de **Perfil de Empresa de Google → Pedir reseñas** y pégalo en *Enlace a las opiniones de Google*. Nunca pongas opiniones inventadas en la web.
+- **Secciones del catálogo › Foto de la sección:** la foto de la tarjeta de cada sección en la página de inicio. Si la dejas vacía, sale la foto del primer mueble de esa sección.
 - **Fotos de fondo (banners):** elige la foto de fondo de «Nuestra historia» y de «Contacto». No tienen que estar en las fotos de la tienda. Si dejas la de historia vacía, sale en blanco.
 - **Opiniones destacadas:** copia opiniones buenas de Google (nombre, texto y estrellas; hasta 10) y saldrán en la portada, pasando una detrás de otra, en el recuadro «Lo que dicen nuestros clientes». Solo opiniones reales.
 **La tienda** → **Cómo comprar**: la página con los pasos para comprar y las preguntas frecuentes (entregas, montaje, pagos, garantía…). Cambia las respuestas que pone *[PENDIENTE]*: mientras lo pongan, Google no las usa.

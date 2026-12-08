@@ -416,6 +416,8 @@ collections:
         label: Secciones del catálogo
         file: /src/data/secciones.json
         i18n: true
+        media_folder: /src/assets/tienda
+        public_folder: /src/assets/tienda
         fields:
           - name: secciones
             label: Secciones
@@ -432,6 +434,7 @@ collections:
                 hint: Corto y sin tildes. No lo cambies si la sección ya tiene productos.
               - { name: nombre, label: Nombre, widget: string, i18n: true }
               - { name: descripcion, label: Frase bajo el título, widget: string, required: false, i18n: true }
+              - { name: foto, label: Foto de la sección, widget: foto, required: false, i18n: duplicate, hint: 'Sale en la tarjeta de la sección en la página de inicio. Vacío = usa la foto del primer mueble de la sección.' }
               - name: icono
                 label: Dibujo de la pestaña
                 widget: select
