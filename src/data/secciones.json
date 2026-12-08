@@ -7,54 +7,54 @@
   "secciones": [
     {
       "id": "salon",
-      "icono": "sofa",
       "nombre": "Salón",
-      "descripcion": "Sofás, mesas de centro y muebles de TV."
+      "descripcion": "Sofás, mesas de centro y muebles de TV.",
+      "icono": "escritorio"
     },
     {
       "id": "comedor",
-      "icono": "mesa",
       "nombre": "Comedor",
-      "descripcion": "Mesas, sillas y aparadores."
+      "descripcion": "Mesas, sillas y aparadores.",
+      "icono": "lampara"
     },
     {
       "id": "dormitorio",
-      "icono": "cama",
       "nombre": "Dormitorio",
-      "descripcion": "Camas, cómodas y mesitas de noche."
+      "descripcion": "Camas, cómodas y mesitas de noche.",
+      "icono": "cama"
     },
     {
       "id": "auxiliar",
-      "icono": "estanteria",
       "nombre": "Auxiliares",
-      "descripcion": "Recibidores, estanterías y pequeño mueble."
+      "descripcion": "Recibidores, estanterías y pequeño mueble.",
+      "icono": "estanteria"
     }
   ],
   "ca": {
     "secciones": [
       {
         "id": "salon",
-        "icono": "sofa",
         "nombre": "Saló",
-        "descripcion": "Sofàs, taules de centre i mobles de TV."
+        "descripcion": "Sofàs, taules de centre i mobles de TV.",
+        "icono": "escritorio"
       },
       {
         "id": "comedor",
-        "icono": "mesa",
         "nombre": "Menjador",
-        "descripcion": "Taules, cadires i bufets."
+        "descripcion": "Taules, cadires i bufets.",
+        "icono": "lampara"
       },
       {
         "id": "dormitorio",
-        "icono": "cama",
         "nombre": "Dormitori",
-        "descripcion": "Llits, calaixeres i tauletes de nit."
+        "descripcion": "Llits, calaixeres i tauletes de nit.",
+        "icono": "cama"
       },
       {
         "id": "auxiliar",
-        "icono": "estanteria",
         "nombre": "Auxiliars",
-        "descripcion": "Rebedors, prestatgeries i moble petit."
+        "descripcion": "Rebedors, prestatgeries i moble petit.",
+        "icono": "estanteria"
       }
     ]
   },
@@ -62,27 +62,27 @@
     "secciones": [
       {
         "id": "salon",
-        "icono": "sofa",
         "nombre": "Living room",
-        "descripcion": "Sofas, coffee tables and TV units."
+        "descripcion": "Sofas, coffee tables and TV units.",
+        "icono": "escritorio"
       },
       {
         "id": "comedor",
-        "icono": "mesa",
         "nombre": "Dining room",
-        "descripcion": "Tables, chairs and sideboards."
+        "descripcion": "Tables, chairs and sideboards.",
+        "icono": "lampara"
       },
       {
         "id": "dormitorio",
-        "icono": "cama",
         "nombre": "Bedroom",
-        "descripcion": "Beds, chests of drawers and bedside tables."
+        "descripcion": "Beds, chests of drawers and bedside tables.",
+        "icono": "cama"
       },
       {
         "id": "auxiliar",
-        "icono": "estanteria",
         "nombre": "Occasional furniture",
-        "descripcion": "Hallway pieces, shelving and small furniture."
+        "descripcion": "Hallway pieces, shelving and small furniture.",
+        "icono": "estanteria"
       }
     ]
   }
