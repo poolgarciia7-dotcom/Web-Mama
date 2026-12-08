@@ -1,0 +1,10 @@
+---
+// Botón flotante (abajo a la derecha) que lleva a las preguntas frecuentes de "Cómo comprar".
+import { idiomaDe, t } from '../i18n';
+import { urlIdioma } from '../lib/util';
+const lang = idiomaDe(Astro.url);
+---
+<a class="flotante-ayuda" href={`${urlIdioma(lang, '/como-comprar/')}#preguntas`} aria-label={t(lang, 'comprar.preguntas')}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 11.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 6a3.5 3.5 0 0 1 1.4 6.7c-.3.15-.4.3-.4.55V14h-2v-.75c0-1.05.6-1.9 1.6-2.35A1.5 1.5 0 1 0 10.5 9.5h-2A3.5 3.5 0 0 1 12 6z" /></svg>
+  <span>{t(lang, 'comprar.preguntas')}</span>
+</a>

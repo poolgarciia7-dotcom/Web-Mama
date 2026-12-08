@@ -93,7 +93,7 @@ const jsonld = {
   }),
 };
 ---
-<Base titulo={nombre} descripcion={`${nombre} · ${formatoPrecio(p.precio, lang)}`} imagen={fotoCompartir} producto={{ precio: p.precio }} jsonld={jsonld} mensajeWhatsApp={mensaje}>
+<Base titulo={nombre} descripcion={`${nombre} · ${formatoPrecio(p.precio, lang)}`} imagen={fotoCompartir} producto={{ precio: p.precio }} jsonld={jsonld}>
   <div class="contenedor seccion">
     <nav class="migas" aria-label={t(lang, 'ficha.ruta')}>
       <a href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'nav.catalogo')}</a>
