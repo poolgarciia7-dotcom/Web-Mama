@@ -75,7 +75,7 @@
   "ca": {
     "eslogan": "Mobles amb història per a la teva llar",
     "descripcion": "Botiga de mobles familiar. Seleccionem peces de qualitat per a cada racó de casa.",
-    "historia": "Som una botiga familiar. Aquí anirà la història de Mobles Cerezales: des de quan existeix, qui la va fundar i què la fa especial.",
+    "historia": "Muebles Cerezales és una botiga de mobles amb més de quaranta anys d'experiència en el sector.\n\nVa ser fundada per Argimiro, que en els seus inicis restaurava mobles usats per a després vendre'ls. Poc després va començar a treballar amb mobles nous.\n\nLa seva filla Pili es va fer càrrec del negoci familiar fa ja més de deu anys, i li ha donat un toc de modernitat a la botiga.\n\nMuebles Cerezales està especialitzada en la venda de rebedors, taules de menjador i de centre, cadires, sofàs, mecenes, sabaters i molts altres mobles variats de petites dimensions.\n\nLa línia de treball de la botiga és la satisfacció del client i el servei personalitzat.",
     "aviso": {
       "texto": "Exemple d'avís: rebaixes d'hivern fins al 31 de gener. Canvia'l o desactiva'l al panell."
     },
@@ -86,7 +86,7 @@
   "en": {
     "eslogan": "Furniture with history for your home",
     "descripcion": "A family-run furniture shop. We choose quality pieces for every corner of your home.",
-    "historia": "We are a family business. The story of Mobles Cerezales will go here: when it started, who founded it and what makes it special.",
+    "historia": "Muebles Cerezales is a furniture store with more than forty years of experience in the sector.\n\nIt was founded by Argimiro, who initially restored used furniture to sell later. Shortly after, he began working with new furniture.\n\nHis daughter Pili took over the family business more than ten years ago, bringing a touch of modernity to the store.\n\nMuebles Cerezales specializes in the sale of hall furniture, dining and coffee tables, chairs, sofas, armchairs, shoe racks, and many other small-sized furniture items.\n\nThe store's guiding principle is customer satisfaction and personalized service.",
     "aviso": {
       "texto": "Sample notice: winter sale until 31 January. Change or turn it off in the panel."
     },
