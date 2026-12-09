@@ -3,27 +3,40 @@
 // mueble pendiente; después del despliegue, GitHub los publica y apunta en
 // src/data/instagram-publicados.json que ya están, para no repetirlos nunca.
 import publicados from '../data/instagram-publicados.json';
+import historias from '../data/instagram-historias.json';
 import { tienda } from '../config/tienda';
 import { textoInstagram } from './texto-instagram.js';
 import { detallesProducto, getProductos, type Producto } from './util';
 
 export type PublicacionInstagram = { fecha: string; id?: string; enlace?: string };
 export const yaPublicados = publicados as Record<string, PublicacionInstagram>;
+/** Historias ya publicadas (una por mueble), apuntadas aparte por el mismo flujo de GitHub. */
+export const yaHistorias = historias as Record<string, PublicacionInstagram>;
 
 /** Instagram admite hasta 10 fotos por publicación (carrusel). */
 export const MAX_FOTOS_INSTAGRAM = 10;
 
-/** Muebles marcados para Instagram que aún no se han publicado (con foto y sin vender). */
+/** Muebles marcados para Instagram, publicados en la web, con foto y sin vender. */
+async function marcadosInstagram(): Promise<Producto[]> {
+  return (await getProductos()).filter((p) => p.data.instagram && p.data.fotos.length > 0 && p.data.disponibilidad !== 'vendido');
+}
+
+/** Los que aún no tienen su publicación (carrusel) en Instagram. */
 export async function pendientesInstagram(): Promise<Producto[]> {
-  return (await getProductos()).filter(
-    (p) => p.data.instagram && !yaPublicados[p.id] && p.data.fotos.length > 0 && p.data.disponibilidad !== 'vendido',
-  );
+  return (await marcadosInstagram()).filter((p) => !yaPublicados[p.id]);
+}
+
+/** Los que aún no tienen su historia en Instagram. */
+export async function pendientesHistoria(): Promise<Producto[]> {
+  return (await marcadosInstagram()).filter((p) => !yaHistorias[p.id]);
 }
 
 export function datosTiendaInstagram() {
   const d = tienda.direccion;
+  const valido = (v?: string) => (v && !String(v).includes('[PENDIENTE]') ? String(v).trim() : '');
   return {
-    direccion: [d.calle, d.ciudad].filter((v) => v && !String(v).includes('[PENDIENTE]')).join(', '),
+    direccion: [d.calle, d.ciudad].map(valido).filter(Boolean).join(', '),
+    partesDireccion: { calle: valido(d.calle), ciudad: [valido(d.codigoPostal), valido(d.ciudad)].filter(Boolean).join(' ') },
     telefono: tienda.telefono,
     hashtags: (tienda as { instagram?: { hashtags?: string } }).instagram?.hashtags ?? '',
   };

@@ -5,13 +5,16 @@
 //   node scripts/publicar-instagram.mjs <pendientes.json>
 //
 // · <pendientes.json> lo genera la web al construirse (src/pages/instagram/pendientes.json.ts):
-//   nombre, texto y direcciones públicas de las fotos JPG de cada mueble.
+//   nombre, texto y direcciones públicas de las fotos JPG de cada mueble (carrusel) y de la
+//   imagen vertical de su historia.
 // · Necesita el secreto INSTAGRAM_TOKEN (ver GUIA-EDITAR.md). Sin él, no hace nada.
 //   Vale cualquier tipo de llave: la de Instagram («IG…», graph.instagram.com) o la de usuario del
 //   sistema de Meta («EA…», graph.facebook.com). INSTAGRAM_CUENTA (número de la cuenta de Instagram)
 //   es opcional con la primera y necesario con la segunda.
-// · Apunta cada publicación en src/data/instagram-publicados.json para no repetirla nunca;
-//   el flujo de GitHub guarda después ese archivo en el repositorio.
+// · Cada mueble sale una vez en el perfil (carrusel) y una vez en historias. Apunta cada
+//   publicación en src/data/instagram-publicados.json y cada historia en
+//   src/data/instagram-historias.json para no repetirlas nunca; el flujo de GitHub guarda
+//   después esos archivos en el repositorio.
 import { readFile, writeFile } from 'node:fs/promises';
 
 const CUENTA = process.env.INSTAGRAM_CUENTA?.trim();
@@ -20,6 +23,7 @@ const token = process.env.INSTAGRAM_TOKEN?.trim();
 // (usuario del sistema, «EA…») van por graph.facebook.com. INSTAGRAM_API: solo para pruebas.
 const API = process.env.INSTAGRAM_API || (token?.startsWith('IG') ? 'https://graph.instagram.com/v26.0' : 'https://graph.facebook.com/v26.0');
 const REGISTRO = 'src/data/instagram-publicados.json';
+const REGISTRO_HISTORIAS = 'src/data/instagram-historias.json';
 const MAX_POR_VEZ = 3; // para no llenar el perfil de golpe si se marcan muchos; el resto sale en la siguiente
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -82,12 +86,28 @@ async function publicar(mueble, cuenta) {
   return { id, enlace: permalink };
 }
 
+/** Historia: una sola imagen vertical (1080 × 1920). Instagram no deja poner enlaces por la API. */
+async function publicarHistoria(mueble, cuenta) {
+  await esperarFotos([mueble.historia]);
+  const { id: contenedor } = await ig('POST', `/${cuenta}/media`, { image_url: mueble.historia, media_type: 'STORIES' });
+  await esperarListo(contenedor);
+  const { id } = await ig('POST', `/${cuenta}/media_publish`, { creation_id: contenedor });
+  return { id };
+}
+
+const leer = async (archivo) => JSON.parse(await readFile(archivo, 'utf8').catch(() => '{}'));
+const guardar = (archivo, datos) => writeFile(archivo, `${JSON.stringify(datos, null, 2)}\n`);
+const hoy = () => new Date().toISOString().slice(0, 10);
+
 async function main() {
   const archivo = process.argv[2];
   const pendientes = archivo ? JSON.parse(await readFile(archivo, 'utf8').catch(() => '[]')) : [];
-  const registro = JSON.parse(await readFile(REGISTRO, 'utf8').catch(() => '{}'));
-  // Se vuelve a mirar el registro recién descargado: así nunca se publica dos veces lo mismo.
-  const cola = pendientes.filter((m) => !registro[m.slug] && m.fotos?.length);
+  const registro = await leer(REGISTRO);
+  const historias = await leer(REGISTRO_HISTORIAS);
+  // Se vuelven a mirar los registros recién descargados: así nunca se publica dos veces lo mismo.
+  const faltaPublicacion = (m) => !registro[m.slug] && m.fotos?.length > 0;
+  const faltaHistoria = (m) => !historias[m.slug] && !!m.historia;
+  const cola = pendientes.filter((m) => faltaPublicacion(m) || faltaHistoria(m));
   if (!cola.length) return console.log('No hay muebles pendientes de publicar en Instagram.');
   if (!token) {
     aviso('warning', `Hay ${cola.length} mueble(s) para Instagram, pero falta el secreto INSTAGRAM_TOKEN (ver GUIA-EDITAR.md). No se publica nada.`);
@@ -106,15 +126,29 @@ async function main() {
 
   let fallos = 0;
   for (const mueble of cola.slice(0, MAX_POR_VEZ)) {
-    try {
-      const { id, enlace } = await publicar(mueble, cuenta);
-      registro[mueble.slug] = { fecha: new Date().toISOString().slice(0, 10), id, ...(enlace ? { enlace } : {}) };
-      // Se guarda tras cada publicación, por si la siguiente falla.
-      await writeFile(REGISTRO, `${JSON.stringify(registro, null, 2)}\n`);
-      aviso('notice', `Publicado en Instagram: ${mueble.nombre}${enlace ? ` → ${enlace}` : ''}`);
-    } catch (e) {
-      fallos++;
-      aviso('error', `No se pudo publicar «${mueble.nombre}»: ${e.message}`);
+    if (faltaPublicacion(mueble)) {
+      try {
+        const { id, enlace } = await publicar(mueble, cuenta);
+        registro[mueble.slug] = { fecha: hoy(), id, ...(enlace ? { enlace } : {}) };
+        // Se guarda tras cada publicación, por si la siguiente falla.
+        await guardar(REGISTRO, registro);
+        aviso('notice', `Publicado en Instagram: ${mueble.nombre}${enlace ? ` → ${enlace}` : ''}`);
+      } catch (e) {
+        fallos++;
+        aviso('error', `No se pudo publicar «${mueble.nombre}»: ${e.message}`);
+        continue; // la historia, cuando salga la publicación (siguiente despliegue)
+      }
+    }
+    if (faltaHistoria(mueble)) {
+      try {
+        const { id } = await publicarHistoria(mueble, cuenta);
+        historias[mueble.slug] = { fecha: hoy(), id };
+        await guardar(REGISTRO_HISTORIAS, historias);
+        aviso('notice', `Historia publicada en Instagram: ${mueble.nombre}`);
+      } catch (e) {
+        fallos++;
+        aviso('error', `No se pudo publicar la historia de «${mueble.nombre}»: ${e.message}`);
+      }
     }
   }
   if (cola.length > MAX_POR_VEZ) console.log(`Quedan ${cola.length - MAX_POR_VEZ} para el siguiente despliegue (como mucho ${MAX_POR_VEZ} cada vez).`);

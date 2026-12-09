@@ -145,10 +145,12 @@ Ahora se entra pegando la llave (*token*). Se puede cambiar por un botón **Inic
 En la ficha de cada mueble, abajo del todo (**5 · Instagram**), está la casilla **Publicar en Instagram**. Si la marcas y guardas (con *Publicado en la web* encendido), unos 5 minutos después sale en Instagram una publicación con:
 - **Todas sus fotos** (hasta 10, en el mismo orden que en el panel). Si la portada es horizontal salen cuadradas y si no, verticales, siempre enteras sobre fondo blanco.
 - **El texto con toda la información**: nombre, descripción, precio (y la oferta si la hay), colores, material, medidas, estado y plazo de entrega, si está expuesto, si se puede configurar, la dirección, el teléfono, el enlace a la ficha de la web y los hashtags.
+- **Una historia** (vertical, dura 24 horas) con el logo, la foto de portada, el nombre, el precio, el aviso «Más información en el enlace de la bio» y la dirección de la tienda. Sale justo después de la publicación, también una sola vez por mueble. Los colores y letras son los de la web; la dirección sale de **La tienda → Datos de la tienda**.
+  - Instagram no deja poner por programa la pegatina de enlace ni compartir la publicación en la historia, y una historia ya publicada no se puede editar. Si quieres la pegatina **Enlace**: en la app abre la historia → **⋯ → Guardar** (se guarda en el móvil), bórrala y vuelve a subirla desde la galería con la pegatina.
 
 Cómo funciona:
 - La **vista previa** de la derecha enseña cómo quedará el texto mientras escribes. Si quieres cambiarlo, cópialo, pégalo en **Texto propio para Instagram** y retócalo. Si lo dejas vacío, se usa el automático.
-- **Cada mueble se publica una sola vez.** Si lo vuelves a guardar o cambias el precio, no se repite. La vista previa avisa con «Ya se publicó en Instagram» y un enlace a la publicación. La ficha de la web también enseña **Ver este mueble en Instagram** (al día siguiente).
+- **Cada mueble se publica una sola vez** (una publicación y una historia). Si lo vuelves a guardar o cambias el precio, no se repite. La vista previa avisa con «Ya se publicó en Instagram» y un enlace a la publicación. La ficha de la web también enseña **Ver este mueble en Instagram** (al día siguiente).
 - Los muebles **vendidos** o **sin fotos** no se publican.
 - Si marcas muchos a la vez, salen como mucho 3 cada vez, y el resto en la siguiente actualización de la web (como muy tarde esa noche).
 - Los **hashtags** se cambian en **La tienda → Datos de la tienda → Publicaciones en Instagram**.
