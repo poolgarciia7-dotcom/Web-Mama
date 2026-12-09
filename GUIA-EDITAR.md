@@ -141,6 +141,42 @@ Ahora se entra pegando la llave (*token*). Se puede cambiar por un botón **Inic
 - Cada persona que edite necesita **su propia cuenta de GitHub** invitada al repositorio (**Settings → Collaborators**). Para tu madre es lo más cómodo: entra con su usuario y contraseña de GitHub.
 - La llave antigua sigue sirviendo mientras no caduque.
 
+## Publicar muebles en Instagram automáticamente
+En la ficha de cada mueble, abajo del todo (**5 · Instagram**), está la casilla **Publicar en Instagram**. Si la marcas y guardas (con *Publicado en la web* encendido), unos 5 minutos después sale en Instagram una publicación con:
+- **Todas sus fotos** (hasta 10, en el mismo orden que en el panel). Si la portada es horizontal salen cuadradas y si no, verticales, siempre enteras sobre fondo blanco.
+- **El texto con toda la información**: nombre, descripción, precio (y la oferta si la hay), colores, material, medidas, estado y plazo de entrega, si está expuesto, si se puede configurar, la dirección, el teléfono, el enlace a la ficha de la web y los hashtags.
+
+Cómo funciona:
+- La **vista previa** de la derecha enseña cómo quedará el texto mientras escribes. Si quieres cambiarlo, cópialo, pégalo en **Texto propio para Instagram** y retócalo. Si lo dejas vacío, se usa el automático.
+- **Cada mueble se publica una sola vez.** Si lo vuelves a guardar o cambias el precio, no se repite. La vista previa avisa con «Ya se publicó en Instagram» y un enlace a la publicación. La ficha de la web también enseña **Ver este mueble en Instagram** (al día siguiente).
+- Los muebles **vendidos** o **sin fotos** no se publican.
+- Si marcas muchos a la vez, salen como mucho 3 cada vez, y el resto en la siguiente actualización de la web (como muy tarde esa noche).
+- Los **hashtags** se cambian en **La tienda → Datos de la tienda → Publicaciones en Instagram**.
+- Los enlaces del texto de Instagram no se pueden pulsar. Por eso el texto dice «enlace en la bio»: pon el enlace del catálogo (`https://poolgarciia7-dotcom.github.io/Web-Mama/catalogo/`) en la biografía de Instagram.
+- Si algo falla (por ejemplo, la llave ha caducado), la publicación no sale y GitHub avisa por correo con el motivo. Se puede ver en GitHub → pestaña **Actions** → *Publicar web* → trabajo **instagram**.
+
+### Preparación (solo una vez, la hace Pol, unos 20 minutos)
+No hace falta página de Facebook: se usa la conexión directa con Instagram.
+1. **Cuenta profesional**: en la app de Instagram, **Configuración → Tipo de cuenta y herramientas → Cambiar a cuenta profesional** → *Empresa*. Es gratis y no cambia nada de lo publicado.
+2. **App de Meta**: entra en <https://developers.facebook.com/apps> con tu cuenta de Facebook o Instagram, pulsa **Crear app**, ponle de nombre `Web Mobles Cerezales`, elige el caso de uso **Administrar mensajes y contenido en Instagram** (*Manage messaging & content on Instagram*) y tipo **Empresa** (*Business*) si lo pregunta.
+3. En el menú de la app: **Instagram → Configuración de la API con inicio de sesión empresarial de Instagram** (*API setup with Instagram business login*). En el paso *Generar identificadores de acceso* pulsa **Añadir cuenta**, entra con la cuenta de Instagram de la tienda y acepta los permisos.
+   - Si en vez de eso te pide añadirla como *tester*: menú **Roles de la app → Roles → Añadir personas → Tester de Instagram**, escribe el usuario de la tienda, y luego acéptalo en Instagram en **Configuración → Apps y sitios web → Invitaciones de tester**.
+4. Al lado de la cuenta, pulsa **Generar identificador** (*Generate token*), vuelve a entrar si lo pide y **copia la llave** larga que sale. Trátala como una contraseña: no la mandes por chat ni por correo.
+5. En GitHub: abre <https://github.com/poolgarciia7-dotcom/Web-Mama/settings/secrets/actions> → **New repository secret**. *Name*: `INSTAGRAM_TOKEN`. *Secret*: pega la llave. **Add secret**.
+6. Prueba: marca un mueble con **Publicar en Instagram** y guarda. A los 5 minutos debería estar en Instagram.
+
+No hace falta mandar la app a revisión de Meta mientras solo publique en la cuenta de la propia tienda. Se queda en «modo desarrollo» y funciona igual.
+
+### Que la llave no caduque (recomendado)
+La llave de Instagram caduca a los **60 días**. GitHub la renueva sola cada lunes si le das permiso para guardar secretos:
+1. Abre <https://github.com/settings/personal-access-tokens/new>. *Token name*: `Renovar Instagram`. *Expiration*: la máxima que deje (o *No expiration*). *Repository access*: **Only select repositories → Web-Mama**. En *Permissions → Repository permissions*, pon **Secrets** en *Read and write*. Pulsa **Generate token** y cópiala.
+2. En los secretos de GitHub (mismo enlace del paso 5), crea otro: *Name* `GH_SECRETOS`, *Secret*: esa llave.
+Para probarla: GitHub → **Actions** → *Renovar llave de Instagram* → **Run workflow**. Si sale en verde, ya no hay que hacer nada más. Si no lo configuras, cada menos de 60 días hay que repetir los pasos 4 y 5 de arriba.
+
+### Vincular Instagram con el catálogo
+- Ya está hecho de la forma sencilla: cada publicación lleva el enlace a su ficha, la biografía lleva al catálogo y la web enlaza a cada publicación.
+- **Instagram Shopping** (etiquetas de producto con precio dentro de la foto) es otra cosa y no está incluido. Pide: página de Facebook, un catálogo en el *Commerce Manager* de Meta, una tienda de Facebook/Instagram aprobada por Meta (revisa que se venda por la web) y, casi seguro, **un dominio propio** verificado (con `github.io` no se puede). Como la tienda busca sobre todo visitas y consultas, no compensa por ahora. Si algún día se quiere, la web podría generar el catálogo para Meta automáticamente.
+
 ## Dudas frecuentes
 - **No veo el cambio**: GitHub guarda las páginas hasta 10 minutos, y recargar no siempre basta. Añade `?v=2` al final de la dirección (y `?v=3` la siguiente vez) o espera un poco.
 - **Me pide la llave otra vez**: ha caducado o se borró el navegador. Crea una nueva (paso 2) y vuelve a entrar.

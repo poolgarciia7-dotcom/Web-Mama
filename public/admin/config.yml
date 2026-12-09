@@ -234,6 +234,20 @@ collections:
         required: false
         hint: 'Se pone sola. Los más recientes salen primero y con la etiqueta **Nuevo** durante 45 días.'
 
+      # 5 · Instagram (se publica al desplegar: .github/workflows/deploy.yml + scripts/publicar-instagram.mjs)
+      - name: instagram
+        label: Publicar en Instagram
+        widget: boolean
+        default: false
+        required: false
+        after_input: 'Al guardar, se publica en Instagram con todas sus fotos (una sola vez)'
+        hint: 'También tiene que estar encendido **Publicado en la web**. Sale en Instagram unos 5 minutos después de guardar, con hasta 10 fotos en el orden de arriba. A la derecha, en la vista previa, ves el texto. Los muebles vendidos no se publican.'
+      - name: textoInstagram
+        label: Texto propio para Instagram
+        widget: text
+        required: false
+        hint: 'Opcional. Vacío = el texto automático de la vista previa (precio, colores, medidas, estado…), que se actualiza solo. Para cambiarlo, cópialo de la vista previa, pégalo aquí y retócalo.'
+
   # ───────────────────────── Ajustes de la web ─────────────────────────
   - name: ajustes
     label: La tienda
@@ -350,6 +364,13 @@ collections:
             fields:
               - { name: instagram, label: Instagram, widget: string, required: false }
               - { name: tiktok, label: TikTok, widget: string, required: false, hint: "Opcional. Enlace al perfil, p. ej. https://www.tiktok.com/@mueblescerezales. Si se deja vacío no aparece en la web." }
+          - name: instagram
+            label: Publicaciones en Instagram
+            hint: 'Para los muebles que marques con «Publicar en Instagram».'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: hashtags, label: Hashtags, widget: string, required: false, hint: 'Van al final de cada publicación automática. Separados por espacios, por ejemplo *#muebles #decoracion*. Como mucho 30.' }
           - name: mapaBusqueda
             label: Búsqueda para el mapa
             widget: string

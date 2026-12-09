@@ -73,6 +73,13 @@
       plazoEntrega: dato('plazoEntrega'),
       colores: lista('colores').map((c) => (typeof c === 'string' ? { nombre: c } : c)).filter((c) => c.nombre),
       unidades: numero(dato('unidades')),
+      ofertaHasta: dato('ofertaHasta'),
+      plazo: dato('plazoEntrega'),
+      configurable: !!dato('configurable'),
+      configuracion: dato('configuracion'),
+      body: dato('body') || '',
+      instagram: !!dato('instagram'),
+      textoInstagram: dato('textoInstagram') || '',
       fotos: lista('fotos').map((f) => {
         const a = getAsset(String(f));
         return a ? a.toString() : '';
@@ -94,6 +101,48 @@
       return () => (vivo = false);
     }, []);
     const seccion = secciones[d.categoria] || d.categoria || 'Sin sección';
+
+    // Datos de la tienda para el texto de Instagram (dirección, teléfono, hashtags)
+    const [datosTienda, setDatosTienda] = useState({});
+    useEffect(() => {
+      let vivo = true;
+      getCollection('ajustes', 'tienda')
+        .then((e) => {
+          const t = e.getIn(['data']);
+          const js = t && t.toJS ? t.toJS() : {};
+          const dir = js.direccion || {};
+          if (vivo)
+            setDatosTienda({
+              direccion: [dir.calle, dir.ciudad].filter((v) => v && !String(v).includes('[PENDIENTE]')).join(', '),
+              telefono: js.telefono || '',
+              hashtags: js.instagram?.hashtags || '',
+            });
+        })
+        .catch(() => {});
+      return () => (vivo = false);
+    }, []);
+
+    // El código del texto de Instagram es el mismo que usa la web (texto-instagram.js, se carga aparte)
+    const [libIG, setLibIG] = useState(() => window.textoInstagramPanel);
+    useEffect(() => {
+      if (libIG) return;
+      const listo = () => setLibIG(window.textoInstagramPanel);
+      window.addEventListener('texto-instagram-listo', listo);
+      return () => window.removeEventListener('texto-instagram-listo', listo);
+    }, []);
+
+    // ¿Ya se publicó en Instagram? (lo apunta GitHub en src/data/instagram-publicados.json)
+    const slug = (entry.get && entry.get('slug')) || '';
+    const [yaPublicado, setYaPublicado] = useState(null);
+    useEffect(() => {
+      const g = window.panelGitHub;
+      if (!slug || !g) return;
+      let vivo = true;
+      g.gh(`/repos/${g.REPO}/contents/src/data/instagram-publicados.json?ref=${g.RAMA}`)
+        .then((r) => vivo && setYaPublicado(JSON.parse(g.deBase64(r.content))[slug] || null))
+        .catch(() => {});
+      return () => (vivo = false);
+    }, [slug]);
 
     const [fotoActiva, setFotoActiva] = useState(0);
     const principal = d.fotos[fotoActiva] || d.fotos[0];
@@ -163,6 +212,69 @@
         detalles.length ? h('dl', { className: 'detalles' }, detalles.map(([k, v]) => [h('dt', { key: k + 't' }, k), h('dd', { key: k + 'd' }, v)])) : null,
         h('div', { className: 'descripcion' }, widgetFor('body')),
         h('span', { className: 'boton-whatsapp' }, 'Preguntar por WhatsApp'),
+      ),
+
+      h(Instagram, { d, nombre, slug, datosTienda, libIG, yaPublicado }),
+    );
+  }
+
+  /** Así saldrá la publicación de Instagram (texto automático o el escrito a mano). */
+  function Instagram({ d, nombre, slug, datosTienda, libIG, yaPublicado }) {
+    const enlace = new URL(`../catalogo/${slug || 'nombre-del-mueble'}/`, location.href).href;
+    const texto = d.textoInstagram.trim()
+      ? d.textoInstagram.trim()
+      : libIG
+        ? libIG.textoInstagram(
+            {
+              nombre,
+              descripcion: d.body,
+              precio: d.precio,
+              precioAnterior: d.precioAnterior,
+              ofertaHasta: d.ofertaHasta ? String(d.ofertaHasta).slice(0, 10) : undefined,
+              disponibilidad: d.disponibilidad,
+              plazoEntrega: d.plazo,
+              colores: d.colores.map((c) => c.nombre),
+              material: d.material,
+              medidas: d.medidas,
+              expuesto: d.expuesto,
+              configurable: d.configurable,
+              configuracion: d.configuracion,
+              unidades: d.unidades,
+              ultimasUnidades: d.ultimasUnidades,
+              enlace,
+            },
+            datosTienda,
+          )
+        : 'Cargando…';
+    const max = libIG ? libIG.MAX_CARACTERES : 2200;
+    const fotos = d.fotos.slice(0, 10);
+
+    let estado;
+    if (yaPublicado)
+      estado = h(
+        'p',
+        { className: 'aviso aviso--ok' },
+        `✅ Ya se publicó en Instagram el ${yaPublicado.fecha}. No se vuelve a publicar. `,
+        yaPublicado.enlace ? h('a', { href: yaPublicado.enlace, target: '_blank', rel: 'noopener' }, 'Ver publicación') : null,
+      );
+    else if (!d.instagram) estado = h('p', { className: 'aviso' }, 'Marca «Publicar en Instagram» (abajo del todo) para que se publique así al guardar.');
+    else if (!d.publicado) estado = h('p', { className: 'aviso aviso--oculto' }, 'Se publicará en Instagram cuando enciendas «Publicado en la web».');
+    else if (d.disponibilidad === 'vendido') estado = h('p', { className: 'aviso aviso--oculto' }, 'Los muebles vendidos no se publican en Instagram.');
+    else if (!fotos.length) estado = h('p', { className: 'aviso aviso--oculto' }, 'Añade al menos una foto: sin fotos no se puede publicar en Instagram.');
+    else estado = h('p', { className: 'aviso aviso--ok' }, '📸 Al guardar se publicará en Instagram (tarda unos 5 minutos).');
+
+    return h(
+      'section',
+      { className: 'ig' },
+      h('p', { className: 'rotulo' }, 'Así saldrá en Instagram'),
+      estado,
+      h(
+        'article',
+        { className: 'ig__post' },
+        h('div', { className: 'ig__foto' }, fotos[0] ? h('img', { src: fotos[0], alt: '' }) : h('div', { className: 'sin-foto' }, h('span', null, '📷'), 'Sin foto'), fotos.length > 1 ? h('span', { className: 'ig__contador' }, `1/${fotos.length}`) : null),
+        fotos.length > 1 ? h('div', { className: 'ig__puntos' }, fotos.map((_, i) => h('span', { key: i, className: i === 0 ? 'activo' : '' }))) : null,
+        h('p', { className: 'ig__texto' }, texto),
+        h('p', { className: 'ig__cuenta' + (texto.length > max ? ' ig__cuenta--mal' : '') }, `${texto.length} / ${max} caracteres`),
       ),
     );
   }

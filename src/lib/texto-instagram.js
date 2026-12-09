@@ -1,0 +1,115 @@
+// ─────────────────────────────────────────────────────────────
+// Texto automático de la publicación de Instagram de un mueble.
+// Lo usan dos sitios, así que no depende de Astro ni del navegador:
+//  · la web al generarse (src/lib/instagram.ts), que es el texto que se publica;
+//  · la vista previa del panel (/admin/texto-instagram.js, servido desde
+//    src/pages/admin/texto-instagram.js.ts), para ver cómo quedará antes de guardar.
+// ─────────────────────────────────────────────────────────────
+
+export const ESTADOS_INSTAGRAM = {
+  disponible: 'Disponible en tienda',
+  'entrega-inmediata': 'Entrega inmediata',
+  'bajo-pedido': 'Bajo pedido',
+  reservado: 'Reservado',
+  vendido: 'Vendido',
+};
+
+// Instagram admite como máximo 2.200 caracteres y 30 hashtags.
+export const MAX_CARACTERES = 2200;
+export const MAX_HASHTAGS = 30;
+
+const precioTexto = (n) =>
+  new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
+
+const fechaTexto = (dia) => {
+  const f = new Date(`${String(dia).slice(0, 10)}T12:00:00Z`);
+  return Number.isNaN(f.getTime()) ? '' : new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(f);
+};
+
+/** Pasa la descripción (Markdown) a texto normal: Instagram no entiende negritas ni enlaces. */
+export function textoPlano(md = '') {
+  return String(md)
+    .replace(/\r/g, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // imágenes
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // enlaces → solo el texto
+    .replace(/(\*\*|__)(.+?)\1/g, '$2') // negrita
+    .replace(/(\*|_)(.+?)\1/g, '$2') // cursiva
+    .replace(/^#+\s*/gm, '') // títulos
+    .replace(/^\s*[-*+]\s+/gm, '• ') // listas
+    .replace(/<[^>]+>/g, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+/** Hashtags limpios: con #, sin repetir y como mucho 30. */
+export function limpiarHashtags(texto = '') {
+  const vistos = new Set();
+  return String(texto)
+    .split(/[\s,]+/)
+    .map((h) => h.replace(/^#+/, '').replace(/[^\p{L}\p{N}_]/gu, ''))
+    .filter((h) => h && !vistos.has(h.toLowerCase()) && vistos.add(h.toLowerCase()))
+    .slice(0, MAX_HASHTAGS)
+    .map((h) => `#${h}`)
+    .join(' ');
+}
+
+/**
+ * @param {object} p  Datos del mueble (los del panel, ya en castellano):
+ *   nombre, descripcion (Markdown), precio, precioAnterior, ofertaHasta, disponibilidad,
+ *   plazoEntrega, colores (nombres), material, medidas, expuesto, configurable,
+ *   configuracion, unidades, ultimasUnidades, enlace (dirección completa de la ficha)
+ * @param {object} t  Datos de la tienda: direccion (texto), telefono, hashtags
+ */
+export function textoInstagram(p, t = {}) {
+  const lineas = [];
+  const enOferta = p.precio != null && p.precioAnterior != null && p.precioAnterior > p.precio;
+  const vendido = p.disponibilidad === 'vendido';
+
+  // Cabecera
+  const marcas = [];
+  if (vendido) marcas.push('VENDIDO');
+  else {
+    if (enOferta) marcas.push('🔥 OFERTA');
+    if (p.ultimasUnidades) marcas.push('⏳ Últimas unidades');
+  }
+  lineas.push(`✨ ${p.nombre || 'Nuevo mueble'}${marcas.length ? ` · ${marcas.join(' · ')}` : ''}`);
+
+  const DESCRIPCION = '\u0000'; // hueco que se rellena al final (y se acorta si no cabe)
+  const descripcion = textoPlano(p.descripcion);
+  if (descripcion) lineas.push('', DESCRIPCION);
+
+  // Ficha técnica
+  const ficha = [];
+  if (p.precio == null) ficha.push('💶 Precio: consúltanos');
+  else if (enOferta) {
+    const hasta = p.ofertaHasta ? fechaTexto(p.ofertaHasta) : '';
+    ficha.push(`💶 Precio: ${precioTexto(p.precio)} (antes ${precioTexto(p.precioAnterior)})${hasta ? ` · oferta hasta el ${hasta}` : ''}`);
+  } else ficha.push(`💶 Precio: ${precioTexto(p.precio)}`);
+  const colores = (p.colores || []).filter(Boolean);
+  if (colores.length) ficha.push(`🎨 ${colores.length > 1 ? 'Colores y acabados' : 'Color'}: ${colores.join(', ')}`);
+  if (p.material) ficha.push(`🪵 Material: ${p.material}`);
+  if (p.medidas) ficha.push(`📐 Medidas: ${p.medidas}${/×|x|\*/i.test(p.medidas) ? ' (ancho × fondo × alto)' : ''}`);
+  const estado = ESTADOS_INSTAGRAM[p.disponibilidad] || ESTADOS_INSTAGRAM.disponible;
+  ficha.push(`📦 ${estado}${p.plazoEntrega && !vendido ? ` · Entrega: ${p.plazoEntrega}` : ''}`);
+  if (!vendido && p.unidades != null && p.unidades > 0 && p.unidades <= 3) ficha.push(p.unidades === 1 ? '⚠️ ¡Solo queda una!' : `⚠️ ¡Solo quedan ${p.unidades}!`);
+  if (p.expuesto && !vendido) ficha.push('👀 Lo tienes expuesto en la tienda: ven a verlo y probarlo');
+  if (p.configurable) ficha.push(`🛠️ A tu gusto: ${p.configuracion || 'se puede pedir en otras medidas, telas o acabados'}`);
+  lineas.push('', ...ficha);
+
+  // Cómo llegar y contactar
+  const contacto = [];
+  if (t.direccion) contacto.push(`📍 ${t.direccion}`);
+  if (t.telefono) contacto.push(`💬 WhatsApp o llamada: ${t.telefono}`);
+  if (p.enlace) contacto.push(`🔗 Todas las fotos y detalles en la web (enlace en la bio):`, p.enlace);
+  if (contacto.length) lineas.push('', ...contacto);
+
+  const hashtags = limpiarHashtags(t.hashtags);
+  if (hashtags) lineas.push('', hashtags);
+
+  // Si no cabe en 2.200 caracteres, se acorta la descripción (la ficha y el enlace siempre salen).
+  const plantilla = lineas.join('\n');
+  const sitio = MAX_CARACTERES - (plantilla.length - 1);
+  const desc = descripcion.length <= sitio ? descripcion : `${descripcion.slice(0, Math.max(0, sitio - 1)).trimEnd()}…`;
+  const texto = plantilla.replace(DESCRIPCION, desc);
+  return texto.length <= MAX_CARACTERES ? texto : `${texto.slice(0, MAX_CARACTERES - 1)}…`;
+}

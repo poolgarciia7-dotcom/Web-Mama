@@ -75,6 +75,9 @@ const productos = defineCollection({
       destacado: z.preprocess(vacio, z.boolean().default(false)), // aparece en la portada
       publicado: z.preprocess(vacio, z.boolean().default(true)), // false = oculto en la web
       fecha: z.preprocess(vacio, z.coerce.date().optional()), // para ordenar (más nuevos primero)
+      // Instagram: si está marcado, al desplegar se publica una vez (ver src/lib/instagram.ts)
+      instagram: z.preprocess(vacio, z.boolean().default(false)),
+      textoInstagram: texto(), // texto propio; vacío = texto automático
       // Traducciones (las escribe el panel). Lo que falte se muestra en castellano.
       lang: z.array(z.string()).optional(), // idiomas activados en el panel; no se usa en la web
       ca: traduccion(),

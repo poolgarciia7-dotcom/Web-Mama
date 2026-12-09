@@ -197,6 +197,8 @@ h3 { font-size: 1.1rem; margin: 1.5em 0 .5em; }
 .detalles dt { color: var(--suave); }
 .detalles dd { margin: 0; }
 .nota { color: var(--suave); font-size: .95rem; }
+.nota--instagram a { display: inline-flex; align-items: center; gap: .4rem; }
+.nota--instagram svg { width: 1.1em; height: 1.1em; }
 
 .aviso { background: var(--banda); border-radius: var(--radio); padding: 2rem; text-align: center; }
 .aviso--suave { padding: 1.25rem; text-align: left; color: var(--suave); }
