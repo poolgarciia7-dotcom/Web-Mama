@@ -60,7 +60,9 @@ collections:
     delete: true
     slug: '{{nombre}}'
     identifier_field: nombre
-    summary: '{{nombre}} · {{disponibilidad}}'
+    # La lista de productos se dibuja como tarjetas (panel-diseno.js separa estas partes por «¦»)
+    summary: '{{nombre}}¦{{categoria}}¦{{material}}¦{{precio}}¦{{disponibilidad}}¦{{publicado}}'
+    thumbnail: fotos.*
     sortable_fields: [nombre, fecha, precio]
     # Botón "Filtrar" de la lista de productos
     view_filters:

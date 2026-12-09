@@ -33,9 +33,11 @@ Dirección del panel (cuando la web esté publicada):
 
 ## Uso diario
 
+El panel se abre en **modo oscuro**. Si prefieres el claro: icono de tu cuenta (arriba a la derecha) › **Ajustes** › **Apariencia**.
+
 ### Añadir un mueble
 1. **Productos** → **Nuevo**.
-2. El formulario va por pasos: **1 · Lo básico** (nombre, sección y fotos con **Añadir foto**; la primera es la portada y se pueden arrastrar para ordenarlas), **2 · Precio y estado**, **3 · Detalles del mueble**, y **4 · Dónde se ve**. Cada campo tiene debajo una ayuda con un ejemplo.
+2. El formulario va por bloques: **1 · Lo básico** (nombre, sección, estancias y fotos con **Añadir foto**; la primera es la portada y se pueden arrastrar para ordenarlas), **2 · Precio y disponibilidad** (el estado se elige pulsando su botón), **3 · Detalles del mueble**, **4 · Descripción**, **5 · Dónde se ve** y **6 · Instagram**. Cada campo tiene debajo una ayuda con un ejemplo.
 3. A la derecha (en el móvil, con el botón del ojo 👁) ves la **vista previa**: cómo saldrá la tarjeta en el catálogo y la ficha del mueble, con sus etiquetas. Se actualiza mientras escribes.
 4. ¿No sabes qué poner en *Descripción*? Justo encima está **Ayuda para escribir la descripción** (ver abajo).
 5. **Traducir** al catalán y al inglés (ver abajo).
