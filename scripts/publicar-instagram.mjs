@@ -7,19 +7,20 @@
 // · <pendientes.json> lo genera la web al construirse (src/pages/instagram/pendientes.json.ts):
 //   nombre, texto y direcciones públicas de las fotos JPG de cada mueble.
 // · Necesita el secreto INSTAGRAM_TOKEN (ver GUIA-EDITAR.md). Sin él, no hace nada.
-//   Dos tipos de llave:
-//     - con INSTAGRAM_CUENTA (número de la cuenta de Instagram): llave de «usuario del sistema»
-//       del portfolio de empresa de Meta (apps nuevas, «Unified login»), en graph.facebook.com;
-//     - sin INSTAGRAM_CUENTA: llave de «inicio de sesión de Instagram» (apps antiguas), en graph.instagram.com.
+//   Vale cualquier tipo de llave: la de Instagram («IG…», graph.instagram.com) o la de usuario del
+//   sistema de Meta («EA…», graph.facebook.com). INSTAGRAM_CUENTA (número de la cuenta de Instagram)
+//   es opcional con la primera y necesario con la segunda.
 // · Apunta cada publicación en src/data/instagram-publicados.json para no repetirla nunca;
 //   el flujo de GitHub guarda después ese archivo en el repositorio.
 import { readFile, writeFile } from 'node:fs/promises';
 
 const CUENTA = process.env.INSTAGRAM_CUENTA?.trim();
-const API = process.env.INSTAGRAM_API || (CUENTA ? 'https://graph.facebook.com/v26.0' : 'https://graph.instagram.com/v26.0'); // INSTAGRAM_API: solo para pruebas
+const token = process.env.INSTAGRAM_TOKEN?.trim();
+// Las llaves de Instagram empiezan por «IG» y van por graph.instagram.com; las de Meta
+// (usuario del sistema, «EA…») van por graph.facebook.com. INSTAGRAM_API: solo para pruebas.
+const API = process.env.INSTAGRAM_API || (token?.startsWith('IG') ? 'https://graph.instagram.com/v26.0' : 'https://graph.facebook.com/v26.0');
 const REGISTRO = 'src/data/instagram-publicados.json';
 const MAX_POR_VEZ = 3; // para no llenar el perfil de golpe si se marcan muchos; el resto sale en la siguiente
-const token = process.env.INSTAGRAM_TOKEN?.trim();
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const aviso = (tipo, texto) => console.log(`::${tipo}::${texto}`);
@@ -93,6 +94,11 @@ async function main() {
     return;
   }
 
+  if (!CUENTA && !token.startsWith('IG')) {
+    aviso('error', 'Con esta llave de Meta hace falta también el secreto INSTAGRAM_CUENTA (el número de la cuenta de Instagram, ver GUIA-EDITAR.md).');
+    process.exitCode = 1;
+    return;
+  }
   const { user_id: cuenta, username } = CUENTA
     ? { user_id: CUENTA, ...(await ig('GET', `/${CUENTA}`, { fields: 'username' })) }
     : await ig('GET', '/me', { fields: 'user_id,username' });

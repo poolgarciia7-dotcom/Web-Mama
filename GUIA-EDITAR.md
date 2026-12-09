@@ -160,13 +160,15 @@ No hace falta página de Facebook. Meta obliga a las apps nuevas a usar su siste
 1. **Cuenta profesional**: en la app de Instagram, **Configuración → Tipo de cuenta y herramientas → Cambiar a cuenta profesional** → *Empresa*. Es gratis y no cambia nada de lo publicado.
 2. **Portfolio de empresa**: entra en <https://business.facebook.com>. Si no tienes portfolio, crea uno (*Mobles Cerezales*). Ve a **Configuración → Cuentas → Cuentas de Instagram → Añadir** y conecta la cuenta de Instagram de la tienda.
 3. **App de Meta**: en <https://developers.facebook.com> (si es la primera vez, pulsa **Empezar** para darte de alta como desarrollador) → **Mis apps → Crear app**. Nombre `Web Mobles Cerezales`, caso de uso **Administrar mensajes y contenido en Instagram**, y cuando lo pregunte, elige el **portfolio de empresa** del paso 2.
-4. En la app: **Casos de uso → Personalizar** (el de Instagram) → **API setup with Unified login**. Sigue lo que pida para conectar la cuenta de Instagram y, en los permisos, asegúrate de que están **instagram_basic** e **instagram_content_publish**. Apunta el **identificador de la cuenta de Instagram** (un número largo) que sale junto a la cuenta.
-5. **Usuario del sistema y llave**: en <https://business.facebook.com> → **Configuración → Usuarios → Usuarios del sistema → Añadir**. Nombre `web`, rol *Administrador*. Luego, con ese usuario seleccionado:
-   - **Asignar activos**: la app *Web Mobles Cerezales* (control total) y la cuenta de Instagram (control total).
-   - **Generar identificador**: elige la app, caducidad **Nunca**, y marca **instagram_basic**, **instagram_content_publish** y **business_management**. Copia la llave larga que sale. Trátala como una contraseña: no la mandes por chat ni por correo.
+4. En la app: **Casos de uso → Personalizar** (el de Instagram) → **API setup with Unified login**.
+   - **1. Configura tu aplicación → Crear nueva configuración → Crear desde una plantilla** (llave de usuario del sistema que no caduca, con *instagram_content_publish*). No hace falta URL de redirección, webhooks ni revisión.
+   - **2. Genera identificadores de acceso → Añadir cuenta**. Si pide un rol: **Roles de la app → Añadir personas → Evaluador de Instagram** con el usuario de la cuenta, y aceptar la invitación en instagram.com → **Configuración → Apps y sitios web → Invitaciones de tester**. La cuenta tiene que ser **pública**.
+   - Apunta el **número** que sale debajo del nombre de la cuenta (el identificador de la cuenta de Instagram).
+5. **La llave**: en ese mismo apartado, pulsa **Generar identificador** junto a la cuenta y copia la llave larga. Trátala como una contraseña: no la mandes por chat ni por correo.
+   - Si ahí no sale, se puede crear desde <https://business.facebook.com> → **Configuración → Usuarios → Usuarios del sistema → Añadir** (rol *Administrador*) → **Asignar activos** (la app y la cuenta de Instagram, control total) → **Generar identificador** (caducidad **Nunca**, permisos **instagram_basic**, **instagram_content_publish** y **business_management**).
 6. En GitHub: abre <https://github.com/poolgarciia7-dotcom/Web-Mama/settings/secrets/actions> → **New repository secret** y crea dos:
    - *Name* `INSTAGRAM_TOKEN`, *Secret*: la llave del paso 5.
-   - *Name* `INSTAGRAM_CUENTA`, *Secret*: el número de la cuenta de Instagram del paso 4. Si no lo encuentras, en business.facebook.com → **Configuración → Cuentas → Cuentas de Instagram**, al elegir la cuenta sale su *Identificador*.
+   - *Name* `INSTAGRAM_CUENTA`, *Secret*: el número de la cuenta de Instagram del paso 4. (Si la llave empieza por `IG`, este secreto es opcional.) Si no lo encuentras, en business.facebook.com → **Configuración → Cuentas → Cuentas de Instagram**, al elegir la cuenta sale su *Identificador*.
 7. Prueba: marca un mueble con **Publicar en Instagram** y guarda. A los 5 minutos debería estar en Instagram.
 
 No hace falta mandar la app a revisión de Meta mientras solo publique en la cuenta de la propia tienda.
@@ -174,7 +176,7 @@ No hace falta mandar la app a revisión de Meta mientras solo publique en la cue
 **Para cambiar de cuenta** (por ejemplo, de una de prueba a la definitiva): añade la nueva al portfolio y al usuario del sistema (pasos 2 y 5), y cambia `INSTAGRAM_CUENTA` por su número. La llave sirve igual. Avisa a Claude para vaciar la lista de muebles ya publicados si quieres que se publiquen otra vez en la cuenta nueva.
 
 ### Si la app de Meta es antigua (inicio de sesión de Instagram)
-Las apps creadas antes del cambio de Meta pueden tener **API setup with Instagram business login** en el paso 4. En ese caso: pulsa **Añadir cuenta** y luego **Generar identificador** junto a la cuenta, guarda esa llave como `INSTAGRAM_TOKEN` y **no** crees `INSTAGRAM_CUENTA`. Esa llave caduca a los 60 días; para que GitHub la renueve sola cada lunes, crea una llave de GitHub en <https://github.com/settings/personal-access-tokens/new> (solo el repositorio *Web-Mama*, permiso **Secrets: Read and write**) y guárdala como secreto `GH_SECRETOS`.
+Las apps creadas antes del cambio de Meta pueden tener **API setup with Instagram business login** en el paso 4. En ese caso: pulsa **Añadir cuenta** y luego **Generar identificador** junto a la cuenta, guarda esa llave como `INSTAGRAM_TOKEN` y **no** crees `INSTAGRAM_CUENTA`. Esa llave (empieza por `IG`) caduca a los 60 días; para que GitHub la renueve sola cada lunes, crea una llave de GitHub en <https://github.com/settings/personal-access-tokens/new> (solo el repositorio *Web-Mama*, permiso **Secrets: Read and write**) y guárdala como secreto `GH_SECRETOS`.
 
 ### Vincular Instagram con el catálogo
 - Ya está hecho de la forma sencilla: cada publicación lleva el enlace a su ficha, la biografía lleva al catálogo y la web enlaza a cada publicación.
