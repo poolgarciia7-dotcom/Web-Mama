@@ -240,8 +240,8 @@ collections:
         widget: boolean
         default: false
         required: false
-        after_input: 'Al guardar, se publica en Instagram con todas sus fotos (una sola vez)'
-        hint: 'También tiene que estar encendido **Publicado en la web**. Sale en Instagram unos 5 minutos después de guardar, con hasta 10 fotos en el orden de arriba. A la derecha, en la vista previa, ves el texto. Los muebles vendidos no se publican.'
+        after_input: 'Al guardar, se publica en Instagram con todas sus fotos y una historia (una sola vez)'
+        hint: 'También tiene que estar encendido **Publicado en la web**. Sale en Instagram unos 5 minutos después de guardar, con hasta 10 fotos en el orden de arriba, y además una historia con la foto de portada, el nombre, el precio y la dirección de la tienda. A la derecha, en la vista previa, ves el texto. Los muebles vendidos no se publican.'
       - name: textoInstagram
         label: Texto propio para Instagram
         widget: text
