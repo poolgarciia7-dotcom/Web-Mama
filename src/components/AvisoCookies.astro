@@ -8,7 +8,7 @@ const lang = idiomaDe(Astro.url);
 <div class="cookies" id="aviso-cookies" role="region" aria-label={t(lang, 'legal.cookies')} hidden>
   <p>{t(lang, 'cookies.texto')} <a href={url('/legal/cookies/')}>{t(lang, 'cookies.mas')}</a></p>
   <div class="cookies__botones">
-    <button type="button" class="boton boton--sec boton--peq" data-cookies="no">{t(lang, 'cookies.rechazar')}</button>
+    <button type="button" class="boton boton--peq" data-cookies="no">{t(lang, 'cookies.rechazar')}</button>
     <button type="button" class="boton boton--peq" data-cookies="si">{t(lang, 'cookies.aceptar')}</button>
   </div>
 </div>
