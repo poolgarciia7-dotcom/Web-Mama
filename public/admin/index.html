@@ -6,8 +6,9 @@
     <meta name="robots" content="noindex" />
     <title>Editar la web · Mobles Cerezales</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-    <!-- Colores, letra y títulos de bloque del panel -->
-    <link rel="stylesheet" href="panel.css" />
+    <!-- Colores, letra y títulos de bloque del panel.
+         ?v=N obliga al navegador a bajar la versión nueva: súbelo (aquí, en los scripts y en VERSION_CSS de panel-diseno.js / --panel-version de panel.css) cada vez que cambien estos archivos. -->
+    <link rel="stylesheet" href="panel.css?v=31" />
     <script>
       window.CMS_MANUAL_INIT = true;
     </script>
@@ -15,25 +16,25 @@
   <body>
     <!-- Panel de edición: Sveltia CMS (https://sveltiacms.app). La configuración está en config.yml -->
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
-    <script src="vista-previa.js"></script>
+    <script src="vista-previa.js?v=31"></script>
     <!-- Campo de foto con recortar y girar (widget: foto en config.yml) -->
-    <script src="editor-fotos.js"></script>
+    <script src="editor-fotos.js?v=31"></script>
     <!-- Página "Cambio rápido": vendido, oferta u ocultar con un clic -->
     <!-- Botón "Proponer descripción" con IA (widget: descripcion-ia en config.yml) -->
-    <script src="descripcion-ia.js"></script>
-    <script src="estado-rapido.js"></script>
+    <script src="descripcion-ia.js?v=31"></script>
+    <script src="estado-rapido.js?v=31"></script>
     <!-- Página "Pendientes": qué falta por completar (usa funciones de estado-rapido.js) -->
-    <script src="pendientes.js"></script>
+    <script src="pendientes.js?v=31"></script>
     <!-- Texto automático de Instagram: el mismo código que usa la web (lo genera src/pages/admin/texto-instagram.js.ts) -->
     <script type="module">
-      import * as lib from './texto-instagram.js';
+      import * as lib from './texto-instagram.js?v=31';
       window.textoInstagramPanel = lib;
       window.dispatchEvent(new Event('texto-instagram-listo'));
     </script>
     <!-- Editor de muebles: izquierda para escribir en cada idioma, derecha siempre vista previa -->
-    <script src="pantallas.js"></script>
+    <script src="pantallas.js?v=31"></script>
     <!-- Aspecto: tema oscuro por defecto, lista de productos y «La tienda» en tarjetas, formulario por bloques -->
-    <script src="panel-diseno.js"></script>
+    <script src="panel-diseno.js?v=31"></script>
     <script>
       // El logo necesita una dirección completa; se calcula aquí para que funcione con o sin /Web-Mama.
       CMS.init({ config: { logo: { src: new URL('../favicon.svg', location.href).href } } });

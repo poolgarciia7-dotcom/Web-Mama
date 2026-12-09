@@ -3,6 +3,24 @@
 // Si una actualización de Sveltia cambia su HTML, el panel sigue funcionando igual,
 // solo pierde parte de este aspecto.
 (() => {
+  // ── Si el navegador guardó una hoja de estilos antigua, se pide la nueva ──
+  const VERSION_CSS = '31';
+  const comprobarCss = () => {
+    const v = getComputedStyle(document.documentElement).getPropertyValue('--panel-version').trim();
+    if (v === VERSION_CSS || document.querySelector('link[data-panel-nuevo]')) return;
+    const enlace = document.createElement('link');
+    enlace.rel = 'stylesheet';
+    enlace.href = `panel.css?v=${VERSION_CSS}-${Date.now()}`;
+    enlace.dataset.panelNuevo = '';
+    // La antigua se quita cuando llega la nueva (si no, sus reglas viejas se mezclan)
+    enlace.addEventListener('load', () => {
+      document.querySelectorAll('link[rel="stylesheet"][href*="panel.css"]:not([data-panel-nuevo])').forEach((l) => l.remove());
+    });
+    document.head.append(enlace);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', comprobarCss);
+  else comprobarCss();
+
   // ── Tema oscuro por defecto (se puede cambiar en Ajustes › Apariencia) ──
   try {
     const clave = 'sveltia-cms.prefs';
@@ -102,6 +120,7 @@
       tarjeta.children[1].className = 'fila-producto__seccion';
       tarjeta.children[2].className = 'fila-producto__precio';
       celda.classList.add('con-tarjeta');
+      celda.querySelectorAll(':scope > .label').forEach((l) => { l.style.display = 'none'; });
       celda.append(tarjeta);
     });
   };
@@ -127,6 +146,7 @@
       t.querySelector('strong').textContent = nombre;
       t.querySelector('small').textContent = datos[1];
       celda.classList.add('con-tarjeta');
+      celda.querySelectorAll(':scope > .label').forEach((l) => { l.style.display = 'none'; });
       celda.append(t);
     });
   };
