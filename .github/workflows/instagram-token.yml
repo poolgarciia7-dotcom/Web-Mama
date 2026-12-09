@@ -1,3 +1,5 @@
+# Solo para llaves de «inicio de sesión de Instagram» (apps de Meta antiguas). Las de usuario del
+# sistema (apps nuevas, con el secreto INSTAGRAM_CUENTA) no caducan y aquí no se tocan.
 # Renueva cada semana la llave de Instagram (INSTAGRAM_TOKEN), que caduca a los 60 días
 # si no se renueva. Para poder guardar la llave nueva en los secretos, GitHub necesita
 # otra llave con permiso sobre los secretos: el secreto GH_SECRETOS (ver GUIA-EDITAR.md).
@@ -20,9 +22,11 @@ jobs:
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_SECRETOS }}
+          INSTAGRAM_CUENTA: ${{ secrets.INSTAGRAM_CUENTA }}
           REPO: ${{ github.repository }}
         run: |
           if [ -z "$INSTAGRAM_TOKEN" ]; then echo "Todavía no hay INSTAGRAM_TOKEN: nada que renovar."; exit 0; fi
+          if [ -n "$INSTAGRAM_CUENTA" ]; then echo "La llave es de usuario del sistema de Meta (no caduca): nada que renovar."; exit 0; fi
           if [ -z "$GH_TOKEN" ]; then
             echo "::warning::Falta el secreto GH_SECRETOS: la llave de Instagram no se renueva sola y caduca a los 60 días de crearla (ver GUIA-EDITAR.md)."
             exit 0
