@@ -12,6 +12,7 @@ import Medidas from '../../../components/Medidas.astro';
 import { disponibilidades, tienda, type Disponibilidad } from '../../../config/tienda';
 import { marked } from 'marked';
 import { listaIdiomas, t } from '../../../i18n';
+import { yaPublicados } from '../../../lib/instagram';
 import { detallesProducto, enlaceWhatsApp, formatoFecha, formatoPrecio, getProductos, nombreCategoria, nombreProducto, telefonoEnlace, traduccion, urlIdioma } from '../../../lib/util';
 
 export async function getStaticPaths() {
@@ -164,6 +165,9 @@ const jsonld = {
           <p class:list={['expuesto', { 'expuesto--no': !p.expuesto }]}><Icono nombre={p.expuesto ? 'ubicacion' : 'aviso'} />{p.expuesto ? t(lang, 'ficha.expuestoSi') : t(lang, 'ficha.expuestoNo')}</p>
         )}
         <p class="nota">{t(lang, 'ficha.verEnTienda')}: {tienda.direccion.calle}, {tienda.direccion.ciudad}. <span class="sr-only">{disp[lang]}</span> <a href={urlIdioma(lang, '/como-comprar/')}>{t(lang, 'nav.comprar')} →</a></p>
+        {yaPublicados[producto.id]?.enlace && (
+          <p class="nota nota--instagram"><a href={yaPublicados[producto.id].enlace} rel="noopener" target="_blank"><Icono nombre="instagram" />{t(lang, 'ficha.verInstagram')}</a></p>
+        )}
       </div>
     </div>
 

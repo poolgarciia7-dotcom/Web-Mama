@@ -1,0 +1,40 @@
+# Renueva cada semana la llave de Instagram (INSTAGRAM_TOKEN), que caduca a los 60 días
+# si no se renueva. Para poder guardar la llave nueva en los secretos, GitHub necesita
+# otra llave con permiso sobre los secretos: el secreto GH_SECRETOS (ver GUIA-EDITAR.md).
+# Si falta, este flujo solo avisa y habrá que cambiar INSTAGRAM_TOKEN a mano antes de 60 días.
+name: Renovar llave de Instagram
+
+on:
+  schedule:
+    - cron: '30 6 * * 1' # los lunes por la mañana
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renovar y guardar la llave
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETOS }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$INSTAGRAM_TOKEN" ]; then echo "Todavía no hay INSTAGRAM_TOKEN: nada que renovar."; exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Falta el secreto GH_SECRETOS: la llave de Instagram no se renueva sola y caduca a los 60 días de crearla (ver GUIA-EDITAR.md)."
+            exit 0
+          fi
+          respuesta=$(curl -sS --get https://graph.instagram.com/refresh_access_token \
+            --data-urlencode grant_type=ig_refresh_token \
+            --data-urlencode "access_token=$INSTAGRAM_TOKEN")
+          nueva=$(echo "$respuesta" | jq -r '.access_token // empty')
+          if [ -z "$nueva" ]; then
+            echo "::error::Instagram no ha renovado la llave: $(echo "$respuesta" | jq -c '.error.message // .')"
+            exit 1
+          fi
+          echo "::add-mask::$nueva"
+          gh secret set INSTAGRAM_TOKEN --repo "$REPO" --body "$nueva"
+          echo "Llave renovada: vale otros $(( $(echo "$respuesta" | jq -r '.expires_in') / 86400 )) días."

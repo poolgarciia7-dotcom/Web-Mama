@@ -65,3 +65,16 @@ img { display: block; max-width: 100%; }
 .quedan { margin: .25rem 0; font-weight: 600; color: #a36a12; }
 .muestras { display: flex; gap: .5rem; margin: .5rem 0 1rem; }
 .muestra { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #ddd; }
+
+/* Publicación de Instagram */
+.ig { margin-top: 1.5rem; }
+.ig__post { max-width: 420px; background: #fff; border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; }
+.ig__foto { position: relative; background: #fff; }
+.ig__foto img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.ig__contador { position: absolute; top: .6rem; right: .6rem; padding: .15rem .55rem; border-radius: 999px; background: rgb(0 0 0 / .65); color: #fff; font-size: .78rem; }
+.ig__puntos { display: flex; justify-content: center; gap: .3rem; padding: .55rem 0 0; }
+.ig__puntos span { width: 6px; height: 6px; border-radius: 50%; background: #ccc; }
+.ig__puntos .activo { background: #0095f6; }
+.ig__texto { margin: 0; padding: .8rem 1rem 0; white-space: pre-wrap; font-size: .9rem; line-height: 1.45; }
+.ig__cuenta { margin: 0; padding: .4rem 1rem .9rem; font-size: .78rem; color: var(--suave); }
+.ig__cuenta--mal { color: var(--marca); font-weight: 600; }

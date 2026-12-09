@@ -24,6 +24,12 @@
     <script src="estado-rapido.js"></script>
     <!-- Página "Pendientes": qué falta por completar (usa funciones de estado-rapido.js) -->
     <script src="pendientes.js"></script>
+    <!-- Texto automático de Instagram: el mismo código que usa la web (lo genera src/pages/admin/texto-instagram.js.ts) -->
+    <script type="module">
+      import * as lib from './texto-instagram.js';
+      window.textoInstagramPanel = lib;
+      window.dispatchEvent(new Event('texto-instagram-listo'));
+    </script>
     <!-- Editor de muebles: izquierda para escribir en cada idioma, derecha siempre vista previa -->
     <script src="pantallas.js"></script>
     <script>
