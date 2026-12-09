@@ -37,31 +37,7 @@
   --sui-primary-accent-color-text: #ff8a80;
 }
 
-/* ── Productos: títulos de bloque para separar el formulario en pasos ── */
-[data-coleccion='productos'] section.field[data-key-path='nombre']::before,
-[data-coleccion='productos'] section.field[data-key-path='precio']::before,
-[data-coleccion='productos'] section.field[data-key-path='medidas']::before,
-[data-coleccion='productos'] section.field[data-key-path='publicado']::before,
-[data-coleccion='productos'] section.field[data-key-path='instagram']::before {
-  display: block;
-  margin: 0.5rem 0 1.1rem;
-  padding: 0 0 0.6rem;
-  border-bottom: 2px solid var(--sui-primary-accent-color);
-  font: 600 1.3rem/1.2 'Fraunces Variable', Georgia, serif;
-  letter-spacing: -0.01em;
-  color: var(--sui-primary-text-color, inherit);
-}
-[data-coleccion='productos'] section.field[data-key-path='nombre']::before { content: '1 · Lo básico'; }
-[data-coleccion='productos'] section.field[data-key-path='precio']::before { content: '2 · Precio y estado'; }
-[data-coleccion='productos'] section.field[data-key-path='medidas']::before { content: '3 · Detalles del mueble'; }
-[data-coleccion='productos'] section.field[data-key-path='publicado']::before { content: '4 · Dónde se ve'; }
-[data-coleccion='productos'] section.field[data-key-path='instagram']::before { content: '5 · Instagram'; }
-[data-coleccion='productos'] section.field[data-key-path='precio'],
-[data-coleccion='productos'] section.field[data-key-path='medidas'],
-[data-coleccion='productos'] section.field[data-key-path='publicado'],
-[data-coleccion='productos'] section.field[data-key-path='instagram'] {
-  margin-top: 1.75rem;
-}
+/* Los títulos de bloque del formulario de muebles los pone panel-diseno.js (ver «Diseño» al final). */
 
 /* ── Campo de foto con recortar y girar (editor-fotos.js) ── */
 .foto-campo { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
@@ -167,3 +143,219 @@ html.editor-fijo .swap-button { display: none; }
 .pend-fila > * { grid-area: auto; }
 /* Al poner una oferta, el formulario baja a su propia línea */
 .rapido-fila:has(.rapido-oferta) .rapido-fila__acciones { grid-area: 3 / 1 / 4 / -1; justify-content: flex-start; }
+
+/* ════════════════════════════════════════════════════════════════
+   Diseño (panel-diseno.js): tema oscuro cálido, tarjetas y bloques
+   ════════════════════════════════════════════════════════════════ */
+
+/* Oscuro cálido, casi negro, en lugar del gris rojizo de serie */
+:root:root:root[data-theme='dark'] {
+  --sui-background-color-1-hsl: 20 8% 7%;
+  --sui-background-color-2-hsl: 20 7% 9%;
+  --sui-background-color-3-hsl: 20 6% 12%;
+  --sui-background-color-4-hsl: 20 6% 16%;
+  --sui-background-color-5-hsl: 20 5% 26%;
+  --sui-border-color-1-hsl: 20 5% 38%;
+  --sui-border-color-2-hsl: 20 5% 24%;
+  --sui-border-color-3-hsl: 20 5% 19%;
+  --sui-foreground-color-1-hsl: 30 10% 96%;
+  --sui-foreground-color-2-hsl: 30 8% 88%;
+  --sui-foreground-color-3-hsl: 30 6% 72%;
+  --sui-foreground-color-4-hsl: 30 5% 60%;
+  --sui-textbox-border-color: hsl(20 5% 26%);
+  --sui-textbox-background-color: hsl(20 6% 10%);
+  --sui-primary-accent-color: #d32f2f;
+  --sui-primary-accent-color-light: #e04545;
+  --sui-primary-accent-color-dark: #b02525;
+}
+:root {
+  --tarjeta-fondo: hsl(20 6% 98%);
+  --tarjeta-borde: hsl(20 6% 88%);
+  --tarjeta-sombra: 0 1px 2px rgb(0 0 0 / 5%);
+  --pill-fondo: hsl(20 6% 94%);
+}
+:root[data-theme='dark'] {
+  --tarjeta-fondo: hsl(20 6% 11%);
+  --tarjeta-borde: hsl(20 5% 19%);
+  --tarjeta-sombra: 0 1px 0 rgb(255 255 255 / 3%) inset;
+  --pill-fondo: hsl(20 5% 17%);
+}
+
+/* Botón principal y títulos más grandes */
+#entry-list, .rejilla-archivos { gap: .75rem; }
+h2.title, .primary-toolbar h2 { font-weight: 700; }
+
+/* ── Lista de productos en tarjetas ── */
+#entry-list[role='grid'] { display: flex; flex-direction: column; gap: .7rem; padding-block: .75rem; }
+#entry-list [role='rowgroup'] { display: contents; }
+#entry-list [role='row'] {
+  align-items: center; min-height: 84px; padding: .65rem 1.1rem .65rem .4rem;
+  border: 1px solid var(--tarjeta-borde) !important; border-radius: 14px;
+  background: var(--tarjeta-fondo); box-shadow: var(--tarjeta-sombra);
+  transition: border-color .15s, transform .15s;
+}
+#entry-list [role='row']:hover { border-color: var(--sui-primary-accent-color) !important; }
+#entry-list [role='row'] .grid-cell { border: 0 !important; }
+#entry-list [role='row'] .grid-cell.image img,
+#entry-list [role='row'] img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+#entry-list .grid-cell.con-tarjeta { flex: 1; min-width: 0; }
+#entry-list .grid-cell.con-tarjeta > .label { display: none; }
+.fila-producto { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.2fr) minmax(0, .8fr) auto; gap: 1rem; align-items: center; width: 100%; }
+.fila-producto__nombre { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.fila-producto__nombre strong { font-size: 1.02rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila-producto__nombre small, .fila-producto__seccion { color: var(--sui-secondary-foreground-color); font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila-producto__seccion { color: var(--sui-primary-foreground-color); font-size: .95rem; }
+.fila-producto__precio { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.fila-producto__estado { justify-self: end; display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem; border-radius: 999px; font-size: .85rem; font-weight: 500; white-space: nowrap; }
+.fila-producto__estado::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.estado--ok { color: #1f7a44; background: #e3f4e8; }
+.estado--info { color: #2a5d8a; background: #e5eff8; }
+.estado--warn { color: #9a5b00; background: #fdf0d9; }
+.estado--off, .estado--borrador { color: #6b6461; background: var(--pill-fondo); }
+.estado--borrador { border: 1px dashed currentColor; }
+:root[data-theme='dark'] .estado--ok { color: #5fd38d; background: rgb(46 160 90 / 16%); }
+:root[data-theme='dark'] .estado--info { color: #8cc1f0; background: rgb(70 140 210 / 16%); }
+:root[data-theme='dark'] .estado--warn { color: #f2b54f; background: rgb(230 150 40 / 16%); }
+:root[data-theme='dark'] .estado--off, :root[data-theme='dark'] .estado--borrador { color: #b7aea9; }
+@media (max-width: 760px) {
+  .fila-producto { grid-template-columns: minmax(0, 1fr) auto; }
+  .fila-producto__seccion { display: none; }
+  .fila-producto__estado { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* ── La tienda: tarjetas con icono ── */
+.rejilla-archivos[role='grid'] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 1rem; padding-block: 1rem; }
+.rejilla-archivos [role='row'] { padding: 0; border: 1px solid var(--tarjeta-borde) !important; border-radius: 16px; background: var(--tarjeta-fondo); box-shadow: var(--tarjeta-sombra); min-height: 120px; transition: border-color .15s; }
+.rejilla-archivos [role='row']:hover { border-color: var(--sui-primary-accent-color) !important; }
+.rejilla-archivos .grid-cell { border: 0 !important; }
+.rejilla-archivos .grid-cell.status { display: none; }
+.rejilla-archivos .grid-cell.con-tarjeta { flex: 1; padding: 0; }
+.rejilla-archivos .grid-cell.con-tarjeta > .label { display: none; }
+.tarjeta-archivo { display: flex; gap: 1.1rem; align-items: center; padding: 1.4rem 1.4rem; }
+.tarjeta-archivo__icono { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: rgb(211 47 47 / 10%); border: 1px solid rgb(211 47 47 / 25%); color: #d84a4a; }
+.tarjeta-archivo__icono .material-symbols-outlined { font-size: 28px; }
+.tarjeta-archivo__texto { flex: 1; display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.tarjeta-archivo__texto strong { font-size: 1.1rem; font-weight: 600; }
+.tarjeta-archivo__texto small { font-size: .92rem; line-height: 1.4; color: var(--sui-secondary-foreground-color); white-space: normal; }
+.tarjeta-archivo__flecha { color: var(--sui-tertiary-foreground-color); }
+
+/* ── Formulario de muebles: bloques (tarjetas) con campos en columnas ── */
+.form-pasos { display: flex; flex-wrap: wrap; align-content: flex-start; container-type: inline-size; padding-bottom: 3rem; }
+.form-pasos > * { flex: 1 1 100%; min-width: 0; }
+.form-pasos > .paso-titulo {
+  display: flex; align-items: center; gap: .6rem; margin: 1.6rem 0 0; padding: 1.1rem 1.25rem .9rem;
+  border: 1px solid var(--tarjeta-borde); border-bottom: 0; border-radius: 16px 16px 0 0;
+  background: var(--tarjeta-fondo); font: 600 1.2rem/1.2 'Inter Variable', system-ui, sans-serif; letter-spacing: -.01em;
+}
+.form-pasos > .paso-titulo:first-child { margin-top: .5rem; }
+.form-pasos > .paso-titulo .material-symbols-outlined { color: #d84a4a; font-size: 22px; }
+.form-pasos > .paso-titulo::after { content: ''; position: absolute; }
+.form-pasos > section.field[data-paso] {
+  margin: 0; padding: .9rem 1.25rem 1.1rem; background: var(--tarjeta-fondo);
+  border: 0 solid var(--tarjeta-borde); border-left-width: 1px; border-right-width: 1px;
+  border-top: 1px solid var(--tarjeta-borde) !important;
+}
+.form-pasos > .paso-titulo + section.field[data-paso] { border-top-color: transparent !important; }
+.form-pasos > section.field[data-ancho='tercio'], .form-pasos > section.field[data-ancho='medio'] { border-right-width: 0; border-left-width: 0; }
+.form-pasos > section.field[data-esquina] { border-bottom-width: 1px; }
+.form-pasos > section.field[data-esquina='izq'] { border-bottom-left-radius: 16px; }
+.form-pasos > section.field[data-esquina='der'] { border-bottom-right-radius: 16px; }
+.form-pasos > section.field[data-esquina='ambas'] { border-radius: 0 0 16px 16px; }
+@container (min-width: 560px) {
+  .form-pasos > section.field[data-ancho='tercio'] { flex: 0 0 33.333%; }
+  .form-pasos > section.field[data-ancho='medio'] { flex: 0 0 50%; }
+  /* los campos en columnas no llevan raya entre ellos, solo los bordes exteriores */
+  .form-pasos > section.field[data-key-path='precio'], .form-pasos > section.field[data-key-path='expuesto'],
+  .form-pasos > section.field[data-key-path='medidas'], .form-pasos > section.field[data-key-path='plazoEntrega'],
+  .form-pasos > section.field[data-key-path='publicado'] { border-left-width: 1px; }
+  .form-pasos > section.field[data-key-path='destacado'] { border-right-width: 1px; }
+  .form-pasos > section.field[data-key-path='ofertaHasta'], .form-pasos > section.field[data-key-path='unidades'],
+  .form-pasos > section.field[data-key-path='material'], .form-pasos > section.field[data-key-path='configuracion'] { border-right-width: 1px; }
+}
+@container (max-width: 559.98px) {
+  .form-pasos > section.field[data-ancho] { border-left-width: 1px; border-right-width: 1px; }
+}
+.form-pasos > section.field[data-paso] > header h4 { font-size: .95rem; font-weight: 600; }
+.form-pasos > section.field[data-paso] .hint { font-size: .82rem; line-height: 1.45; }
+
+/* Estado: botones-píldora en lugar de puntos */
+[data-key-path='disponibilidad'] .sui.radio-group .inner,
+[data-key-path='estancias'] .sui.checkbox-group .inner { display: flex; flex-wrap: wrap; gap: .5rem; }
+[data-key-path='disponibilidad'] .sui.radio,
+[data-key-path='estancias'] .sui.checkbox .inner { position: relative; display: inline-flex; align-items: center; gap: .45rem; margin: 0; padding: .5rem 1rem; min-height: 40px; border: 1px solid var(--tarjeta-borde); border-radius: 10px; background: var(--pill-fondo); cursor: pointer; transition: border-color .15s, background .15s; }
+[data-key-path='disponibilidad'] .sui.radio:hover,
+[data-key-path='estancias'] .sui.checkbox .inner:hover { border-color: var(--sui-primary-accent-color); }
+[data-key-path='disponibilidad'] .sui.radio > button,
+[data-key-path='estancias'] .sui.checkbox .inner > button { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; border-radius: inherit; cursor: pointer; z-index: 1; }
+[data-key-path='disponibilidad'] .sui.radio label,
+[data-key-path='estancias'] .sui.checkbox label { margin: 0; font-weight: 500; cursor: pointer; }
+[data-key-path='disponibilidad'] .sui.radio:has(> button[aria-checked='true']),
+[data-key-path='estancias'] .sui.checkbox .inner:has(> button[aria-checked='true']) { background: var(--sui-primary-accent-color); border-color: var(--sui-primary-accent-color); color: #fff; }
+[data-key-path='disponibilidad'] .sui.radio:has(> button[aria-checked='true']) label,
+[data-key-path='estancias'] .sui.checkbox .inner:has(> button[aria-checked='true']) label { color: #fff; }
+[data-key-path='disponibilidad'] .sui.radio:has(> button[aria-checked='true'])::before,
+[data-key-path='estancias'] .sui.checkbox .inner:has(> button[aria-checked='true'])::before { content: 'check'; font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; }
+[data-key-path='disponibilidad'] .sui.radio:has(> button:focus-visible),
+[data-key-path='estancias'] .sui.checkbox .inner:has(> button:focus-visible) { outline: 2px solid var(--sui-primary-accent-color-text); outline-offset: 2px; }
+
+/* Fotos del mueble: en cuadrícula, como miniaturas */
+[data-key-path='fotos'] > .field-wrapper .item-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .75rem; }
+[data-key-path='fotos'] > .field-wrapper .item-list > .item-wrapper { margin: 0; min-width: 0; }
+[data-key-path='fotos'] .item { height: 100%; border: 1px solid var(--tarjeta-borde); border-radius: 12px; overflow: hidden; background: var(--sui-primary-background-color); }
+[data-key-path='fotos'] .item > .header { min-height: 34px; padding: 0 .25rem; background: transparent; border-bottom: 1px solid var(--tarjeta-borde); }
+[data-key-path='fotos'] .item > .header .center { display: none; }
+[data-key-path='fotos'] .item-body > section.field { padding: .5rem; }
+[data-key-path='fotos'] .item-body > section.field > header { display: none; }
+[data-key-path='fotos'] .foto-campo { flex-direction: column; align-items: stretch; gap: .5rem; }
+[data-key-path='fotos'] .foto-campo__vista { width: 100%; }
+[data-key-path='fotos'] .foto-campo__botones { gap: .3rem; }
+[data-key-path='fotos'] .foto-campo__botones button { min-height: 30px; padding: .25rem .6rem; font-size: .8rem; }
+[data-key-path='fotos'] .toolbar.top .actions { display: none; }
+
+/* Interruptores: un poco más grandes y en rojo de marca */
+.form-pasos .sui.switch { transform-origin: left center; }
+
+/* Sveltia dibuja las listas como tabla: se pasan a tarjetas */
+#entry-list[role='grid'] { display: flex !important; }
+#entry-list [role='row'] { display: flex !important; }
+#entry-list [role='row'] > .grid-cell { display: flex !important; align-items: center; padding-block: 0 !important; height: auto; }
+#entry-list [role='row'] > .grid-cell.image { padding-right: 1rem; }
+#entry-list [role='row'] > .grid-cell.image .preview { width: 64px; height: 64px; border-radius: 10px; overflow: hidden; }
+#entry-list [role='row'] > .grid-cell.status:empty, #entry-list [role='row'] > .grid-cell.status { padding: 0 !important; }
+.rejilla-archivos[role='grid'] { display: grid !important; }
+.rejilla-archivos [role='row'] { display: flex !important; align-items: center; }
+.rejilla-archivos [role='row'] > .grid-cell { display: block !important; }
+.rejilla-archivos [role='row'] > .grid-cell.status { display: none !important; }
+
+/* Ajustes finos */
+.form-pasos { padding-inline: 1rem; box-sizing: border-box; --sui-textbox-singleline-min-width: 0px; }
+.form-pasos > section.field[data-paso] .field-wrapper { min-width: 0; }
+.form-pasos > section.field[data-paso] .field-wrapper > div { max-width: 100%; flex-wrap: wrap; }
+.form-pasos .sui.number-input, .form-pasos .sui.text-input, .form-pasos input { min-width: 0; max-width: 100%; }
+.form-pasos .sui.number-input { width: 100%; }
+.form-pasos > section.field[data-key-path='ofertaHasta'] .field-wrapper > div { display: flex; flex-wrap: wrap; gap: .4rem; }
+.form-pasos > section.field[data-key-path='ofertaHasta'] input[type='date'] { flex: 1 1 100%; }
+.form-pasos .toolbar.bottom { position: static !important; background: transparent !important; }
+/* Colores y acabados: también en tarjetas */
+[data-key-path='colores'] > .field-wrapper .item-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; }
+[data-key-path='colores'] > .field-wrapper .item-list > .item-wrapper { margin: 0; min-width: 0; }
+[data-key-path='colores'] .item { height: 100%; border: 1px solid var(--tarjeta-borde) !important; border-radius: 12px; overflow: hidden; }
+[data-key-path='colores'] .item > .header { min-height: 34px; background: transparent; border-bottom: 1px solid var(--tarjeta-borde); }
+[data-key-path='colores'] .item > .header .center { display: none; }
+[data-key-path='colores'] .item-body section.field { padding: .5rem .75rem; }
+[data-key-path='colores'] .item-body .hint { display: none; }
+[data-key-path='colores'] .toolbar.top .actions { display: none; }
+/* La tienda: que la tarjeta no se corte */
+.rejilla-archivos [role='row'] > .grid-cell.con-tarjeta { height: auto !important; overflow: visible !important; max-height: none !important; }
+.rejilla-archivos [role='row'] { height: auto !important; }
+.form-pasos > section.field[data-fila-primera] { border-top-color: transparent !important; }
+.form-pasos > section.field[data-fila-final] { border-bottom-width: 1px; }
+#entry-list [role='row'] > .grid-cell.image { flex: none; width: 80px !important; min-width: 80px; box-sizing: border-box; }
+#entry-list [role='row'] > .grid-cell.image .preview { flex: none; width: 64px !important; height: 64px !important; }
+#entry-list [role='row'] > .grid-cell.image .preview img { width: 100% !important; height: 100% !important; object-fit: cover; }
+
+.form-pasos section.field[data-field-type='boolean'] label { white-space: normal; min-width: 0; overflow: visible; }
+.form-pasos section.field[data-field-type='boolean'] .field-wrapper > div, .form-pasos section.field[data-field-type='boolean'] [role='none']:has(> [role='switch']) { min-width: 0; max-width: 100%; }
+.form-pasos section.field[data-field-type='boolean'] .field-wrapper.has-extra-labels { flex-wrap: wrap; min-width: 0; }
+.form-pasos section.field[data-field-type='number'] .has-extra-labels .sui.number-input { width: auto; flex: 1 1 0; }
+.form-pasos section.field[data-field-type='boolean'] .after-input { white-space: normal; min-width: 0; flex: 1 1 0; }
