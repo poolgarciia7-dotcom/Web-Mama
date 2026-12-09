@@ -102,7 +102,8 @@
     }, []);
     const seccion = secciones[d.categoria] || d.categoria || 'Sin sección';
 
-    // Datos de la tienda para el texto de Instagram (dirección, teléfono, hashtags)
+    // Datos de la tienda para el texto y la historia de Instagram (dirección, teléfono, hashtags)
+    const valido = (v) => (v && !String(v).includes('[PENDIENTE]') ? String(v).trim() : '');
     const [datosTienda, setDatosTienda] = useState({});
     useEffect(() => {
       let vivo = true;
@@ -114,6 +115,8 @@
           if (vivo)
             setDatosTienda({
               direccion: [dir.calle, dir.ciudad].filter((v) => v && !String(v).includes('[PENDIENTE]')).join(', '),
+              calle: valido(dir.calle),
+              ciudad: [valido(dir.codigoPostal), valido(dir.ciudad)].filter(Boolean).join(' '),
               telefono: js.telefono || '',
               hashtags: js.instagram?.hashtags || '',
             });
@@ -134,13 +137,17 @@
     // ¿Ya se publicó en Instagram? (lo apunta GitHub en src/data/instagram-publicados.json)
     const slug = (entry.get && entry.get('slug')) || '';
     const [yaPublicado, setYaPublicado] = useState(null);
+    const [yaHistoria, setYaHistoria] = useState(null);
     useEffect(() => {
       const g = window.panelGitHub;
       if (!slug || !g) return;
       let vivo = true;
-      g.gh(`/repos/${g.REPO}/contents/src/data/instagram-publicados.json?ref=${g.RAMA}`)
-        .then((r) => vivo && setYaPublicado(JSON.parse(g.deBase64(r.content))[slug] || null))
-        .catch(() => {});
+      const leer = (archivo, guardar) =>
+        g.gh(`/repos/${g.REPO}/contents/src/data/${archivo}?ref=${g.RAMA}`)
+          .then((r) => vivo && guardar(JSON.parse(g.deBase64(r.content))[slug] || null))
+          .catch(() => {});
+      leer('instagram-publicados.json', setYaPublicado);
+      leer('instagram-historias.json', setYaHistoria);
       return () => (vivo = false);
     }, [slug]);
 
@@ -215,6 +222,7 @@
       ),
 
       h(Instagram, { d, nombre, slug, datosTienda, libIG, yaPublicado }),
+      h(Historia, { d, nombre, datosTienda, yaHistoria }),
     );
   }
 
@@ -275,6 +283,59 @@
         fotos.length > 1 ? h('div', { className: 'ig__puntos' }, fotos.map((_, i) => h('span', { key: i, className: i === 0 ? 'activo' : '' }))) : null,
         h('p', { className: 'ig__texto', style: { whiteSpace: 'pre-wrap' } }, texto),
         h('p', { className: 'ig__cuenta' + (texto.length > max ? ' ig__cuenta--mal' : '') }, `${texto.length} / ${max} caracteres`),
+      ),
+    );
+  }
+
+  /** Así saldrá la historia de Instagram. Copia a mano del diseño de src/lib/historia-instagram.ts
+   *  (mismas medidas en píxeles, 1080 × 1920, reducida con CSS): si cambias uno, cambia el otro. */
+  function Historia({ d, nombre: nombreMueble, datosTienda, yaHistoria }) {
+    const portada = d.fotos[0];
+    const nombre = nombreMueble.length > 80 ? `${nombreMueble.slice(0, 78).replace(/\s+\S*$/, '')}…` : nombreMueble;
+    const oferta = d.precioAnterior && d.precio && d.precioAnterior > d.precio;
+    const { calle, ciudad } = datosTienda;
+
+    let estado = null;
+    if (yaHistoria) estado = h('p', { className: 'aviso aviso--ok' }, `✅ La historia ya se publicó el ${yaHistoria.fecha}. No se vuelve a publicar.`);
+    else if (d.instagram && d.publicado && d.disponibilidad !== 'vendido' && portada)
+      estado = h('p', { className: 'aviso aviso--ok' }, '📱 Al guardar se publicará también esta historia, justo después de la publicación.');
+
+    return h(
+      'section',
+      { className: 'ig' },
+      h('p', { className: 'rotulo' }, 'Así saldrá la historia de Instagram'),
+      estado,
+      h(
+        'div',
+        { className: 'historia' },
+        h(
+          'div',
+          { className: 'historia__lienzo' },
+          h('div', { className: 'historia__arriba' }),
+          h('img', { className: 'historia__logo', src: new URL('logo-tienda.png', location.href).href, alt: '' }),
+          h('div', { className: 'historia__hueco' }),
+          portada
+            ? h('img', { className: 'historia__foto' + (nombre.length > 50 ? ' historia__foto--baja' : ''), src: portada, alt: '' })
+            : h('div', { className: 'historia__sinfoto' }, 'Aquí irá la foto de portada'),
+          h('div', { className: 'historia__nombre', style: { fontSize: nombre.length > 50 ? 52 : nombre.length > 28 ? 60 : 72 } }, nombre),
+          h(
+            'div',
+            { className: 'historia__precio' },
+            oferta ? h('del', null, precioTexto(d.precioAnterior)) : null,
+            h('span', { style: { fontSize: d.precio === undefined ? 52 : 76 } }, precioTexto(d.precio)),
+          ),
+          h('div', { className: 'historia__hueco' }),
+          h('div', { className: 'historia__bio' }, '↑  Más información en el enlace de la bio'),
+          calle || ciudad
+            ? h(
+                'div',
+                { className: 'historia__direccion' },
+                h('span', { className: 'historia__chincheta' }),
+                h('div', null, calle ? h('b', null, calle) : null, ciudad ? h('span', null, ciudad) : null),
+              )
+            : null,
+          h('div', { className: 'historia__abajo' }),
+        ),
       ),
     );
   }
