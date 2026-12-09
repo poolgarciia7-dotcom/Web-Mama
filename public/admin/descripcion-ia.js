@@ -7,14 +7,19 @@
    navegador. El valor del campo son las notas para la IA (la web no las usa).
    Se usa en config.yml con `widget: descripcion-ia`. Estilos en panel.css (.ia-*). */
 (() => {
-  const { createElement: h, useState } = CMS.React;
+  const { createElement: h, useState, useEffect } = CMS.React;
   const MODELOS = ['gemini-flash-lite-latest', 'gemini-flash-latest'];
   const LLAVE_PROPIA = 'mobles-gemini';
 
+  // Se busca cada vez (no solo al abrir el mueble): primero la de Traducir del panel
+  // (Ajustes › Traducción › Google Gemini), si no cualquier llave de Google guardada en
+  // los ajustes del panel, y por último la pegada en este campo.
   function llaveGemini() {
     try {
       const prefs = JSON.parse(localStorage.getItem('sveltia-cms.prefs') || '{}');
-      return prefs.apiKeys?.['google-ai'] || localStorage.getItem(LLAVE_PROPIA) || '';
+      const llaves = prefs.apiKeys || {};
+      const deGoogle = Object.values(llaves).find((v) => typeof v === 'string' && /^AIza/.test(v.trim()));
+      return (llaves['google-ai'] || deGoogle || localStorage.getItem(LLAVE_PROPIA) || '').trim();
     } catch {
       return '';
     }
@@ -76,7 +81,22 @@
     const [propuesta, setPropuesta] = useState('');
     const [estado, setEstado] = useState('');
     const [ocupado, setOcupado] = useState(false);
-    const [llave, setLlave] = useState(llaveGemini());
+    const [, setRepaso] = useState(0);
+    const llave = llaveGemini();
+    // Si se pone la llave en Ajustes del panel (o en otra pestaña), el botón aparece solo
+    useEffect(() => {
+      const repasar = () => setRepaso((n) => n + 1);
+      window.addEventListener('storage', repasar);
+      window.addEventListener('focus', repasar);
+      document.addEventListener('visibilitychange', repasar);
+      const t = setInterval(repasar, 3000);
+      return () => {
+        window.removeEventListener('storage', repasar);
+        window.removeEventListener('focus', repasar);
+        document.removeEventListener('visibilitychange', repasar);
+        clearInterval(t);
+      };
+    }, []);
     const [nuevaLlave, setNuevaLlave] = useState('');
 
     const generar = async () => {
@@ -107,8 +127,8 @@
       const k = nuevaLlave.trim();
       if (!k) return;
       try { localStorage.setItem(LLAVE_PROPIA, k); } catch {}
-      setLlave(k);
       setNuevaLlave('');
+      setRepaso((n) => n + 1);
     };
 
     return h(
@@ -132,7 +152,7 @@
         : h(
             'form',
             { className: 'ia__llave', onSubmit: guardarLlave },
-            h('span', null, 'Para usarlo hace falta una llave gratuita de Google Gemini (la misma que para traducir). Sácala en ', h('a', { href: 'https://aistudio.google.com/api-keys', target: '_blank', rel: 'noopener' }, 'aistudio.google.com'), ' y pégala aquí:'),
+            h('span', null, 'No encuentro la llave de Google Gemini en este navegador. Si ya la pusiste para traducir, se usa sola (puede que la pusieras en otro navegador u ordenador). Si no, sácala gratis en ', h('a', { href: 'https://aistudio.google.com/api-keys', target: '_blank', rel: 'noopener' }, 'aistudio.google.com'), ' y pégala aquí:'),
             h('input', { type: 'password', value: nuevaLlave, onChange: (e) => setNuevaLlave(e.target.value), placeholder: 'AIza…', 'aria-label': 'Llave de Gemini', autoComplete: 'off' }),
             h('button', { type: 'submit' }, 'Guardar llave'),
           ),

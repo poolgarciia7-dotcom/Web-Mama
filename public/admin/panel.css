@@ -18,7 +18,10 @@
   src: url(fuentes/fraunces-latin-wght-normal.woff2) format('woff2-variations');
 }
 
-/* :root repetido para ganar a los estilos del panel, que se cargan después. */
+/* /* Versión de esta hoja: panel-diseno.js la compara para pedir la nueva si el navegador guardó una antigua */
+:root { --panel-version: 31; }
+
+:root repetido para ganar a los estilos del panel, que se cargan después. */
 :root:root:root {
   /* Tono rojo en lugar del azul: tiñe de cálido los grises de fondo. */
   --sui-base-hue: 0;
