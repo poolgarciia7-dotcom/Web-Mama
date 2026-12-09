@@ -80,6 +80,7 @@ jobs:
         run: node scripts/publicar-instagram.mjs instagram/pendientes.json
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_CUENTA: ${{ secrets.INSTAGRAM_CUENTA }}
       - name: Apuntar lo publicado
         if: always()
         run: |
