@@ -273,7 +273,7 @@
         { className: 'ig__post' },
         h('div', { className: 'ig__foto' }, fotos[0] ? h('img', { src: fotos[0], alt: '' }) : h('div', { className: 'sin-foto' }, h('span', null, '📷'), 'Sin foto'), fotos.length > 1 ? h('span', { className: 'ig__contador' }, `1/${fotos.length}`) : null),
         fotos.length > 1 ? h('div', { className: 'ig__puntos' }, fotos.map((_, i) => h('span', { key: i, className: i === 0 ? 'activo' : '' }))) : null,
-        h('p', { className: 'ig__texto' }, texto),
+        h('p', { className: 'ig__texto', style: { whiteSpace: 'pre-wrap' } }, texto),
         h('p', { className: 'ig__cuenta' + (texto.length > max ? ' ig__cuenta--mal' : '') }, `${texto.length} / ${max} caracteres`),
       ),
     );
