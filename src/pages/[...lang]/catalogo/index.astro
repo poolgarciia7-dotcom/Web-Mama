@@ -3,7 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import ProductoCard from '../../../components/ProductoCard.astro';
 import VistaRapida from '../../../components/VistaRapida.astro';
 import Icono from '../../../components/Icono.astro';
-import { categorias, estancias } from '../../../config/tienda';
+import CabeceraPagina from '../../../components/CabeceraPagina.astro';
+import { categorias, estancias, tienda } from '../../../config/tienda';
 import { rutasIdioma, t, tx, type Idioma } from '../../../i18n';
 import { detallesProducto, getProductos, urlIdioma } from '../../../lib/util';
 
@@ -30,8 +31,8 @@ const hayConfigurables = productos.some((p) => p.data.configurable);
 const hayExtras = productos.some((p) => p.data.precio != null) || materiales.length > 0 || colores.length > 0 || estanciasUsadas.length > 0 || hayExpuestos || hayConfigurables;
 ---
 <Base titulo={t(lang, 'nav.catalogo')} descripcion={t(lang, 'cat.descripcion')}>
-  <section class="contenedor seccion seccion--catalogo">
-    <h1>{t(lang, 'nav.catalogo')}</h1>
+  <CabeceraPagina titulo={t(lang, 'nav.catalogo')} subtitulo={t(lang, 'cat.intro')} foto={tienda.fondos.catalogo} reserva={2} />
+  <section class="contenedor seccion seccion--catalogo seccion--tras-cabecera">
 
     <div class="tabs-barra">
       <nav class="tabs" aria-label={t(lang, 'cat.secciones')}>

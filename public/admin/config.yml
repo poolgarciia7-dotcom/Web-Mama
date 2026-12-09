@@ -304,12 +304,15 @@ collections:
             hint: 'Opcional. Un vídeo corto de la tienda (10–20 s, sin sonido, MP4, menos de 15 MB) que sustituye a la foto grande. La primera foto de la tienda se ve mientras carga.'
           - name: fondos
             label: Fotos de fondo (banners)
-            hint: 'Fotos que salen de fondo a todo lo ancho en la portada. No hace falta que estén en las fotos de la tienda.'
+            hint: 'Fotos que salen de fondo a todo lo ancho: en la portada y en la cabecera de las pestañas. No hace falta que estén en las fotos de la tienda.'
             widget: object
             collapsed: true
             fields:
               - { name: historia, label: Fondo de «Nuestra historia» y opiniones, widget: foto, required: false, hint: 'Vacío = fondo blanco.' }
               - { name: contacto, label: Fondo de «Contacto», widget: foto, required: false, hint: 'Vacío = usa la segunda foto de la tienda.' }
+              - { name: catalogo, label: Cabecera de «Catálogo», widget: foto, required: false, hint: 'Vacío = usa la tercera foto de la tienda.' }
+              - { name: novedades, label: Cabecera de «Novedades», widget: foto, required: false, hint: 'Vacío = usa la cuarta foto de la tienda.' }
+              - { name: comparar, label: Cabecera de «Comparar», widget: foto, required: false, hint: 'Vacío = usa la quinta foto de la tienda.' }
           - name: antesDespues
             label: Antes y después
             hint: 'Dos fotos del mismo sitio, antes y después de amueblarlo. La sección sale en la portada cuando están las dos.'

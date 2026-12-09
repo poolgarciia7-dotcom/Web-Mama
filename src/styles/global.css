@@ -821,3 +821,16 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 .expuesto--no { color: var(--warn); font-weight: 500; }
 .boton--wa .icono { width: 20px; height: 20px; fill: currentColor; margin-right: .45rem; }
 .filtros__tienda { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; padding: 0; margin: 0; }
+
+/* --- Cabecera a todo lo ancho de las pestañas (Catálogo, Novedades, Comparar) --- */
+.cabecera-pagina { padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2.25rem, 6vw, 4rem); background: var(--superficie); }
+.cabecera-pagina h1 { margin-bottom: .3em; }
+.cabecera-pagina .subtitulo { margin-bottom: 0; }
+.cabecera-pagina .saltos { margin-top: 1.5rem; margin-bottom: 0; }
+.cabecera-pagina--foto { position: relative; isolation: isolate; min-height: clamp(260px, 34vw, 380px); display: flex; background: #1c1916 var(--fondo-banner) center / cover no-repeat; }
+.cabecera-pagina--foto { flex-direction: column; justify-content: flex-end; }
+.cabecera-pagina--foto::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(15 12 10 / .35), rgb(15 12 10 / .72)); }
+.cabecera-pagina--foto h1 { color: #fff; }
+.cabecera-pagina--foto .subtitulo { color: rgb(255 255 255 / .85); }
+.cabecera-pagina--foto .saltos a { background: rgb(255 255 255 / .92); border-color: transparent; color: #1c1916; }
+.seccion--tras-cabecera { padding-top: clamp(1.75rem, 4vw, 2.5rem); }
