@@ -1,0 +1,18 @@
+---
+// Cabecera a todo lo ancho con foto de fondo para las pestañas (Catálogo, Novedades, Comparar).
+// La foto se elige en el panel (La tienda › Fotos de fondo); si está vacía, usa una foto de la tienda.
+import { getImage } from 'astro:assets';
+import { fotoTienda, fotosTienda } from '../lib/tienda-fotos';
+
+interface Props { titulo: string; subtitulo?: string; foto?: string; reserva?: number }
+const { titulo, subtitulo, foto, reserva = 0 } = Astro.props;
+const imagen = fotoTienda(foto) ?? fotosTienda[reserva % Math.max(fotosTienda.length, 1)];
+const fondo = imagen ? (await getImage({ src: imagen, width: 1800, format: 'webp', quality: 70 })).src : undefined;
+---
+<header class:list={['cabecera-pagina', { 'cabecera-pagina--foto': fondo }]} style={fondo ? `--fondo-banner: url(${fondo})` : undefined}>
+  <div class="contenedor">
+    <h1>{titulo}</h1>
+    {subtitulo && <p class="subtitulo">{subtitulo}</p>}
+    <slot />
+  </div>
+</header>

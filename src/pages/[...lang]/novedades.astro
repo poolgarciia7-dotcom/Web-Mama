@@ -4,6 +4,8 @@
 import Base from '../../layouts/Base.astro';
 import ProductoCard from '../../components/ProductoCard.astro';
 import Carrusel from '../../components/Carrusel.astro';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import { tienda } from '../../config/tienda';
 import { rutasIdioma, t, type Idioma } from '../../i18n';
 import { etiquetasProducto, getProductos, urlIdioma } from '../../lib/util';
 
@@ -23,18 +25,18 @@ const bloques = [
 ].filter((b) => b.lista.length);
 ---
 <Base titulo={t(lang, 'nov.titulo')} descripcion={t(lang, 'nov.intro')}>
-  <section class="contenedor seccion novedades">
-    <h1>{t(lang, 'nov.titulo')}</h1>
-    <p class="subtitulo">{t(lang, 'nov.intro')}</p>
+  <CabeceraPagina titulo={t(lang, 'nov.titulo')} subtitulo={t(lang, 'nov.intro')} foto={tienda.fondos.novedades} reserva={3}>
     {bloques.length > 1 && (
       <nav class="saltos" aria-label={t(lang, 'nov.titulo')}>
         {bloques.map((b) => <a href={`#${b.id}`}>{b.titulo} <span>{b.lista.length}</span></a>)}
       </nav>
     )}
-    {!bloques.length && (
+  </CabeceraPagina>
+  {!bloques.length && (
+    <section class="contenedor seccion novedades">
       <p class="aviso aviso--suave">{t(lang, 'nov.vacio')} <a href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'inicio.verCatalogo')} →</a></p>
-    )}
-  </section>
+    </section>
+  )}
 
   {bloques.map((b, i) => (
     <section class={`seccion${i % 2 ? ' banda' : ''}`} id={b.id}>

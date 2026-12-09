@@ -76,6 +76,9 @@ export const tienda = {
   fondos: {
     historia: ((dt as { fondos?: { historia?: string } }).fondos?.historia || '') as string,
     contacto: ((dt as { fondos?: { contacto?: string } }).fondos?.contacto || '') as string,
+    catalogo: ((dt as { fondos?: { catalogo?: string } }).fondos?.catalogo || '') as string,
+    novedades: ((dt as { fondos?: { novedades?: string } }).fondos?.novedades || '') as string,
+    comparar: ((dt as { fondos?: { comparar?: string } }).fondos?.comparar || '') as string,
   },
   videoPortada: dt.videoPortada || '',
   estadisticas: { cloudflareToken: dt.estadisticas?.cloudflareToken || '' },

@@ -3,7 +3,8 @@
 // así que aquí van los datos de todos los productos y la tabla se monta allí.
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import { disponibilidades, type Disponibilidad } from '../../config/tienda';
+import CabeceraPagina from '../../components/CabeceraPagina.astro';
+import { disponibilidades, tienda, type Disponibilidad } from '../../config/tienda';
 import { rutasIdioma, t, type Idioma } from '../../i18n';
 import { detallesProducto, formatoPrecio, getProductos, nombreCategoria, nombreProducto, urlIdioma } from '../../lib/util';
 
@@ -49,9 +50,8 @@ const filas = [
 ];
 ---
 <Base titulo={t(lang, 'comp.titulo')} pagina="comparar">
-  <section class="contenedor seccion">
-    <h1>{t(lang, 'comp.titulo')}</h1>
-    <p class="subtitulo">{t(lang, 'comp.intro')}</p>
+  <CabeceraPagina titulo={t(lang, 'comp.titulo')} subtitulo={t(lang, 'comp.intro')} foto={tienda.fondos.comparar} reserva={4} />
+  <section class="contenedor seccion seccion--tras-cabecera">
     <p class="aviso aviso--suave" id="comp-vacio">
       {t(lang, 'comp.vacio')} <a href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'inicio.verCatalogo')} →</a>
     </p>
