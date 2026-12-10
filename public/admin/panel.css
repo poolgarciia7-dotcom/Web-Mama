@@ -19,7 +19,7 @@
 }
 
 /* /* Versión de esta hoja: panel-diseno.js la compara para pedir la nueva si el navegador guardó una antigua */
-:root { --panel-version: 31; }
+:root { --panel-version: 32; }
 
 :root repetido para ganar a los estilos del panel, que se cargan después. */
 :root:root:root {
@@ -362,3 +362,41 @@ h2.title, .primary-toolbar h2 { font-weight: 700; }
 .form-pasos section.field[data-field-type='boolean'] .field-wrapper.has-extra-labels { flex-wrap: wrap; min-width: 0; }
 .form-pasos section.field[data-field-type='number'] .has-extra-labels .sui.number-input { width: auto; flex: 1 1 0; }
 .form-pasos section.field[data-field-type='boolean'] .after-input { white-space: normal; min-width: 0; flex: 1 1 0; }
+
+/* ── Página Inicio (inicio.js) ── */
+.inicio { max-width: 1200px; }
+.inicio a { text-decoration: none !important; }
+.inicio-lista a:hover, .inicio-bloque header a:hover { text-decoration: underline !important; }
+.inicio-accesos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
+.inicio-acceso { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1rem; border-radius: 10px; border: 1px solid var(--tarjeta-borde); background: var(--tarjeta-fondo); color: inherit; text-decoration: none; font-weight: 600; }
+.inicio-acceso:hover { border-color: #d84a4a; }
+.inicio-acceso--principal { background: #c62828; border-color: #c62828; color: #fff; }
+.inicio-acceso--principal:hover { background: #a91f1f; }
+.inicio-acceso .material-symbols-outlined { font-size: 20px; }
+.inicio-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: .8rem; margin-bottom: 1.25rem; }
+.inicio-cifra { display: flex; gap: .8rem; align-items: flex-start; padding: 1rem; border-radius: 14px; border: 1px solid var(--tarjeta-borde); background: var(--tarjeta-fondo); box-shadow: var(--tarjeta-sombra); color: inherit; text-decoration: none; }
+a.inicio-cifra:hover { border-color: #d84a4a; }
+.inicio-cifra__icono { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: hsl(0 0% 50% / 14%); flex: none; }
+.inicio-cifra__texto { display: grid; line-height: 1.25; }
+.inicio-cifra__texto strong { font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.inicio-cifra__texto small { color: var(--sui-secondary-foreground-color, #777); margin-top: .15rem; }
+.inicio-cifra--ok .inicio-cifra__icono { background: hsl(142 60% 40% / 18%); color: hsl(142 55% 45%); }
+.inicio-cifra--marca .inicio-cifra__icono { background: hsl(0 70% 50% / 16%); color: #e05555; }
+.inicio-cifra--aviso .inicio-cifra__icono { background: hsl(38 90% 50% / 18%); color: hsl(38 85% 50%); }
+.inicio-cifra--info .inicio-cifra__icono { background: hsl(210 80% 55% / 16%); color: hsl(210 75% 60%); }
+.inicio-cifra--apagado { opacity: .8; }
+.inicio-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: .8rem; align-items: start; }
+.inicio-bloque { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--tarjeta-borde); background: var(--tarjeta-fondo); box-shadow: var(--tarjeta-sombra); }
+.inicio-bloque header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.inicio-bloque h2 { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.05rem; }
+.inicio-bloque h2 .material-symbols-outlined { color: #d84a4a; font-size: 22px; }
+.inicio-bloque header a { font-size: .9rem; color: #e05555; }
+.inicio-lista { list-style: none; margin: 0; padding: 0; }
+.inicio-lista > li { padding: .55rem 0; border-bottom: 1px solid var(--tarjeta-borde); }
+.inicio-lista > li:last-child { border-bottom: 0; }
+.inicio-lista a { color: inherit; font-weight: 600; }
+.inicio-lista small { display: block; color: var(--sui-secondary-foreground-color, #777); }
+.inicio-lista strong.rojo { color: #e05555; }
+.inicio-lista strong.ambar { color: hsl(38 85% 50%); }
+.inicio-lista strong.verde { color: hsl(142 55% 45%); }
+.inicio-vacio, .inicio-cargando { color: var(--sui-secondary-foreground-color, #777); }

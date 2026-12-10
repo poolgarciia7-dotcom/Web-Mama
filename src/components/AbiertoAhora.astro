@@ -1,22 +1,25 @@
 ---
 // "Abierto ahora · cierra a las 20:30" o "Cerrado ahora · abre mañana a las 10:00".
 // Se calcula en el navegador con la hora de Madrid y el horario del panel.
-// No sabe de festivos: para eso está el aviso de la portada.
+// Tiene en cuenta el horario especial (festivos, vacaciones) del panel.
 import { tienda } from '../config/tienda';
-import { idiomaDe, regionIdioma, t } from '../i18n';
+import { idiomaDe, regionIdioma, t, tx } from '../i18n';
 
 const lang = idiomaDe(Astro.url);
+const especial = tienda.horarioEspecial.map((e) => ({ desde: e.desde, hasta: e.hasta, franjas: e.cerrado ? [] : e.franjas, motivo: tx(e.motivo, lang) }));
 const textos = Object.fromEntries(
-  ['abierto', 'cierraA', 'cierraPronto', 'cerrado', 'abreHoy', 'abreManana', 'abreDia'].map((k) => [k, t(lang, `horario.${k}` as never)]),
+  ['abierto', 'cierraA', 'cierraPronto', 'cerrado', 'abreHoy', 'abreManana', 'abreDia', 'cerradoMotivo'].map((k) => [k, t(lang, `horario.${k}` as never)]),
 );
 ---
 {tienda.horario.length > 0 && (
-  <p class="abierto" data-abierto={JSON.stringify(tienda.horario)} data-textos={JSON.stringify(textos)} data-region={regionIdioma[lang]} hidden aria-live="polite"></p>
+  <p class="abierto" data-abierto={JSON.stringify(tienda.horario)} data-especial={JSON.stringify(especial)} data-textos={JSON.stringify(textos)} data-region={regionIdioma[lang]} hidden aria-live="polite"></p>
 )}
 
 <script>
   const DIAS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-  type Horario = { dias: string[]; franjas: { abre: string; cierra: string }[] }[];
+  type Franja = { abre: string; cierra: string };
+  type Horario = { dias: string[]; franjas: Franja[] }[];
+  type Especial = { desde: string; hasta: string; franjas: Franja[]; motivo: string }[];
   const min = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
 
   /** Día de la semana (0 = domingo) y minutos del día en Madrid */
@@ -27,13 +30,23 @@ const textos = Object.fromEntries(
     );
     return { dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(partes.weekday), minutos: Number(partes.hour) * 60 + Number(partes.minute) };
   }
+  /** Fecha AAAA-MM-DD en Madrid, dentro de `dias` días */
+  const fechaMadrid = (dias: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date(Date.now() + dias * 86400000));
 
   function pintar(el: HTMLElement) {
     const horario = JSON.parse(el.dataset.abierto!) as Horario;
     const tx = JSON.parse(el.dataset.textos!) as Record<string, string>;
-    const franjasDe = (d: number) => horario.filter((h) => h.dias.includes(DIAS[d])).flatMap((h) => h.franjas).sort((a, b) => min(a.abre) - min(b.abre));
+    const especial = JSON.parse(el.dataset.especial || '[]') as Especial;
+    const especialDe = (i: number) => {
+      const f = fechaMadrid(i);
+      return especial.find((e) => e.desde <= f && f <= e.hasta);
+    };
     const { dia, minutos } = ahoraMadrid();
-    const hoy = franjasDe(dia);
+    // i = días desde hoy (0 = hoy): primero manda el horario especial de esa fecha
+    const franjasDe = (i: number) =>
+      (especialDe(i)?.franjas ?? horario.filter((h) => h.dias.includes(DIAS[(dia + i) % 7])).flatMap((h) => h.franjas)).slice().sort((a, b) => min(a.abre) - min(b.abre));
+    const hoy = franjasDe(0);
+    const motivoHoy = especialDe(0)?.motivo;
     const actual = hoy.find((f) => minutos >= min(f.abre) && minutos < min(f.cierra));
     let estado: 'si' | 'pronto' | 'no';
     let texto: string;
@@ -43,17 +56,17 @@ const textos = Object.fromEntries(
       texto = estado === 'pronto' ? tx.cierraPronto.replace('{h}', actual.cierra) : `${tx.abierto} · ${tx.cierraA.replace('{h}', actual.cierra)}`;
     } else {
       estado = 'no';
-      texto = tx.cerrado;
+      texto = motivoHoy && !hoy.length ? tx.cerradoMotivo.replace('{motivo}', motivoHoy) : tx.cerrado;
       const luego = hoy.find((f) => min(f.abre) > minutos);
       if (luego) texto += ` · ${tx.abreHoy.replace('{h}', luego.abre)}`;
       else {
-        for (let i = 1; i <= 7; i++) {
-          const f = franjasDe((dia + i) % 7)[0];
+        for (let i = 1; i <= 60; i++) {
+          const f = franjasDe(i)[0];
           if (!f) continue;
           if (i === 1) texto += ` · ${tx.abreManana.replace('{h}', f.abre)}`;
           else {
             const fecha = new Date(Date.now() + i * 86400000);
-            const nombre = new Intl.DateTimeFormat(el.dataset.region, { weekday: 'long', timeZone: 'Europe/Madrid' }).format(fecha);
+            const nombre = new Intl.DateTimeFormat(el.dataset.region, i < 7 ? { weekday: 'long', timeZone: 'Europe/Madrid' } : { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' }).format(fecha);
             texto += ` · ${tx.abreDia.replace('{dia}', nombre).replace('{h}', f.abre)}`;
           }
           break;

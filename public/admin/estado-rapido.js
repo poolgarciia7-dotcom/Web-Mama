@@ -27,7 +27,20 @@
       return '';
     }
   }
+  // Las lecturas se guardan 30 s: así Inicio, Pendientes y Cambio rápido no piden lo mismo dos veces seguidas
+  const cache = new Map();
   async function gh(ruta, opciones = {}) {
+    const lectura = !opciones.method || opciones.method === 'GET';
+    if (!lectura) cache.clear();
+    else if (cache.has(ruta) && Date.now() - cache.get(ruta).t < 30000) return cache.get(ruta).p;
+    const p = ghSinCache(ruta, opciones);
+    if (lectura) {
+      cache.set(ruta, { t: Date.now(), p });
+      p.catch(() => cache.delete(ruta));
+    }
+    return p;
+  }
+  async function ghSinCache(ruta, opciones = {}) {
     const r = await fetch(API + ruta, {
       ...opciones,
       headers: { Authorization: `Bearer ${llave()}`, Accept: 'application/vnd.github+json', ...(opciones.headers || {}) },
@@ -87,6 +100,8 @@
       ofertaHasta: (leer(c, 'ofertaHasta') || '').slice(0, 10),
       publicado: leer(c, 'publicado') !== 'false',
       fecha: leer(c, 'fecha') || '',
+      unidades: numero(leer(c, 'unidades')),
+      instagram: leer(c, 'instagram') === 'true',
     };
   }
 
@@ -271,7 +286,7 @@
   }
 
   // Lo comparten otras páginas del panel (pendientes.js)
-  window.panelGitHub = { REPO, RAMA, CARPETA, llave, gh, deBase64, partes, leer };
+  window.panelGitHub = { REPO, RAMA, CARPETA, llave, gh, deBase64, partes, leer, cargarTodos };
 
   CMS.registerCustomPage({ id: 'cambio-rapido', label: 'Cambio rápido', icon: 'bolt', component: CambioRapido });
 })();

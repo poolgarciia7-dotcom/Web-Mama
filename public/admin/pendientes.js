@@ -196,5 +196,8 @@
     );
   }
 
+  // Para la página Inicio (inicio.js), que enseña el total
+  window.panelPendientes = { cargar };
+
   CMS.registerCustomPage({ id: 'pendientes', label: 'Pendientes', icon: 'checklist', component: Pendientes });
 })();

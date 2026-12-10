@@ -61,6 +61,11 @@
       ]
     }
   ],
+  "horarioEspecial": [],
+  "llegar": {
+    "transporte": "",
+    "aparcamiento": ""
+  },
   "redes": {
     "instagram": "https://www.instagram.com/mueblescerezales/?hl=es",
     "tiktok": ""

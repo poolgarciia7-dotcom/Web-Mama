@@ -4,7 +4,7 @@
 // solo pierde parte de este aspecto.
 (() => {
   // ── Si el navegador guardó una hoja de estilos antigua, se pide la nueva ──
-  const VERSION_CSS = '31';
+  const VERSION_CSS = '32';
   const comprobarCss = () => {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--panel-version').trim();
     if (v === VERSION_CSS || document.querySelector('link[data-panel-nuevo]')) return;
@@ -131,6 +131,7 @@
     Servicios: ['local_shipping', 'Entrega, montaje y lo que ofrecéis además de vender.'],
     'Cómo comprar': ['shopping_bag', 'Pasos para comprar, formas de pago y preguntas frecuentes.'],
     'Estancias (inspiración)': ['weekend', 'Las tarjetas de salón, dormitorio… de la página de inicio.'],
+    'Muestrario de acabados': ['palette', 'Maderas, tejidos y colores para la página de acabados.'],
     'Secciones del catálogo': ['category', 'Las secciones por tipo de mueble y su foto.'],
   };
   const pintarArchivos = () => {

@@ -1,0 +1,87 @@
+---
+// "Vistos recientemente": los últimos muebles que ha abierto esta persona.
+// Se guardan solo en su navegador (localStorage "vistos", ids, máx. 12) y se pintan
+// con el índice ligero del buscador (/buscar.json), así no pesa en cada página.
+// Con `actual` (ficha de un mueble) apunta ese mueble y no lo muestra en la lista.
+import { idiomaDe, t } from '../i18n';
+import { urlIdioma } from '../lib/util';
+
+interface Props {
+  actual?: string;
+}
+const { actual } = Astro.props;
+const lang = idiomaDe(Astro.url);
+---
+<section class="seccion vistos" data-vistos={urlIdioma(lang, '/buscar.json')} data-actual={actual} hidden>
+  <div class="vistos__cabecera">
+    <h2>{t(lang, 'vistos.titulo')}</h2>
+    <button type="button" class="enlace-boton" data-vistos-borrar>{t(lang, 'vistos.borrar')}</button>
+  </div>
+  <ul class="vistos__lista" data-vistos-lista></ul>
+</section>
+
+<script>
+  import { guardar, leer } from '../scripts/almacen';
+
+  const CLAVE = 'vistos';
+  type Entrada = { i: string; n: string; s: string; p: string; u: string; f: string };
+
+  const leerVistos = (): string[] => {
+    try {
+      const v = JSON.parse(leer(CLAVE) ?? '[]');
+      return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+    } catch {
+      return [];
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-vistos]').forEach(async (caja) => {
+    const actual = caja.dataset.actual;
+    let ids = leerVistos();
+    if (actual) {
+      ids = [actual, ...ids.filter((x) => x !== actual)].slice(0, 12);
+      guardar(CLAVE, JSON.stringify(ids));
+    }
+    const mostrar = ids.filter((x) => x !== actual);
+    if (!mostrar.length) return;
+    let indice: Entrada[];
+    try {
+      indice = await (await fetch(caja.dataset.vistos!)).json();
+    } catch {
+      return;
+    }
+    const porId = new Map(indice.map((e) => [e.i, e]));
+    const lista = mostrar.map((id) => porId.get(id)).filter((e): e is Entrada => Boolean(e)).slice(0, 6);
+    if (!lista.length) return;
+    const ul = caja.querySelector('[data-vistos-lista]')!;
+    for (const e of lista) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'visto';
+      a.href = e.u;
+      if (e.f) {
+        const img = document.createElement('img');
+        img.src = e.f;
+        img.alt = '';
+        img.width = 120;
+        img.height = 120;
+        img.loading = 'lazy';
+        a.append(img);
+      }
+      const texto = document.createElement('span');
+      const nombre = document.createElement('strong');
+      nombre.textContent = e.n;
+      const precio = document.createElement('small');
+      precio.textContent = e.p;
+      texto.append(nombre, precio);
+      a.append(texto);
+      li.append(a);
+      ul.append(li);
+    }
+    caja.hidden = false;
+    caja.querySelector('[data-vistos-borrar]')?.addEventListener('click', () => {
+      guardar(CLAVE, JSON.stringify(actual ? [actual] : []));
+      caja.hidden = true;
+    });
+  });
+</script>

@@ -4,6 +4,7 @@ import ProductoCard from '../../../components/ProductoCard.astro';
 import VistaRapida from '../../../components/VistaRapida.astro';
 import Icono from '../../../components/Icono.astro';
 import CabeceraPagina from '../../../components/CabeceraPagina.astro';
+import VistosRecientes from '../../../components/VistosRecientes.astro';
 import { categorias, estancias, tienda } from '../../../config/tienda';
 import { rutasIdioma, t, tx, type Idioma } from '../../../i18n';
 import { detallesProducto, getProductos, urlIdioma } from '../../../lib/util';
@@ -141,6 +142,7 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
         )}
       </section>
     ))}
+    <VistosRecientes />
   </section>
   <VistaRapida />
 </Base>
@@ -174,6 +176,14 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
   const selectEstancia = form.elements.namedItem('estancia') as HTMLSelectElement | null;
   if (estanciaInicial && selectEstancia && [...selectEstancia.options].some((o) => o.value === estanciaInicial)) {
     selectEstancia.value = estanciaInicial;
+    document.getElementById('filtros-mas')?.removeAttribute('hidden');
+    document.querySelector('[data-mas-filtros]')?.setAttribute('aria-expanded', 'true');
+  }
+  // Color elegido en el muestrario de acabados (?color=Gris)
+  const colorInicial = params.get('color');
+  const chipColor = [...form.querySelectorAll<HTMLInputElement>('input[name="color"]')].find((i) => i.value === colorInicial);
+  if (chipColor) {
+    chipColor.checked = true;
     document.getElementById('filtros-mas')?.removeAttribute('hidden');
     document.querySelector('[data-mas-filtros]')?.setAttribute('aria-expanded', 'true');
   }
