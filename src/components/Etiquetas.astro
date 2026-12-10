@@ -2,18 +2,28 @@
 import { disponibilidades, type Disponibilidad } from '../config/tienda';
 import { idiomaDe, t } from '../i18n';
 import { etiquetasProducto, type Producto } from '../lib/util';
-interface Props { producto: Producto; conDisponible?: boolean }
+// enTarjeta: la tarjeta ya enseña el estado en una pastilla bajo el precio
+interface Props { producto: Producto; conDisponible?: boolean; enTarjeta?: boolean }
 const lang = idiomaDe(Astro.url);
-const { producto, conDisponible = false } = Astro.props;
-const disp = producto.data.disponibilidad as Disponibilidad;
-const lista: { texto: string; clase: string }[] = [];
+const { producto, conDisponible = false, enTarjeta = false } = Astro.props;
+const d = producto.data;
+const disp = d.disponibilidad as Disponibilidad;
+const descuento = (precio?: number, antes?: number) => (precio && antes ? Math.round((1 - precio / antes) * 100) : 0);
+const lista: { texto: string; clase: string; datos?: Record<string, string> }[] = [];
 for (const e of etiquetasProducto(producto)) {
   if (e === 'vendido') lista.push({ texto: disponibilidades.vendido[lang], clase: 'off' });
-  if (e === 'oferta') lista.push({ texto: t(lang, 'etiqueta.oferta'), clase: 'oferta' });
+  // Oferta con el descuento calculado: «−15 %»
+  if (e === 'oferta') lista.push({ texto: '−' + descuento(d.precio, d.precioAnterior) + ' %', clase: 'oferta' });
   if (e === 'ultimas') lista.push({ texto: t(lang, 'etiqueta.ultimas'), clase: 'warn' });
-  if (e === 'nuevo') lista.push({ texto: t(lang, 'etiqueta.nuevo'), clase: 'nuevo' });
+  // «Nuevo» pasa a «Llegó hace 2 días» en el navegador (src/scripts/relativas.ts)
+  if (e === 'nuevo')
+    lista.push({
+      texto: t(lang, 'etiqueta.nuevo'),
+      clase: 'nuevo',
+      datos: d.fecha ? { 'data-llego': d.fecha.toISOString().slice(0, 10), 'data-hoy': t(lang, 'nuevo.hoy'), 'data-ayer': t(lang, 'nuevo.ayer'), 'data-hace': t(lang, 'nuevo.hace') } : undefined,
+    });
 }
-if (disp === 'bajo-pedido' || disp === 'reservado' || disp === 'entrega-inmediata' || (conDisponible && disp === 'disponible')) {
+if (!enTarjeta && (disp === 'bajo-pedido' || disp === 'reservado' || disp === 'entrega-inmediata' || (conDisponible && disp === 'disponible'))) {
   lista.push({ texto: disponibilidades[disp][lang], clase: disponibilidades[disp].clase });
 }
 // Se puede ver y probar en la exposición (evita ir a la tienda a por algo que no está expuesto)
@@ -21,6 +31,11 @@ if (disp !== 'vendido' && producto.data.expuesto) lista.push({ texto: t(lang, 'e
 ---
 {lista.length > 0 && (
   <ul class="etiquetas">
-    {lista.map((e) => <li class={`etiqueta etiqueta--${e.clase}`}>{e.texto}</li>)}
+    {lista.map((e) => <li class={`etiqueta etiqueta--${e.clase}`} {...e.datos}>{e.texto}</li>)}
   </ul>
 )}
+
+<script>
+  import { pintarRelativas } from '../scripts/relativas';
+  pintarRelativas();
+</script>
