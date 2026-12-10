@@ -866,4 +866,18 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 .muestrario__item small { color: var(--suave); }
 .acabados__botones { margin-top: 2rem; }
 .muestras__ver { display: inline-block; margin-top: .6rem; font-size: .92rem; }
-.configurable p a { display: block; margin-top: .35rem; font-size: .92rem; }
+
+.cabecera-pagina__botones { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.boton--blanco { background: #fff; color: #1c1916; border-color: #fff; }
+.boton--blanco:hover { background: rgb(255 255 255 / .88); color: #1c1916; }
+.boton .icono { width: 20px; height: 20px; fill: currentColor; margin-right: .45rem; }
+.enlace-acabados { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; padding: .8rem 1rem; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); color: inherit; text-decoration: none; }
+.enlace-acabados:hover { border-color: var(--marca); }
+.enlace-acabados .icono { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: var(--marca-clara); fill: var(--marca); flex: none; }
+.enlace-acabados span:not([aria-hidden]) { display: grid; flex: 1; }
+.enlace-acabados small { color: var(--suave); }
+.enlace-acabados > span[aria-hidden] { color: var(--marca); font-weight: 700; }
+.vistos--compacto { margin-bottom: 1.25rem; }
+.vistos__titulo-peq { margin: 0 0 .5rem; font-size: 1.05rem; font-family: inherit; }
+.vistos--compacto .visto { padding: .4rem; }
+.vistos--compacto .visto img { width: 48px; height: 48px; }

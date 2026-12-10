@@ -32,8 +32,13 @@ const hayConfigurables = productos.some((p) => p.data.configurable);
 const hayExtras = productos.some((p) => p.data.precio != null) || materiales.length > 0 || colores.length > 0 || estanciasUsadas.length > 0 || hayExpuestos || hayConfigurables;
 ---
 <Base titulo={t(lang, 'nav.catalogo')} descripcion={t(lang, 'cat.descripcion')}>
-  <CabeceraPagina titulo={t(lang, 'nav.catalogo')} subtitulo={t(lang, 'cat.intro')} foto={tienda.fondos.catalogo} reserva={2} />
+  <CabeceraPagina titulo={t(lang, 'nav.catalogo')} subtitulo={t(lang, 'cat.intro')} foto={tienda.fondos.catalogo} reserva={2}>
+    <div class="cabecera-pagina__botones">
+      <a class="boton boton--blanco" href={urlIdioma(lang, '/acabados/')}><Icono nombre="paleta" />{t(lang, 'acabados.titulo')}</a>
+    </div>
+  </CabeceraPagina>
   <section class="contenedor seccion seccion--catalogo seccion--tras-cabecera">
+    <VistosRecientes compacto />
 
     <div class="tabs-barra">
       <nav class="tabs" aria-label={t(lang, 'cat.secciones')}>
@@ -142,7 +147,6 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
         )}
       </section>
     ))}
-    <VistosRecientes />
   </section>
   <VistaRapida />
 </Base>
