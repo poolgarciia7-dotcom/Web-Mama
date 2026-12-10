@@ -8,13 +8,15 @@ import { urlIdioma } from '../lib/util';
 
 interface Props {
   actual?: string;
+  /** Versión en una franja, para arriba del catálogo */
+  compacto?: boolean;
 }
-const { actual } = Astro.props;
+const { actual, compacto } = Astro.props;
 const lang = idiomaDe(Astro.url);
 ---
-<section class="seccion vistos" data-vistos={urlIdioma(lang, '/buscar.json')} data-actual={actual} hidden>
+<section class:list={['vistos', compacto ? 'vistos--compacto' : 'seccion']} data-vistos={urlIdioma(lang, '/buscar.json')} data-actual={actual} hidden>
   <div class="vistos__cabecera">
-    <h2>{t(lang, 'vistos.titulo')}</h2>
+    {compacto ? <h2 class="vistos__titulo-peq">{t(lang, 'vistos.titulo')}</h2> : <h2>{t(lang, 'vistos.titulo')}</h2>}
     <button type="button" class="enlace-boton" data-vistos-borrar>{t(lang, 'vistos.borrar')}</button>
   </div>
   <ul class="vistos__lista" data-vistos-lista></ul>
