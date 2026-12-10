@@ -1,0 +1,15 @@
+{
+  "lang": [
+    "es",
+    "ca",
+    "en"
+  ],
+  "intro": "Maderas, tejidos y colores con los que podemos hacer o tapizar tu mueble. En la tienda tenemos las muestras para que las veas y las toques.",
+  "grupos": [],
+  "ca": {
+    "intro": "Fustes, teixits i colors amb què podem fer o entapissar el teu moble. A la botiga tenim les mostres perquè les vegis i les toquis."
+  },
+  "en": {
+    "intro": "Woods, fabrics and colours we can use to make or upholster your furniture. Come to the shop to see and touch the samples."
+  }
+}

@@ -17,6 +17,7 @@ export const GET: APIRoute = async ({ props }) => {
       const seccion = nombreCategoria(p.categoria, lang);
       const texto = (traduccion(producto, lang)?.body ?? producto.body ?? '').slice(0, 400);
       return {
+        i: producto.id,
         n: nombre,
         s: seccion,
         p: formatoPrecio(p.precio, lang),

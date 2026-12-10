@@ -9,6 +9,7 @@ import BotonFavorito from '../../../components/BotonFavorito.astro';
 import Etiquetas from '../../../components/Etiquetas.astro';
 import Galeria from '../../../components/Galeria.astro';
 import Medidas from '../../../components/Medidas.astro';
+import VistosRecientes from '../../../components/VistosRecientes.astro';
 import { disponibilidades, tienda, type Disponibilidad } from '../../../config/tienda';
 import { marked } from 'marked';
 import { listaIdiomas, t } from '../../../i18n';
@@ -36,14 +37,19 @@ const { material, colores, plazoEntrega, configuracion } = detallesProducto(prod
 const disp = disponibilidades[p.disponibilidad as Disponibilidad];
 const rebajado = Boolean(p.precioAnterior && p.precio && p.precioAnterior > p.precio);
 
-// "Te puede interesar": misma sección primero, luego otros parecidos de precio
+// "También te puede interesar": se puntúa cada mueble por parecido (misma sección,
+// mismas estancias, precio cercano) y salen los 4 que más se parecen. Nunca los vendidos.
 const otros = productos.filter((o) => o.id !== producto.id && o.data.disponibilidad !== 'vendido');
-const relacionados = [
-  ...otros.filter((o) => o.data.categoria === p.categoria),
-  ...otros
-    .filter((o) => o.data.categoria !== p.categoria)
-    .sort((a, b) => Math.abs((a.data.precio ?? 0) - (p.precio ?? 0)) - Math.abs((b.data.precio ?? 0) - (p.precio ?? 0))),
-].slice(0, 4);
+const parecido = (o: (typeof otros)[number]) => {
+  const comunes = o.data.estancias.filter((e) => p.estancias.includes(e)).length;
+  const precio = p.precio && o.data.precio ? Math.min(1, Math.abs(o.data.precio - p.precio) / p.precio) : 1;
+  return (o.data.categoria === p.categoria ? 3 : 0) + comunes * 1.5 + (o.data.material && o.data.material === p.material ? 0.5 : 0) + (1 - precio);
+};
+const relacionados = otros
+  .map((o) => ({ o, puntos: parecido(o) }))
+  .sort((a, b) => b.puntos - a.puntos)
+  .slice(0, 4)
+  .map(({ o }) => o);
 
 // Foto para la vista previa al compartir (WhatsApp, Facebook): 1200×630 en JPG, que todos admiten.
 const fotoCompartir = p.fotos[0] ? (await getImage({ src: p.fotos[0], width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src : undefined;
@@ -130,13 +136,14 @@ const jsonld = {
                 </button>
               ))}
             </div>
+            <a class="muestras__ver" href={urlIdioma(lang, '/acabados/')}>{t(lang, 'acabados.ver')} →</a>
           </div>
         )}
 
         {p.configurable && p.disponibilidad !== 'vendido' && (
           <div class="configurable">
             <Icono nombre="medida" />
-            <p><strong>{t(lang, 'ficha.configurable')}</strong><span>{configuracion || t(lang, 'ficha.configurableTexto')}</span></p>
+            <p><strong>{t(lang, 'ficha.configurable')}</strong><span>{configuracion || t(lang, 'ficha.configurableTexto')}</span><a href={urlIdioma(lang, '/acabados/')}>{t(lang, 'acabados.ver')} →</a></p>
           </div>
         )}
 
@@ -177,6 +184,8 @@ const jsonld = {
         <div class="rejilla">{relacionados.map((r) => <ProductoCard producto={r} />)}</div>
       </section>
     )}
+
+    <VistosRecientes actual={producto.id} />
   </div>
 </Base>
 

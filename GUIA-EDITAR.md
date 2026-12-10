@@ -43,6 +43,17 @@ El panel se abre en **modo oscuro**. Si prefieres el claro: icono de tu cuenta (
 5. **Traducir** al catalán y al inglés (ver abajo).
 6. **Guardar**. En 1 minuto está publicado; el navegador puede tardar hasta 10 minutos en enseñarlo.
 
+### La pantalla de Inicio (🏠)
+Al entrar al panel se abre **Inicio**: un resumen de cómo está la web (muebles a la venta, borradores, ofertas y las que acaban esta semana, reservados, pocas unidades, vendidos), lo que falta por completar, los últimos muebles, Instagram, el aviso de la portada, los próximos festivos y los últimos cambios. Los botones de arriba llevan a lo más usado. Se vuelve a ella con el icono de la casa.
+
+### Festivos, vacaciones y cómo llegar
+En **La tienda › Datos de la tienda**:
+- **Horario especial (festivos y vacaciones):** añade un día o unas fechas (desde–hasta), el motivo y si cerráis o abrís con otro horario. Sale en «Dónde estamos» y el «Abierto ahora» lo tiene en cuenta. Cuando pasa la fecha se quita solo.
+- **Cómo llegar:** transporte público y aparcamiento. Sale debajo de la dirección, junto al botón que abre la ruta en Google Maps.
+
+### Muestrario de acabados
+En **La tienda › Muestrario de acabados** se crean grupos (Maderas, Tejidos…) y en cada uno las muestras, con su nombre y un color o, mejor, una foto de cerca. Salen en la página «Muestrario de acabados» (enlace en el pie de la web y en cada mueble con colores). Debajo, la web añade sola los colores que tienen los muebles del catálogo.
+
 ### Marcar algo como vendido, rebajado u ocultarlo (Cambio rápido ⚡)
 El botón del **rayo ⚡** de la barra de arriba abre **Cambio rápido**: una lista con todos los muebles donde, con un clic y sin abrir la ficha:
 - Se cambia el estado: **Disponible / Bajo pedido / Reservado / Vendido**.

@@ -7,6 +7,7 @@ import datosServicios from '../data/servicios.json';
 import datosSecciones from '../data/secciones.json';
 import datosComprar from '../data/comprar.json';
 import datosEstancias from '../data/estancias.json';
+import datosAcabados from '../data/acabados.json';
 
 // Idiomas de la web. El castellano es el principal; catalán e inglés son traducciones.
 export type Idioma = 'es' | 'ca' | 'en';
@@ -48,6 +49,24 @@ function avisoCaducado(hasta?: string): boolean {
 }
 
 const dt = datosTienda as typeof datosTienda & Traducciones<typeof datosTienda>;
+
+export type DiaEspecial = { desde: string; hasta: string; cerrado: boolean; franjas: Franja[]; motivo: Texto };
+function horarioEspecial(): DiaEspecial[] {
+  const lista = ((dt as { horarioEspecial?: unknown }).horarioEspecial ?? []) as { desde?: string; hasta?: string; cerrado?: boolean; franjas?: Franja[] | null; motivo?: string }[];
+  const motivo = (lang: 'ca' | 'en', i: number) => {
+    const l = ((dt as any)[lang]?.horarioEspecial ?? []) as { motivo?: string }[];
+    return typeof l[i]?.motivo === 'string' ? l[i].motivo : undefined;
+  };
+  return lista
+    .map((d, i) => {
+      const desde = String(d?.desde ?? '').slice(0, 10);
+      const hasta = String(d?.hasta || desde).slice(0, 10);
+      const franjas = (d?.franjas ?? []).filter((f) => f?.abre && f?.cierra);
+      return { desde, hasta: hasta < desde ? desde : hasta, cerrado: Boolean(d?.cerrado) || franjas.length === 0, franjas, motivo: { es: d?.motivo ?? '', ca: motivo('ca', i), en: motivo('en', i) } };
+    })
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.desde) && !avisoCaducado(d.hasta))
+    .sort((a, b) => a.desde.localeCompare(b.desde));
+}
 export const tienda = {
   ...datosTienda,
   eslogan: texto(dt.eslogan, dt, 'eslogan'),
@@ -83,6 +102,14 @@ export const tienda = {
   videoPortada: dt.videoPortada || '',
   estadisticas: { cloudflareToken: dt.estadisticas?.cloudflareToken || '' },
   horario: (datosTienda.horario ?? []) as { dias: CodigoDia[]; franjas: Franja[] }[],
+  // Días con horario distinto (festivos, vacaciones, Navidad…). Los ya pasados se quitan
+  // al construir la web (se reconstruye cada noche) y también en el navegador.
+  horarioEspecial: horarioEspecial(),
+  // Cómo llegar: transporte público y aparcamiento (vacío = no sale)
+  llegar: {
+    transporte: { es: dt.llegar?.transporte ?? '', ca: (dt.ca as any)?.llegar?.transporte, en: (dt.en as any)?.llegar?.transporte } as Texto,
+    aparcamiento: { es: dt.llegar?.aparcamiento ?? '', ca: (dt.ca as any)?.llegar?.aparcamiento, en: (dt.en as any)?.llegar?.aparcamiento } as Texto,
+  },
   fotos: (datosTienda.fotos ?? []) as string[],
   direccion: { ...datosTienda.direccion, pais: 'ES' },
   moneda: 'EUR',
@@ -118,6 +145,26 @@ export const comprar = {
   intro: texto(dc.intro, dc, 'intro'),
   pasos: listaTraducida(dc.pasos ?? [], dc as never, 'pasos', ['titulo', 'texto']) as unknown as { titulo: Texto; texto: Texto }[],
   preguntas: listaTraducida(dc.preguntas ?? [], dc as never, 'preguntas', ['pregunta', 'respuesta']) as unknown as { pregunta: Texto; respuesta: Texto }[],
+};
+
+// Muestrario de acabados (página /acabados/): grupos (maderas, tejidos…) con sus muestras.
+type DatosAcabados = { intro?: string; grupos?: { nombre?: string; texto?: string; muestras?: { nombre?: string; color?: string; foto?: string }[] }[] };
+const da = datosAcabados as DatosAcabados & Traducciones<DatosAcabados>;
+export const acabados = {
+  intro: texto(da.intro, da, 'intro'),
+  grupos: (da.grupos ?? []).filter((g) => g?.nombre).map((g, i) => {
+    const deGrupo = (lang: 'ca' | 'en') => (tr(da, lang).grupos ?? [])[i];
+    const textoDe = (clave: 'nombre' | 'texto') => ({ es: g[clave] ?? '', ca: deGrupo('ca')?.[clave], en: deGrupo('en')?.[clave] }) as Texto;
+    return {
+      nombre: textoDe('nombre'),
+      texto: textoDe('texto'),
+      muestras: (g.muestras ?? []).filter((m) => m?.nombre).map((m, j) => ({
+        nombre: { es: m.nombre!, ca: deGrupo('ca')?.muestras?.[j]?.nombre, en: deGrupo('en')?.muestras?.[j]?.nombre } as Texto,
+        color: m.color || '',
+        foto: m.foto || '',
+      })),
+    };
+  }),
 };
 
 export const disponibilidades = {

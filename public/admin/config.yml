@@ -362,6 +362,38 @@ collections:
                 fields:
                   - { name: abre, label: Abre, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 09:30'] }
                   - { name: cierra, label: Cierra, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 20:00'] }
+          - name: horarioEspecial
+            label: Horario especial (festivos y vacaciones)
+            label_singular: día especial
+            hint: 'Días en que la tienda cierra o abre con otro horario (Navidad, vacaciones, puentes…). Salen en «Dónde estamos» y el «Abierto ahora» los tiene en cuenta. Cuando pasa la fecha se quitan solos de la web.'
+            widget: list
+            i18n: true
+            required: false
+            collapsed: true
+            summary: '{{fields.desde}} · {{fields.motivo}}'
+            fields:
+              - { name: motivo, label: Motivo, widget: string, i18n: true, hint: 'Ejemplo: *Navidad*, *Vacaciones de verano*, *Puente de la Constitución*' }
+              - { name: desde, label: Desde el día, widget: datetime, type: date, i18n: duplicate }
+              - { name: hasta, label: Hasta el día (incluido), widget: datetime, type: date, required: false, i18n: duplicate, hint: 'Vacío = solo un día.' }
+              - { name: cerrado, label: Cerrado esos días, widget: boolean, default: true, required: false, i18n: duplicate, hint: 'Apágalo si abrís con otro horario y pon las horas abajo.' }
+              - name: franjas
+                label: Horario esos días (si abrís)
+                widget: list
+                required: false
+                i18n: duplicate
+                summary: '{{fields.abre}} – {{fields.cierra}}'
+                fields:
+                  - { name: abre, label: Abre, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 09:30'] }
+                  - { name: cierra, label: Cierra, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 20:00'] }
+          - name: llegar
+            label: Cómo llegar
+            hint: 'Sale en «Dónde estamos», junto al botón que abre la ruta en Google Maps. Vacío = no sale.'
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - { name: transporte, label: Transporte público, widget: text, required: false, i18n: true, hint: 'Ejemplo: *Metro Glòries (L1) a 3 minutos andando. Autobuses …*' }
+              - { name: aparcamiento, label: Aparcamiento, widget: text, required: false, i18n: true, hint: 'Dónde aparcar, si es gratis o de pago, si se puede parar a cargar muebles…' }
           - name: redes
             label: Redes sociales
             hint: Pega el enlace completo. Déjalo vacío para que no salga.
@@ -488,6 +520,36 @@ collections:
                 hint: Corto y sin tildes. No lo cambies si ya hay muebles con esta estancia.
               - { name: nombre, label: Nombre, widget: string, i18n: true }
               - { name: foto, label: Foto, widget: foto, required: false, i18n: duplicate, hint: 'Una foto real del ambiente montado en la tienda.' }
+      - name: acabados
+        label: Muestrario de acabados
+        file: /src/data/acabados.json
+        i18n: true
+        media_folder: /src/assets/tienda
+        public_folder: /src/assets/tienda
+        fields:
+          - { name: intro, label: Texto de entrada, widget: text, i18n: true }
+          - name: grupos
+            label: Grupos de acabados
+            label_singular: grupo
+            hint: 'Por ejemplo *Maderas*, *Tejidos*, *Lacados*. Cada grupo con sus muestras (nombre y color, o mejor una foto de la muestra). Debajo, la web añade sola los colores de los muebles del catálogo.'
+            widget: list
+            i18n: true
+            required: false
+            summary: '{{fields.nombre}}'
+            fields:
+              - { name: nombre, label: Nombre del grupo, widget: string, i18n: true }
+              - { name: texto, label: Frase bajo el título, widget: string, required: false, i18n: true }
+              - name: muestras
+                label: Muestras
+                label_singular: muestra
+                widget: list
+                i18n: true
+                required: false
+                summary: '{{fields.nombre}}'
+                fields:
+                  - { name: nombre, label: Nombre, widget: string, i18n: true, hint: 'Ejemplo: *Roble natural*' }
+                  - { name: color, label: Color, widget: color, required: false, i18n: duplicate, hint: 'Si no hay foto, se enseña este color.' }
+                  - { name: foto, label: Foto de la muestra, widget: foto, required: false, i18n: duplicate, hint: 'Una foto de cerca de la madera o la tela.' }
       - name: secciones
         label: Secciones del catálogo
         file: /src/data/secciones.json

@@ -6,7 +6,7 @@ import Mapa from '../../components/Mapa.astro';
 import Icono from '../../components/Icono.astro';
 import logo from '../../assets/logo.png';
 import { categorias, estancias, servicios, textoDias, tienda, type Franja } from '../../config/tienda';
-import { rutasIdioma, t, tx, type Idioma } from '../../i18n';
+import { regionIdioma, rutasIdioma, t, tx, type Idioma } from '../../i18n';
 import { getProductos, telefonoEnlace, url, urlIdioma } from '../../lib/util';
 import { fotoTienda, fotosTienda } from '../../lib/tienda-fotos';
 import AvisoPortada from '../../components/AvisoPortada.astro';
@@ -35,7 +35,15 @@ const antes = fotoTienda(tienda.antesDespues.antes);
 const despues = fotoTienda(tienda.antesDespues.despues);
 const posterVideo = portada ? (await getImage({ src: portada, width: 1300 })).src : undefined;
 const d = tienda.direccion;
-const comoLlegar = tienda.fichaGoogle || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(tienda.mapaBusqueda || `${d.calle}, ${d.ciudad}`)}`;
+// Ruta en Google Maps desde donde esté la persona hasta la tienda
+const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([tienda.mapaBusqueda, d.calle, `${d.codigoPostal} ${d.ciudad}`].filter(Boolean).join(', '))}`;
+const transporte = tx(tienda.llegar.transporte, lang);
+const aparcamiento = tx(tienda.llegar.aparcamiento, lang);
+// Días especiales (festivos, vacaciones) de los próximos 90 días
+const enNoventa = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date(Date.now() + 90 * 86400000));
+const especiales = tienda.horarioEspecial.filter((e) => e.desde <= enNoventa);
+const fechaCorta = (f: string) => new Intl.DateTimeFormat(regionIdioma[lang], { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${f}T12:00:00Z`));
+const diasEspecial = (e: (typeof especiales)[number]) => (e.desde === e.hasta ? fechaCorta(e.desde) : `${fechaCorta(e.desde)} – ${fechaCorta(e.hasta)}`);
 const horasTexto = (f: Franja[]) =>
   f.length ? f.map(({ abre, cierra }) => `${abre} – ${cierra}`).join(` ${t(lang, 'inicio.y')} `) : t(lang, 'inicio.cerrado');
 // Si no hay enlace propio a las opiniones, la ficha de Google Maps también las muestra
@@ -242,7 +250,9 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
           <div class="ficha-dato">
             <h3><Icono nombre="ubicacion" />{t(lang, 'inicio.direccion')}</h3>
             <address class="direccion"><strong>{tienda.nombre}</strong><br />{d.calle}<br />{d.codigoPostal} {d.ciudad}{mostrarProvincia && ` (${d.provincia})`}</address>
-            <a class="boton" href={comoLlegar} rel="noopener" target="_blank">{t(lang, 'inicio.comoLlegar')}</a>
+            <a class="boton" href={comoLlegar} rel="noopener" target="_blank">{t(lang, 'llegar.ruta')}</a>
+            {transporte && <div class="llegar"><h4>{t(lang, 'llegar.transporte')}</h4><p class="texto-libre">{transporte}</p></div>}
+            {aparcamiento && <div class="llegar"><h4>{t(lang, 'llegar.aparcamiento')}</h4><p class="texto-libre">{aparcamiento}</p></div>}
           </div>
           <div class="ficha-dato">
             <h3><Icono nombre="reloj" />{t(lang, 'inicio.horario')}</h3>
@@ -250,6 +260,14 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
             <dl class="horario">
               {tienda.horario.map((h) => (<div><dt>{textoDias(h.dias, lang)}</dt><dd class="num">{horasTexto(h.franjas)}</dd></div>))}
             </dl>
+            {especiales.length > 0 && (
+              <div class="especiales" data-especiales>
+                <h4>{t(lang, 'horario.especial')}</h4>
+                <dl class="horario">
+                  {especiales.map((e) => (<div data-hasta={e.hasta}><dt>{diasEspecial(e)}{tx(e.motivo, lang) && <small>{tx(e.motivo, lang)}</small>}</dt><dd class="num">{e.cerrado ? t(lang, 'inicio.cerrado') : horasTexto(e.franjas)}</dd></div>))}
+                </dl>
+              </div>
+            )}
           </div>
         </div>
         <Mapa />
