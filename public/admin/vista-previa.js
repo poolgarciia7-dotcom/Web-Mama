@@ -19,15 +19,16 @@
       : new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 
   /** Mismas reglas que etiquetasProducto() en src/lib/util.ts */
-  function etiquetas(d) {
+  // enTarjeta: en la tarjeta el estado va en una pastilla bajo el precio (igual que ProductoCard.astro)
+  function etiquetas(d, enTarjeta) {
     const estado = d.disponibilidad || 'disponible';
     if (estado === 'vendido') return [{ texto: 'Vendido', clase: 'off' }];
     const res = [];
-    if (d.precioAnterior !== undefined && d.precio !== undefined && d.precioAnterior > d.precio) res.push({ texto: 'Oferta', clase: 'oferta' });
+    if (d.precioAnterior !== undefined && d.precio !== undefined && d.precioAnterior > d.precio) res.push({ texto: `−${Math.round((1 - d.precio / d.precioAnterior) * 100)} %`, clase: 'oferta' });
     if (d.ultimasUnidades) res.push({ texto: 'Últimas unidades', clase: 'warn' });
     const fecha = d.fecha ? new Date(d.fecha) : undefined;
     if (fecha && !Number.isNaN(fecha.getTime()) && Date.now() - fecha.getTime() < DIAS_NOVEDAD * 86400000) res.push({ texto: 'Nuevo', clase: 'nuevo' });
-    if (estado === 'bajo-pedido' || estado === 'reservado' || estado === 'entrega-inmediata') res.push(ESTADOS[estado]);
+    if (!enTarjeta && (estado === 'bajo-pedido' || estado === 'reservado' || estado === 'entrega-inmediata')) res.push(ESTADOS[estado]);
     if (d.expuesto) res.push({ texto: 'En exposición', clase: 'expo' });
     return res;
   }
@@ -179,8 +180,15 @@
       h(
         'article',
         { className: 'tarjeta' },
-        h('div', { className: 'tarjeta__foto' }, principal ? h('img', { src: d.fotos[0], alt: '' }) : hueco('Sin foto'), h(Etiquetas, { lista: marcas })),
-        h('div', { className: 'tarjeta__texto' }, h('p', { className: 'seccion-mini' }, seccion), h('h3', null, nombre), h(Precio, { d })),
+        h('div', { className: 'tarjeta__foto' }, principal ? h('img', { src: d.fotos[0], alt: '' }) : hueco('Sin foto'), h(Etiquetas, { lista: etiquetas(d, true) })),
+        h(
+          'div',
+          { className: 'tarjeta__texto' },
+          h('p', { className: 'seccion-mini' }, seccion),
+          h('h3', null, nombre),
+          h(Precio, { d }),
+          h('p', { className: 'tarjeta__meta' }, h('span', { className: `estado-pastilla estado-pastilla--${estado.clase}` }, estado.texto), d.medidas ? h('span', { className: 'tarjeta__medidas' }, /[a-z]/i.test(d.medidas) ? d.medidas : `${d.medidas} cm`) : null),
+        ),
       ),
 
       h('p', { className: 'rotulo' }, 'Así sale la ficha del producto'),
@@ -341,5 +349,5 @@
   }
 
   CMS.registerPreviewTemplate('productos', Producto);
-  CMS.registerPreviewStyle('vista-previa.css');
+  CMS.registerPreviewStyle('vista-previa.css?v=34');
 })();

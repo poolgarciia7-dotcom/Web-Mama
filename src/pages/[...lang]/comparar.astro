@@ -6,12 +6,23 @@ import Base from '../../layouts/Base.astro';
 import CabeceraPagina from '../../components/CabeceraPagina.astro';
 import { disponibilidades, tienda, type Disponibilidad } from '../../config/tienda';
 import { rutasIdioma, t, type Idioma } from '../../i18n';
-import { detallesProducto, formatoPrecio, getProductos, nombreCategoria, nombreProducto, urlIdioma } from '../../lib/util';
+import { detallesProducto, formatoPrecio, getProductos, medidasNumericas, nombreCategoria, nombreProducto, urlIdioma } from '../../lib/util';
 
 export const getStaticPaths = rutasIdioma;
 const { lang } = Astro.props as { lang: Idioma };
 
 const productos = await getProductos();
+// «Inmediato» = 0; «2 semanas», «3-4 semanas», «1 mes», «10 días» → días (el número menor). Sin número = desconocido.
+function plazoEnDias(texto?: string): number | null {
+  if (!texto) return null;
+  const t = texto.toLowerCase();
+  if (/inmediat|stock|ya\b|immediat|now/.test(t)) return 0;
+  const n = Number(t.match(/\d+/)?.[0]);
+  if (!n) return null;
+  if (/mes|month/.test(t)) return n * 30;
+  if (/seman|setman|week/.test(t)) return n * 7;
+  return n;
+}
 const datos = await Promise.all(
   productos.map(async (p) => {
     const d = detallesProducto(p, lang);
@@ -21,6 +32,14 @@ const datos = await Promise.all(
       nombre: nombreProducto(p, lang),
       url: urlIdioma(lang, `/catalogo/${p.id}/`),
       foto: p.data.fotos[0] ? (await getImage({ src: p.data.fotos[0], width: 600 })).src : '',
+      seccion: p.data.categoria,
+      estancias: p.data.estancias,
+      vendido: p.data.disponibilidad === 'vendido',
+      precioTexto: formatoPrecio(p.data.precio, lang),
+      // Para marcar lo mejor de cada fila y dibujar las medidas a escala
+      precioNum: p.data.precio ?? null,
+      plazoDias: plazoEnDias(d.plazoEntrega ?? p.data.plazoEntrega),
+      medidas: medidasNumericas(p.data.medidas) ?? null,
       filas: {
         precio: (rebajado ? `${formatoPrecio(p.data.precioAnterior, lang)} → ` : '') + formatoPrecio(p.data.precio, lang),
         estado: disponibilidades[p.data.disponibilidad as Disponibilidad][lang],
@@ -55,10 +74,19 @@ const filas = [
     <p class="aviso aviso--suave" id="comp-vacio">
       {t(lang, 'comp.vacio')} <a href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'inicio.verCatalogo')} →</a>
     </p>
+    <div class="comparativa-opciones" id="comp-opciones" hidden>
+      <label class="interruptor"><input type="checkbox" id="comp-diferencias" /> <span>{t(lang, 'comp.soloDiferencias')}</span></label>
+    </div>
+    <div class="comparativa-fija" id="comp-fija" aria-hidden="true" hidden><div class="comparativa-fija__fila" id="comp-fija-fila"></div></div>
     <div class="comparativa" id="comp-tabla" hidden></div>
     <div class="botones" id="comp-acciones" hidden>
       <button type="button" class="boton boton--sec" data-comparar-vaciar>{t(lang, 'comp.vaciar')}</button>
     </div>
+    <section class="escala" id="comp-escala" hidden>
+      <h2>{t(lang, 'comp.escala')}</h2>
+      <p class="subtitulo">{t(lang, 'comp.escalaSub')}</p>
+      <div id="comp-escala-dibujo"></div>
+    </section>
 
     <section class="como-comparar" aria-labelledby="como-comparar">
       <h2 id="como-comparar">{t(lang, 'comp.comoTitulo')}</h2>
@@ -72,46 +100,170 @@ const filas = [
       </ol>
     </section>
   </section>
-  <script type="application/json" id="comp-datos" set:html={JSON.stringify({ datos, filas, verFicha: t(lang, 'cat.verFicha'), quitar: t(lang, 'comp.quitarUno') })} />
+  <script type="application/json" id="comp-datos" set:html={JSON.stringify({
+    datos, filas, verFicha: t(lang, 'cat.verFicha'), quitar: t(lang, 'comp.quitarUno'),
+    textos: { mejor: t(lang, 'comp.mejor'), anadir: t(lang, 'comp.anadirOtro'), sugerencias: t(lang, 'comp.sugerencias'), anadirBoton: t(lang, 'comp.anadirBoton'), irCatalogo: t(lang, 'comp.irCatalogo'), deFrente: t(lang, 'comp.deFrente'), desdeArriba: t(lang, 'comp.desdeArriba'), sinMedidas: t(lang, 'comp.sinMedidas') },
+    catalogo: urlIdioma(lang, '/catalogo/'),
+  })} />
 </Base>
 
 <script>
   import { leerComparar, guardarComparar } from '../../scripts/comparar';
-  type Dato = { id: string; nombre: string; url: string; foto: string; filas: Record<string, string> };
-  const { datos, filas, verFicha, quitar } = JSON.parse(document.getElementById('comp-datos')!.textContent || '{}') as {
-    datos: Dato[]; filas: [string, string][]; verFicha: string; quitar: string;
+  type Medidas = { ancho: number; fondo: number; alto: number };
+  type Dato = { id: string; nombre: string; url: string; foto: string; seccion: string; estancias: string[]; vendido: boolean; precioTexto: string; precioNum: number | null; plazoDias: number | null; medidas: Medidas | null; filas: Record<string, string> };
+  const { datos, filas, verFicha, quitar, textos, catalogo } = JSON.parse(document.getElementById('comp-datos')!.textContent || '{}') as {
+    datos: Dato[]; filas: [string, string][]; verFicha: string; quitar: string; textos: Record<string, string>; catalogo: string;
   };
+  const MAXIMO = 3;
+  const COLORES = ['#c62828', '#2f5d8a', '#b7791f'];
   const porId = new Map(datos.map((d) => [d.id, d]));
   const tabla = document.getElementById('comp-tabla')!;
+  const fija = document.getElementById('comp-fija')!;
+  const filaFija = document.getElementById('comp-fija-fila')!;
+  const diferencias = document.getElementById('comp-diferencias') as HTMLInputElement;
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...hijos: (Node | string)[]) => {
     const e = Object.assign(document.createElement(tag), props);
     e.append(...hijos);
     return e;
   };
+  const svg = (tag: string, attrs: Record<string, string | number>, ...hijos: (Node | string)[]) => {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    e.append(...hijos);
+    return e;
+  };
+
+  // Lo mejor de cada fila: el precio más bajo y el plazo más corto (si hay diferencia)
+  function mejores(elegidos: Dato[], clave: 'precioNum' | 'plazoDias') {
+    const valores = elegidos.map((d) => d[clave]).filter((v): v is number => v !== null);
+    if (valores.length < 2) return new Set<string>();
+    const min = Math.min(...valores);
+    if (valores.every((v) => v === min)) return new Set<string>();
+    return new Set(elegidos.filter((d) => d[clave] === min).map((d) => d.id));
+  }
+
+  // Sugerencias para el hueco libre: misma sección, luego estancias en común
+  function sugerencias(elegidos: Dato[]) {
+    const ids = new Set(elegidos.map((d) => d.id));
+    const secciones = new Set(elegidos.map((d) => d.seccion));
+    const estancias = new Set(elegidos.flatMap((d) => d.estancias));
+    return datos
+      .filter((d) => !ids.has(d.id) && !d.vendido)
+      .map((d) => ({ d, puntos: (secciones.has(d.seccion) ? 2 : 0) + d.estancias.filter((e) => estancias.has(e)).length }))
+      .sort((a, b) => b.puntos - a.puntos)
+      .slice(0, 3)
+      .map(({ d }) => d);
+  }
+
+  function huecoLibre(elegidos: Dato[]) {
+    const lista = sugerencias(elegidos).map((d) => {
+      const b = el('button', { type: 'button', className: 'boton boton--sec boton--peq' }, textos.anadirBoton);
+      b.addEventListener('click', () => guardarComparar([...leerComparar(), d.id]));
+      return el('li', { className: 'hueco__sugerencia' },
+        d.foto ? el('img', { src: d.foto, alt: '' }) : el('span', { className: 'sin-foto' }),
+        el('span', {}, el('a', { href: d.url }, d.nombre), el('small', {}, d.precioTexto)),
+        b,
+      );
+    });
+    return el('div', { className: 'comparativa__hueco' },
+      el('a', { className: 'hueco__mas', href: catalogo }, el('span', { className: 'hueco__signo' }, '+'), textos.anadir),
+      lista.length ? el('p', { className: 'hueco__titulo' }, textos.sugerencias) : '',
+      lista.length ? el('ul', {}, ...lista) : el('a', { href: catalogo, className: 'boton boton--peq' }, textos.irCatalogo),
+    );
+  }
+
+  // Siluetas a la misma escala: de frente (ancho × alto) y desde arriba (ancho × fondo)
+  function dibujarEscala(elegidos: Dato[]) {
+    const caja = document.getElementById('comp-escala')!;
+    const dibujo = document.getElementById('comp-escala-dibujo')!;
+    const con = elegidos.filter((d) => d.medidas);
+    caja.hidden = con.length === 0 || elegidos.length < 2;
+    if (caja.hidden) return dibujo.replaceChildren();
+    const maxAncho = Math.max(...con.map((d) => d.medidas!.ancho));
+    const maxAlto = Math.max(...con.map((d) => d.medidas!.alto));
+    const maxFondo = Math.max(...con.map((d) => d.medidas!.fondo));
+    const ESC = 240 / Math.max(maxAncho, maxAlto, maxFondo); // px por cm, igual para todos
+    const vista = (titulo: string, alto: (m: Medidas) => number) => {
+      const h = Math.max(...con.map((d) => alto(d.medidas!))) * ESC;
+      const columnas = elegidos.map((d, i) => {
+        const color = COLORES[i % COLORES.length];
+        if (!d.medidas) return el('figure', { className: 'escala__mueble escala__mueble--sin' }, el('div', { className: 'escala__vacio' }, textos.sinMedidas), el('figcaption', {}, d.nombre));
+        const w = d.medidas.ancho * ESC;
+        const a = alto(d.medidas) * ESC;
+        const dib = svg('svg', { viewBox: `0 0 ${w + 2} ${h + 2}`, width: w + 2, height: h + 2, role: 'img', 'aria-label': `${d.nombre}: ${d.medidas.ancho} × ${alto(d.medidas)} cm` },
+          svg('rect', { x: 1, y: h + 1 - a, width: w, height: a, rx: 3, fill: color, 'fill-opacity': 0.14, stroke: color, 'stroke-width': 2 }),
+        );
+        return el('figure', { className: 'escala__mueble' }, dib, el('figcaption', {}, el('strong', {}, d.nombre), el('span', {}, `${d.medidas.ancho} × ${alto(d.medidas)} cm`)));
+      });
+      return el('div', { className: 'escala__vista' }, el('h3', {}, titulo), el('div', { className: 'escala__fila' }, ...columnas));
+    };
+    dibujo.replaceChildren(vista(textos.deFrente, (m) => m.alto), vista(textos.desdeArriba, (m) => m.fondo));
+  }
 
   const pintar = () => {
     const elegidos = leerComparar().map((id) => porId.get(id)).filter((d): d is Dato => Boolean(d));
+    const hayHueco = elegidos.length > 0 && elegidos.length < MAXIMO;
     document.getElementById('comp-vacio')!.hidden = elegidos.length > 0;
     document.getElementById('comp-acciones')!.hidden = elegidos.length === 0;
+    document.getElementById('comp-opciones')!.hidden = elegidos.length < 2;
     tabla.hidden = elegidos.length === 0;
-    tabla.style.setProperty('--columnas', String(elegidos.length));
+    const columnas = elegidos.length + (hayHueco ? 1 : 0);
+    tabla.style.setProperty('--columnas', String(columnas));
+    filaFija.style.setProperty('--columnas', String(columnas));
+    const mejorPrecio = mejores(elegidos, 'precioNum');
+    const mejorPlazo = mejores(elegidos, 'plazoDias');
+    const filasTotales = filas.length + 2;
+
     const cabecera = elegidos.map((d) =>
       el('div', { className: 'comparativa__mueble' },
         el('a', { href: d.url, className: 'comparativa__foto' }, d.foto ? el('img', { src: d.foto, alt: '' }) : el('div', { className: 'sin-foto' })),
         el('a', { href: d.url, className: 'comparativa__nombre' }, d.nombre),
       ),
     );
-    const cuerpo = filas.flatMap(([clave, titulo]) => [
-      el('div', { className: 'comparativa__titulo' }, titulo),
-      ...elegidos.map((d) => el('div', { className: 'comparativa__dato' }, d.filas[clave] || '—')),
-    ]);
+    const hueco = hayHueco ? [Object.assign(huecoLibre(elegidos), { style: `grid-row: span ${filasTotales}` })] : [];
+    const cuerpo = filas.flatMap(([clave, titulo]) => {
+      const valores = elegidos.map((d) => d.filas[clave] || '—');
+      const iguales = elegidos.length > 1 && valores.every((v) => v === valores[0]);
+      const marca = (d: Dato) => (clave === 'precio' && mejorPrecio.has(d.id)) || (clave === 'plazo' && mejorPlazo.has(d.id));
+      const clase = (extra: string) => extra + (iguales ? ' comparativa__igual' : '');
+      return [
+        el('div', { className: clase('comparativa__titulo') }, titulo),
+        ...elegidos.map((d, i) =>
+          el('div', { className: clase('comparativa__dato' + (marca(d) ? ' comparativa__mejor' : '')) }, valores[i], marca(d) ? el('span', { className: 'comparativa__sello' }, textos.mejor) : ''),
+        ),
+      ];
+    });
     const pie = elegidos.map((d) => {
       const b = el('button', { type: 'button', className: 'boton boton--sec boton--peq' }, quitar);
       b.addEventListener('click', () => guardarComparar(leerComparar().filter((x) => x !== d.id)));
       return el('div', { className: 'comparativa__acciones' }, el('a', { href: d.url, className: 'boton boton--peq' }, verFicha), b);
     });
-    tabla.replaceChildren(el('div', { className: 'comparativa__titulo' }), ...cabecera, ...cuerpo, el('div'), ...pie);
+    // El hueco va en la columna de la derecha, ocupando todas las filas
+    tabla.replaceChildren(el('div', { className: 'comparativa__titulo comparativa__esquina' }), ...cabecera, ...hueco, ...cuerpo, el('div'), ...pie);
+    tabla.classList.toggle('comparativa--diferencias', diferencias.checked);
+
+    // Franja fija con foto y nombre al bajar (se mueve a la vez que la tabla en el móvil)
+    filaFija.replaceChildren(
+      el('div'),
+      ...elegidos.map((d) => el('div', { className: 'comparativa-fija__mueble' }, d.foto ? el('img', { src: d.foto, alt: '' }) : '', el('span', {}, d.nombre))),
+      ...(hayHueco ? [el('div')] : []),
+    );
+    dibujarEscala(elegidos);
   };
-  document.addEventListener('comparar', pintar);
+
+  diferencias.addEventListener('change', () => tabla.classList.toggle('comparativa--diferencias', diferencias.checked));
+  tabla.addEventListener('scroll', () => { filaFija.scrollLeft = tabla.scrollLeft; }, { passive: true });
+  // La franja fija aparece cuando las fotos de la tabla salen por arriba
+  const observarCabecera = () => {
+    const fotos = tabla.querySelector('.comparativa__mueble');
+    if (!fotos) return (fija.hidden = true);
+    vigilante.disconnect();
+    vigilante.observe(fotos);
+  };
+  const vigilante = new IntersectionObserver(([e]) => {
+    fija.hidden = tabla.hidden || e.isIntersecting || e.boundingClientRect.top > 0;
+  }, { rootMargin: '-120px 0px 0px 0px' });
+  document.addEventListener('comparar', () => { pintar(); observarCabecera(); });
   pintar();
+  observarCabecera();
 </script>

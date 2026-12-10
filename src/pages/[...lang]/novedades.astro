@@ -7,7 +7,9 @@ import Carrusel from '../../components/Carrusel.astro';
 import CabeceraPagina from '../../components/CabeceraPagina.astro';
 import { tienda } from '../../config/tienda';
 import { rutasIdioma, t, type Idioma } from '../../i18n';
-import { etiquetasProducto, getProductos, urlIdioma } from '../../lib/util';
+import { Image } from 'astro:assets';
+import Etiquetas from '../../components/Etiquetas.astro';
+import { etiquetasProducto, formatoPrecio, getProductos, nombreCategoria, nombreProducto, traduccion, urlIdioma } from '../../lib/util';
 
 export const getStaticPaths = rutasIdioma;
 const { lang } = Astro.props as { lang: Idioma };
@@ -21,8 +23,13 @@ const destacados = productos.filter((p) => p.data.destacado);
 const bloques = [
   { id: 'ofertas', titulo: t(lang, 'inicio.ofertas'), sub: t(lang, 'inicio.ofertasSub'), lista: ofertas },
   { id: 'recien-llegados', titulo: t(lang, 'inicio.novedades'), sub: t(lang, 'inicio.novedadesSub'), lista: novedades, carrusel: true },
-  { id: 'destacados', titulo: t(lang, 'inicio.destacados'), sub: t(lang, 'inicio.destacadosSub'), lista: destacados },
+  { id: 'destacados', titulo: t(lang, 'inicio.destacados'), sub: t(lang, 'inicio.destacadosSub'), lista: destacados, revista: true },
 ].filter((b) => b.lista.length);
+
+// «Nuestra selección» tipo revista: uno grande protagonista y dos al lado; el resto debajo
+const [protagonista, ...restoDestacados] = destacados;
+const fraseDe = (p: (typeof destacados)[number]) =>
+  ((traduccion(p, lang)?.body ?? p.body) || '').replace(/[*_#>`[\]()]/g, '').trim().split(/\n\s*\n/)[0]?.slice(0, 240) ?? '';
 ---
 <Base titulo={t(lang, 'nov.titulo')} descripcion={t(lang, 'nov.intro')}>
   <CabeceraPagina titulo={t(lang, 'nov.titulo')} subtitulo={t(lang, 'nov.intro')} foto={tienda.fondos.novedades} reserva={3}>
@@ -39,7 +46,7 @@ const bloques = [
   )}
 
   {bloques.map((b, i) => (
-    <section class={`seccion${i % 2 ? ' banda' : ''}`} id={b.id}>
+    <section class:list={['seccion', { banda: i % 2 && b.id !== 'ofertas', 'banda-ofertas': b.id === 'ofertas' }]} id={b.id}>
       <div class="contenedor">
         <div class="seccion__cabecera">
           <div>
@@ -47,7 +54,27 @@ const bloques = [
             <p class="subtitulo">{b.sub}</p>
           </div>
         </div>
-        {b.carrusel && b.lista.length > 3
+        {b.revista && protagonista ? (
+          <>
+            <div class:list={['revista', { 'revista--sola': restoDestacados.length === 0 }]}>
+              <a class="revista__grande" href={urlIdioma(lang, `/catalogo/${protagonista.id}/`)} data-aparecer>
+                <div class="revista__foto">
+                  {protagonista.data.fotos[0] && <Image src={protagonista.data.fotos[0]} alt={nombreProducto(protagonista, lang)} widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 60vw" />}
+                  <Etiquetas producto={protagonista} />
+                </div>
+                <div class="revista__texto">
+                  <p class="tarjeta__cat">{nombreCategoria(protagonista.data.categoria, lang)}</p>
+                  <h3>{nombreProducto(protagonista, lang)}</h3>
+                  {fraseDe(protagonista) && <p class="revista__frase">{fraseDe(protagonista)}</p>}
+                  <p class="precio">{formatoPrecio(protagonista.data.precio, lang)}</p>
+                  <span class="boton boton--peq">{t(lang, 'nov.verMueble')} →</span>
+                </div>
+              </a>
+              {restoDestacados.length > 0 && <div class="revista__lado">{restoDestacados.slice(0, 2).map((p) => <ProductoCard producto={p} />)}</div>}
+            </div>
+            {restoDestacados.length > 2 && <div class="rejilla revista__mas">{restoDestacados.slice(2).map((p) => <ProductoCard producto={p} />)}</div>}
+          </>
+        ) : b.carrusel && b.lista.length > 3
           ? <Carrusel productos={b.lista} />
           : <div class="rejilla">{b.lista.map((p) => <ProductoCard producto={p} />)}</div>}
       </div>

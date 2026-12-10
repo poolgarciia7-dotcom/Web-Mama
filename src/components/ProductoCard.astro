@@ -6,7 +6,7 @@ import BotonComparar from './BotonComparar.astro';
 import Etiquetas from './Etiquetas.astro';
 import { disponibilidades, type Disponibilidad } from '../config/tienda';
 import { idiomaDe, t } from '../i18n';
-import { detallesProducto, formatoPrecio, medidasNumericas, nombreCategoria, nombreProducto, traduccion, urlIdioma, type Producto } from '../lib/util';
+import { detallesProducto, formatoFecha, formatoPrecio, medidasNumericas, nombreCategoria, nombreProducto, traduccion, urlIdioma, type Producto } from '../lib/util';
 
 interface Props { producto: Producto; vistaRapida?: boolean }
 const lang = idiomaDe(Astro.url);
@@ -23,6 +23,9 @@ const busqueda = [nombre, p.nombre, material, colores.join(' '), nombreCategoria
 const enlace = urlIdioma(lang, `/catalogo/${producto.id}/`);
 const ancho = medidasNumericas(p.medidas)?.ancho;
 const rebajado = Boolean(p.precioAnterior && p.precio && p.precioAnterior > p.precio);
+const disp = disponibilidades[p.disponibilidad as Disponibilidad];
+// Medidas en pequeño bajo el precio ("210 × 90 × 85 cm"); si son solo números se añade "cm"
+const medidas = p.medidas ? (/[a-z]/i.test(p.medidas) ? p.medidas : `${p.medidas} cm`) : '';
 // Datos para la "vista rápida" del catálogo
 const vista = vistaRapida
   ? JSON.stringify({
@@ -50,7 +53,7 @@ const vista = vistaRapida
       ) : (
         <div class="sin-foto" aria-hidden="true">{t(lang, 'ficha.sinFoto')}</div>
       )}
-      <Etiquetas producto={producto} />
+      <Etiquetas producto={producto} enTarjeta />
     </div>
     <div class="tarjeta__texto">
       <p class="tarjeta__cat">{nombreCategoria(p.categoria, lang)}</p>
@@ -58,6 +61,13 @@ const vista = vistaRapida
       <p class="precio">
         {rebajado && <s>{formatoPrecio(p.precioAnterior, lang)}</s>}
         <span class={rebajado ? 'precio--rebajado' : ''}>{formatoPrecio(p.precio, lang)}</span>
+      </p>
+      {rebajado && p.ofertaHasta && (
+        <p class="tarjeta__acaba" data-acaba={p.ofertaHasta.toISOString().slice(0, 10)} data-hoy={t(lang, 'oferta.acabaHoy')} data-manana={t(lang, 'oferta.acabaManana')} data-en={t(lang, 'oferta.acabaEn')}>{t(lang, 'oferta.hasta').replace('{fecha}', formatoFecha(p.ofertaHasta, lang))}</p>
+      )}
+      <p class="tarjeta__meta">
+        <span class="estado-pastilla" data-clase={disp.clase}>{disp[lang]}</span>
+        {medidas && <span class="tarjeta__medidas">{medidas}</span>}
       </p>
     </div>
   </a>

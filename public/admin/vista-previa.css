@@ -97,3 +97,10 @@ img { display: block; max-width: 100%; }
 .historia__direccion b { display: block; font-weight: 700; }
 .historia__direccion span:not(.historia__chincheta) { display: block; font-weight: 500; color: var(--suave); }
 .historia__chincheta { flex-shrink: 0; width: 34px; height: 34px; margin-top: 2px; background: var(--marca); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 4.4a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 4.4a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2z'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Pastilla de estado y medidas bajo el precio (como en la web) */
+.tarjeta__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; margin: .55rem 0 0; font-size: .82rem; }
+.estado-pastilla { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .55rem; border-radius: 999px; font-weight: 600; background: color-mix(in srgb, currentColor 12%, transparent); }
+.estado-pastilla::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+.estado-pastilla--ok { color: var(--ok); } .estado-pastilla--info { color: var(--info); } .estado-pastilla--warn { color: var(--warn); } .estado-pastilla--off { color: var(--off); }
+.tarjeta__medidas { color: var(--off); }
