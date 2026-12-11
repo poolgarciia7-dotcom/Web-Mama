@@ -26,6 +26,22 @@ const fechaTexto = (dia) => {
   return Number.isNaN(f.getTime()) ? '' : new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(f);
 };
 
+/**
+ * Instagram no admite negrita, así que se usan las letras «negritas» de Unicode
+ * (𝗔𝗕𝗖…). Las tildes y la ñ se añaden encima como acento combinado.
+ */
+export function negrita(texto = '') {
+  return [...String(texto).normalize('NFD')]
+    .map((c) => {
+      const n = c.codePointAt(0);
+      if (n >= 65 && n <= 90) return String.fromCodePoint(0x1d5d4 + n - 65); // A-Z
+      if (n >= 97 && n <= 122) return String.fromCodePoint(0x1d5ee + n - 97); // a-z
+      if (n >= 48 && n <= 57) return String.fromCodePoint(0x1d7ec + n - 48); // 0-9
+      return c;
+    })
+    .join('');
+}
+
 /** Pasa la descripción (Markdown) a texto normal: Instagram no entiende negritas ni enlaces. */
 export function textoPlano(md = '') {
   return String(md)
@@ -72,7 +88,7 @@ export function textoInstagram(p, t = {}) {
     if (enOferta) marcas.push('🔥 OFERTA');
     if (p.ultimasUnidades) marcas.push('⏳ Últimas unidades');
   }
-  lineas.push(`✨ ${p.nombre || 'Nuevo mueble'}${marcas.length ? ` · ${marcas.join(' · ')}` : ''}`);
+  lineas.push(`✨ ${negrita((p.nombre || 'Nuevo mueble').toLocaleUpperCase('es'))}${marcas.length ? ` · ${marcas.join(' · ')}` : ''}`);
 
   const DESCRIPCION = '\u0000'; // hueco que se rellena al final (y se acorta si no cabe)
   const descripcion = textoPlano(p.descripcion);
@@ -80,27 +96,29 @@ export function textoInstagram(p, t = {}) {
 
   // Ficha técnica
   const ficha = [];
-  if (p.precio == null) ficha.push('💶 Precio: consúltanos');
+  const rotulo = (r) => negrita(`${r}:`);
+  if (p.precio == null) ficha.push(`💶 ${rotulo('Precio')} consúltanos`);
   else if (enOferta) {
     const hasta = p.ofertaHasta ? fechaTexto(p.ofertaHasta) : '';
-    ficha.push(`💶 Precio: ${precioTexto(p.precio)} (antes ${precioTexto(p.precioAnterior)})${hasta ? ` · oferta hasta el ${hasta}` : ''}`);
-  } else ficha.push(`💶 Precio: ${precioTexto(p.precio)}`);
+    ficha.push(`💶 ${rotulo('Precio')} ${precioTexto(p.precio)} (antes ${precioTexto(p.precioAnterior)})${hasta ? ` · oferta hasta el ${hasta}` : ''}`);
+  } else ficha.push(`💶 ${rotulo('Precio')} ${precioTexto(p.precio)}`);
   const colores = (p.colores || []).filter(Boolean);
-  if (colores.length) ficha.push(`🎨 ${colores.length > 1 ? 'Colores y acabados' : 'Color'}: ${colores.join(', ')}`);
-  if (p.material) ficha.push(`🪵 Material: ${p.material}`);
-  if (p.medidas) ficha.push(`📐 Medidas: ${p.medidas}${/×|x|\*/i.test(p.medidas) ? ' (ancho × fondo × alto)' : ''}`);
+  if (colores.length) ficha.push(`🎨 ${rotulo(colores.length > 1 ? 'Colores y acabados' : 'Color')} ${colores.join(', ')}`);
+  if (p.material) ficha.push(`🪵 ${rotulo('Material')} ${p.material}`);
+  if (p.medidas) ficha.push(`📐 ${rotulo('Medidas')} ${p.medidas}${/×|x|\*/i.test(p.medidas) ? ' (ancho × fondo × alto)' : ''}`);
   const estado = ESTADOS_INSTAGRAM[p.disponibilidad] || ESTADOS_INSTAGRAM.disponible;
-  ficha.push(`📦 ${estado}${p.plazoEntrega && !vendido ? ` · Entrega: ${p.plazoEntrega}` : ''}`);
+  ficha.push(`📦 ${rotulo('Estado')} ${estado}${p.plazoEntrega && !vendido ? ` · ${rotulo('Entrega')} ${p.plazoEntrega}` : ''}`);
   if (!vendido && p.unidades != null && p.unidades > 0 && p.unidades <= 3) ficha.push(p.unidades === 1 ? '⚠️ ¡Solo queda una!' : `⚠️ ¡Solo quedan ${p.unidades}!`);
-  if (p.expuesto && !vendido) ficha.push('👀 Lo tienes expuesto en la tienda: ven a verlo y probarlo');
-  if (p.configurable) ficha.push(`🛠️ A tu gusto: ${p.configuracion || 'se puede pedir en otras medidas, telas o acabados'}`);
+  if (p.expuesto && !vendido) ficha.push(`👀 ${rotulo('En exposición')} ven a verlo y probarlo en la tienda`);
+  if (p.configurable) ficha.push(`🛠️ ${rotulo('A tu gusto')} ${p.configuracion || 'se puede pedir en otras medidas, telas o acabados'}`);
   lineas.push('', ...ficha);
 
   // Cómo llegar y contactar
   const contacto = [];
-  if (t.direccion) contacto.push(`📍 ${t.direccion}`);
-  if (t.telefono) contacto.push(`💬 WhatsApp o llamada: ${t.telefono}`);
-  if (p.enlace) contacto.push(`🔗 Todas las fotos y detalles en la web (enlace en la bio):`, p.enlace);
+  if (t.direccion) contacto.push(`📍 ${rotulo('Dirección')} ${t.direccion}`);
+  if (t.telefono) contacto.push(`💬 ${rotulo('WhatsApp o llamada')} ${t.telefono}`);
+  // Los enlaces del texto no se pueden pulsar en Instagram: se remite a la bio.
+  contacto.push('🔗 Todas las fotos y detalles en la web (enlace en la bio)');
   if (contacto.length) lineas.push('', ...contacto);
 
   const hashtags = limpiarHashtags(t.hashtags);
