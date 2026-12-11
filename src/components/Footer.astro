@@ -16,14 +16,11 @@ const d = tienda.direccion;
       <p>{d.calle}<br />{d.codigoPostal} {d.ciudad} ({d.provincia})</p>
       <p><a href={`${urlIdioma(lang, '/')}#ubicacion`}>{t(lang, 'pie.verMapa')}</a></p>
       <p><a href={urlIdioma(lang, '/como-comprar/')}>{t(lang, 'nav.comprar')}</a></p>
-      <p><a href={urlIdioma(lang, '/acabados/')}>{t(lang, 'acabados.titulo')}</a></p>
     </div>
     <div>
       <h2>{t(lang, 'pie.contacto')}</h2>
-      <p>
-        <a href={telefonoEnlace()}>{tienda.telefono}</a><br />
-        <a href={`mailto:${tienda.email}`}>{tienda.email}</a>
-      </p>
+      <p><a href={telefonoEnlace()}>{tienda.telefono}</a></p>
+      <p><a href={`mailto:${tienda.email}`}>{tienda.email}</a></p>
       <p class="pie__redes">
         {tienda.redes.instagram && <a href={tienda.redes.instagram} rel="noopener" target="_blank">Instagram</a>}
         {tienda.redes.tiktok && <a href={tienda.redes.tiktok} rel="noopener" target="_blank">TikTok</a>}

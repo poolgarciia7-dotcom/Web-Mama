@@ -898,8 +898,21 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 .tabs-barra { position: static; }
 .catalogo-barra { position: sticky; top: var(--alto-cabecera, 72px); z-index: 12; background: var(--fondo); margin-inline: -1rem; padding: 0 1rem .6rem; transition: box-shadow .2s; }
 .catalogo-barra--pegada { box-shadow: 0 10px 18px -14px rgb(0 0 0 / .35); }
-.catalogo-barra--pegada .filtros { margin-top: .6rem; }
-.catalogo-barra--pegada .buscador input { min-height: 40px; padding-block: .45rem; }
+/* Al bajar se queda solo una fila fina: secciones + botón «Buscar y filtrar» */
+.tabs-barra { display: flex; align-items: center; gap: .75rem; }
+.tabs-barra .tabs { flex: 1; min-width: 0; }
+.catalogo-barra__filtrar { display: none; flex: none; align-items: center; gap: .4rem; font: 600 .88rem var(--sans); color: var(--texto); background: var(--superficie); border: 1px solid var(--borde); border-radius: 999px; padding: .35rem .85rem; min-height: 36px; cursor: pointer; }
+.catalogo-barra__filtrar:hover { border-color: var(--marca); color: var(--marca); }
+.catalogo-barra__filtrar svg { width: 16px; height: 16px; fill: currentColor; }
+.catalogo-barra__filtrar b { font-size: .75rem; background: var(--marca); color: #fff; border-radius: 999px; padding: 0 .45rem; }
+.catalogo-barra__filtrar b[hidden] { display: none; }
+.catalogo-barra--pegada { padding-bottom: 0; }
+.catalogo-barra--pegada .catalogo-barra__filtrar { display: inline-flex; }
+.catalogo-barra--pegada .filtros, .catalogo-barra--pegada .filtros-activos { display: none; }
+.catalogo-barra--pegada .tabs { padding-block: .45rem; gap: .35rem; }
+.catalogo-barra--pegada .tabs a { min-height: 36px; padding: .3rem .8rem; font-size: .9rem; gap: .35rem; }
+.catalogo-barra--pegada .tabs a .icono { width: 17px; height: 17px; }
+.catalogo-barra--pegada .tabs a span { display: none; }
 .catalogo-barra .filtros__mas { max-height: 55vh; overflow-y: auto; }
 .filtros-activos { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-top: .7rem; font-size: .9rem; }
 .filtros-activos[hidden] { display: none; }
@@ -913,8 +926,8 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 .proximamente-lista strong { color: var(--texto); margin-right: .3rem; }
 @media (max-width: 640px) {
   .catalogo-barra { top: var(--alto-cabecera, 118px); }
-  /* En el móvil, al bajar solo se quedan las secciones y el buscador */
-  .catalogo-barra--pegada .filtros__extra, .catalogo-barra--pegada .filtros__mas, .catalogo-barra--pegada .filtros-activos { display: none; }
+  .catalogo-barra--pegada .catalogo-barra__filtrar span { display: none; }
+  .catalogo-barra--pegada .catalogo-barra__filtrar { padding: .35rem .6rem; }
   .seccion-catalogo { scroll-margin-top: 260px; }
 }
 /* (la altura compacta llega por --alto-cabecera) */
@@ -1001,4 +1014,4 @@ body:has(.barra-comparar:not([hidden])) .flotante-ayuda span { display: none; }
 }
 
 .barra-comparar .boton { white-space: nowrap; }
-body:has(.flotante-ayuda) main { padding-bottom: 5.5rem; }
+body[data-pagina='comparar'] main { padding-bottom: 5.5rem; }

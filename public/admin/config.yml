@@ -227,7 +227,7 @@ collections:
         widget: boolean
         default: false
         required: false
-        after_input: 'Sale en la pestaña Novedades, en «Nuestra selección»'
+        after_input: 'Sale en la pestaña Destacados, en «Nuestra selección»'
       - name: fecha
         label: Fecha de alta
         widget: datetime
@@ -313,7 +313,7 @@ collections:
               - { name: historia, label: Fondo de «Nuestra historia» y opiniones, widget: foto, required: false, hint: 'Vacío = fondo blanco.' }
               - { name: contacto, label: Fondo de «Contacto», widget: foto, required: false, hint: 'Vacío = usa la segunda foto de la tienda.' }
               - { name: catalogo, label: Cabecera de «Catálogo», widget: foto, required: false, hint: 'Vacío = usa la tercera foto de la tienda.' }
-              - { name: novedades, label: Cabecera de «Novedades», widget: foto, required: false, hint: 'Vacío = usa la cuarta foto de la tienda.' }
+              - { name: novedades, label: Cabecera de «Destacados», widget: foto, required: false, hint: 'Vacío = usa la cuarta foto de la tienda.' }
               - { name: comparar, label: Cabecera de «Comparar», widget: foto, required: false, hint: 'Vacío = usa la quinta foto de la tienda.' }
           - name: antesDespues
             label: Antes y después

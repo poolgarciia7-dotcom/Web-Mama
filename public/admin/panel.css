@@ -19,7 +19,7 @@
 }
 
 /* /* Versión de esta hoja: panel-diseno.js la compara para pedir la nueva si el navegador guardó una antigua */
-:root { --panel-version: 34; }
+:root { --panel-version: 35; }
 
 :root repetido para ganar a los estilos del panel, que se cargan después. */
 :root:root:root {
