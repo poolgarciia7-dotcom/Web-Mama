@@ -157,7 +157,7 @@ Ahora se entra pegando la llave (*token*). Se puede cambiar por un botón **Inic
 ## Publicar muebles en Instagram automáticamente
 En la ficha de cada mueble, abajo del todo (**5 · Instagram**), está la casilla **Publicar en Instagram**. Si la marcas y guardas (con *Publicado en la web* encendido), unos 5 minutos después sale en Instagram una publicación con:
 - **Todas sus fotos** (hasta 10, en el mismo orden que en el panel). Si la portada es horizontal salen cuadradas y si no, verticales, siempre enteras sobre fondo blanco.
-- **El texto con toda la información**: nombre, descripción, precio (y la oferta si la hay), colores, material, medidas, estado y plazo de entrega, si está expuesto, si se puede configurar, la dirección, el teléfono, el enlace a la ficha de la web y los hashtags.
+- **El texto con toda la información**: el nombre en mayúsculas y negrita, la descripción y, con cada apartado en negrita, precio (y la oferta si la hay), colores, material, medidas, estado y plazo de entrega, si está expuesto, si se puede configurar, la dirección y el teléfono. Al final, «Todas las fotos y detalles en la web (enlace en la bio)» y los hashtags.
 - **Una historia** (vertical, dura 24 horas) con el logo, la foto de portada, el nombre, el precio, el aviso «Más información en el enlace de la bio» y la dirección de la tienda. Sale justo después de la publicación, también una sola vez por mueble. Los colores y letras son los de la web; la dirección sale de **La tienda → Datos de la tienda**. En la vista previa de la derecha, debajo de la publicación, ves cómo quedará la historia.
   - Instagram no deja poner por programa la pegatina de enlace ni compartir la publicación en la historia, y una historia ya publicada no se puede editar. Si quieres la pegatina **Enlace**: en la app abre la historia → **⋯ → Guardar** (se guarda en el móvil), bórrala y vuelve a subirla desde la galería con la pegatina.
 
@@ -167,7 +167,7 @@ Cómo funciona:
 - Los muebles **vendidos** o **sin fotos** no se publican.
 - Si marcas muchos a la vez, salen como mucho 3 cada vez, y el resto en la siguiente actualización de la web (como muy tarde esa noche).
 - Los **hashtags** se cambian en **La tienda → Datos de la tienda → Publicaciones en Instagram**.
-- Los enlaces del texto de Instagram no se pueden pulsar. Por eso el texto dice «enlace en la bio»: pon el enlace del catálogo (`https://poolgarciia7-dotcom.github.io/Web-Mama/catalogo/`) en la biografía de Instagram.
+- Los enlaces del texto de Instagram no se pueden pulsar, así que el texto no lleva la dirección de la ficha: remite a la bio. Pon el enlace del catálogo (`https://poolgarciia7-dotcom.github.io/Web-Mama/catalogo/`) en la biografía de Instagram.
 - Si algo falla (por ejemplo, la llave no es válida), la publicación no sale y GitHub avisa por correo con el motivo. Se puede ver en GitHub → pestaña **Actions** → *Publicar web* → trabajo **instagram**.
 
 ### Preparación (solo una vez, la hace Pol, unos 30 minutos)
