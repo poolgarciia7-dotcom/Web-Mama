@@ -162,7 +162,7 @@
     const avisos = [];
     if (!d.publicado) avisos.push(h('p', { key: 'oculto', className: 'aviso aviso--oculto' }, '📝 Borrador: este mueble no se ve en la web mientras "Publicado en la web" esté apagado.'));
     if (!d.fotos.length) avisos.push(h('p', { key: 'foto', className: 'aviso' }, 'Consejo: añade al menos una foto. La primera es la que sale en el catálogo.'));
-    if (d.destacado) avisos.push(h('p', { key: 'dest', className: 'aviso aviso--ok' }, '⭐ Sale en la pestaña Novedades, en "Nuestra selección".'));
+    if (d.destacado) avisos.push(h('p', { key: 'dest', className: 'aviso aviso--ok' }, '⭐ Sale en la pestaña Destacados, en "Nuestra selección".'));
 
     const detalles = [
       ['Medidas', d.medidas],
@@ -349,5 +349,5 @@
   }
 
   CMS.registerPreviewTemplate('productos', Producto);
-  CMS.registerPreviewStyle('vista-previa.css?v=34');
+  CMS.registerPreviewStyle('vista-previa.css?v=35');
 })();

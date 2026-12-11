@@ -61,9 +61,9 @@ El botón del **rayo ⚡** de la barra de arriba abre **Cambio rápido**: una li
 - **Ocultar / Publicar**: lo pasa a borrador o lo vuelve a sacar.
 Cada clic se guarda al momento (sale "✓ Guardado"). Al volver a *Productos*, el panel se recarga solo para leer los cambios.
 
-También se puede hacer desde la ficha: *Estado*, *Precio*, *Precio antes de la oferta* y *La oferta acaba el…*, *Destacar* (sale en la pestaña **Novedades**, en «Nuestra selección»).
+También se puede hacer desde la ficha: *Estado*, *Precio*, *Precio antes de la oferta* y *La oferta acaba el…*, *Destacar* (sale en la pestaña **Destacados**, en «Nuestra selección»).
 
-La pestaña **Novedades** de la web se rellena sola: las **ofertas** (precio tachado), lo **recién llegado** (según la fecha de alta) y los **destacados**.
+La pestaña **Destacados** de la web se rellena sola: las **ofertas** (precio tachado), lo **recién llegado** (según la fecha de alta) y los **destacados**.
 
 ### Qué falta por completar (Pendientes ☑)
 El botón **☑ Pendientes** de la barra de arriba (al lado del rayo) repasa toda la web y enseña qué falta:
@@ -103,7 +103,7 @@ En el paso 3, **Colores y acabados** → *Añadir color*: nombre (*Gris perla*),
 - **Secciones del catálogo › Foto de la sección:** la foto de la tarjeta de cada sección en la página de inicio. Si la dejas vacía, sale la foto del primer mueble de esa sección.
 - **Estancias (inspiración):** las tarjetas grandes de la portada (Salón y comedor, Dormitorio, Zona de trabajo, Recibidor). Pon a cada una una foto real del ambiente montado en la tienda. En cada mueble, marca en **Estancias donde encaja** dónde queda bien; al pulsar la tarjeta salen esos muebles.
 - **En cada mueble:** **Expuesto en la tienda** (solo si ahora mismo se puede ver y probar: sale «En exposición»), **Configurable en tienda** y **Qué se puede cambiar** (otras medidas, telas, acabados), y el estado **Entrega inmediata** cuando lo tenéis en almacén listo para llevar.
-- **Fotos de fondo (banners):** elige la foto de fondo de «Nuestra historia» y de «Contacto», y la de la cabecera de las pestañas «Catálogo», «Novedades» y «Comparar». No tienen que estar en las fotos de la tienda. Si dejas la de historia vacía, sale en blanco; si dejas vacía la de una pestaña, se usa una de las fotos de la tienda.
+- **Fotos de fondo (banners):** elige la foto de fondo de «Nuestra historia» y de «Contacto», y la de la cabecera de las pestañas «Catálogo», «Destacados» y «Comparar». No tienen que estar en las fotos de la tienda. Si dejas la de historia vacía, sale en blanco; si dejas vacía la de una pestaña, se usa una de las fotos de la tienda.
 - **Opiniones destacadas:** copia opiniones buenas de Google (nombre, texto y estrellas; hasta 10) y saldrán en la portada, pasando una detrás de otra, en el recuadro «Lo que dicen nuestros clientes». Solo opiniones reales.
 **La tienda** → **Cómo comprar**: la página con los pasos para comprar y las preguntas frecuentes (entregas, montaje, pagos, garantía…). Cambia las respuestas que pone *[PENDIENTE]*: mientras lo pongan, Google no las usa.
 **La tienda** → **Servicios** y **Secciones del catálogo** para esas partes (cada sección puede llevar un **dibujo** en su pestaña: sofá, mesa, cama…).
