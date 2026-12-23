@@ -52,7 +52,6 @@ const horarioAbierto = tienda.horario.filter((h) => h.franjas.length > 0);
 const mostrarProvincia = d.provincia && d.provincia.trim().toLowerCase() !== d.ciudad.trim().toLowerCase();
 const logoUrl = (await getImage({ src: logo, format: 'png' })).src;
 const fotosUrl = await Promise.all(fotosTienda.slice(0, 3).map(async (f) => (await getImage({ src: f, width: 1200 })).src));
-const fotoCompartir = fotosTienda[0] ? (await getImage({ src: fotosTienda[0], width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src : undefined;
 // Fotos de fondo de los banners: se eligen en el panel; contacto usa la 2.ª foto de la tienda si no hay
 const fotoContacto = fotoTienda(tienda.fondos.contacto) ?? fotosTienda[1] ?? fotosTienda[0];
 const fotoHistoria = fotoTienda(tienda.fondos.historia);
@@ -60,7 +59,7 @@ const fondoHistoria = fotoHistoria ? (await getImage({ src: fotoHistoria, width:
 const fondoContacto = fotoContacto ? (await getImage({ src: fotoContacto, width: 1800, format: 'webp', quality: 70 })).src : undefined;
 const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl);
 ---
-<Base jsonld={jsonld} imagen={fotoCompartir}>
+<Base jsonld={jsonld}>
   <AvisoPortada />
 
   <!-- Portada -->

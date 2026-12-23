@@ -2,6 +2,7 @@
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PreguntasFlotante from '../components/PreguntasFlotante.astro';
@@ -10,6 +11,7 @@ import Icono from '../components/Icono.astro';
 import BarraComparar from '../components/BarraComparar.astro';
 import { tienda } from '../config/tienda';
 import { idiomaDe, listaIdiomas, regionIdioma, t, tx, type Idioma } from '../i18n';
+import { fotosTienda } from '../lib/tienda-fotos';
 import { url } from '../lib/util';
 
 interface Props {
@@ -25,7 +27,11 @@ interface Props {
   /** Ficha de producto: WhatsApp/Facebook muestran precio en la vista previa */
   producto?: { precio?: number };
 }
-const { titulo, descripcion, imagen, jsonld, soloCastellano = false, producto, pagina } = Astro.props;
+const { titulo, descripcion, jsonld, soloCastellano = false, producto, pagina } = Astro.props;
+// Vista previa al compartir (1200×630): si la página no trae foto propia, la primera de la tienda
+const imagen = Astro.props.imagen ?? (fotosTienda[0]
+  ? (await getImage({ src: fotosTienda[0], width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src
+  : undefined);
 const tokenEstadisticas = tienda.estadisticas.cloudflareToken;
 const lang = idiomaDe(Astro.url);
 const ciudad = tienda.direccion.ciudad;
@@ -57,6 +63,8 @@ const jsonlds = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     {Object.entries(rutas).map(([l, r]) => <link rel="alternate" hreflang={l} href={absoluta(r)} />)}
     <link rel="alternate" hreflang="x-default" href={absoluta(rutaEs)} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="96x96" href={url('/favicon-96.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <meta name="theme-color" content="#c62828" />
     <meta property="og:title" content={tituloCompleto} />

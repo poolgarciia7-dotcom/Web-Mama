@@ -11,10 +11,10 @@
   --marca-oscura: #9f1d1d;
   --marca-clara: #fbeaea;
   --borde: #e6e3df;
-  --ok: #2e7d4f;
+  --ok: #27704a;
   --info: #35658f;
   --warn: #a36a12;
-  --off: #7a7a7a;
+  --off: #666666;
   --radio: 14px;
   --sombra: 0 1px 2px rgb(0 0 0 / .04), 0 8px 24px rgb(0 0 0 / .06);
   --serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
@@ -253,7 +253,7 @@ h3 { font-size: 1.1rem; margin: 1.5em 0 .5em; }
 .fav-item__nombre:hover { color: var(--marca); }
 
 /* Botón flotante de preguntas frecuentes */
-.flotante-ayuda { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 30; display: flex; align-items: center; gap: .5rem; padding: .75rem 1.1rem .75rem .9rem; border-radius: 999px; background: var(--marca); color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 6px 20px rgb(0 0 0 / .2); transition: transform .2s; }
+.flotante-ayuda { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 30; display: flex; align-items: center; gap: .5rem; padding: .75rem 1.1rem .75rem .9rem; border-radius: 999px; background: #c62828; color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 6px 20px rgb(0 0 0 / .2); transition: transform .2s; }
 .flotante-ayuda:hover { transform: translateY(-2px); }
 .flotante-ayuda svg { width: 26px; height: 26px; fill: currentColor; }
 
@@ -483,7 +483,7 @@ button.boton { font: inherit; font-weight: 600; cursor: pointer; }
 /* --- Aviso editable de la portada --- */
 .anuncio { background: var(--texto); color: var(--fondo); font-size: .95rem; }
 .anuncio--oferta { background: #c62828; color: #fff; }
-.anuncio--cerrado { background: var(--warn); color: #fff; }
+.anuncio--cerrado { background: #8f5b0c; color: #fff; }
 .anuncio__fila { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding-block: .4rem; }
 .anuncio__fila > .icono { width: 20px; height: 20px; flex: none; }
 .anuncio__fila p, .anuncio__fila a { margin: 0; flex: 1; color: inherit; font-weight: 600; }
@@ -563,7 +563,7 @@ html[data-tema='oscuro'] { color-scheme: dark; }
     --ok: #5cbf85;
     --info: #78a9d6;
     --warn: #e0a54a;
-    --off: #8c8783;
+    --off: #a19b96;
     --sombra: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);
   }
   html:not([data-tema='claro']) .logo { background: #fff; border-radius: 12px; padding: 4px 10px; }
@@ -596,7 +596,7 @@ html[data-tema='oscuro'] {
     --ok: #5cbf85;
     --info: #78a9d6;
     --warn: #e0a54a;
-    --off: #8c8783;
+    --off: #a19b96;
     --sombra: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);
   }
 html[data-tema='oscuro'] .logo { background: #fff; border-radius: 12px; padding: 4px 10px; }
