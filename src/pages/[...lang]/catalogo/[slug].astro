@@ -74,6 +74,9 @@ const detalles = [
   [t(lang, 'ficha.plazo'), plazoEntrega],
 ].filter(([, v]) => v);
 
+// Resumen para Google y para la vista previa al compartir: datos clave y el sitio
+const descripcionGoogle = `${[nombre, formatoPrecio(p.precio, lang), material, p.medidas].filter(Boolean).join(' · ')}. ${t(lang, 'base.tiendaEn')} ${tienda.direccion.ciudad}: ${tienda.nombre}.`;
+
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -102,7 +105,7 @@ const jsonld = {
   }),
 };
 ---
-<Base titulo={nombre} descripcion={`${nombre} · ${formatoPrecio(p.precio, lang)}`} imagen={fotoCompartir} producto={{ precio: p.precio }} jsonld={jsonld}>
+<Base titulo={nombre} descripcion={descripcionGoogle} imagen={fotoCompartir} producto={{ precio: p.precio }} jsonld={jsonld}>
   <div class="contenedor seccion">
     <nav class="migas" aria-label={t(lang, 'ficha.ruta')}>
       <a href={urlIdioma(lang, '/catalogo/')}>{t(lang, 'nav.catalogo')}</a>
