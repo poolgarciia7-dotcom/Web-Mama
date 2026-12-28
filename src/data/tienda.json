@@ -10,7 +10,7 @@
   "historia": "Mobles Cerezales es una tienda de muebles con más de cuarenta años de experiencia en el sector.\n\nFue fundada por Argimiro, que en sus principios restauraba muebles usados para después venderlos. Poco después empezó a trabajar con muebles nuevos.\n\nSu hija Pili se hizo cargo del negocio familiar hace ya más de diez años, quien le ha dado un toque de modernidad a la tienda.\n\nMobles Cerezales está especializada en la venta de recibidores, mesas de comedor y de centro, sillas, sofás, sillones, zapateros y muchos otros muebles variados de pequeñas dimensiones.\n\nLa dirección de trabajo de la tienda es la satisfacción del cliente y el servicio personalizado.",
   "anioFundacion": "",
   "aviso": {
-    "activo": true,
+    "activo": false,
     "texto": "Ejemplo de aviso: rebajas de invierno hasta el 31 de enero. Cámbialo o desactívalo en el panel.",
     "hasta": "",
     "enlace": "/catalogo/",
@@ -36,9 +36,9 @@
     "antes": "",
     "despues": ""
   },
-  "telefono": "+34 600 000 000",
-  "whatsapp": "34600000000",
-  "email": "moblescerezales@hotmail.com",
+  "telefono": "+34 629 769 674",
+  "whatsapp": "34629769674",
+  "email": "mueblescerezales@hotmail.com",
   "direccion": {
     "calle": "Carrer Castillejos, 158 (Paradas B776-B779) - Mercat dels Encants",
     "codigoPostal": "08013",
@@ -114,6 +114,11 @@
     },
     "antesDespues": {
       "titulo": "D'una habitació buida a una llar"
+    },
+    "horarioEspecial": [],
+    "llegar": {
+      "transporte": "",
+      "aparcamiento": ""
     }
   },
   "en": {
@@ -125,6 +130,11 @@
     },
     "antesDespues": {
       "titulo": "From an empty room to a home"
+    },
+    "horarioEspecial": [],
+    "llegar": {
+      "transporte": "",
+      "aparcamiento": ""
     }
   }
 }
