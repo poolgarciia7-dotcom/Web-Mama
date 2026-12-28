@@ -190,7 +190,7 @@
             h('button', { key: p.id, type: 'button', role: 'radio', 'aria-checked': prop === p.id, onClick: () => cambiarProp(p.id) }, p.texto),
           ),
         ),
-        h('p', { className: 'foto-editor__ayuda' }, 'Arrastra el recuadro para moverlo y sus esquinas para cambiar el tamaño. En el catálogo las fotos se ven en horizontal 4:3.'),
+        h('p', { className: 'foto-editor__ayuda' }, 'En el catálogo las fotos se ven en horizontal 4:3.'),
         h(
           'div',
           { className: 'foto-editor__botones' },

@@ -133,7 +133,7 @@
     return h(
       'div',
       { className: 'rapido pend' },
-      h('p', { className: 'rapido__intro' }, 'Lo que falta por completar en la web. Pulsa un nombre para abrirlo y completarlo. Esta lista se actualiza cada vez que entras aquí.'),
+      h('p', { className: 'rapido__intro' }, 'Pulsa un nombre para completarlo.'),
       error ? h('p', { className: 'rapido__error' }, error) : null,
       !datos && !error ? h('p', null, 'Revisando la web…') : null,
       datos
@@ -183,7 +183,7 @@
                           'div',
                           { className: 'rapido-fila__nombre' },
                           h('a', { href: `#/collections/productos/entries/${m.carpeta}/index` }, m.nombre),
-                          m.borrador ? h('small', null, 'Borrador (no sale en la web)') : null,
+                          m.borrador ? h('small', null, 'Borrador') : null,
                         ),
                         h('ul', { className: 'pend-faltas' }, m.faltas.map((f, i) => h('li', { key: i, className: `pend-falta pend-falta--${f.tipo}` }, f.texto))),
                       ),
