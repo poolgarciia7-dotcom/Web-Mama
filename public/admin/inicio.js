@@ -157,7 +157,7 @@
                     h(
                       'li',
                       { key: m.carpeta },
-                      h('a', { href: `#/collections/productos/entries/${m.carpeta}` }, m.nombre),
+                      h('a', { href: `#/collections/productos/entries/${m.carpeta}/index` }, m.nombre),
                       h('small', null, [m.publicado ? ESTADOS[m.disponibilidad] || m.disponibilidad : 'Borrador', fechaBonita(m.fecha)].filter(Boolean).join(' · ')),
                     ),
                   ),

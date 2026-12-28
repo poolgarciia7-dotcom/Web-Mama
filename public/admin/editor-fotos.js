@@ -134,9 +134,11 @@
       const soltar = () => {
         removeEventListener('pointermove', mover);
         removeEventListener('pointerup', soltar);
+        removeEventListener('pointercancel', soltar);
       };
       addEventListener('pointermove', mover);
       addEventListener('pointerup', soltar);
+      addEventListener('pointercancel', soltar); // en pantallas táctiles el gesto puede cortarse
     };
 
     const guardar = async () => {

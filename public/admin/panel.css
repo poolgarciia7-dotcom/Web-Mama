@@ -19,7 +19,7 @@
 }
 
 /* /* Versión de esta hoja: panel-diseno.js la compara para pedir la nueva si el navegador guardó una antigua */
-:root { --panel-version: 35; }
+:root { --panel-version: 36; }
 
 :root repetido para ganar a los estilos del panel, que se cargan después. */
 :root:root:root {
@@ -220,8 +220,10 @@ h2.title, .primary-toolbar h2 { font-weight: 700; }
 :root[data-theme='dark'] .estado--info { color: #8cc1f0; background: rgb(70 140 210 / 16%); }
 :root[data-theme='dark'] .estado--warn { color: #f2b54f; background: rgb(230 150 40 / 16%); }
 :root[data-theme='dark'] .estado--off, :root[data-theme='dark'] .estado--borrador { color: #b7aea9; }
-@media (max-width: 760px) {
-  .fila-producto { grid-template-columns: minmax(0, 1fr) auto; }
+/* Móvil y iPad en vertical: el nombre entero, con el estado debajo (la sección ya sale bajo el nombre) */
+@media (max-width: 1023.98px) {
+  .fila-producto { grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1rem; padding: .7rem 0 .7rem .9rem; }
+  #entry-list [role='row'] { height: auto !important; }
   .fila-producto__seccion { display: none; }
   .fila-producto__estado { grid-column: 1 / -1; justify-self: start; }
 }
@@ -400,3 +402,22 @@ a.inicio-cifra:hover { border-color: #d84a4a; }
 .inicio-lista strong.ambar { color: hsl(38 85% 50%); }
 .inicio-lista strong.verde { color: hsl(142 55% 45%); }
 .inicio-vacio, .inicio-cargando { color: var(--sui-secondary-foreground-color, #777); }
+
+/* ── Pantallas táctiles (iPad, móvil): botones y esquinas de recorte a la medida del dedo ── */
+@media (pointer: coarse) {
+  .foto-campo button, .foto-editor button, .rapido button, .rapido .rapido-estado { min-height: 44px; }
+  [data-key-path='fotos'] > .field-wrapper .item-list { grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); }
+  [data-key-path='fotos'] .foto-campo__botones { gap: .5rem; }
+  [data-key-path='fotos'] .foto-campo__botones button { min-height: 44px; padding: .4rem .85rem; font-size: .9rem; }
+  /* Cabecera de cada foto: solo el número y, a la derecha, subir/bajar/opciones/quitar sin pisarse */
+  [data-key-path='fotos'] .item > .header .start { flex: 1 1 0; min-width: 0; }
+  [data-key-path='fotos'] .item > .header .start .icon { display: none; }
+  [data-key-path='fotos'] .item > .header .end { flex: none; }
+  [data-key-path='fotos'] .item > .header .end button { width: 38px; min-width: 38px; min-height: 44px; margin: 0; }
+  /* Las esquinas van por dentro del recuadro: en el borde de la foto quedaban cortadas */
+  .foto-editor__asa { width: 44px; height: 44px; border-width: 3px; background: rgb(255 255 255 / .85); }
+  .foto-editor__asa--no { left: 0; top: 0; border-radius: 0 0 50%; }
+  .foto-editor__asa--ne { right: 0; top: 0; border-radius: 0 0 0 50%; }
+  .foto-editor__asa--so { left: 0; bottom: 0; border-radius: 0 50% 0 0; }
+  .foto-editor__asa--se { right: 0; bottom: 0; border-radius: 50% 0 0; }
+}
