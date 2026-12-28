@@ -15,7 +15,7 @@ export const ORIGENES = [
 ];
 
 // Identificador público de la GitHub App (no es secreto)
-const CLIENT_ID = 'PENDIENTE';
+const CLIENT_ID = 'Iv23liDg4Xk17uaKrVo3';
 
 const COOKIE = 'panel-estado';
 
