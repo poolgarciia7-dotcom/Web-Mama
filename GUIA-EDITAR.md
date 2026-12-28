@@ -21,13 +21,11 @@ Dirección del panel (cuando la web esté publicada):
    4. *Permissions* → *Repository permissions* → **Contents: Read and write**.
    5. Pulsa **Generate token** y copia la llave (empieza por `github_pat_`). Guárdala en un sitio seguro: es como una contraseña.
 3. **Entrar en el panel** desde cada ordenador o móvil donde se vaya a editar:
-   abre la dirección del panel → **Iniciar sesión con un token de acceso** → pega la llave.
+   abre la dirección del panel → **Iniciar sesión con GitHub** (ver «Entrar con el botón de GitHub»), o **Iniciar sesión con un token de acceso** → pega la llave.
    El navegador la recuerda; no hay que volver a ponerla en ese dispositivo.
 
-> Para tu madre: lo más sencillo es hacer el paso 3 en su móvil u ordenador con la misma llave.
-> Si prefieres que tenga la suya propia (para poder quitarle el acceso por separado), créale una
-> cuenta de GitHub, invítala al repositorio en **Settings → Collaborators**, y que cree su llave
-> con los mismos pasos.
+> Para tu madre: lo más cómodo es que entre con el botón y su propia cuenta de GitHub. Así no hay que
+> crear ni pegar ninguna llave, y el paso 2 no hace falta.
 
 ---
 
@@ -156,14 +154,15 @@ Lo hace Pol una sola vez (unos 10 minutos). La web de GitHub sigue funcionando i
 - Esa dirección es de prueba y está oculta para Google. La definitiva será el dominio propio, que se conecta en Cloudflare.
 - En la dirección nueva el panel pide la llave de GitHub otra vez, porque cada navegador la guarda por dirección.
 
-## Entrar con un botón en vez de pegar la llave (opcional)
-Ahora se entra pegando la llave (*token*). Se puede cambiar por un botón **Iniciar sesión con GitHub**. Hay que hacerlo una vez (unos 15 minutos) y lo hace Pol:
-1. Con la cuenta de Cloudflare del apartado anterior, abre <https://github.com/sveltia/sveltia-cms-auth> y pulsa **Deploy to Cloudflare Workers**. Al terminar, copia la dirección del *Worker* (algo como `https://sveltia-cms-auth.tunombre.workers.dev`).
-2. En GitHub: <https://github.com/settings/applications/new>. *Application name*: `Panel Mobles Cerezales`. *Homepage URL*: la de la web. *Authorization callback URL*: la dirección del Worker + `/callback`. Pulsa **Register**, luego **Generate a new client secret**. Copia el *Client ID* y el *Client secret*.
-3. En Cloudflare, en el Worker → **Settings → Variables**: añade `GITHUB_CLIENT_ID` (el Client ID), `GITHUB_CLIENT_SECRET` (el secreto, marcando *Encrypt*) y `ALLOWED_DOMAINS` = `poolgarciia7-dotcom.github.io`. Guarda y despliega.
-4. Pásale a Claude la dirección del Worker (solo la dirección, **nunca** el secreto) y la añade al panel.
-- Cada persona que edite necesita **su propia cuenta de GitHub** invitada al repositorio (**Settings → Collaborators**). Para tu madre es lo más cómodo: entra con su usuario y contraseña de GitHub.
-- La llave antigua sigue sirviendo mientras no caduque.
+## Entrar con el botón de GitHub
+En la pantalla de entrada del panel, pulsa **Iniciar sesión con GitHub**. La primera vez GitHub pide el usuario y la contraseña, y que autorices **Panel Mobles Cerezales**. Ese permiso solo sirve para esta web, no para el resto de tu cuenta.
+- **Tu madre** puede entrar con su propia cuenta: créale una en <https://github.com/signup> e invítala en <https://github.com/poolgarciia7-dotcom/Web-Mama/settings/access> (**Add people**). Tiene que aceptar la invitación que le llega por correo.
+- Para quitarle el acceso a alguien, bórralo de esa misma página.
+- Entrar pegando la llave (*token*) sigue funcionando.
+
+Cómo está montado (por si hay que rehacerlo):
+- La app de GitHub se llama **Panel Mobles Cerezales** y está en <https://github.com/settings/apps>. Permiso: *Contents: Read and write*, instalada solo en Web-Mama, sin caducidad de las llaves (*Expire user authorization tokens* desmarcado). *Callback URL*: `https://mobles-cerezales.pages.dev/oauth/callback`.
+- Su clave secreta está en GitHub → **Settings → Secrets → Actions** con el nombre `PANEL_CLIENT_SECRET`. Para cambiarla: genera otra en la app (**Generate a new client secret**), pégala ahí y lanza **Actions → Publicar web → Run workflow**.
 
 ## Publicar muebles en Instagram automáticamente
 En la ficha de cada mueble, abajo del todo (**5 · Instagram**), está la casilla **Publicar en Instagram**. Si la marcas y guardas (con *Publicado en la web* encendido), unos 5 minutos después sale en Instagram una publicación con:

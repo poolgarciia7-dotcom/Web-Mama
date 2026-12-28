@@ -8,6 +8,10 @@ backend:
   name: github
   repo: poolgarciia7-dotcom/Web-Mama
   branch: main
+  # Botón «Iniciar sesión con GitHub»: lo atiende functions/oauth/[paso].js, publicado en Cloudflare.
+  # Vale para todas las direcciones de la web (lista ORIGENES de ese archivo).
+  base_url: https://mobles-cerezales.pages.dev
+  auth_endpoint: oauth/auth
   commit_messages:
     create: 'Añadir {{collection}} "{{slug}}" (desde el panel)'
     update: 'Actualizar {{collection}} "{{slug}}" (desde el panel)'
