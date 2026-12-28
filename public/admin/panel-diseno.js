@@ -4,7 +4,7 @@
 // solo pierde parte de este aspecto.
 (() => {
   // ── Si el navegador guardó una hoja de estilos antigua, se pide la nueva ──
-  const VERSION_CSS = '37';
+  const VERSION_CSS = '38';
   const comprobarCss = () => {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--panel-version').trim();
     if (v === VERSION_CSS || document.querySelector('link[data-panel-nuevo]')) return;
@@ -21,7 +21,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', comprobarCss);
   else comprobarCss();
 
-  // ── Tema oscuro por defecto (se puede cambiar en Ajustes › Apariencia) ──
+  // ── Tema oscuro por defecto (se cambia con el botón sol/luna de arriba) ──
   try {
     const clave = 'sveltia-cms.prefs';
     const prefs = JSON.parse(localStorage.getItem(clave) || '{}');
@@ -152,13 +152,57 @@
     });
   };
 
+  // ── Botón sol/luna en la barra de arriba para cambiar entre oscuro y claro ──
+  // Sveltia pinta el tema según html[data-theme] y lo guarda en sus preferencias;
+  // el botón hace lo mismo que Ajustes › Apariencia, sin tener que entrar allí.
+  const temaActual = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  const pintarBotonTema = (boton) => {
+    const claro = temaActual() === 'light';
+    const texto = claro ? 'Modo oscuro' : 'Modo claro';
+    const icono = claro ? 'dark_mode' : 'light_mode';
+    if (boton.title === texto) return; // sin cambios (evita repintar en bucle)
+    boton.querySelector('.icon').textContent = icono;
+    boton.setAttribute('aria-label', texto);
+    boton.title = texto;
+  };
+  const cambiarTema = () => {
+    const nuevo = temaActual() === 'light' ? 'dark' : 'light';
+    Object.assign(document.documentElement.dataset, { theme: nuevo, autoTheming: 'false' });
+    try {
+      const clave = 'sveltia-cms.prefs';
+      const prefs = JSON.parse(localStorage.getItem(clave) || '{}');
+      localStorage.setItem(clave, JSON.stringify({ ...prefs, theme: nuevo }));
+    } catch {}
+  };
+  const ponerBotonTema = () => {
+    // La barra tiene dos grupos de botones: el botón va en el de la derecha, antes del menú de la cuenta
+    const grupos = document.querySelectorAll('[role="toolbar"][aria-label="Global"] .buttons');
+    const barra = grupos[grupos.length - 1];
+    if (!barra || grupos.length < 2) return;
+    let boton = document.querySelector('.boton-tema');
+    if (boton && boton.parentElement !== barra) { boton.remove(); boton = null; }
+    if (!boton) {
+      const menus = barra.querySelectorAll('button.menu-button');
+      const cuenta = menus[menus.length - 1]?.closest('.buttons > *') || null;
+      boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'sui button ghost medium iconic boton-tema';
+      boton.innerHTML = '<span class="sui icon material-symbols-outlined" aria-hidden="true"></span>';
+      boton.addEventListener('click', () => { cambiarTema(); pintarBotonTema(boton); });
+      barra.insertBefore(boton, cuenta);
+    }
+    pintarBotonTema(boton);
+  };
+  new MutationObserver(() => document.querySelectorAll('.boton-tema').forEach(pintarBotonTema))
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
   let pendiente = false;
   const repasar = () => {
     if (pendiente) return;
     pendiente = true;
     requestAnimationFrame(() => {
       pendiente = false;
-      try { colocarPasos(); pintarLista(); pintarArchivos(); } catch (e) { console.warn('panel-diseno', e); }
+      try { colocarPasos(); pintarLista(); pintarArchivos(); ponerBotonTema(); } catch (e) { console.warn('panel-diseno', e); }
     });
   };
   new MutationObserver(repasar).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
