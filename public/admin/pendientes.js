@@ -7,7 +7,9 @@
   const { createElement: h, useEffect, useState } = CMS.React;
   const IDIOMAS = { ca: 'catalán', en: 'inglés' };
   const AJUSTES = [
-    { archivo: 'src/data/tienda.json', entrada: 'tienda', nombre: 'Datos de la tienda' },
+    { archivo: 'src/data/contacto.json', entrada: 'contacto', nombre: 'Teléfono y correo' },
+    { archivo: 'src/data/aviso.json', entrada: 'aviso', nombre: 'Aviso en la portada' },
+    { archivo: 'src/data/tienda.json', entrada: 'tienda', nombre: 'Textos, mapa y datos legales' },
     { archivo: 'src/data/comprar.json', entrada: 'comprar', nombre: 'Cómo comprar' },
     { archivo: 'src/data/servicios.json', entrada: 'servicios', nombre: 'Servicios' },
     { archivo: 'src/data/secciones.json', entrada: 'secciones', nombre: 'Secciones del catálogo' },

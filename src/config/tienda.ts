@@ -2,7 +2,11 @@
 // Los datos de la tienda se editan desde el panel /admin (o a mano
 // en src/data/*.json). Este archivo solo los lee y les da forma.
 // ─────────────────────────────────────────────────────────────
-import datosTienda from '../data/tienda.json';
+import datosGenerales from '../data/tienda.json';
+import datosContacto from '../data/contacto.json';
+import datosHorario from '../data/horario.json';
+import datosAviso from '../data/aviso.json';
+import datosFotos from '../data/fotos-tienda.json';
 import datosServicios from '../data/servicios.json';
 import datosSecciones from '../data/secciones.json';
 import datosComprar from '../data/comprar.json';
@@ -48,13 +52,25 @@ function avisoCaducado(hasta?: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(dia) && dia < new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
 }
 
+// Lo del día a día (contacto, horario, aviso y fotos) va en archivos aparte para que en el
+// panel cada cosa tenga su formulario corto; tienda.json guarda lo que casi nunca cambia.
+const datosTienda = {
+  ...datosGenerales,
+  telefono: datosContacto.telefono,
+  whatsapp: datosContacto.whatsapp,
+  email: datosContacto.email,
+  horario: datosHorario.horario,
+  fotos: datosFotos.fotos,
+};
+const av = datosAviso as { activo?: boolean; texto?: string; hasta?: string; enlace?: string; estilo?: string } & Traducciones<{ texto: string }>;
+
 const dt = datosTienda as typeof datosTienda & Traducciones<typeof datosTienda>;
 
 export type DiaEspecial = { desde: string; hasta: string; cerrado: boolean; franjas: Franja[]; motivo: Texto };
 function horarioEspecial(): DiaEspecial[] {
-  const lista = ((dt as { horarioEspecial?: unknown }).horarioEspecial ?? []) as { desde?: string; hasta?: string; cerrado?: boolean; franjas?: Franja[] | null; motivo?: string }[];
+  const lista = ((datosHorario as { horarioEspecial?: unknown }).horarioEspecial ?? []) as { desde?: string; hasta?: string; cerrado?: boolean; franjas?: Franja[] | null; motivo?: string }[];
   const motivo = (lang: 'ca' | 'en', i: number) => {
-    const l = ((dt as any)[lang]?.horarioEspecial ?? []) as { motivo?: string }[];
+    const l = ((datosHorario as any)[lang]?.horarioEspecial ?? []) as { motivo?: string }[];
     return typeof l[i]?.motivo === 'string' ? l[i].motivo : undefined;
   };
   return lista
@@ -75,11 +91,11 @@ export const tienda = {
   // Aviso de la portada (rebajas, festivos, vacaciones…)
   aviso: {
     // Se apaga solo pasado el día "hasta" (la web se reconstruye cada noche).
-    activo: Boolean(dt.aviso?.activo && dt.aviso?.texto) && !avisoCaducado((dt.aviso as { hasta?: string })?.hasta),
-    hasta: ((dt.aviso as { hasta?: string })?.hasta || '').slice(0, 10),
-    texto: { es: dt.aviso?.texto ?? '', ca: (dt.ca as any)?.aviso?.texto, en: (dt.en as any)?.aviso?.texto } as Texto,
-    enlace: dt.aviso?.enlace || '',
-    estilo: (dt.aviso?.estilo || 'info') as 'info' | 'oferta' | 'cerrado',
+    activo: Boolean(av.activo && av.texto) && !avisoCaducado(av.hasta),
+    hasta: (av.hasta || '').slice(0, 10),
+    texto: texto(av.texto, av, 'texto'),
+    enlace: av.enlace || '',
+    estilo: (av.estilo || 'info') as 'info' | 'oferta' | 'cerrado',
   },
   // Foto de "antes y después" (opcional)
   antesDespues: {

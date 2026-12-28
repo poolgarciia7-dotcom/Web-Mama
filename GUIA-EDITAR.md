@@ -31,46 +31,48 @@ Dirección del panel (cuando la web esté publicada):
 
 ## Uso diario
 
+Arriba está el menú: **Inicio**, **Muebles**, **Cambio rápido** y **La tienda** (en el móvil, abajo). A la vista sale solo lo de cada día; lo demás está detrás de los botones **Más opciones** (en cada mueble) y **Avanzado** (en La tienda).
+
 El panel se abre en **modo oscuro**. Para cambiar a claro (o volver a oscuro), pulsa el **sol/luna** de la barra de arriba, a la derecha.
 
 ### Añadir un mueble
-1. **Productos** → **Nuevo**.
-2. El formulario va por bloques: **1 · Lo básico** (nombre, sección, estancias y fotos con **Añadir foto**; la primera es la portada y se pueden arrastrar para ordenarlas), **2 · Precio y disponibilidad** (el estado se elige pulsando su botón), **3 · Detalles del mueble**, **4 · Descripción**, **5 · Dónde se ve** y **6 · Instagram**. Cada campo tiene debajo una ayuda con un ejemplo.
+1. **Inicio** → **Añadir un mueble** (o **Muebles** → **Nuevo**).
+2. Rellena los cuatro bloques: **1 · El mueble** (nombre, sección y fotos con **Añadir foto**; la primera es la portada), **2 · Precio y medidas** (y el estado, pulsando su botón), **3 · Descripción** y **4 · Publicar**. Solo el nombre y la sección son obligatorios.
+   - En **Más opciones**, si hace falta: oferta y unidades, materiales, colores y entrega, estancias, destacar e Instagram.
 3. A la derecha (en el móvil, con el botón del ojo 👁) ves la **vista previa**: cómo saldrá la tarjeta en el catálogo y la ficha del mueble, con sus etiquetas. Se actualiza mientras escribes.
-4. ¿No sabes qué poner en *Descripción*? Justo encima está **Ayuda para escribir la descripción** (ver abajo).
-5. **Traducir** al catalán y al inglés (ver abajo).
+4. ¿No sabes qué poner en *Descripción*? Justo debajo está **✨ Ayúdame a escribirla** (ver abajo).
+5. Si quieres, **Traducir** al catalán y al inglés (ver abajo). Se puede guardar sin traducir: sale en castellano.
 6. **Guardar**. En 1 minuto está publicado; el navegador puede tardar hasta 10 minutos en enseñarlo.
 
-### La pantalla de Inicio (🏠)
-Al entrar al panel se abre **Inicio**: un resumen de cómo está la web (muebles a la venta, borradores, ofertas y las que acaban esta semana, reservados, pocas unidades, vendidos), lo que falta por completar, los últimos muebles, Instagram, el aviso de la portada, los próximos festivos y los últimos cambios. Los botones de arriba llevan a lo más usado. Se vuelve a ella con el icono de la casa.
+### La pantalla de Inicio
+Al entrar al panel se abre **Inicio**, con cuatro botones grandes: **Añadir un mueble**, **Vendido, reservado u oferta**, **Horario y festivos** y **Ver la web**. Debajo salen cuántos muebles hay a la venta, los últimos y lo que falta por completar. Si hay un aviso puesto o festivos cerca, también salen.
 
 ### Festivos, vacaciones y cómo llegar
-En **La tienda › Datos de la tienda**:
-- **Horario especial (festivos y vacaciones):** añade un día o unas fechas (desde–hasta), el motivo y si cerráis o abrís con otro horario. Sale en «Dónde estamos» y el «Abierto ahora» lo tiene en cuenta. Cuando pasa la fecha se quita solo.
-- **Cómo llegar:** transporte público y aparcamiento. Sale debajo de la dirección, junto al botón que abre la ruta en Google Maps.
+- **La tienda › Horario y festivos:** en *Festivos y vacaciones* añade un día o unas fechas (desde–hasta), el motivo y si cerráis o abrís con otro horario. Sale en «Dónde estamos» y el «Abierto ahora» lo tiene en cuenta. Cuando pasa la fecha se quita solo.
+- **La tienda › Avanzado › Textos, mapa y datos legales › Cómo llegar:** transporte público y aparcamiento. Sale debajo de la dirección, junto al botón que abre la ruta en Google Maps.
 
 ### Muestrario de acabados
-En **La tienda › Muestrario de acabados** se crean grupos (Maderas, Tejidos…) y en cada uno las muestras, con su nombre y un color o, mejor, una foto de cerca. Salen en la página «Muestrario de acabados» (enlace en el pie de la web y en cada mueble con colores). Debajo, la web añade sola los colores que tienen los muebles del catálogo.
+En **La tienda › Avanzado › Muestrario de acabados** se crean grupos (Maderas, Tejidos…) y en cada uno las muestras, con su nombre y un color o, mejor, una foto de cerca. Salen en la página «Muestrario de acabados» (enlace en el pie de la web y en cada mueble con colores). Debajo, la web añade sola los colores que tienen los muebles del catálogo.
 
-### Marcar algo como vendido, rebajado u ocultarlo (Cambio rápido ⚡)
-El botón del **rayo ⚡** de la barra de arriba abre **Cambio rápido**: una lista con todos los muebles donde, con un clic y sin abrir la ficha:
+### Marcar algo como vendido, rebajado u ocultarlo (Cambio rápido)
+**Cambio rápido**, en el menú de arriba, es una lista con todos los muebles donde, con un clic y sin abrir la ficha:
 - Se cambia el estado: **Disponible / Bajo pedido / Reservado / Vendido**.
 - **% Oferta**: escribes el precio nuevo y el actual pasa a salir tachado. Si pones fecha en **Hasta**, la oferta se quita sola al día siguiente (y en la ficha sale *"Oferta válida hasta el…"*). **Quitar oferta** lo deja como estaba.
 - **Ocultar / Publicar**: lo pasa a borrador o lo vuelve a sacar.
-Cada clic se guarda al momento (sale "✓ Guardado"). Al volver a *Productos*, el panel se recarga solo para leer los cambios.
+Cada clic se guarda al momento (sale "✓ Guardado"). Al volver a *Muebles*, el panel se recarga solo para leer los cambios.
 
-También se puede hacer desde la ficha: *Estado*, *Precio*, *Precio antes de la oferta* y *La oferta acaba el…*, *Destacar* (sale en la pestaña **Destacados**, en «Nuestra selección»).
+También se puede hacer desde la ficha: *Estado* y *Precio* y, en **Más opciones**, *Precio antes de la oferta*, *La oferta acaba el…* y *Destacar* (sale en la pestaña **Destacados**, en «Nuestra selección»).
 
 La pestaña **Destacados** de la web se rellena sola: las **ofertas** (precio tachado), lo **recién llegado** (según la fecha de alta) y los **destacados**.
 
-### Qué falta por completar (Pendientes ☑)
-El botón **☑ Pendientes** de la barra de arriba (al lado del rayo) repasa toda la web y enseña qué falta:
+### Qué falta por completar (Pendientes)
+En **Inicio**, el enlace **Ver qué falta** repasa toda la web y enseña qué falta:
 - En cada mueble: sin fotos, sin descripción, sin precio, sin medidas o sin traducir. Y avisa de los muebles de ejemplo que hay que borrar.
 - En los datos de la tienda: los textos de ejemplo que siguen sin cambiar (teléfono, dirección, NIF, respuestas de *Cómo comprar*…).
 Pulsa un nombre para abrirlo y completarlo. Con la casilla *Mostrar traducciones que faltan* puedes esconder lo de los idiomas.
 
 ### Ayuda para escribir la descripción (IA)
-En el paso 3 de cada mueble, encima de *Descripción*:
+En el paso 3 de cada mueble, debajo de *Descripción*, pulsa **✨ Ayúdame a escribirla**:
 1. Rellena antes el nombre, material, medidas y colores. Si quieres, escribe en el recuadro algún detalle (*"hecho a mano, cajones con cierre suave"*).
 2. Pulsa **✨ Proponer descripción**. En unos segundos sale un texto propuesto. Si no te convence, **↻ Otra propuesta**.
 3. Revísalo (la IA se puede equivocar), pulsa **Copiar** y pégalo en *Descripción*. Cámbialo a tu gusto y **Guardar**.
@@ -78,7 +80,7 @@ En el paso 3 de cada mueble, encima de *Descripción*:
 - Lo que escribas en el recuadro de detalles no sale en la web.
 
 ### Borradores
-Apaga **Publicado en la web** (paso 4 del formulario) para dejar un mueble a medias: se guarda pero no sale en la web hasta que lo enciendas. En la lista de productos, el botón **Filtrar** → *Borradores* los enseña todos (también hay filtros de Vendidos, En oferta, etc., y **Agrupar** por sección o estado).
+Apaga **Publicado en la web** (paso 4 del formulario) para dejar un mueble a medias: se guarda pero no sale en la web hasta que lo enciendas. En la lista de muebles, el botón **Filtrar** → *Borradores* los enseña todos (también hay filtros de Vendidos, En oferta, etc., y **Agrupar** por sección o estado).
 
 ### Duplicar un mueble parecido
 Abre el producto → botón de los **tres puntos** (arriba a la derecha) → **Duplicar**. Se abre una copia con todo relleno: cambia el nombre, las fotos y lo que haga falta y guarda.
@@ -88,34 +90,39 @@ Abre el producto → botón de los **tres puntos** (arriba a la derecha) → **D
 - Al subirlas, el panel las reduce solo a 2000 px y las convierte a WebP: una foto de móvil de 5 MB se queda en unos 400 KB. Puedes subirlas tal cual salen del móvil.
 
 ### Colores y acabados
-En el paso 3, **Colores y acabados** → *Añadir color*: nombre (*Gris perla*), el color de la bolita y, si quieres, la **foto con ese acabado**. En la ficha salen bolitas de color; al pulsar una, cambia la foto grande. Así que lo ideal es tener **una foto por acabado**.
+En **Más opciones**, **Colores y acabados** → *Añadir color*: nombre (*Gris perla*), el color de la bolita y, si quieres, la **foto con ese acabado**. En la ficha salen bolitas de color; al pulsar una, cambia la foto grande. Así que lo ideal es tener **una foto por acabado**.
 
 ### Últimas unidades
-*Unidades en la tienda* (paso 2): si pones 3 o menos, la ficha dice *"¡Solo quedan 2!"*. Vacío = no dice nada.
+*Unidades en la tienda* (en **Más opciones**): si pones 3 o menos, la ficha dice *"¡Solo quedan 2!"*. Vacío = no dice nada.
 
 ### Cambiar datos de la tienda
-**La tienda** → **Datos de la tienda**: teléfono, WhatsApp, dirección, horario, redes, fotos de la tienda, textos de portada e historia. Con el horario puesto, la web dice sola *"Abierto ahora · cierra a las 14:00"* o *"Cerrado ahora · abre mañana a las 10:00"* (hora de España).
+En **La tienda**, a la vista:
+- **Horario y festivos**, **Aviso en la portada**, **Teléfono y correo** y **Fotos de la tienda**.
+
+Y detrás de **Avanzado**, lo que casi nunca cambia: **Textos, mapa y datos legales** (dirección, redes, opiniones, vídeo, textos de portada e historia), servicios, cómo comprar, estancias, muestrario, secciones y **Todas las fotos subidas**.
+
+Con el horario puesto, la web dice sola *"Abierto ahora · cierra a las 14:00"* o *"Cerrado ahora · abre mañana a las 10:00"* (hora de España).
 
 - **Redes:** Instagram y TikTok. Si un campo se deja vacío, esa red no sale en la web.
 - **Opiniones de Google:** el botón «Ver opiniones» de la portada usa el *Enlace a las opiniones de Google*; si está vacío, usa el *Enlace a la ficha de Google* (en la ficha de Maps ya se ven las opiniones). Para que el botón abra directamente «Escribir una reseña», copia el enlace de **Perfil de Empresa de Google → Pedir reseñas** y pégalo en *Enlace a las opiniones de Google*. Nunca pongas opiniones inventadas en la web.
 - **Secciones del catálogo › Foto de la sección:** la foto de la tarjeta de cada sección en la página de inicio. Si la dejas vacía, sale la foto del primer mueble de esa sección.
-- **Estancias (inspiración):** las tarjetas grandes de la portada (Salón y comedor, Dormitorio, Zona de trabajo, Recibidor). Pon a cada una una foto real del ambiente montado en la tienda. En cada mueble, marca en **Estancias donde encaja** dónde queda bien; al pulsar la tarjeta salen esos muebles.
-- **En cada mueble:** **Expuesto en la tienda** (solo si ahora mismo se puede ver y probar: sale «En exposición»), **Configurable en tienda** y **Qué se puede cambiar** (otras medidas, telas, acabados), y el estado **Entrega inmediata** cuando lo tenéis en almacén listo para llevar.
+- **Estancias (inspiración):** las tarjetas grandes de la portada (Salón y comedor, Dormitorio, Zona de trabajo, Recibidor). Pon a cada una una foto real del ambiente montado en la tienda. En cada mueble, marca en **Más opciones › Estancias donde encaja** dónde queda bien; al pulsar la tarjeta salen esos muebles.
+- **En cada mueble** (en **Más opciones**): **Expuesto en la tienda** (solo si ahora mismo se puede ver y probar: sale «En exposición»), **Configurable en tienda** y **Qué se puede cambiar** (otras medidas, telas, acabados), y el estado **Entrega inmediata** cuando lo tenéis en almacén listo para llevar.
 - **Fotos de fondo (banners):** elige la foto de fondo de «Nuestra historia» y de «Contacto», y la de la cabecera de las pestañas «Catálogo», «Destacados» y «Comparar». No tienen que estar en las fotos de la tienda. Si dejas la de historia vacía, sale en blanco; si dejas vacía la de una pestaña, se usa una de las fotos de la tienda.
 - **Opiniones destacadas:** copia opiniones buenas de Google (nombre, texto y estrellas; hasta 10) y saldrán en la portada, pasando una detrás de otra, en el recuadro «Lo que dicen nuestros clientes». Solo opiniones reales.
-**La tienda** → **Cómo comprar**: la página con los pasos para comprar y las preguntas frecuentes (entregas, montaje, pagos, garantía…). Cambia las respuestas que pone *[PENDIENTE]*: mientras lo pongan, Google no las usa.
-**La tienda** → **Servicios** y **Secciones del catálogo** para esas partes (cada sección puede llevar un **dibujo** en su pestaña: sofá, mesa, cama…).
+**La tienda** → **Avanzado** → **Cómo comprar**: la página con los pasos para comprar y las preguntas frecuentes (entregas, montaje, pagos, garantía…). Cambia las respuestas que pone *[PENDIENTE]*: mientras lo pongan, Google no las usa.
+**La tienda** → **Avanzado** → **Servicios** y **Secciones del catálogo** para esas partes (cada sección puede llevar un **dibujo** en su pestaña: sofá, mesa, cama…).
 
 ### Aviso en la portada
-**La tienda** → **Datos de la tienda** → **Aviso en la portada**: activa *Mostrar el aviso*, escribe el texto (*Cerrado del 1 al 15 de agosto*, *Rebajas de invierno*…), elige el color y, si quieres, a dónde lleva al pulsarlo. Sale como una franja arriba del todo. Si pones fecha en **Mostrar hasta el…**, desaparece solo al día siguiente; si no, apágalo tú cuando pase.
+**La tienda** → **Aviso en la portada**: activa *Mostrar el aviso*, escribe el texto (*Cerrado del 1 al 15 de agosto*, *Rebajas de invierno*…), elige el color y, si quieres, a dónde lleva al pulsarlo. Sale como una franja arriba del todo. Si pones fecha en **Mostrar hasta el…**, desaparece solo al día siguiente; si no, apágalo tú cuando pase.
 
 > La web se vuelve a publicar sola cada noche (sobre las 00:05), para que las ofertas y avisos con fecha se quiten a tiempo y la etiqueta *Nuevo* caduque.
 
 ### Vídeo de la portada
-En **Datos de la tienda** → **Vídeo de la portada** sube un vídeo corto de la tienda (10–20 segundos, sin sonido, MP4 de menos de 15 MB). Sustituye a la foto grande de la portada. Para quitarlo, pulsa *Quitar*.
+En **Textos, mapa y datos legales** → **Vídeo de la portada** sube un vídeo corto de la tienda (10–20 segundos, sin sonido, MP4 de menos de 15 MB). Sustituye a la foto grande de la portada. Para quitarlo, pulsa *Quitar*.
 
 ### Antes y después
-En **Datos de la tienda** → **Antes y después**, sube dos fotos del mismo rincón: vacío y ya amueblado. En la portada sale una foto partida con una barra que se arrastra para comparar.
+En **Textos, mapa y datos legales** → **Antes y después**, sube dos fotos del mismo rincón: vacío y ya amueblado. En la portada sale una foto partida con una barra que se arrastra para comparar.
 
 ### Traducir al catalán y al inglés
 La web sale en castellano, catalán e inglés. Solo hay que escribir en castellano:
@@ -140,7 +147,7 @@ Usamos **Cloudflare Web Analytics**: cuenta visitas y páginas más vistas sin c
 1. Crea una cuenta gratis en <https://dash.cloudflare.com/sign-up>.
 2. Abre <https://dash.cloudflare.com/?to=/:account/web-analytics> (o escribe *Web Analytics* en el buscador de arriba del panel de Cloudflare) y pulsa **Add a site**. Escribe `poolgarciia7-dotcom.github.io` y pulsa *Done*.
 3. Te enseña un código con `"token": "…"`. Copia **solo lo de dentro de las comillas** del token.
-4. En el panel: **La tienda → Datos de la tienda → Estadísticas de visitas** → pégalo y guarda.
+4. En el panel: **La tienda → Avanzado → Textos, mapa y datos legales → Estadísticas de visitas** → pégalo y guarda.
 Las visitas aparecen en ese mismo apartado de Cloudflare al rato. La política de cookies lo menciona sola cuando está activado.
 
 ## Publicar la web en Cloudflare (gratis)
@@ -165,10 +172,10 @@ Cómo está montado (por si hay que rehacerlo):
 - Su clave secreta está en GitHub → **Settings → Secrets → Actions** con el nombre `PANEL_CLIENT_SECRET`. Para cambiarla: genera otra en la app (**Generate a new client secret**), pégala ahí y lanza **Actions → Publicar web → Run workflow**.
 
 ## Publicar muebles en Instagram automáticamente
-En la ficha de cada mueble, abajo del todo (**5 · Instagram**), está la casilla **Publicar en Instagram**. Si la marcas y guardas (con *Publicado en la web* encendido), unos 5 minutos después sale en Instagram una publicación con:
+En la ficha de cada mueble, abajo del todo (**Más opciones › Instagram**), está la casilla **Publicar en Instagram**. Si la marcas y guardas (con *Publicado en la web* encendido), unos 5 minutos después sale en Instagram una publicación con:
 - **Todas sus fotos** (hasta 10, en el mismo orden que en el panel). Si la portada es horizontal salen cuadradas y si no, verticales, siempre enteras sobre fondo blanco.
 - **El texto con toda la información**: el nombre en mayúsculas y negrita, la descripción y, con cada apartado en negrita, precio (y la oferta si la hay), colores, material, medidas, estado y plazo de entrega, si está expuesto, si se puede configurar, la dirección y el teléfono. Al final, «Todas las fotos y detalles en la web (enlace en la bio)» y los hashtags.
-- **Una historia** (vertical, dura 24 horas) con el logo, la foto de portada, el nombre, el precio, el aviso «Más información en el enlace de la bio» y la dirección de la tienda. Sale justo después de la publicación, también una sola vez por mueble. Los colores y letras son los de la web; la dirección sale de **La tienda → Datos de la tienda**. En la vista previa de la derecha, debajo de la publicación, ves cómo quedará la historia.
+- **Una historia** (vertical, dura 24 horas) con el logo, la foto de portada, el nombre, el precio, el aviso «Más información en el enlace de la bio» y la dirección de la tienda. Sale justo después de la publicación, también una sola vez por mueble. Los colores y letras son los de la web; la dirección sale de **La tienda → Avanzado → Textos, mapa y datos legales**. En la vista previa de la derecha, debajo de la publicación, ves cómo quedará la historia.
   - Instagram no deja poner por programa la pegatina de enlace ni compartir la publicación en la historia, y una historia ya publicada no se puede editar. Si quieres la pegatina **Enlace**: en la app abre la historia → **⋯ → Guardar** (se guarda en el móvil), bórrala y vuelve a subirla desde la galería con la pegatina.
 
 Cómo funciona:
@@ -176,7 +183,7 @@ Cómo funciona:
 - **Cada mueble se publica una sola vez** (una publicación y una historia). Si lo vuelves a guardar o cambias el precio, no se repite. La vista previa avisa con «Ya se publicó en Instagram» y un enlace a la publicación. La ficha de la web también enseña **Ver este mueble en Instagram** (al día siguiente).
 - Los muebles **vendidos** o **sin fotos** no se publican.
 - Si marcas muchos a la vez, salen como mucho 3 cada vez, y el resto en la siguiente actualización de la web (como muy tarde esa noche).
-- Los **hashtags** se cambian en **La tienda → Datos de la tienda → Publicaciones en Instagram**.
+- Los **hashtags** se cambian en **La tienda → Avanzado → Textos, mapa y datos legales → Publicaciones en Instagram**.
 - Los enlaces del texto de Instagram no se pueden pulsar, así que el texto no lleva la dirección de la ficha: remite a la bio. Pon el enlace del catálogo (`https://poolgarciia7-dotcom.github.io/Web-Mama/catalogo/`) en la biografía de Instagram.
 - Si algo falla (por ejemplo, la llave no es válida), la publicación no sale y GitHub avisa por correo con el motivo. Se puede ver en GitHub → pestaña **Actions** → *Publicar web* → trabajo **instagram**.
 
