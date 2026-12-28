@@ -1,15 +1,21 @@
 ---
 import Base from './Base.astro';
+import { tienda } from '../config/tienda';
 interface Props { titulo: string }
 const { titulo } = Astro.props;
+// Cambiar esta fecha cuando cambie el contenido de alguna página legal
+const actualizado = '28 de diciembre de 2026';
+const faltanDatos = Object.values(tienda.legal).some((v) => v.includes('[PENDIENTE]'));
 ---
 <Base titulo={titulo} soloCastellano>
   <article class="contenedor seccion legal">
-    <p class="legal__aviso">
-      Texto de plantilla: revísalo (idealmente con un asesor o gestoría) y completa los datos marcados [PENDIENTE] antes de publicar la web.
-    </p>
+    {faltanDatos && (
+      <p class="legal__aviso">
+        Faltan datos por completar: los marcados [PENDIENTE]. Este aviso desaparece solo al rellenarlos en el panel.
+      </p>
+    )}
     <h1>{titulo}</h1>
     <slot />
-    <p class="legal__fecha">Última actualización: [PENDIENTE fecha de publicación]</p>
+    <p class="legal__fecha">Última actualización: {actualizado}</p>
   </article>
 </Base>

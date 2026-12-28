@@ -298,6 +298,7 @@ h3 { font-size: 1.1rem; margin: 1.5em 0 .5em; }
 .resenas__estrellas span { color: var(--borde); }
 .resenas blockquote { margin: .3rem 0 .4rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; color: var(--texto); }
 .resenas cite { font-style: normal; font-size: .88rem; font-weight: 600; color: var(--suave); }
+.resenas__nota { display: block; margin-top: .9rem; font-size: .8rem; line-height: 1.4; color: var(--suave); }
 .resenas__puntos { display: flex; gap: .4rem; margin-top: .9rem; }
 .resenas__puntos button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: var(--borde); cursor: pointer; transition: width .3s, background-color .3s; }
 .resenas__puntos button[aria-current='true'] { width: 24px; background: var(--marca); }

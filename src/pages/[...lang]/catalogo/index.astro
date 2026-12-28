@@ -390,9 +390,11 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
   const ponerVista = (modo: string) => {
     document.querySelectorAll('.seccion-catalogo .rejilla').forEach((r) => r.classList.toggle('rejilla--lista', modo === 'lista'));
     botonesVista.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vistaModo === modo)));
-    try { localStorage.setItem('vista-catalogo', modo); } catch {}
   };
-  botonesVista.forEach((b) => b.addEventListener('click', () => ponerVista(b.dataset.vistaModo!)));
+  botonesVista.forEach((b) => b.addEventListener('click', () => {
+    ponerVista(b.dataset.vistaModo!);
+    try { localStorage.setItem('vista-catalogo', b.dataset.vistaModo!); } catch {}
+  }));
   try { ponerVista(localStorage.getItem('vista-catalogo') ?? 'cuadricula'); } catch {}
 
   // Al entrar con #seccion, empezar arriba: la sección elegida ya sale justo bajo las pestañas.

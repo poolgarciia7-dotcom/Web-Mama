@@ -17,7 +17,8 @@ const estadisticas = Boolean(tienda.estadisticas.cloudflareToken);
   <h2>Para qué y con qué base legal</h2>
   <ul>
     <li>Atender tus consultas y, en su caso, preparar un presupuesto o pedido (medidas precontractuales a petición tuya, art. 6.1.b RGPD).</li>
-    <li>Responder a tu mensaje cuando nos escribes por iniciativa propia (consentimiento, art. 6.1.a RGPD).</li>
+    <li>Responder a tu mensaje cuando nos escribes por iniciativa propia (consentimiento, art. 6.1.a RGPD). Puedes retirarlo cuando quieras.</li>
+    <li>Mantener la web segura{estadisticas && ' y saber cuántas visitas recibe'} (interés legítimo, art. 6.1.f RGPD).</li>
   </ul>
 
   <h2>Cuánto tiempo los conservamos</h2>
@@ -28,6 +29,11 @@ const estadisticas = Boolean(tienda.estadisticas.cloudflareToken);
   <p>Si compras, los datos necesarios pueden llegar a quien nos ayuda a prestar el servicio, solo para eso: la gestoría que lleva nuestra contabilidad y, si hay entrega a domicilio, la empresa de transporte.</p>
   <p>La web está alojada en {alojamiento}, que, como cualquier servidor, registra datos técnicos de las visitas (como la dirección IP) por seguridad.</p>
   {estadisticas && <p>Para contar visitas de forma agregada usamos Cloudflare Web Analytics (Cloudflare, Inc.), que no usa cookies ni crea perfiles de visitantes.</p>}
+
+  <p>Si aceptas ver el mapa, Google recibe datos técnicos de tu visita, como la dirección IP. Si no lo aceptas, la web no se conecta con Google.</p>
+
+  <h2>Transferencias fuera de la Unión Europea</h2>
+  <p>Algunos de estos proveedores son empresas de Estados Unidos y pueden tratar datos allí. En el caso de Cloudflare, con las garantías que prevé el RGPD: el Marco de Privacidad de Datos UE-EE. UU. y las cláusulas contractuales tipo de la Comisión Europea.</p>
 
   <h2>Tus derechos</h2>
   <p>Puedes pedir el acceso, la rectificación o la supresión de tus datos, así como oponerte a su tratamiento, limitarlo o solicitar su portabilidad, escribiendo a {tienda.email}. Si consideras que no hemos atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
