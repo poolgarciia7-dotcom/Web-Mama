@@ -5,8 +5,8 @@ los datos de la tienda, el horario, los servicios y las secciones del catálogo,
 formularios. Al pulsar **Guardar**, la web se actualiza sola en 2–3 minutos, aunque el navegador puede tardar **hasta 10 minutos** en enseñar el cambio (para verlo antes, añade `?v=2` al final de la dirección, y otro número la vez siguiente).
 
 Dirección del panel (cuando la web esté publicada):
-**https://poolgarciia7-dotcom.github.io/Web-Mama/admin/**
-(si más adelante ponéis un dominio propio, será `https://vuestrodominio/admin/`).
+**https://moblescerezales.es/admin/**
+(la dirección antigua de GitHub lleva sola a esta; la primera vez te volverá a pedir la llave).
 
 ---
 
@@ -145,7 +145,7 @@ La web sale en castellano, catalán e inglés. Solo hay que escribir en castella
 ## Estadísticas de visitas (opcional, gratis, sin cookies)
 Usamos **Cloudflare Web Analytics**: cuenta visitas y páginas más vistas sin cookies ni banner extra.
 1. Crea una cuenta gratis en <https://dash.cloudflare.com/sign-up>.
-2. Abre <https://dash.cloudflare.com/?to=/:account/web-analytics> (o escribe *Web Analytics* en el buscador de arriba del panel de Cloudflare) y pulsa **Add a site**. Escribe `poolgarciia7-dotcom.github.io` y pulsa *Done*.
+2. Abre <https://dash.cloudflare.com/?to=/:account/web-analytics> (o escribe *Web Analytics* en el buscador de arriba del panel de Cloudflare) y pulsa **Add a site**. Escribe `moblescerezales.es` y pulsa *Done*.
 3. Te enseña un código con `"token": "…"`. Copia **solo lo de dentro de las comillas** del token.
 4. En el panel: **La tienda → Avanzado → Textos, mapa y datos legales → Estadísticas de visitas** → pégalo y guarda.
 Las visitas aparecen en ese mismo apartado de Cloudflare al rato. La política de cookies lo menciona sola cuando está activado.
@@ -158,7 +158,8 @@ Lo hace Pol una sola vez (unos 10 minutos). La web de GitHub sigue funcionando i
    - *Name* `CLOUDFLARE_ACCOUNT_ID`, *Secret*: el código del paso 1.
    - *Name* `CLOUDFLARE_API_TOKEN`, *Secret*: la llave del paso 2.
 4. En GitHub → **Actions → Publicar web → Run workflow**. En unos 3 minutos la web está también en Cloudflare. La dirección exacta sale en el trabajo **cloudflare** (algo como `https://mobles-cerezales.pages.dev`).
-- Esa dirección es de prueba y está oculta para Google. La definitiva será el dominio propio, que se conecta en Cloudflare.
+- Esa dirección es de prueba y está oculta para Google. La definitiva es <https://moblescerezales.es>, comprada en DonDominio y conectada en Cloudflare (**Workers & Pages → mobles-cerezales → Custom domains**). La dirección antigua de GitHub lleva sola a la nueva.
+- El dominio se renueva cada año en DonDominio: deja activada la renovación automática, porque si caduca la web deja de verse.
 - En la dirección nueva el panel pide la llave de GitHub otra vez, porque cada navegador la guarda por dirección.
 
 ## Entrar con el botón de GitHub
@@ -184,7 +185,7 @@ Cómo funciona:
 - Los muebles **vendidos** o **sin fotos** no se publican.
 - Si marcas muchos a la vez, salen como mucho 3 cada vez, y el resto en la siguiente actualización de la web (como muy tarde esa noche).
 - Los **hashtags** se cambian en **La tienda → Avanzado → Textos, mapa y datos legales → Publicaciones en Instagram**.
-- Los enlaces del texto de Instagram no se pueden pulsar, así que el texto no lleva la dirección de la ficha: remite a la bio. Pon el enlace del catálogo (`https://poolgarciia7-dotcom.github.io/Web-Mama/catalogo/`) en la biografía de Instagram.
+- Los enlaces del texto de Instagram no se pueden pulsar, así que el texto no lleva la dirección de la ficha: remite a la bio. Pon el enlace del catálogo (`https://moblescerezales.es/catalogo/`) en la biografía de Instagram.
 - Si algo falla (por ejemplo, la llave no es válida), la publicación no sale y GitHub avisa por correo con el motivo. Se puede ver en GitHub → pestaña **Actions** → *Publicar web* → trabajo **instagram**.
 
 ### Preparación (solo una vez, la hace Pol, unos 30 minutos)
