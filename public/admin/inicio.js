@@ -163,7 +163,7 @@
         { className: 'inicio-accesos' },
         h(Acceso, { principal: true, icon: 'add', titulo: 'Añadir un mueble', detalle: 'Fotos, precio y listo', enlace: '#/collections/productos/new' }),
         h(Acceso, { icon: 'bolt', titulo: 'Vendido, reservado u oferta', detalle: 'Cambio rápido', enlace: '#/pages/cambio-rapido' }),
-        h(Acceso, { icon: 'schedule', titulo: 'Horario y festivos', detalle: 'Cambiar horas o vacaciones', enlace: '#/collections/ajustes/entries/horario' }),
+        h(Acceso, { icon: 'storefront', titulo: 'La tienda', detalle: 'Horario, festivos, avisos, fotos…', enlace: '#/collections/ajustes' }),
         h(Acceso, { icon: 'open_in_new', titulo: 'Ver la web', detalle: 'Como la ven los clientes', enlace: new URL('../', location.href).href, fuera: true }),
       ),
       error ? h('p', { className: 'rapido__error' }, error) : null,
