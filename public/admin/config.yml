@@ -50,8 +50,8 @@ media_libraries:
 collections:
   # ───────────────────────── Productos ─────────────────────────
   - name: productos
-    label: Productos
-    label_singular: Producto
+    label: Muebles
+    label_singular: Mueble
     folder: /src/content/productos
     path: '{{slug}}/index'
     media_folder: ''
@@ -82,13 +82,14 @@ collections:
     # Vista previa a la derecha: así se verá en la web (plantilla en vista-previa.js)
     editor:
       preview: true
-    # Los campos van en el orden en que se rellenan. Los títulos de cada bloque
-    # (1 · Lo básico, 2 · Precio y estado...) se pintan desde panel.css.
+    # Primero los campos de cada día y después los de «Más opciones». Los títulos de
+    # cada bloque y el botón los pone panel-diseno.js (PASOS): si cambia el orden, cambiarlo allí.
     fields:
-      # 1 · Lo básico
+      # A la vista: lo de cada día
       - name: nombre
         label: Nombre del mueble
         widget: string
+        required: [es] # sin traducir también se puede guardar: en la web sale en castellano
         i18n: true
         hint: 'Ejemplo: *Sofá de 3 plazas en lino gris*'
       - name: categoria
@@ -99,17 +100,6 @@ collections:
         value_field: '{{secciones.*.id}}'
         display_fields: ['{{secciones.*.nombre}}']
         search_fields: ['{{secciones.*.nombre}}']
-      - name: estancias
-        label: Estancias donde encaja
-        widget: relation
-        collection: ajustes
-        file: estancias
-        value_field: '{{estancias.*.id}}'
-        display_fields: ['{{estancias.*.nombre}}']
-        search_fields: ['{{estancias.*.nombre}}']
-        multiple: true
-        required: false
-        i18n: duplicate
       - name: fotos
         label: Fotos
         label_singular: foto
@@ -117,8 +107,6 @@ collections:
         widget: list
         required: false
         field: { name: foto, label: Foto, widget: foto }
-
-      # 2 · Precio y estado
       - name: precio
         label: Precio
         widget: number
@@ -127,6 +115,38 @@ collections:
         required: false
         after_input: '€'
         hint: 'Vacío = «Consultar precio»'
+      - { name: medidas, label: Medidas, widget: string, required: false, hint: 'Ancho × fondo × alto: *210 × 90 × 85 cm*' }
+      - name: disponibilidad
+        label: Estado
+        widget: select
+        default: disponible
+        options:
+          - { label: Disponible en tienda, value: disponible }
+          - { label: Entrega inmediata, value: entrega-inmediata }
+          - { label: Bajo pedido, value: bajo-pedido }
+          - { label: Reservado, value: reservado }
+          - { label: Vendido, value: vendido }
+      - name: body
+        label: Descripción
+        widget: markdown
+        required: false
+        i18n: true
+        buttons: [bold, italic, bulleted-list, link]
+        editor_components: []
+        modes: [rich_text]
+        hint: 'Con dos o tres frases basta'
+      - name: notasIA
+        label: Ayuda para escribir la descripción
+        widget: descripcion-ia
+        required: false
+      - name: publicado
+        label: Publicado en la web
+        widget: boolean
+        default: true
+        after_input: 'Apagado = borrador'
+
+      # Detrás del botón «Más opciones» (PASOS con extra: true en panel-diseno.js)
+      # Oferta y unidades
       - name: precioAnterior
         label: Precio antes de la oferta
         widget: number
@@ -141,28 +161,6 @@ collections:
         type: date
         required: false
         hint: 'La oferta se quita sola'
-      - name: disponibilidad
-        label: Estado
-        widget: select
-        default: disponible
-        options:
-          - { label: Disponible en tienda, value: disponible }
-          - { label: Entrega inmediata, value: entrega-inmediata }
-          - { label: Bajo pedido, value: bajo-pedido }
-          - { label: Reservado, value: reservado }
-          - { label: Vendido, value: vendido }
-      - name: expuesto
-        label: Expuesto en la tienda
-        widget: boolean
-        default: false
-        required: false
-        i18n: duplicate
-      - name: ultimasUnidades
-        label: Últimas unidades
-        widget: boolean
-        default: false
-        required: false
-        after_input: 'Pone la etiqueta'
       - name: unidades
         label: Unidades en la tienda
         widget: number
@@ -170,10 +168,22 @@ collections:
         min: 0
         required: false
         hint: 'Con 3 o menos avisa «¡Solo quedan 2!»'
+      - name: ultimasUnidades
+        label: Últimas unidades
+        widget: boolean
+        default: false
+        required: false
+        after_input: 'Pone la etiqueta'
+      - name: expuesto
+        label: Expuesto en la tienda
+        widget: boolean
+        default: false
+        required: false
+        i18n: duplicate
 
-      # 3 · Detalles
-      - { name: medidas, label: Medidas, widget: string, required: false, hint: 'Ancho × fondo × alto: *210 × 90 × 85 cm*' }
+      # Materiales y entrega
       - { name: material, label: Material, widget: string, required: false, i18n: true, hint: 'Ejemplo: *Roble macizo*' }
+      - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, i18n: true, hint: 'Ejemplo: *3–4 semanas*' }
       - name: colores
         label: Colores y acabados
         label_singular: color
@@ -182,14 +192,13 @@ collections:
         i18n: true
         summary: '{{fields.nombre}}'
         fields:
-          - { name: nombre, label: Nombre, widget: string, i18n: true }
+          - { name: nombre, label: Nombre, widget: string, required: [es], i18n: true }
           - { name: color, label: Color de la bolita, widget: color, required: false, i18n: duplicate }
           - name: foto
             label: Foto con este acabado
             widget: image
             required: false
             i18n: duplicate
-      - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, i18n: true, hint: 'Ejemplo: *3–4 semanas*' }
       - name: configurable
         label: Configurable en tienda
         widget: boolean
@@ -198,27 +207,19 @@ collections:
         i18n: duplicate
         hint: 'Otras medidas, telas o colores'
       - { name: configuracion, label: Qué se puede cambiar, widget: string, required: false, i18n: true, hint: 'Ejemplo: *3 medidas y 40 telas*' }
-      - name: notasIA
-        label: Ayuda para escribir la descripción
-        widget: descripcion-ia
-        required: false
-        hint: 'Revisa el texto y pégalo en «Descripción»'
-      - name: body
-        label: Descripción
-        widget: markdown
-        required: false
-        i18n: true
-        buttons: [bold, italic, bulleted-list, link]
-        editor_components: []
-        modes: [rich_text]
-        hint: 'Con dos o tres frases basta'
 
-      # 4 · Dónde se ve
-      - name: publicado
-        label: Publicado en la web
-        widget: boolean
-        default: true
-        after_input: 'Apagado = borrador'
+      # Dónde sale en la web
+      - name: estancias
+        label: Estancias donde encaja
+        widget: relation
+        collection: ajustes
+        file: estancias
+        value_field: '{{estancias.*.id}}'
+        display_fields: ['{{estancias.*.nombre}}']
+        search_fields: ['{{estancias.*.nombre}}']
+        multiple: true
+        required: false
+        i18n: duplicate
       - name: destacado
         label: Destacar
         widget: boolean
@@ -232,7 +233,7 @@ collections:
         default: '{{now}}'
         required: false
 
-      # 5 · Instagram (se publica al desplegar: .github/workflows/deploy.yml + scripts/publicar-instagram.mjs)
+      # Instagram (se publica al desplegar: .github/workflows/deploy.yml + scripts/publicar-instagram.mjs)
       - name: instagram
         label: Publicar en Instagram
         widget: boolean
@@ -255,42 +256,117 @@ collections:
       preview: false
       second_pane: false
     files:
-      - name: tienda
-        label: Datos de la tienda
-        file: /src/data/tienda.json
+      # Lo que cambia en el día a día. Cada cosa en su archivo, para que el formulario sea corto
+      - name: horario
+        label: Horario y festivos
+        file: /src/data/horario.json
         i18n: true
+        fields:
+          - name: horarioEspecial
+            label: Festivos y vacaciones
+            label_singular: día especial
+            hint: 'Se quita solo al pasar la fecha'
+            widget: list
+            i18n: true
+            required: false
+            collapsed: true
+            summary: '{{fields.desde}} · {{fields.motivo}}'
+            fields:
+              - { name: motivo, label: Motivo, widget: string, required: [es], i18n: true, hint: 'Ejemplo: *Navidad*' }
+              - { name: desde, label: Desde el día, widget: datetime, type: date, i18n: duplicate }
+              - { name: hasta, label: Hasta el día (incluido), widget: datetime, type: date, required: false, i18n: duplicate, hint: 'Vacío = solo un día' }
+              - { name: cerrado, label: Cerrado esos días, widget: boolean, default: true, required: false, i18n: duplicate, hint: 'Apágalo si abrís con otro horario' }
+              - name: franjas
+                label: Horario esos días (si abrís)
+                label_singular: franja
+                widget: list
+                required: false
+                i18n: duplicate
+                summary: '{{fields.abre}} – {{fields.cierra}}'
+                fields:
+                  - { name: abre, label: Abre, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 09:30'] }
+                  - { name: cierra, label: Cierra, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 20:00'] }
+          - name: horario
+            label: Horario de siempre
+            label_singular: grupo de días
+            hint: 'Los días que no salgan aquí, cerrado'
+            widget: list
+            summary: '{{fields.dias}}'
+            fields:
+              - name: dias
+                label: Días
+                widget: select
+                multiple: true
+                options:
+                  - { label: Lunes, value: Mo }
+                  - { label: Martes, value: Tu }
+                  - { label: Miércoles, value: We }
+                  - { label: Jueves, value: Th }
+                  - { label: Viernes, value: Fr }
+                  - { label: Sábado, value: Sa }
+                  - { label: Domingo, value: Su }
+              - name: franjas
+                label: Horas
+                label_singular: franja
+                widget: list
+                required: false
+                summary: '{{fields.abre}} – {{fields.cierra}}'
+                fields:
+                  - { name: abre, label: Abre, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 09:30'] }
+                  - { name: cierra, label: Cierra, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 20:00'] }
+
+      - name: aviso
+        label: Aviso en la portada
+        file: /src/data/aviso.json
+        i18n: true
+        fields:
+          - { name: activo, label: Mostrar el aviso, widget: boolean, default: false, required: false }
+          - { name: texto, label: Texto del aviso, widget: string, required: false, i18n: true, hint: 'Ejemplo: *Rebajas: hasta un 30 % en sofás*' }
+          - { name: hasta, label: Mostrar hasta el…, widget: datetime, type: date, required: false, hint: 'Después se quita solo' }
+          - { name: enlace, label: Al pulsarlo lleva a…, widget: string, required: false, hint: 'Ejemplo: */catalogo/*' }
+          - name: estilo
+            label: Color
+            widget: select
+            default: info
+            options:
+              - { label: Negro (información), value: info }
+              - { label: Rojo (ofertas), value: oferta }
+              - { label: 'Ámbar (cerrado o vacaciones)', value: cerrado }
+
+      - name: contacto
+        label: Teléfono y correo
+        file: /src/data/contacto.json
+        fields:
+          - { name: telefono, label: Teléfono, widget: string, hint: 'Ejemplo: +34 600 000 000' }
+          - { name: whatsapp, label: Número de WhatsApp, widget: string, pattern: ['^[0-9]{9,15}$', 'Solo números, con el 34 delante y sin espacios. Ejemplo: 34600000000'] }
+          - { name: email, label: Correo electrónico, widget: string }
+
+      - name: fotosTienda
+        label: Fotos de la tienda
+        file: /src/data/fotos-tienda.json
         media_folder: /src/assets/tienda
         public_folder: /src/assets/tienda
         fields:
-          - { name: nombre, label: Nombre de la tienda, widget: string }
-          - { name: eslogan, label: Eslogan, widget: string, i18n: true }
-          - { name: descripcion, label: Presentación (sale en la portada), widget: text, i18n: true }
-          - { name: historia, label: Nuestra historia, widget: text, i18n: true }
-          - { name: anioFundacion, label: Año de fundación, widget: string, required: false, hint: 'Vacío = no sale' }
-          - name: aviso
-            label: Aviso en la portada
-            hint: 'Franja arriba de la portada'
-            widget: object
-            i18n: true
-            fields:
-              - { name: activo, label: Mostrar el aviso, widget: boolean, default: false, required: false }
-              - { name: texto, label: Texto del aviso, widget: string, required: false, i18n: true, hint: 'Ejemplo: *Rebajas: hasta un 30 % en sofás*' }
-              - { name: hasta, label: Mostrar hasta el…, widget: datetime, type: date, required: false, hint: 'Después se quita solo' }
-              - { name: enlace, label: Al pulsarlo lleva a…, widget: string, required: false, hint: 'Ejemplo: */catalogo/*' }
-              - name: estilo
-                label: Color
-                widget: select
-                default: info
-                options:
-                  - { label: Negro (información), value: info }
-                  - { label: Rojo (ofertas), value: oferta }
-                  - { label: 'Ámbar (cerrado o vacaciones)', value: cerrado }
           - name: fotos
             label: Fotos de la tienda
             hint: 'La primera es la foto grande de la portada'
             widget: list
             required: false
             field: { name: foto, label: Foto, widget: foto }
+
+      # Lo que casi nunca cambia: sale detrás de «Avanzado» (ARCHIVOS en panel-diseno.js)
+      - name: tienda
+        label: Textos, mapa y datos legales
+        file: /src/data/tienda.json
+        i18n: true
+        media_folder: /src/assets/tienda
+        public_folder: /src/assets/tienda
+        fields:
+          - { name: nombre, label: Nombre de la tienda, widget: string }
+          - { name: eslogan, label: Eslogan, widget: string, required: [es], i18n: true }
+          - { name: descripcion, label: Presentación (sale en la portada), widget: text, required: [es], i18n: true }
+          - { name: historia, label: Nuestra historia, widget: text, required: [es], i18n: true }
+          - { name: anioFundacion, label: Año de fundación, widget: string, required: false, hint: 'Vacío = no sale' }
           - name: videoPortada
             label: Vídeo de la portada
             widget: file
@@ -319,9 +395,6 @@ collections:
               - { name: titulo, label: Título, widget: string, required: false, i18n: true }
               - { name: antes, label: Foto de antes, widget: foto, required: false }
               - { name: despues, label: Foto de después, widget: foto, required: false }
-          - { name: telefono, label: Teléfono, widget: string, hint: 'Ejemplo: +34 600 000 000' }
-          - { name: whatsapp, label: Número de WhatsApp, widget: string, pattern: ['^[0-9]{9,15}$', 'Solo números, con el 34 delante y sin espacios. Ejemplo: 34600000000'] }
-          - { name: email, label: Correo electrónico, widget: string }
           - name: direccion
             label: Dirección
             widget: object
@@ -330,55 +403,6 @@ collections:
               - { name: codigoPostal, label: Código postal, widget: string }
               - { name: ciudad, label: Población, widget: string }
               - { name: provincia, label: Provincia, widget: string }
-          - name: horario
-            label: Horario
-            hint: 'Sin franjas = cerrado'
-            widget: list
-            summary: '{{fields.dias}}'
-            fields:
-              - name: dias
-                label: Días
-                widget: select
-                multiple: true
-                options:
-                  - { label: Lunes, value: Mo }
-                  - { label: Martes, value: Tu }
-                  - { label: Miércoles, value: We }
-                  - { label: Jueves, value: Th }
-                  - { label: Viernes, value: Fr }
-                  - { label: Sábado, value: Sa }
-                  - { label: Domingo, value: Su }
-              - name: franjas
-                label: Franjas horarias
-                widget: list
-                required: false
-                summary: '{{fields.abre}} – {{fields.cierra}}'
-                fields:
-                  - { name: abre, label: Abre, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 09:30'] }
-                  - { name: cierra, label: Cierra, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 20:00'] }
-          - name: horarioEspecial
-            label: Horario especial (festivos y vacaciones)
-            label_singular: día especial
-            hint: 'Se quita solo al pasar la fecha'
-            widget: list
-            i18n: true
-            required: false
-            collapsed: true
-            summary: '{{fields.desde}} · {{fields.motivo}}'
-            fields:
-              - { name: motivo, label: Motivo, widget: string, i18n: true, hint: 'Ejemplo: *Navidad*' }
-              - { name: desde, label: Desde el día, widget: datetime, type: date, i18n: duplicate }
-              - { name: hasta, label: Hasta el día (incluido), widget: datetime, type: date, required: false, i18n: duplicate, hint: 'Vacío = solo un día' }
-              - { name: cerrado, label: Cerrado esos días, widget: boolean, default: true, required: false, i18n: duplicate, hint: 'Apágalo si abrís con otro horario' }
-              - name: franjas
-                label: Horario esos días (si abrís)
-                widget: list
-                required: false
-                i18n: duplicate
-                summary: '{{fields.abre}} – {{fields.cierra}}'
-                fields:
-                  - { name: abre, label: Abre, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 09:30'] }
-                  - { name: cierra, label: Cierra, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Formato 24 h, por ejemplo 20:00'] }
           - name: llegar
             label: Cómo llegar
             hint: 'Vacío = no sale'
@@ -463,31 +487,31 @@ collections:
                   - { label: Herramienta (montaje), value: montaje }
                   - { label: Regla (a medida), value: medida }
                   - { label: Tarjeta (financiación), value: financiacion }
-              - { name: titulo, label: Título, widget: string, i18n: true }
-              - { name: texto, label: Texto, widget: text, i18n: true }
+              - { name: titulo, label: Título, widget: string, required: [es], i18n: true }
+              - { name: texto, label: Texto, widget: text, required: [es], i18n: true }
 
       - name: comprar
         label: Cómo comprar
         file: /src/data/comprar.json
         i18n: true
         fields:
-          - { name: intro, label: Texto de entrada, widget: text, i18n: true }
+          - { name: intro, label: Texto de entrada, widget: text, required: [es], i18n: true }
           - name: pasos
             label: Pasos
             widget: list
             i18n: true
             summary: '{{fields.titulo}}'
             fields:
-              - { name: titulo, label: Título, widget: string, i18n: true }
-              - { name: texto, label: Texto, widget: text, i18n: true }
+              - { name: titulo, label: Título, widget: string, required: [es], i18n: true }
+              - { name: texto, label: Texto, widget: text, required: [es], i18n: true }
           - name: preguntas
             label: Preguntas frecuentes
             widget: list
             i18n: true
             summary: '{{fields.pregunta}}'
             fields:
-              - { name: pregunta, label: Pregunta, widget: string, i18n: true }
-              - { name: respuesta, label: Respuesta, widget: text, i18n: true }
+              - { name: pregunta, label: Pregunta, widget: string, required: [es], i18n: true }
+              - { name: respuesta, label: Respuesta, widget: text, required: [es], i18n: true }
 
       - name: estancias
         label: Estancias (inspiración)
@@ -509,7 +533,7 @@ collections:
                 i18n: duplicate
                 pattern: ['^[a-z0-9-]+$', 'Solo minúsculas, números y guiones, sin espacios ni tildes. Ejemplo: zona-de-trabajo']
                 hint: 'No lo cambies si ya tiene muebles'
-              - { name: nombre, label: Nombre, widget: string, i18n: true }
+              - { name: nombre, label: Nombre, widget: string, required: [es], i18n: true }
               - { name: foto, label: Foto, widget: foto, required: false, i18n: duplicate }
       - name: acabados
         label: Muestrario de acabados
@@ -518,7 +542,7 @@ collections:
         media_folder: /src/assets/tienda
         public_folder: /src/assets/tienda
         fields:
-          - { name: intro, label: Texto de entrada, widget: text, i18n: true }
+          - { name: intro, label: Texto de entrada, widget: text, required: [es], i18n: true }
           - name: grupos
             label: Grupos de acabados
             label_singular: grupo
@@ -528,7 +552,7 @@ collections:
             required: false
             summary: '{{fields.nombre}}'
             fields:
-              - { name: nombre, label: Nombre del grupo, widget: string, i18n: true }
+              - { name: nombre, label: Nombre del grupo, widget: string, required: [es], i18n: true }
               - { name: texto, label: Frase bajo el título, widget: string, required: false, i18n: true }
               - name: muestras
                 label: Muestras
@@ -538,7 +562,7 @@ collections:
                 required: false
                 summary: '{{fields.nombre}}'
                 fields:
-                  - { name: nombre, label: Nombre, widget: string, i18n: true }
+                  - { name: nombre, label: Nombre, widget: string, required: [es], i18n: true }
                   - { name: color, label: Color, widget: color, required: false, i18n: duplicate, hint: 'Se usa si no hay foto' }
                   - { name: foto, label: Foto de la muestra, widget: foto, required: false, i18n: duplicate }
       - name: secciones
@@ -561,7 +585,7 @@ collections:
                 i18n: duplicate
                 pattern: ['^[a-z0-9-]+$', 'Solo minúsculas, números y guiones, sin espacios ni tildes. Ejemplo: dormitorio-juvenil']
                 hint: 'No lo cambies si ya tiene muebles'
-              - { name: nombre, label: Nombre, widget: string, i18n: true }
+              - { name: nombre, label: Nombre, widget: string, required: [es], i18n: true }
               - { name: descripcion, label: Frase bajo el título, widget: string, required: false, i18n: true }
               - { name: foto, label: Foto de la sección, widget: foto, required: false, i18n: duplicate, hint: 'Vacío = foto del primer mueble' }
               - name: icono

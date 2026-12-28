@@ -1,0 +1,18 @@
+{
+  "lang": [
+    "es",
+    "ca",
+    "en"
+  ],
+  "activo": false,
+  "texto": "Ejemplo de aviso: rebajas de invierno hasta el 31 de enero. Cámbialo o desactívalo en el panel.",
+  "hasta": "",
+  "enlace": "/catalogo/",
+  "estilo": "cerrado",
+  "ca": {
+    "texto": "Exemple d'avís: rebaixes d'hivern fins al 31 de gener. Canvia'l o desactiva'l al panell."
+  },
+  "en": {
+    "texto": "Sample notice: winter sale until 31 January. Change or turn it off in the panel."
+  }
+}

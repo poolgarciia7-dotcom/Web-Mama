@@ -4,7 +4,7 @@
 // solo pierde parte de este aspecto.
 (() => {
   // ── Si el navegador guardó una hoja de estilos antigua, se pide la nueva ──
-  const VERSION_CSS = '38';
+  const VERSION_CSS = '39';
   const comprobarCss = () => {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--panel-version').trim();
     if (v === VERSION_CSS || document.querySelector('link[data-panel-nuevo]')) return;
@@ -29,20 +29,42 @@
   } catch {}
 
   // ── Formulario de muebles: bloques con título y campos en columnas ──
+  // Los bloques con extra: true quedan detrás del botón «Más opciones». Mismo orden que en config.yml.
   const PASOS = [
-    { titulo: 'Lo básico', icono: 'chair', campos: ['nombre', 'categoria', 'estancias', 'fotos'] },
-    { titulo: 'Precio y disponibilidad', icono: 'sell', campos: ['precio', 'precioAnterior', 'ofertaHasta', 'disponibilidad', 'expuesto', 'ultimasUnidades', 'unidades'] },
-    { titulo: 'Detalles del mueble', icono: 'straighten', campos: ['medidas', 'material', 'colores', 'plazoEntrega', 'configurable', 'configuracion'] },
-    { titulo: 'Descripción', icono: 'edit_note', campos: ['notasIA', 'body'] },
-    { titulo: 'Dónde se ve', icono: 'visibility', campos: ['publicado', 'destacado', 'fecha'] },
-    { titulo: 'Instagram', icono: 'photo_camera', campos: ['instagram', 'textoInstagram'] },
+    { titulo: 'El mueble', icono: 'chair', campos: ['nombre', 'categoria', 'fotos'] },
+    { titulo: 'Precio y medidas', icono: 'sell', campos: ['precio', 'medidas', 'disponibilidad'] },
+    { titulo: 'Descripción', icono: 'edit_note', campos: ['body', 'notasIA'] },
+    { titulo: 'Publicar', icono: 'visibility', campos: ['publicado'] },
+    { titulo: 'Oferta y unidades', icono: 'percent', campos: ['precioAnterior', 'ofertaHasta', 'unidades', 'ultimasUnidades', 'expuesto'], extra: true },
+    { titulo: 'Materiales y entrega', icono: 'straighten', campos: ['material', 'plazoEntrega', 'colores', 'configurable', 'configuracion'], extra: true },
+    { titulo: 'Dónde sale', icono: 'weekend', campos: ['estancias', 'destacado', 'fecha'], extra: true },
+    { titulo: 'Instagram', icono: 'photo_camera', campos: ['instagram', 'textoInstagram'], extra: true },
   ];
   const ANCHO = {
-    precio: 'tercio', precioAnterior: 'tercio', ofertaHasta: 'tercio',
-    expuesto: 'tercio', ultimasUnidades: 'tercio', unidades: 'tercio',
-    medidas: 'medio', material: 'medio',
-    plazoEntrega: 'tercio', configurable: 'tercio', configuracion: 'tercio',
-    publicado: 'medio', destacado: 'medio',
+    precio: 'medio', medidas: 'medio',
+    precioAnterior: 'medio', ofertaHasta: 'medio',
+    unidades: 'tercio', ultimasUnidades: 'tercio', expuesto: 'tercio',
+    material: 'medio', plazoEntrega: 'medio', configurable: 'medio', configuracion: 'medio',
+    destacado: 'medio', fecha: 'medio',
+  };
+
+  // Botón que despliega lo menos usado («Más opciones» en la ficha, «Avanzado» en La tienda).
+  // Lo desplegado lo decide panel.css con la clase «extras-abiertos» del contenedor.
+  const crearDesplegable = (cont, titulo, detalle) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'desplegable';
+    b.innerHTML = '<span class="desplegable__texto"><strong></strong><small></small></span><span class="material-symbols-outlined" aria-hidden="true">expand_more</span>';
+    b.querySelector('strong').textContent = titulo;
+    b.querySelector('small').textContent = detalle;
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => abrirDesplegable(cont, b, !cont.classList.contains('extras-abiertos')));
+    return b;
+  };
+  const abrirDesplegable = (cont, b, abierto) => {
+    cont.classList.toggle('extras-abiertos', abierto);
+    b.setAttribute('aria-expanded', String(abierto));
+    repasar();
   };
 
   const colocarPasos = () => {
@@ -50,6 +72,13 @@
     const cont = document.querySelector('#first-pane-body > .content');
     if (!cont) return;
     cont.classList.add('form-pasos');
+    // Al pasar de un mueble a otro, la ficha vuelve a salir corta
+    let mas = cont.querySelector(':scope > .desplegable');
+    if (!mas) mas = crearDesplegable(cont, 'Más opciones', 'Oferta, materiales, colores, Instagram…');
+    if (cont.dataset.ficha !== location.hash) {
+      cont.dataset.ficha = location.hash;
+      abrirDesplegable(cont, mas, false);
+    }
     const filas = [];
     PASOS.forEach((paso, i) => {
       const campos = paso.campos
@@ -61,26 +90,34 @@
         c.dataset.paso = String(i);
         c.dataset.ancho = ANCHO[c.dataset.keyPath] || 'entero';
         c.toggleAttribute('data-paso-ultimo', j === campos.length - 1);
+        c.toggleAttribute('data-extra', Boolean(paso.extra));
       });
       if (!titulo) {
         titulo = document.createElement('div');
         titulo.className = 'paso-titulo';
         titulo.dataset.paso = String(i);
+        titulo.toggleAttribute('data-extra', Boolean(paso.extra));
         titulo.setAttribute('role', 'heading');
         titulo.setAttribute('aria-level', '3');
-        titulo.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">${paso.icono}</span><span>${i + 1} · ${paso.titulo}</span>`;
+        titulo.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">${paso.icono}</span><span>${paso.extra ? '' : `${i + 1} · `}${paso.titulo}</span>`;
       }
       if (titulo.nextElementSibling !== campos[0]) cont.insertBefore(titulo, campos[0]);
+      if (paso.extra && !PASOS[i - 1].extra && titulo.previousElementSibling !== mas) cont.insertBefore(mas, titulo);
       filas.push(campos);
     });
+    // Si al guardar hay un error en un campo escondido, se despliega para que se vea
+    if (!cont.classList.contains('extras-abiertos') && cont.querySelector('section.field[data-extra] [aria-invalid="true"]')) abrirDesplegable(cont, mas, true);
     // Esquinas redondeadas abajo en la última fila de cada bloque
     requestAnimationFrame(() => filas.forEach((campos) => {
       const ultimo = campos[campos.length - 1];
       const fila = campos.filter((c) => c.offsetTop === ultimo.offsetTop);
-      campos.forEach((c) => {
+      campos.forEach((c, j) => {
         c.removeAttribute('data-esquina');
         c.toggleAttribute('data-fila-primera', c.offsetTop === campos[0].offsetTop);
         c.toggleAttribute('data-fila-final', fila.includes(c));
+        // Bordes de fuera: solo el primero y el último de cada fila
+        c.toggleAttribute('data-lado-izq', campos[j - 1]?.offsetTop !== c.offsetTop);
+        c.toggleAttribute('data-lado-der', campos[j + 1]?.offsetTop !== c.offsetTop);
       });
       if (!fila.length) return;
       fila[0].dataset.esquina = 'izq';
@@ -126,29 +163,87 @@
   };
 
   // ── La tienda: cada archivo como tarjeta con icono y explicación ──
+  // Los que llevan true al final salen detrás del botón «Avanzado»
   const ARCHIVOS = {
-    'Datos de la tienda': ['storefront', 'Contacto, horario, fotos y opiniones'],
-    Servicios: ['local_shipping', 'Entrega, montaje…'],
-    'Cómo comprar': ['shopping_bag', 'Pasos y preguntas frecuentes'],
-    'Estancias (inspiración)': ['weekend', 'Salón, dormitorio…'],
-    'Muestrario de acabados': ['palette', 'Maderas, tejidos y colores'],
-    'Secciones del catálogo': ['category', 'Tipos de mueble'],
+    'Horario y festivos': ['schedule', 'Horas, festivos y vacaciones'],
+    'Aviso en la portada': ['campaign', 'Rebajas, cerrado por vacaciones…'],
+    'Teléfono y correo': ['call', 'Teléfono, WhatsApp y correo'],
+    'Fotos de la tienda': ['photo_library', 'Las que salen en la portada'],
+    'Textos, mapa y datos legales': ['storefront', 'Dirección, redes, opiniones, vídeo…', true],
+    Servicios: ['local_shipping', 'Entrega, montaje…', true],
+    'Cómo comprar': ['shopping_bag', 'Pasos y preguntas frecuentes', true],
+    'Estancias (inspiración)': ['weekend', 'Salón, dormitorio…', true],
+    'Muestrario de acabados': ['palette', 'Maderas, tejidos y colores', true],
+    'Secciones del catálogo': ['category', 'Tipos de mueble', true],
+  };
+  const crearTarjeta = (etiqueta, nombre, [icono, detalle]) => {
+    const t = document.createElement(etiqueta);
+    t.className = 'tarjeta-archivo';
+    t.innerHTML = '<span class="tarjeta-archivo__icono"><span class="material-symbols-outlined" aria-hidden="true"></span></span><span class="tarjeta-archivo__texto"><strong></strong><small></small></span><span class="material-symbols-outlined tarjeta-archivo__flecha" aria-hidden="true">chevron_right</span>';
+    t.querySelector('.tarjeta-archivo__icono span').textContent = icono;
+    t.querySelector('strong').textContent = nombre;
+    t.querySelector('small').textContent = detalle;
+    return t;
   };
   const pintarArchivos = () => {
-    document.querySelectorAll('[role="grid"][aria-label="Archivos"] [role="row"] .grid-cell.title').forEach((celda) => {
+    const rejilla = document.querySelector('[role="grid"][aria-label="Archivos"]');
+    if (!rejilla) return;
+    rejilla.querySelectorAll('[role="row"] .grid-cell.title').forEach((celda) => {
       const nombre = celda.querySelector('.truncated-text')?.textContent.trim();
       const datos = ARCHIVOS[nombre];
       if (!datos || celda.querySelector('.tarjeta-archivo')) return;
-      celda.closest('[role="grid"]').classList.add('rejilla-archivos');
-      const t = document.createElement('div');
-      t.className = 'tarjeta-archivo';
-      t.innerHTML = '<span class="tarjeta-archivo__icono"><span class="material-symbols-outlined" aria-hidden="true"></span></span><span class="tarjeta-archivo__texto"><strong></strong><small></small></span><span class="material-symbols-outlined tarjeta-archivo__flecha" aria-hidden="true">chevron_right</span>';
-      t.querySelector('.tarjeta-archivo__icono span').textContent = datos[0];
-      t.querySelector('strong').textContent = nombre;
-      t.querySelector('small').textContent = datos[1];
+      rejilla.classList.add('rejilla-archivos');
+      celda.closest('[role="row"]').toggleAttribute('data-extra', Boolean(datos[2]));
       celda.classList.add('con-tarjeta');
       celda.querySelectorAll(':scope > .label').forEach((l) => { l.style.display = 'none'; });
-      celda.append(t);
+      celda.append(crearTarjeta('div', nombre, datos));
+    });
+    const primera = rejilla.querySelector('[role="row"][data-extra]');
+    if (!primera || rejilla.querySelector('.desplegable')) return;
+    primera.before(crearDesplegable(rejilla, 'Avanzado', 'Lo que casi nunca hay que tocar'));
+    // La biblioteca de fotos de Sveltia ya no tiene icono arriba: se entra desde aquí
+    const fotos = crearTarjeta('a', 'Todas las fotos subidas', ['perm_media', 'Ver, borrar o descargar']);
+    fotos.href = '#/assets/-/all';
+    fotos.classList.add('tarjeta-suelta');
+    fotos.setAttribute('data-extra', '');
+    primera.parentElement.append(fotos);
+  };
+
+  // ── Menú con nombres: sustituye a los iconos de Sveltia en la barra de arriba (abajo en el móvil) ──
+  const MENU = [
+    ['Inicio', 'home', '#/pages/inicio', /^#\/pages\/(inicio|pendientes)/],
+    ['Muebles', 'chair', '#/collections/productos', /^#\/collections\/productos/],
+    ['Cambio rápido', 'bolt', '#/pages/cambio-rapido', /^#\/pages\/cambio-rapido/],
+    ['La tienda', 'storefront', '#/collections/ajustes', /^#\/(collections\/ajustes|assets)/],
+    ['Cuenta', 'menu', '#/menu', /^#\/menu/], // solo en el móvil: en pantallas grandes la cuenta está arriba a la derecha
+  ];
+  const ponerMenu = () => {
+    document.querySelectorAll('[role="toolbar"][aria-label="Global"]').forEach((barra) => {
+      const iconos = barra.querySelector('[role="radiogroup"]');
+      const sitio = iconos?.parentElement;
+      if (!sitio) return;
+      let menu = barra.querySelector('.menu-panel');
+      if (!menu) {
+        menu = document.createElement('nav');
+        menu.className = 'menu-panel';
+        menu.setAttribute('aria-label', 'Menú del panel');
+        MENU.forEach(([nombre, icono, destino]) => {
+          const a = document.createElement('a');
+          a.href = destino;
+          if (destino === '#/menu') a.className = 'solo-movil';
+          a.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true"></span><span></span>';
+          a.children[0].textContent = icono;
+          a.children[1].textContent = nombre;
+          menu.append(a);
+        });
+        sitio.before(menu);
+        sitio.classList.add('iconos-sveltia');
+      }
+      MENU.forEach(([, , , aqui], i) => {
+        const a = menu.children[i];
+        const activo = aqui.test(location.hash);
+        if (activo !== a.hasAttribute('aria-current')) activo ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+      });
     });
   };
 
@@ -202,7 +297,7 @@
     pendiente = true;
     requestAnimationFrame(() => {
       pendiente = false;
-      try { colocarPasos(); pintarLista(); pintarArchivos(); ponerBotonTema(); } catch (e) { console.warn('panel-diseno', e); }
+      try { colocarPasos(); pintarLista(); pintarArchivos(); ponerMenu(); ponerBotonTema(); } catch (e) { console.warn('panel-diseno', e); }
     });
   };
   new MutationObserver(repasar).observe(document.documentElement, { childList: true, subtree: true, characterData: true });

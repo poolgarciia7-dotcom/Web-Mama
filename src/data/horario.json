@@ -1,0 +1,30 @@
+{
+  "lang": [
+    "es",
+    "ca",
+    "en"
+  ],
+  "horario": [
+    {
+      "dias": [
+        "Mo",
+        "We",
+        "Fr",
+        "Sa"
+      ],
+      "franjas": [
+        {
+          "abre": "09:30",
+          "cierra": "19:30"
+        }
+      ]
+    }
+  ],
+  "horarioEspecial": [],
+  "ca": {
+    "horarioEspecial": []
+  },
+  "en": {
+    "horarioEspecial": []
+  }
+}

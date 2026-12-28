@@ -81,6 +81,7 @@
     const [propuesta, setPropuesta] = useState('');
     const [estado, setEstado] = useState('');
     const [ocupado, setOcupado] = useState(false);
+    const [abierto, setAbierto] = useState(false);
     const [, setRepaso] = useState(0);
     const llave = llaveGemini();
     // Si se pone la llave en Ajustes del panel (o en otra pestaña), el botón aparece solo
@@ -100,7 +101,7 @@
     const [nuevaLlave, setNuevaLlave] = useState('');
 
     const generar = async () => {
-      if (!dato(entry, 'nombre')) return setEstado('Escribe primero el nombre del mueble (arriba).');
+      if (!dato(entry, 'nombre')) return setEstado('Escribe primero el nombre del mueble.');
       setOcupado(true);
       setEstado('Escribiendo una propuesta…');
       try {
@@ -130,6 +131,9 @@
       setNuevaLlave('');
       setRepaso((n) => n + 1);
     };
+
+    // Cerrado solo se ve el botón: la ficha queda más corta para quien no lo use
+    if (!abierto) return h('div', { className: 'ia' }, h('button', { type: 'button', className: 'ia__abrir', onClick: () => setAbierto(true) }, '✨ Ayúdame a escribirla'));
 
     return h(
       'div',
