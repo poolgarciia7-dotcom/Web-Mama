@@ -13,6 +13,12 @@ on:
     - cron: '5 23 * * *' # 00:05 en Madrid en invierno (01:05 en verano)
   workflow_dispatch:
 
+# Dominio propio, sin https:// ni www. Vacío = la web principal es la de GitHub.
+# Tiene que estar conectado en Cloudflare: con él puesto, la web vive ahí, Instagram
+# coge las fotos de ahí y la dirección de GitHub solo redirige al dominio.
+env:
+  DOMINIO: moblescerezales.es
+
 permissions:
   contents: read
   pages: write
@@ -25,6 +31,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      dominio: ${{ env.DOMINIO }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,15 +46,24 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
       # Muebles que hay que publicar en Instagram (lo usa el trabajo "instagram" de abajo)
-      - uses: actions/upload-artifact@v4
+      - if: env.DOMINIO == ''
+        uses: actions/upload-artifact@v4
         with:
           name: instagram
           path: dist/instagram/pendientes.json
           if-no-files-found: ignore
+      - if: env.DOMINIO != ''
+        name: Cambiar la web de GitHub por redirecciones al dominio
+        run: |
+          if curl -fsS --retry 3 --max-time 20 -o /dev/null "https://$DOMINIO/robots.txt"; then
+            node scripts/redirigir-dominio.mjs dist "https://$DOMINIO"
+          else
+            echo "::warning::https://$DOMINIO no responde: la dirección de GitHub sigue enseñando la web entera."
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
     needs: build
@@ -58,7 +75,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Copia en Cloudflare Pages. Va aparte: si falla, la web de GitHub se publica igual.
+  # Web en Cloudflare Pages: la principal si hay DOMINIO y, si no, una copia. Va aparte: si falla, la web de GitHub se publica igual.
   # Se construye de nuevo porque la dirección es otra (sin /Web-Mama).
   cloudflare:
     runs-on: ubuntu-latest
@@ -82,19 +99,27 @@ jobs:
       - if: steps.proyecto.outputs.web
         run: npm ci && npm run build
         env:
-          SITE_URL: ${{ steps.proyecto.outputs.web }}
+          SITE_URL: ${{ env.DOMINIO != '' && format('https://{0}', env.DOMINIO) || steps.proyecto.outputs.web }}
       - if: steps.proyecto.outputs.web
         name: Subir a Cloudflare Pages
         run: npx --yes wrangler@4 pages deploy dist --project-name="$PROYECTO" --branch=main --commit-dirty=true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - if: steps.proyecto.outputs.web && env.DOMINIO != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram
+          path: dist/instagram/pendientes.json
+          if-no-files-found: ignore
 
   # Publica en Instagram los muebles marcados en el panel con «Publicar en Instagram»
   # (una sola vez cada uno). Va después del despliegue porque Instagram descarga las
   # fotos desde la web. Sin el secreto INSTAGRAM_TOKEN no hace nada (ver GUIA-EDITAR.md).
   instagram:
-    needs: deploy
+    needs: [build, deploy, cloudflare]
+    # Con dominio, las fotos salen de Cloudflare: si esa publicación falla, se espera a la siguiente
+    if: ${{ !cancelled() && needs.deploy.result == 'success' && (needs.build.outputs.dominio == '' || needs.cloudflare.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write # para guardar src/data/instagram-publicados.json e instagram-historias.json
