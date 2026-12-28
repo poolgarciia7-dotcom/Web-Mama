@@ -47,6 +47,8 @@ There are no tests or linter. To check a GitHub Pages-style subpath build locall
 
 `.github/workflows/deploy.yml` builds on push to `main` and deploys to GitHub Pages, passing `SITE_URL` and `BASE_PATH` from `actions/configure-pages` into `astro.config.mjs`. CSS is inlined into every page (`build.inlineStylesheets: 'always'`): Pages' CDN keeps old HTML for about 10 min after a deploy, and old HTML pointing at a removed hashed CSS file rendered the site unstyled. Don't revert that. Pages must be set to "GitHub Actions" in repo settings.
 
+The `cloudflare` job in deploy.yml also publishes a second copy to Cloudflare Pages (project `mobles-cerezales`, built at the root, no `BASE_PATH`) when secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exist; `scripts/cloudflare-proyecto.sh` creates the project and outputs its real address. GitHub Pages stays the main site (Instagram photos come from it) until the own domain is connected. `public/_headers` keeps `*.pages.dev` out of Google.
+
 ## Sample content
 
 The `ejemplo-*` product folders, their placeholder photos and `src/assets/tienda/tienda-*.jpg` are demo data meant to be deleted once real products are added.
