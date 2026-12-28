@@ -108,17 +108,16 @@
     const [datosTienda, setDatosTienda] = useState({});
     useEffect(() => {
       let vivo = true;
-      getCollection('ajustes', 'tienda')
-        .then((e) => {
-          const t = e.getIn(['data']);
-          const js = t && t.toJS ? t.toJS() : {};
+      const leer = (archivo) => getCollection('ajustes', archivo).then((e) => e.getIn(['data'])?.toJS?.() || {});
+      Promise.all([leer('tienda'), leer('contacto')])
+        .then(([js, contacto]) => {
           const dir = js.direccion || {};
           if (vivo)
             setDatosTienda({
               direccion: [dir.calle, dir.ciudad].filter((v) => v && !String(v).includes('[PENDIENTE]')).join(', '),
               calle: valido(dir.calle),
               ciudad: [valido(dir.codigoPostal), valido(dir.ciudad)].filter(Boolean).join(' '),
-              telefono: js.telefono || '',
+              telefono: contacto.telefono || '',
               hashtags: js.instagram?.hashtags || '',
             });
         })
@@ -349,5 +348,5 @@
   }
 
   CMS.registerPreviewTemplate('productos', Producto);
-  CMS.registerPreviewStyle('vista-previa.css?v=37');
+  CMS.registerPreviewStyle('vista-previa.css?v=38');
 })();

@@ -18,10 +18,10 @@
   src: url(fuentes/fraunces-latin-wght-normal.woff2) format('woff2-variations');
 }
 
-/* /* Versión de esta hoja: panel-diseno.js la compara para pedir la nueva si el navegador guardó una antigua */
-:root { --panel-version: 37; }
+/* Versión de esta hoja: panel-diseno.js la compara para pedir la nueva si el navegador guardó una antigua */
+:root { --panel-version: 39; }
 
-:root repetido para ganar a los estilos del panel, que se cargan después. */
+/* :root repetido para ganar a los estilos del panel, que se cargan después. */
 :root:root:root {
   /* Tono rojo en lugar del azul: tiñe de cálido los grises de fondo. */
   --sui-base-hue: 0;
@@ -261,7 +261,8 @@ h2.title, .primary-toolbar h2 { font-weight: 700; }
   border-top: 1px solid var(--tarjeta-borde) !important;
 }
 .form-pasos > .paso-titulo + section.field[data-paso] { border-top-color: transparent !important; }
-.form-pasos > section.field[data-ancho='tercio'], .form-pasos > section.field[data-ancho='medio'] { border-right-width: 0; border-left-width: 0; }
+.form-pasos > section.field[data-paso]:not([data-lado-izq]) { border-left-width: 0; }
+.form-pasos > section.field[data-paso]:not([data-lado-der]) { border-right-width: 0; }
 .form-pasos > section.field[data-esquina] { border-bottom-width: 1px; }
 .form-pasos > section.field[data-esquina='izq'] { border-bottom-left-radius: 16px; }
 .form-pasos > section.field[data-esquina='der'] { border-bottom-right-radius: 16px; }
@@ -269,16 +270,6 @@ h2.title, .primary-toolbar h2 { font-weight: 700; }
 @container (min-width: 560px) {
   .form-pasos > section.field[data-ancho='tercio'] { flex: 0 0 33.333%; }
   .form-pasos > section.field[data-ancho='medio'] { flex: 0 0 50%; }
-  /* los campos en columnas no llevan raya entre ellos, solo los bordes exteriores */
-  .form-pasos > section.field[data-key-path='precio'], .form-pasos > section.field[data-key-path='expuesto'],
-  .form-pasos > section.field[data-key-path='medidas'], .form-pasos > section.field[data-key-path='plazoEntrega'],
-  .form-pasos > section.field[data-key-path='publicado'] { border-left-width: 1px; }
-  .form-pasos > section.field[data-key-path='destacado'] { border-right-width: 1px; }
-  .form-pasos > section.field[data-key-path='ofertaHasta'], .form-pasos > section.field[data-key-path='unidades'],
-  .form-pasos > section.field[data-key-path='material'], .form-pasos > section.field[data-key-path='configuracion'] { border-right-width: 1px; }
-}
-@container (max-width: 559.98px) {
-  .form-pasos > section.field[data-ancho] { border-left-width: 1px; border-right-width: 1px; }
 }
 .form-pasos > section.field[data-paso] > header h4 { font-size: .95rem; font-weight: 600; }
 .form-pasos > section.field[data-paso] .hint { font-size: .82rem; line-height: 1.45; }
@@ -315,7 +306,15 @@ h2.title, .primary-toolbar h2 { font-weight: 700; }
 [data-key-path='fotos'] .foto-campo__vista { width: 100%; }
 [data-key-path='fotos'] .foto-campo__botones { gap: .3rem; }
 [data-key-path='fotos'] .foto-campo__botones button { min-height: 30px; padding: .25rem .6rem; font-size: .8rem; }
-[data-key-path='fotos'] .toolbar.top .actions { display: none; }
+/* Sin ninguna puesta, el botón de añadir solo existe arriba */
+[data-key-path='fotos'] .toolbar.top:not(:has(+ .item-list:empty)) .actions { display: none; }
+
+/* Descripción: en el móvil el recuadro no se sale de la tarjeta */
+[data-key-path='body'] .sui.text-editor { max-width: 100%; box-sizing: border-box; }
+[data-key-path='body'] .lexical-root { max-width: 100%; box-sizing: border-box; }
+
+/* «Añadir foto» bien visible: es lo primero que hay que hacer */
+[data-key-path='fotos'] > .field-wrapper .toolbar button[data-label*='Añadir'] { min-height: 44px; padding-inline: 1rem; background: var(--sui-primary-accent-color); border-color: var(--sui-primary-accent-color); color: #fff; }
 
 /* Interruptores: un poco más grandes y en rojo de marca */
 .form-pasos .sui.switch { transform-origin: left center; }
@@ -349,7 +348,7 @@ h2.title, .primary-toolbar h2 { font-weight: 700; }
 [data-key-path='colores'] .item > .header .center { display: none; }
 [data-key-path='colores'] .item-body section.field { padding: .5rem .75rem; }
 [data-key-path='colores'] .item-body .hint { display: none; }
-[data-key-path='colores'] .toolbar.top .actions { display: none; }
+[data-key-path='colores'] .toolbar.top:not(:has(+ .item-list:empty)) .actions { display: none; }
 /* La tienda: que la tarjeta no se corte */
 .rejilla-archivos [role='row'] > .grid-cell.con-tarjeta { height: auto !important; overflow: visible !important; max-height: none !important; }
 .rejilla-archivos [role='row'] { height: auto !important; }
@@ -365,29 +364,65 @@ h2.title, .primary-toolbar h2 { font-weight: 700; }
 .form-pasos section.field[data-field-type='number'] .has-extra-labels .sui.number-input { width: auto; flex: 1 1 0; }
 .form-pasos section.field[data-field-type='boolean'] .after-input { white-space: normal; min-width: 0; flex: 1 1 0; }
 
+/* ── «Más opciones» (ficha) y «Avanzado» (La tienda) ── */
+.desplegable { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 60px; margin: 1.6rem 0 0; padding: .8rem 1.25rem; border: 1px dashed var(--sui-primary-border-color, #ccc); border-radius: 16px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.desplegable:hover { border-color: #d84a4a; }
+.desplegable:focus-visible { outline: 2px solid var(--sui-primary-accent-color-text); outline-offset: 2px; }
+.desplegable__texto { display: grid; gap: .15rem; }
+.desplegable strong { font-size: 1.05rem; font-weight: 600; }
+.desplegable small { font-size: .88rem; color: var(--sui-secondary-foreground-color, #777); }
+.desplegable .material-symbols-outlined { transition: transform .15s; }
+.desplegable[aria-expanded='true'] .material-symbols-outlined { transform: rotate(180deg); }
+:is(.form-pasos, .rejilla-archivos):not(.extras-abiertos) [data-extra] { display: none !important; }
+.rejilla-archivos .desplegable { grid-column: 1 / -1; margin-top: .5rem; }
+a.tarjeta-suelta { min-height: 120px; box-sizing: border-box; padding-inline: 2.4rem 2.2rem; border: 1px solid var(--tarjeta-borde); border-radius: 16px; background: var(--tarjeta-fondo); color: inherit; text-decoration: none !important; }
+a.tarjeta-suelta:hover { border-color: var(--sui-primary-accent-color); }
+.form-pasos > section.field[data-key-path='notasIA'] > header { display: none; }
+
+/* ── Menú con nombres (en lugar de los iconos de Sveltia) ── */
+.iconos-sveltia { display: none !important; }
+.menu-panel { display: flex; gap: .25rem; margin-left: .25rem; }
+.menu-panel a { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: 0 .8rem; border-radius: 10px; color: inherit; font-size: .95rem; font-weight: 600; text-decoration: none !important; white-space: nowrap; }
+.menu-panel a:hover { background: hsl(0 0% 50% / 14%); }
+.menu-panel a[aria-current] { background: #c62828; color: #fff; }
+.menu-panel .material-symbols-outlined { font-size: 20px; }
+/* «Muebles» y «La tienda» ya están en el menú y «Nuevo» en la lista: sobran la columna de colecciones y el «+» de arriba */
+#page-container .resizable-pane:has(> nav.primary-sidebar [aria-controls='collection-container']),
+#page-container .resizable-pane:has(> nav.primary-sidebar [aria-controls='collection-container']) + .resizable-handle,
+[role='toolbar'][aria-label='Global'] button[aria-label='Crear una entrada o recurso'] { display: none !important; }
+#page-container .resizable-pane-group:has(> .resizable-pane > nav.primary-sidebar [aria-controls='collection-container']) > .resizable-pane:last-child { flex: 1 1 100% !important; width: 100% !important; }
+/* El buscador se encoge para que quepan el menú y los botones de la derecha */
+.sui.toolbar[role='toolbar'][aria-label='Global'] { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; }
+.sui.toolbar[role='toolbar'][aria-label='Global'] .buttons { grid-row: 1; grid-column: 1; width: auto !important; min-width: 0; }
+.sui.toolbar[role='toolbar'][aria-label='Global'] .buttons + * ~ .buttons { grid-column: 3; justify-content: flex-end; }
+.sui.toolbar[role='toolbar'][aria-label='Global'] .sui.search-bar { grid-row: 1; grid-column: 2; justify-self: center; width: min(100%, 420px) !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
+.sui.bottom-navigation .toolbar[role='toolbar'][aria-label='Global'] { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .menu-panel a { padding: 0 .65rem; }
+  [role='toolbar'][aria-label='Global']:has(.sui.search-bar) .menu-panel .material-symbols-outlined { display: none; }
+}
+.menu-panel .solo-movil { display: none; }
+/* Móvil: menú abajo, con el nombre debajo del icono */
+.bottom-navigation .menu-panel { width: 100%; margin: 0; gap: 0; }
+.bottom-navigation .menu-panel a { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: .1rem; min-width: 0; min-height: 48px; padding: 0 .25rem; font-size: .72rem; }
+.bottom-navigation .menu-panel a .material-symbols-outlined { display: inline !important; }
+.bottom-navigation .menu-panel .solo-movil { display: inline-flex; }
+
 /* ── Página Inicio (inicio.js) ── */
-.inicio { max-width: 1200px; }
+.inicio { max-width: 1000px; }
 .inicio a { text-decoration: none !important; }
 .inicio-lista a:hover, .inicio-bloque header a:hover { text-decoration: underline !important; }
-.inicio-accesos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
-.inicio-acceso { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1rem; border-radius: 10px; border: 1px solid var(--tarjeta-borde); background: var(--tarjeta-fondo); color: inherit; text-decoration: none; font-weight: 600; }
+.inicio-accesos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 0 0 1.5rem; }
+.inicio-acceso { display: flex; align-items: center; gap: 1rem; min-height: 92px; box-sizing: border-box; padding: 1rem 1.25rem; border-radius: 16px; border: 1px solid var(--tarjeta-borde); background: var(--tarjeta-fondo); box-shadow: var(--tarjeta-sombra); color: inherit; }
 .inicio-acceso:hover { border-color: #d84a4a; }
+.inicio-acceso .material-symbols-outlined { font-size: 30px; color: #d84a4a; }
+.inicio-acceso strong { display: block; font-size: 1.1rem; font-weight: 600; }
+.inicio-acceso small { font-size: .9rem; color: var(--sui-secondary-foreground-color, #777); }
 .inicio-acceso--principal { background: #c62828; border-color: #c62828; color: #fff; }
 .inicio-acceso--principal:hover { background: #a91f1f; }
-.inicio-acceso .material-symbols-outlined { font-size: 20px; }
-.inicio-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: .8rem; margin-bottom: 1.25rem; }
-.inicio-cifra { display: flex; gap: .8rem; align-items: flex-start; padding: 1rem; border-radius: 14px; border: 1px solid var(--tarjeta-borde); background: var(--tarjeta-fondo); box-shadow: var(--tarjeta-sombra); color: inherit; text-decoration: none; }
-a.inicio-cifra:hover { border-color: #d84a4a; }
-.inicio-cifra__icono { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: hsl(0 0% 50% / 14%); flex: none; }
-.inicio-cifra__texto { display: grid; line-height: 1.25; }
-.inicio-cifra__texto strong { font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.inicio-cifra__texto small { color: var(--sui-secondary-foreground-color, #777); margin-top: .15rem; }
-.inicio-cifra--ok .inicio-cifra__icono { background: hsl(142 60% 40% / 18%); color: hsl(142 55% 45%); }
-.inicio-cifra--marca .inicio-cifra__icono { background: hsl(0 70% 50% / 16%); color: #e05555; }
-.inicio-cifra--aviso .inicio-cifra__icono { background: hsl(38 90% 50% / 18%); color: hsl(38 85% 50%); }
-.inicio-cifra--info .inicio-cifra__icono { background: hsl(210 80% 55% / 16%); color: hsl(210 75% 60%); }
-.inicio-cifra--apagado { opacity: .8; }
-.inicio-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: .8rem; align-items: start; }
+.inicio-acceso--principal :is(.material-symbols-outlined, small) { color: #fff; }
+.inicio-resumen { margin: 0 0 1.25rem; font-size: 1.05rem; }
+.inicio-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: .8rem; align-items: start; }
 .inicio-bloque { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--tarjeta-borde); background: var(--tarjeta-fondo); box-shadow: var(--tarjeta-sombra); }
 .inicio-bloque header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
 .inicio-bloque h2 { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.05rem; }
@@ -399,9 +434,9 @@ a.inicio-cifra:hover { border-color: #d84a4a; }
 .inicio-lista a { color: inherit; font-weight: 600; }
 .inicio-lista small { display: block; color: var(--sui-secondary-foreground-color, #777); }
 .inicio-lista strong.rojo { color: #e05555; }
-.inicio-lista strong.ambar { color: hsl(38 85% 50%); }
 .inicio-lista strong.verde { color: hsl(142 55% 45%); }
 .inicio-vacio, .inicio-cargando { color: var(--sui-secondary-foreground-color, #777); }
+@media (max-width: 600px) { .inicio-accesos { grid-template-columns: 1fr; } .inicio-acceso { min-height: 76px; } }
 
 /* ── Pantallas táctiles (iPad, móvil): botones y esquinas de recorte a la medida del dedo ── */
 @media (pointer: coarse) {

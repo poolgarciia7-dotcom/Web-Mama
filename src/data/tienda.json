@@ -9,20 +9,6 @@
   "descripcion": "Tienda de muebles familiar. Seleccionamos piezas de calidad para cada rincón de la casa.",
   "historia": "Mobles Cerezales es una tienda de muebles con más de cuarenta años de experiencia en el sector.\n\nFue fundada por Argimiro, que en sus principios restauraba muebles usados para después venderlos. Poco después empezó a trabajar con muebles nuevos.\n\nSu hija Pili se hizo cargo del negocio familiar hace ya más de diez años, quien le ha dado un toque de modernidad a la tienda.\n\nMobles Cerezales está especializada en la venta de recibidores, mesas de comedor y de centro, sillas, sofás, sillones, zapateros y muchos otros muebles variados de pequeñas dimensiones.\n\nLa dirección de trabajo de la tienda es la satisfacción del cliente y el servicio personalizado.",
   "anioFundacion": "",
-  "aviso": {
-    "activo": true,
-    "texto": "Ejemplo de aviso: rebajas de invierno hasta el 31 de enero. Cámbialo o desactívalo en el panel.",
-    "hasta": "",
-    "enlace": "/catalogo/",
-    "estilo": "cerrado"
-  },
-  "fotos": [
-    "/src/assets/tienda/pexels-cottonbro-6127386.webp",
-    "/src/assets/tienda/pexels-cottonbro-6114339.webp",
-    "/src/assets/tienda/pexels-blackcurrant-great-2016663774-35378675.webp",
-    "/src/assets/tienda/pexels-tima-miroshnichenko-6830012.webp",
-    "/src/assets/tienda/pexels-dale-38935137.webp"
-  ],
   "videoPortada": "/media/10959786-hd_1280_720_30fps.mp4",
   "fondos": {
     "historia": "/src/assets/tienda/pexels-mori-dad-2159761098-36724156.webp",
@@ -36,32 +22,12 @@
     "antes": "",
     "despues": ""
   },
-  "telefono": "+34 600 000 000",
-  "whatsapp": "34600000000",
-  "email": "moblescerezales@hotmail.com",
   "direccion": {
     "calle": "Carrer Castillejos, 158 (Paradas B776-B779) - Mercat dels Encants",
     "codigoPostal": "08013",
     "ciudad": "Barcelona",
     "provincia": "Barcelona"
   },
-  "horario": [
-    {
-      "dias": [
-        "Mo",
-        "We",
-        "Fr",
-        "Sa"
-      ],
-      "franjas": [
-        {
-          "abre": "09:30",
-          "cierra": "19:30"
-        }
-      ]
-    }
-  ],
-  "horarioEspecial": [],
   "llegar": {
     "transporte": "",
     "aparcamiento": ""
@@ -109,22 +75,24 @@
     "eslogan": "Mobles amb història per a la teva llar",
     "descripcion": "Botiga de mobles familiar. Seleccionem peces de qualitat per a cada racó de casa.",
     "historia": "Mobles Cerezales és una botiga de mobles amb més de quaranta anys d'experiència en el sector.\n\nVa ser fundada per Argimiro, que en els seus inicis restaurava mobles usats per a després vendre'ls. Poc després va començar a treballar amb mobles nous.\n\nLa seva filla Pili es va fer càrrec del negoci familiar fa ja més de deu anys, i li ha donat un toc de modernitat a la botiga.\n\nMobles Cerezales està especialitzada en la venda de rebedors, taules de menjador i de centre, cadires, sofàs, mecenes, sabaters i molts altres mobles variats de petites dimensions.\n\nLa línia de treball de la botiga és la satisfacció del client i el servei personalitzat.",
-    "aviso": {
-      "texto": "Exemple d'avís: rebaixes d'hivern fins al 31 de gener. Canvia'l o desactiva'l al panell."
-    },
     "antesDespues": {
       "titulo": "D'una habitació buida a una llar"
+    },
+    "llegar": {
+      "transporte": "",
+      "aparcamiento": ""
     }
   },
   "en": {
     "eslogan": "Furniture with history for your home",
     "descripcion": "A family-run furniture shop. We choose quality pieces for every corner of your home.",
     "historia": "Mobles Cerezales is a furniture store with more than forty years of experience in the sector.\n\nIt was founded by Argimiro, who initially restored used furniture to sell later. Shortly after, he began working with new furniture.\n\nHis daughter Pili took over the family business more than ten years ago, bringing a touch of modernity to the store.\n\nMobles Cerezales specializes in the sale of hall furniture, dining and coffee tables, chairs, sofas, armchairs, shoe racks, and many other small-sized furniture items.\n\nThe store's guiding principle is customer satisfaction and personalized service.",
-    "aviso": {
-      "texto": "Sample notice: winter sale until 31 January. Change or turn it off in the panel."
-    },
     "antesDespues": {
       "titulo": "From an empty room to a home"
+    },
+    "llegar": {
+      "transporte": "",
+      "aparcamiento": ""
     }
   }
 }

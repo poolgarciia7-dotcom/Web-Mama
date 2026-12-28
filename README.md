@@ -29,7 +29,7 @@ Nombre, teléfono, WhatsApp, dirección, horario, redes, fotos de la tienda, ser
 **secciones del catálogo** están en `src/data/*.json` y se editan desde el panel `/admin/`. Todo lo marcado con `[PENDIENTE]` son datos
 de relleno. Los colores están al principio de [`src/styles/global.css`](src/styles/global.css).
 
-- **Fotos de la tienda**: panel → La tienda → Datos de la tienda → Fotos de la tienda (se guardan en
+- **Fotos de la tienda**: panel → La tienda → Fotos de la tienda (se guardan en
   `src/assets/tienda/`). La primera es la foto grande de portada. Las `tienda-*.jpg` actuales son de relleno.
 - **Logo**: `src/assets/logo.png`.
 - **Secciones del catálogo**: panel → La tienda → Secciones del catálogo (o `src/data/secciones.json`).
