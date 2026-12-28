@@ -172,7 +172,7 @@
               { className: 'inicio-lista' },
               h('li', null, h('strong', null, Object.keys(publicados).length), ' publicados'),
               enCola.length
-                ? h('li', null, h('strong', { className: 'ambar' }, enCola.length), ' en cola: ', enCola.map((m) => m.nombre).join(', '), h('small', null, 'Se publican solos unos minutos después de guardar (3 cada vez).'))
+                ? h('li', null, h('strong', { className: 'ambar' }, enCola.length), ' en cola: ', enCola.map((m) => m.nombre).join(', '), h('small', null, 'Se publican solos en unos minutos.'))
                 : h('li', null, 'Nada en cola.'),
               ...ultimosIg.map((p) =>
                 h(
@@ -201,7 +201,7 @@
                       h('small', null, e.cerrado !== false || !(e.franjas || []).length ? 'Cerrado' : e.franjas.map((f) => `${f.abre}–${f.cierra}`).join(' y ')),
                     ),
                   )
-                : h('li', null, 'No hay festivos ni vacaciones apuntados.', h('small', null, 'Se ponen en La tienda › Datos de la tienda › Horario especial.')),
+                : h('li', null, 'Sin festivos ni vacaciones.'),
             ),
           ),
           h(
@@ -219,7 +219,7 @@
                       h('small', null, [haceCuanto(c.commit?.author?.date), c.author?.login === 'github-actions[bot]' || /\[bot\]/.test(c.commit?.author?.name || '') ? 'automático' : c.commit?.author?.name].filter(Boolean).join(' · ')),
                     ),
                   ),
-                  h('li', { className: 'inicio-nota' }, h('small', null, 'Los cambios tardan unos 3 minutos en verse en la web.')),
+                  h('li', { className: 'inicio-nota' }, h('small', null, 'Tardan unos 3 minutos en verse en la web.')),
                 )
               : h('p', { className: 'inicio-vacio' }, 'No se han podido leer.'),
           ),
@@ -231,7 +231,7 @@
       'div',
       { className: 'rapido inicio' },
       h('h1', null, `${saludo} 👋`),
-      h('p', { className: 'rapido__intro' }, `Hoy es ${fechaHoy}. Esto es lo que hay en la web ahora mismo.`),
+      h('p', { className: 'rapido__intro' }, `Hoy es ${fechaHoy}.`),
       accesos,
       error ? h('p', { className: 'rapido__error' }, error) : null,
       !datos && !error ? h('p', { className: 'inicio-cargando' }, 'Leyendo la web…') : null,

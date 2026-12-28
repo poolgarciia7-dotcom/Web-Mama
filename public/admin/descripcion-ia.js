@@ -116,7 +116,7 @@
     const copiar = async () => {
       try {
         await navigator.clipboard.writeText(propuesta);
-        setEstado('✓ Copiado. Pégalo en «Descripción» (Ctrl+V o mantén pulsado y Pegar) y cámbialo a tu gusto.');
+        setEstado('✓ Copiado. Pégalo en «Descripción».');
       } catch {
         setEstado('No se ha podido copiar solo: selecciona el texto y cópialo a mano.');
       }
@@ -139,7 +139,7 @@
         className: 'ia__notas',
         rows: 2,
         value: value || '',
-        placeholder: 'Opcional: detalles para la IA. Ej.: «hecho a mano, cajones con cierre suave, ideal para pisos pequeños»',
+        placeholder: 'Detalles para la IA. Ejemplo: hecho a mano, cierre suave',
         onChange: (e) => onChange(e.target.value),
       }),
       llave
@@ -152,7 +152,7 @@
         : h(
             'form',
             { className: 'ia__llave', onSubmit: guardarLlave },
-            h('span', null, 'No encuentro la llave de Google Gemini en este navegador. Si ya la pusiste para traducir, se usa sola (puede que la pusieras en otro navegador u ordenador). Si no, sácala gratis en ', h('a', { href: 'https://aistudio.google.com/api-keys', target: '_blank', rel: 'noopener' }, 'aistudio.google.com'), ' y pégala aquí:'),
+            h('span', null, 'Falta la llave de Google Gemini en este navegador. Sácala gratis en ', h('a', { href: 'https://aistudio.google.com/api-keys', target: '_blank', rel: 'noopener' }, 'aistudio.google.com'), ' y pégala aquí:'),
             h('input', { type: 'password', value: nuevaLlave, onChange: (e) => setNuevaLlave(e.target.value), placeholder: 'AIza…', 'aria-label': 'Llave de Gemini', autoComplete: 'off' }),
             h('button', { type: 'submit' }, 'Guardar llave'),
           ),
@@ -161,7 +161,7 @@
         ? h(
             'div',
             { className: 'ia__propuesta' },
-            h('p', { className: 'ia__aviso' }, 'Propuesta (revísala antes de usarla: la IA se puede equivocar):'),
+            h('p', { className: 'ia__aviso' }, 'Propuesta (revísala, la IA se puede equivocar):'),
             h('textarea', { rows: 7, value: propuesta, onChange: (e) => setPropuesta(e.target.value), 'aria-label': 'Propuesta de descripción' }),
           )
         : null,

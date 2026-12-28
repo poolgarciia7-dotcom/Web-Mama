@@ -172,7 +172,7 @@
         'div',
         { className: 'rapido-fila__nombre' },
         h('a', { href: `#/collections/productos/entries/${prod.carpeta}/index` }, prod.nombre),
-        h('small', null, [prod.categoria, prod.publicado ? null : 'Borrador (no sale en la web)'].filter(Boolean).join(' · ')),
+        h('small', null, [prod.categoria, prod.publicado ? null : 'Borrador'].filter(Boolean).join(' · ')),
       ),
       h(
         'div',
@@ -258,7 +258,7 @@
     return h(
       'div',
       { className: 'rapido' },
-      h('p', { className: 'rapido__intro' }, 'Marca un mueble como vendido, ponle una oferta u ocúltalo con un clic. Cada cambio se guarda al momento y sale en la web en 2 o 3 minutos.'),
+      h('p', { className: 'rapido__intro' }, 'Se guarda al momento y sale en la web en 2 o 3 minutos.'),
       error ? h('p', { className: 'rapido__error' }, error) : null,
       !productos && !error ? h('p', null, 'Cargando los muebles…') : null,
       productos

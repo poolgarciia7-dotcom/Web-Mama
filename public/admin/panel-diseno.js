@@ -4,7 +4,7 @@
 // solo pierde parte de este aspecto.
 (() => {
   // ── Si el navegador guardó una hoja de estilos antigua, se pide la nueva ──
-  const VERSION_CSS = '36';
+  const VERSION_CSS = '37';
   const comprobarCss = () => {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--panel-version').trim();
     if (v === VERSION_CSS || document.querySelector('link[data-panel-nuevo]')) return;
@@ -127,12 +127,12 @@
 
   // ── La tienda: cada archivo como tarjeta con icono y explicación ──
   const ARCHIVOS = {
-    'Datos de la tienda': ['storefront', 'Contacto, dirección, horario, fotos, banners y opiniones.'],
-    Servicios: ['local_shipping', 'Entrega, montaje y lo que ofrecéis además de vender.'],
-    'Cómo comprar': ['shopping_bag', 'Pasos para comprar, formas de pago y preguntas frecuentes.'],
-    'Estancias (inspiración)': ['weekend', 'Las tarjetas de salón, dormitorio… de la página de inicio.'],
-    'Muestrario de acabados': ['palette', 'Maderas, tejidos y colores para la página de acabados.'],
-    'Secciones del catálogo': ['category', 'Las secciones por tipo de mueble y su foto.'],
+    'Datos de la tienda': ['storefront', 'Contacto, horario, fotos y opiniones'],
+    Servicios: ['local_shipping', 'Entrega, montaje…'],
+    'Cómo comprar': ['shopping_bag', 'Pasos y preguntas frecuentes'],
+    'Estancias (inspiración)': ['weekend', 'Salón, dormitorio…'],
+    'Muestrario de acabados': ['palette', 'Maderas, tejidos y colores'],
+    'Secciones del catálogo': ['category', 'Tipos de mueble'],
   };
   const pintarArchivos = () => {
     document.querySelectorAll('[role="grid"][aria-label="Archivos"] [role="row"] .grid-cell.title').forEach((celda) => {

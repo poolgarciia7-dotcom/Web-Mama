@@ -160,9 +160,9 @@
     const hueco = (texto) => h('div', { className: 'sin-foto' }, h('span', null, '📷'), texto);
 
     const avisos = [];
-    if (!d.publicado) avisos.push(h('p', { key: 'oculto', className: 'aviso aviso--oculto' }, '📝 Borrador: este mueble no se ve en la web mientras "Publicado en la web" esté apagado.'));
-    if (!d.fotos.length) avisos.push(h('p', { key: 'foto', className: 'aviso' }, 'Consejo: añade al menos una foto. La primera es la que sale en el catálogo.'));
-    if (d.destacado) avisos.push(h('p', { key: 'dest', className: 'aviso aviso--ok' }, '⭐ Sale en la pestaña Destacados, en "Nuestra selección".'));
+    if (!d.publicado) avisos.push(h('p', { key: 'oculto', className: 'aviso aviso--oculto' }, '📝 Borrador: no se ve en la web.'));
+    if (!d.fotos.length) avisos.push(h('p', { key: 'foto', className: 'aviso' }, 'Añade al menos una foto.'));
+    if (d.destacado) avisos.push(h('p', { key: 'dest', className: 'aviso aviso--ok' }, '⭐ Sale en Destacados.'));
 
     const detalles = [
       ['Medidas', d.medidas],
@@ -273,11 +273,11 @@
         `✅ Ya se publicó en Instagram el ${yaPublicado.fecha}. No se vuelve a publicar. `,
         yaPublicado.enlace ? h('a', { href: yaPublicado.enlace, target: '_blank', rel: 'noopener' }, 'Ver publicación') : null,
       );
-    else if (!d.instagram) estado = h('p', { className: 'aviso' }, 'Marca «Publicar en Instagram» (abajo del todo) para que se publique así al guardar.');
-    else if (!d.publicado) estado = h('p', { className: 'aviso aviso--oculto' }, 'Se publicará en Instagram cuando enciendas «Publicado en la web».');
+    else if (!d.instagram) estado = h('p', { className: 'aviso' }, 'Marca «Publicar en Instagram» para publicarlo así.');
+    else if (!d.publicado) estado = h('p', { className: 'aviso aviso--oculto' }, 'Se publicará cuando enciendas «Publicado en la web».');
     else if (d.disponibilidad === 'vendido') estado = h('p', { className: 'aviso aviso--oculto' }, 'Los muebles vendidos no se publican en Instagram.');
-    else if (!fotos.length) estado = h('p', { className: 'aviso aviso--oculto' }, 'Añade al menos una foto: sin fotos no se puede publicar en Instagram.');
-    else estado = h('p', { className: 'aviso aviso--ok' }, '📸 Al guardar se publicará en Instagram (tarda unos 5 minutos).');
+    else if (!fotos.length) estado = h('p', { className: 'aviso aviso--oculto' }, 'Sin fotos no se puede publicar en Instagram.');
+    else estado = h('p', { className: 'aviso aviso--ok' }, '📸 Al guardar se publica en Instagram (unos 5 minutos).');
 
     return h(
       'section',
@@ -306,7 +306,7 @@
     let estado = null;
     if (yaHistoria) estado = h('p', { className: 'aviso aviso--ok' }, `✅ La historia ya se publicó el ${yaHistoria.fecha}. No se vuelve a publicar.`);
     else if (d.instagram && d.publicado && d.disponibilidad !== 'vendido' && portada)
-      estado = h('p', { className: 'aviso aviso--ok' }, '📱 Al guardar se publicará también esta historia, justo después de la publicación.');
+      estado = h('p', { className: 'aviso aviso--ok' }, '📱 Al guardar se publica también esta historia.');
 
     return h(
       'section',
@@ -349,5 +349,5 @@
   }
 
   CMS.registerPreviewTemplate('productos', Producto);
-  CMS.registerPreviewStyle('vista-previa.css?v=36');
+  CMS.registerPreviewStyle('vista-previa.css?v=37');
 })();
