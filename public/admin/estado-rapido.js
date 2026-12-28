@@ -171,7 +171,7 @@
       h(
         'div',
         { className: 'rapido-fila__nombre' },
-        h('a', { href: `#/collections/productos/entries/${prod.carpeta}` }, prod.nombre),
+        h('a', { href: `#/collections/productos/entries/${prod.carpeta}/index` }, prod.nombre),
         h('small', null, [prod.categoria, prod.publicado ? null : 'Borrador (no sale en la web)'].filter(Boolean).join(' · ')),
       ),
       h(

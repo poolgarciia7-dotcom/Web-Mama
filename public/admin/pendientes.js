@@ -182,7 +182,7 @@
                         h(
                           'div',
                           { className: 'rapido-fila__nombre' },
-                          h('a', { href: `#/collections/productos/entries/${m.carpeta}` }, m.nombre),
+                          h('a', { href: `#/collections/productos/entries/${m.carpeta}/index` }, m.nombre),
                           m.borrador ? h('small', null, 'Borrador (no sale en la web)') : null,
                         ),
                         h('ul', { className: 'pend-faltas' }, m.faltas.map((f, i) => h('li', { key: i, className: `pend-falta pend-falta--${f.tipo}` }, f.texto))),
