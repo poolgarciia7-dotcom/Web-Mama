@@ -229,6 +229,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
               ))}
             </div>
           )}
+          <small class="resenas__nota">{t(lang, 'inicio.opinionesNota')}</small>
         </div>
       ) : (
         <p>{t(lang, 'inicio.opinionesTexto')}</p>
