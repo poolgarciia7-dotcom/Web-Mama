@@ -33,7 +33,7 @@ Dirección del panel (cuando la web esté publicada):
 
 ## Uso diario
 
-El panel se abre en **modo oscuro**. Si prefieres el claro: icono de tu cuenta (arriba a la derecha) › **Ajustes** › **Apariencia**.
+El panel se abre en **modo oscuro**. Para cambiar a claro (o volver a oscuro), pulsa el **sol/luna** de la barra de arriba, a la derecha.
 
 ### Añadir un mueble
 1. **Productos** → **Nuevo**.
