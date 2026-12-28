@@ -100,6 +100,17 @@ collections:
         value_field: '{{secciones.*.id}}'
         display_fields: ['{{secciones.*.nombre}}']
         search_fields: ['{{secciones.*.nombre}}']
+      - name: estancias
+        label: Estancias donde encaja
+        widget: relation
+        collection: ajustes
+        file: estancias
+        value_field: '{{estancias.*.id}}'
+        display_fields: ['{{estancias.*.nombre}}']
+        search_fields: ['{{estancias.*.nombre}}']
+        multiple: true
+        required: false
+        i18n: duplicate
       - name: fotos
         label: Fotos
         label_singular: foto
@@ -144,6 +155,20 @@ collections:
         widget: boolean
         default: true
         after_input: 'Apagado = borrador'
+
+      # Instagram (se publica al desplegar: .github/workflows/deploy.yml + scripts/publicar-instagram.mjs)
+      - name: instagram
+        label: Publicar en Instagram
+        widget: boolean
+        default: false
+        required: false
+        after_input: 'Se publica al guardar, una sola vez, con historia'
+        hint: 'El mueble tiene que estar publicado en la web'
+      - name: textoInstagram
+        label: Texto propio para Instagram
+        widget: text
+        required: false
+        hint: 'Vacío = texto automático'
 
       # Detrás del botón «Más opciones» (PASOS con extra: true en panel-diseno.js)
       # Oferta y unidades
@@ -209,17 +234,6 @@ collections:
       - { name: configuracion, label: Qué se puede cambiar, widget: string, required: false, i18n: true, hint: 'Ejemplo: *3 medidas y 40 telas*' }
 
       # Dónde sale en la web
-      - name: estancias
-        label: Estancias donde encaja
-        widget: relation
-        collection: ajustes
-        file: estancias
-        value_field: '{{estancias.*.id}}'
-        display_fields: ['{{estancias.*.nombre}}']
-        search_fields: ['{{estancias.*.nombre}}']
-        multiple: true
-        required: false
-        i18n: duplicate
       - name: destacado
         label: Destacar
         widget: boolean
@@ -232,20 +246,6 @@ collections:
         type: date
         default: '{{now}}'
         required: false
-
-      # Instagram (se publica al desplegar: .github/workflows/deploy.yml + scripts/publicar-instagram.mjs)
-      - name: instagram
-        label: Publicar en Instagram
-        widget: boolean
-        default: false
-        required: false
-        after_input: 'Se publica al guardar, una sola vez, con historia'
-        hint: 'El mueble tiene que estar publicado en la web'
-      - name: textoInstagram
-        label: Texto propio para Instagram
-        widget: text
-        required: false
-        hint: 'Vacío = texto automático'
 
   # ───────────────────────── Ajustes de la web ─────────────────────────
   - name: ajustes
