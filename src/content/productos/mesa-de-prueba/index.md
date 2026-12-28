@@ -9,7 +9,7 @@ estancias:
   - salon-comedor
 fotos:
   - pasted-image-1796664979656.png
-precio: 150
+precio: 100
 precioAnterior: null
 ofertaHasta: ''
 disponibilidad: disponible
