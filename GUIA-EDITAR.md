@@ -145,6 +145,17 @@ Usamos **Cloudflare Web Analytics**: cuenta visitas y páginas más vistas sin c
 4. En el panel: **La tienda → Datos de la tienda → Estadísticas de visitas** → pégalo y guarda.
 Las visitas aparecen en ese mismo apartado de Cloudflare al rato. La política de cookies lo menciona sola cuando está activado.
 
+## Publicar la web en Cloudflare (gratis)
+Lo hace Pol una sola vez (unos 10 minutos). La web de GitHub sigue funcionando igual mientras tanto.
+1. **Número de cuenta**: entra en <https://dash.cloudflare.com>. En la dirección del navegador, después de `dash.cloudflare.com/`, sale un código largo de letras y números (32 caracteres). Cópialo: es el identificador de la cuenta.
+2. **Llave**: abre <https://dash.cloudflare.com/profile/api-tokens> → **Create Token** → abajo del todo, **Create Custom Token → Get started**. *Token name*: `Web Mobles Cerezales`. En *Permissions* elige **Account · Cloudflare Pages · Edit**. Pulsa **Continue to summary → Create Token** y copia la llave (solo se enseña una vez). Es como una contraseña: no la mandes por chat ni por correo.
+3. En GitHub: abre <https://github.com/poolgarciia7-dotcom/Web-Mama/settings/secrets/actions> → **New repository secret** y crea dos:
+   - *Name* `CLOUDFLARE_ACCOUNT_ID`, *Secret*: el código del paso 1.
+   - *Name* `CLOUDFLARE_API_TOKEN`, *Secret*: la llave del paso 2.
+4. En GitHub → **Actions → Publicar web → Run workflow**. En unos 3 minutos la web está también en Cloudflare. La dirección exacta sale en el trabajo **cloudflare** (algo como `https://mobles-cerezales.pages.dev`).
+- Esa dirección es de prueba y está oculta para Google. La definitiva será el dominio propio, que se conecta en Cloudflare.
+- En la dirección nueva el panel pide la llave de GitHub otra vez, porque cada navegador la guarda por dirección.
+
 ## Entrar con un botón en vez de pegar la llave (opcional)
 Ahora se entra pegando la llave (*token*). Se puede cambiar por un botón **Iniciar sesión con GitHub**. Hay que hacerlo una vez (unos 15 minutos) y lo hace Pol:
 1. Con la cuenta de Cloudflare del apartado anterior, abre <https://github.com/sveltia/sveltia-cms-auth> y pulsa **Deploy to Cloudflare Workers**. Al terminar, copia la dirección del *Worker* (algo como `https://sveltia-cms-auth.tunombre.workers.dev`).

@@ -1,0 +1,6 @@
+# Solo lo lee Cloudflare Pages (GitHub Pages lo ignora).
+# La dirección de pruebas *.pages.dev no debe salir en Google: la buena será el dominio propio.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
