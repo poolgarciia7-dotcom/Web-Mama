@@ -6,5 +6,65 @@
   "mesa-de-prueba": {
     "fecha": "2026-12-09",
     "id": "18110556379984191"
+  },
+  "ejemplo-butaca-lectura": {
+    "fecha": "2026-12-29",
+    "id": "18160438687546816"
+  },
+  "ejemplo-lampara-colgante": {
+    "fecha": "2026-12-29",
+    "id": "18119981825145728"
+  },
+  "ejemplo-sofa-chaiselongue": {
+    "fecha": "2026-12-29",
+    "id": "18138366622665109"
+  },
+  "ejemplo-cama-tapizada": {
+    "fecha": "2026-12-29",
+    "id": "17894463081477219"
+  },
+  "ejemplo-mesa-comedor-madera": {
+    "fecha": "2026-12-29",
+    "id": "18158525653548533"
+  },
+  "ejemplo-silla-comedor-madera": {
+    "fecha": "2026-12-29",
+    "id": "17929149510221497"
+  },
+  "ejemplo-sofa-dos-plazas-verde": {
+    "fecha": "2026-12-29",
+    "id": "17931596832203838"
+  },
+  "ejemplo-mueble-tv": {
+    "fecha": "2026-12-29",
+    "id": "18115355519609303"
+  },
+  "ejemplo-espejo-redondo": {
+    "fecha": "2026-12-29",
+    "id": "17877678744640637"
+  },
+  "ejemplo-mesa-centro-redonda": {
+    "fecha": "2026-12-29",
+    "id": "18141340813676008"
+  },
+  "ejemplo-mesita-noche": {
+    "fecha": "2026-12-29",
+    "id": "18106596065412059"
+  },
+  "ejemplo-escritorio-estudio": {
+    "fecha": "2026-12-29",
+    "id": "18108869897397115"
+  },
+  "ejemplo-consola-recibidor": {
+    "fecha": "2026-12-29",
+    "id": "17987784495132132"
+  },
+  "ejemplo-taburete-alto": {
+    "fecha": "2026-12-29",
+    "id": "18400893901237231"
+  },
+  "ejemplo-estanteria-libreria": {
+    "fecha": "2026-12-29",
+    "id": "18087452042416264"
   }
 }
