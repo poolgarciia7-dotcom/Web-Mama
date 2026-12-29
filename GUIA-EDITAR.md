@@ -183,7 +183,7 @@ Cómo funciona:
 - La **vista previa** de la derecha enseña cómo quedará el texto mientras escribes. Si quieres cambiarlo, cópialo, pégalo en **Texto propio para Instagram** y retócalo. Si lo dejas vacío, se usa el automático.
 - **Cada mueble se publica una sola vez** (una publicación y una historia). Si lo vuelves a guardar o cambias el precio, no se repite. La vista previa avisa con «Ya se publicó en Instagram» y un enlace a la publicación. La ficha de la web también enseña **Ver este mueble en Instagram** (al día siguiente).
 - Los muebles **vendidos** o **sin fotos** no se publican.
-- Si marcas muchos a la vez, salen como mucho 3 cada vez, y el resto en la siguiente actualización de la web (como muy tarde esa noche).
+- Si marcas muchos a la vez, salen todos juntos, hasta 20 cada vez, y el resto en la siguiente actualización de la web (como muy tarde esa noche).
 - Los **hashtags** se cambian en **La tienda → Avanzado → Textos, mapa y datos legales → Publicaciones en Instagram**.
 - Los enlaces del texto de Instagram no se pueden pulsar, así que el texto no lleva la dirección de la ficha: remite a la bio. Pon el enlace del catálogo (`https://moblescerezales.es/catalogo/`) en la biografía de Instagram.
 - Si algo falla (por ejemplo, la llave no es válida), la publicación no sale y GitHub avisa por correo con el motivo. Se puede ver en GitHub → pestaña **Actions** → *Publicar web* → trabajo **instagram**.
