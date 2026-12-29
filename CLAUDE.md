@@ -55,4 +55,4 @@ Panel sign-in button: `functions/oauth/[paso].js` is a Cloudflare Pages Function
 
 ## Sample content
 
-The `ejemplo-*` product folders, their placeholder photos and `src/assets/tienda/tienda-*.jpg` are demo data meant to be deleted once real products are added.
+The `ejemplo-*` product folders (15 invented ones with Pexels photos were added on 29 Dec 2026 so the catalog looks full; `publicar-instagram.mjs` only posts `ejemplo-*` to the test account @prueba.web.mc), their photos and `src/assets/tienda/tienda-*.jpg` are demo data meant to be deleted once real products are added.
