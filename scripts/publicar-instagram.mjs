@@ -26,6 +26,9 @@ const REGISTRO = 'src/data/instagram-publicados.json';
 const REGISTRO_HISTORIAS = 'src/data/instagram-historias.json';
 const MAX_POR_VEZ = 3; // para no llenar el perfil de golpe si se marcan muchos; el resto sale en la siguiente
 
+// Los muebles inventados (carpetas «ejemplo-…») solo salen en la cuenta de prueba, nunca en la de la tienda.
+const CUENTA_PRUEBA = 'prueba.web.mc';
+
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const aviso = (tipo, texto) => console.log(`::${tipo}::${texto}`);
 
@@ -124,8 +127,12 @@ async function main() {
     : await ig('GET', '/me', { fields: 'user_id,username' });
   console.log(`Publicando en la cuenta de Instagram @${username}`);
 
+  const esPrueba = username === CUENTA_PRUEBA;
+  const lista = esPrueba ? cola : cola.filter((m) => !m.slug.startsWith('ejemplo-'));
+  if (lista.length < cola.length) aviso('notice', `${cola.length - lista.length} mueble(s) inventado(s) no se publican: solo salen en @${CUENTA_PRUEBA}.`);
+
   let fallos = 0;
-  for (const mueble of cola.slice(0, MAX_POR_VEZ)) {
+  for (const mueble of lista.slice(0, MAX_POR_VEZ)) {
     if (faltaPublicacion(mueble)) {
       try {
         const { id, enlace } = await publicar(mueble, cuenta);
@@ -151,7 +158,7 @@ async function main() {
       }
     }
   }
-  if (cola.length > MAX_POR_VEZ) console.log(`Quedan ${cola.length - MAX_POR_VEZ} para el siguiente despliegue (como mucho ${MAX_POR_VEZ} cada vez).`);
+  if (lista.length > MAX_POR_VEZ) console.log(`Quedan ${lista.length - MAX_POR_VEZ} para el siguiente despliegue (como mucho ${MAX_POR_VEZ} cada vez).`);
   if (fallos) process.exitCode = 1;
 }
 
