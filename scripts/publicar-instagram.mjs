@@ -24,7 +24,7 @@ const token = process.env.INSTAGRAM_TOKEN?.trim();
 const API = process.env.INSTAGRAM_API || (token?.startsWith('IG') ? 'https://graph.instagram.com/v26.0' : 'https://graph.facebook.com/v26.0');
 const REGISTRO = 'src/data/instagram-publicados.json';
 const REGISTRO_HISTORIAS = 'src/data/instagram-historias.json';
-const MAX_POR_VEZ = 3; // para no llenar el perfil de golpe si se marcan muchos; el resto sale en la siguiente
+const MAX_POR_VEZ = 20; // tope por si acaso: Instagram limita las publicaciones al día; el resto sale en la siguiente
 
 // Los muebles inventados (carpetas «ejemplo-…») solo salen en la cuenta de prueba, nunca en la de la tienda.
 const CUENTA_PRUEBA = 'prueba.web.mc';
