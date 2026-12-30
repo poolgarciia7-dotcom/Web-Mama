@@ -14,7 +14,7 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   integrations: [
     sitemap({
-      filter: (pagina) => !pagina.includes('/favoritos'),
+      filter: (pagina) => !pagina.includes('/favoritos') && !pagina.includes('/opinar'),
       i18n: { defaultLocale: 'es', locales: { es: 'es-ES', ca: 'ca-ES', en: 'en-GB' } },
     }),
   ],

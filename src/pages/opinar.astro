@@ -1,0 +1,29 @@
+---
+// Dirección del código QR del cartel de la tienda (/opinar/): lleva a dejar la reseña en Google.
+// El QR impreso apunta aquí y no a Google para poder cambiar el destino desde el panel
+// (La tienda → Avanzado → Textos, mapa y datos legales → «Enlace a las opiniones de Google») sin volver a imprimir. No borrar esta página.
+import { tienda } from '../config/tienda';
+import { url } from '../lib/util';
+const destino = tienda.opinionesGoogle || tienda.fichaGoogle || url('/');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Tu opinión · {tienda.nombre}</title>
+    <script is:inline define:vars={{ destino }}>location.replace(destino);</script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${destino}`} /></noscript>
+    <style is:inline>
+      body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 1.2rem; padding: 1.5rem; font: 1.1rem/1.5 system-ui, sans-serif; text-align: center; color: #1c1c1c; background: #fff; }
+      p { margin: 0; }
+      a { padding: .8rem 1.6rem; border-radius: 999px; background: #c62828; color: #fff; font-weight: 600; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <p lang="ca">Obrint Google…</p>
+    <p>Abriendo Google…</p>
+    <a href={destino}>Google</a>
+  </body>
+</html>

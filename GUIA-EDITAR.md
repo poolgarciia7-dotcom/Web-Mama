@@ -31,6 +31,11 @@ Dirección del panel (cuando la web esté publicada):
 
 ## Uso diario
 
+### Poner el panel como una app en el iPad
+1. Abre `moblescerezales.es/admin` en **Safari**.
+2. Botón **Compartir** (el cuadrado con la flecha hacia arriba) → **Añadir a pantalla de inicio** → **Añadir**. Si sale *Abrir como app web*, déjalo encendido.
+3. Abre el icono **Mobles** y entra. La app guarda su propia sesión, así que la primera vez hay que iniciar sesión aunque ya lo hicieras en Safari. La llave de traducción de Gemini también se pone otra vez.
+
 Arriba está el menú: **Inicio**, **Muebles**, **Cambio rápido** y **La tienda** (en el móvil, abajo). A la vista sale solo lo de cada día; lo demás está detrás de los botones **Más opciones** (en cada mueble) y **Avanzado** (en La tienda).
 
 El panel se abre en **modo oscuro**. Para cambiar a claro (o volver a oscuro), pulsa el **sol/luna** de la barra de arriba, a la derecha.
@@ -86,8 +91,8 @@ Apaga **Publicado en la web** (paso 4 del formulario) para dejar un mueble a med
 Abre el producto → botón de los **tres puntos** (arriba a la derecha) → **Duplicar** y escribe el nombre del nuevo. Se copia todo, también las fotos, y queda como **borrador**: cambia lo que haga falta, enciende **Publicado en la web** y guarda. La marca de Instagram no se copia.
 
 ### Fotos: recortar, girar y peso
-- **Añadir fotos** abre las fotos del iPad o del portátil: marca todas las que quieras. Debajo de cada una están las flechas para cambiar el orden, recortar, girar y quitar; **Hacer portada** la pone la primera.
-- *Recortar* abre una ventana donde mueves el recuadro y eliges la forma (para el catálogo, mejor *Horizontal 4:3*). Pulsa *Usar esta foto* y luego **Guardar** el producto.
+- **Añadir fotos** abre las fotos del iPad o del portátil: marca todas las que quieras. Debajo de cada una están las flechas para cambiar el orden, editar (recortar o mejorar), girar y quitar; **Hacer portada** la pone la primera.
+- *Editar* abre una ventana donde mueves el recuadro para recortar y eliges la forma (para el catálogo, mejor *Horizontal 4:3*). **✨ Mejorar foto** aclara las fotos oscuras; púlsalo otra vez para volver a la original. Pulsa *Usar esta foto* y luego **Guardar** el producto.
 - Al subirlas, el panel las reduce solo a 2000 px y las convierte a WebP: una foto de móvil de 5 MB se queda en unos 400 KB. Puedes subirlas tal cual salen del móvil.
 
 ### Colores y acabados
@@ -113,6 +118,9 @@ Con el horario puesto, la web dice sola *"Abierto ahora · cierra a las 14:00"* 
 - **Opiniones destacadas:** copia opiniones buenas de Google (nombre, texto y estrellas; hasta 10) y saldrán en la portada, pasando una detrás de otra, en el recuadro «Lo que dicen nuestros clientes». Solo opiniones reales.
 **La tienda** → **Avanzado** → **Cómo comprar**: la página con los pasos para comprar y las preguntas frecuentes (entregas, montaje, pagos, garantía…). Cambia las respuestas que pone *[PENDIENTE]*: mientras lo pongan, Google no las usa.
 **La tienda** → **Avanzado** → **Servicios** y **Secciones del catálogo** para esas partes (cada sección puede llevar un **dibujo** en su pestaña: sofá, mesa, cama…).
+
+### Cartel para pedir reseñas
+El QR del cartel lleva a `moblescerezales.es/opinar`, que abre la ficha de Google. Para que abra directamente la ventana de escribir la reseña, copia el enlace de *Pedir reseñas* de la ficha de Google y pégalo en **La tienda → Avanzado → Textos, mapa y datos legales → Enlace a las opiniones de Google** (el botón «Ver opiniones en Google» de la portada irá al mismo sitio). El cartel impreso sigue valiendo.
 
 ### Aviso en la portada
 **La tienda** → **Aviso en la portada**: activa *Mostrar el aviso*, escribe el texto (*Cerrado del 1 al 15 de agosto*, *Rebajas de invierno*…), elige el color y, si quieres, a dónde lleva al pulsarlo. Sale como una franja arriba del todo. Si pones fecha en **Mostrar hasta el…**, desaparece solo al día siguiente; si no, apágalo tú cuando pase.
