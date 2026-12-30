@@ -290,19 +290,19 @@ h3 { font-size: 1.1rem; margin: 1.5em 0 .5em; }
 .opiniones__estrellas { display: flex; gap: .15rem; }
 .opiniones__estrellas .icono { fill: #e0a526; width: 22px; height: 22px; }
 .resenas { margin: 1rem 0 1.25rem; }
-/* Todas las opiniones en la misma celda, con un fundido. El script de la portada ajusta el alto de la
-   tarjeta a la opinión que se ve y reserva en .opiniones-hueco el de la más larga (la página no salta) */
-.opiniones-hueco { display: grid; align-content: center; }
-@media (max-width: 860px) { .opiniones-hueco { align-content: start; } }
-.resenas__pista { list-style: none; padding: 0; margin: 0; display: grid; align-items: start; transition: height .4s ease; }
+/* Todas las opiniones en la misma celda, con un fundido, la misma letra y el mismo recuadro de texto;
+   las que no caben se deslizan dentro */
+.resenas__pista { list-style: none; padding: 0; margin: 0; display: grid; }
 .resenas__pista > li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(16px); transition: opacity .5s ease, transform .5s ease, visibility .5s; }
 .resenas__pista > li.activa { opacity: 1; visibility: visible; transform: none; }
 .resenas__estrellas { color: #e0a526; letter-spacing: .1em; font-size: .9rem; }
 .resenas__estrellas span { color: var(--borde); }
-.resenas blockquote { margin: .3rem 0 .4rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; color: var(--texto); }
-.resenas blockquote.resena--media { font-size: 1.2rem; }
-.resenas blockquote.resena--corta { font-size: 1.4rem; line-height: 1.45; }
+.resenas blockquote { height: 10.5rem; overflow-y: auto; scrollbar-width: thin; margin: .4rem 0 .7rem; padding-right: .5rem; font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; color: var(--texto); }
+.resenas blockquote[data-sigue] { mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent); -webkit-mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent); }
 .resenas cite { font-style: normal; font-size: .88rem; font-weight: 600; color: var(--suave); }
+.resenas__pie { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 1.8rem; }
+.resenas__pie .enlace-boton { flex: none; font-size: .88rem; }
+.resenas__pie .enlace-boton[hidden] { display: inline; visibility: hidden; } /* guarda su sitio: la tarjeta no cambia de alto */
 .resenas__nota { display: block; margin-top: .9rem; font-size: .8rem; line-height: 1.4; color: var(--suave); }
 .resenas__puntos { display: flex; gap: .4rem; margin-top: .9rem; }
 .resenas__puntos button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: var(--borde); cursor: pointer; transition: width .3s, background-color .3s; }
