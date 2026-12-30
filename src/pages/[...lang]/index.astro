@@ -81,6 +81,30 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
         <Image class="portada__foto" src={portada} alt={t(lang, 'inicio.fotoTienda')} widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 55vw" loading="eager" fetchpriority="high" />
       )}
     </div>
+    {/* Al cambiar de idioma el vídeo sigue por donde iba. Va aquí mismo, antes de pintar, para que no se vea el principio;
+        mientras carga se ve el fotograma en el que se quedó (lo guarda el script del final de la página) */}
+    {tienda.videoPortada && (
+      <script is:inline>
+        (function () {
+          try {
+            var dato = sessionStorage.getItem('video-portada');
+            if (!dato) return;
+            sessionStorage.removeItem('video-portada');
+            var v = document.querySelector('[data-video-portada]');
+            var g = JSON.parse(dato);
+            if (!v || g.src !== v.getAttribute('src') || Date.now() - g.cuando > 15000) return;
+            if (g.foto) {
+              v.poster = g.foto;
+              v.style.background = 'url(' + g.foto + ') center / cover';
+              v.addEventListener('playing', function () { v.style.background = ''; }, { once: true });
+            }
+            var ir = function () { if (Math.abs(v.currentTime - g.t) > 1) v.currentTime = g.t; };
+            v.currentTime = g.t;
+            if (v.readyState) ir(); else v.addEventListener('loadedmetadata', ir, { once: true });
+          } catch (e) { /* sin almacenamiento: el vídeo empieza de cero */ }
+        })();
+      </script>
+    )}
     <!-- Datos rápidos -->
     <div class="datos">
       <div class="contenedor datos__grid">
@@ -336,4 +360,21 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
   });
   const video = document.querySelector<HTMLVideoElement>('[data-video-portada]');
   if (video && matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
+  // Al cambiar de idioma se guarda por dónde va el vídeo y su fotograma, para que la otra página siga desde ahí
+  if (video) {
+    document.querySelectorAll('.idiomas a, .idiomas-movil a').forEach((a) => a.addEventListener('click', (e) => {
+      const { ctrlKey, metaKey, shiftKey } = e as MouseEvent;
+      if (ctrlKey || metaKey || shiftKey || video.readyState < 2) return;
+      const datos = { src: video.getAttribute('src'), t: video.currentTime, cuando: Date.now(), foto: '' };
+      try {
+        const lienzo = document.createElement('canvas');
+        const escala = Math.min(1, 1280 / video.videoWidth);
+        lienzo.width = Math.round(video.videoWidth * escala);
+        lienzo.height = Math.round(video.videoHeight * escala);
+        lienzo.getContext('2d')!.drawImage(video, 0, 0, lienzo.width, lienzo.height);
+        datos.foto = lienzo.toDataURL('image/jpeg', 0.8);
+      } catch { /* sin fotograma, pero sigue por el mismo segundo */ }
+      try { sessionStorage.setItem('video-portada', JSON.stringify(datos)); } catch { /* sin almacenamiento */ }
+    }));
+  }
 </script>

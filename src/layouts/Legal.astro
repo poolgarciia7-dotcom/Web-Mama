@@ -4,7 +4,7 @@ import { tienda } from '../config/tienda';
 interface Props { titulo: string }
 const { titulo } = Astro.props;
 // Cambiar esta fecha cuando cambie el contenido de alguna página legal
-const actualizado = '28 de diciembre de 2026';
+const actualizado = '30 de diciembre de 2026';
 const faltanDatos = Object.values(tienda.legal).some((v) => v.includes('[PENDIENTE]'));
 ---
 <Base titulo={titulo} soloCastellano>
