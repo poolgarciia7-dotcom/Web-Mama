@@ -290,13 +290,18 @@ h3 { font-size: 1.1rem; margin: 1.5em 0 .5em; }
 .opiniones__estrellas { display: flex; gap: .15rem; }
 .opiniones__estrellas .icono { fill: #e0a526; width: 22px; height: 22px; }
 .resenas { margin: 1rem 0 1.25rem; }
-/* Todas las opiniones en la misma celda: la caja mide lo que la más larga y se cambia con un fundido */
-.resenas__pista { list-style: none; padding: 0; margin: 0; display: grid; }
+/* Todas las opiniones en la misma celda, con un fundido. El script de la portada ajusta el alto de la
+   tarjeta a la opinión que se ve y reserva en .opiniones-hueco el de la más larga (la página no salta) */
+.opiniones-hueco { display: grid; align-content: center; }
+@media (max-width: 860px) { .opiniones-hueco { align-content: start; } }
+.resenas__pista { list-style: none; padding: 0; margin: 0; display: grid; align-items: start; transition: height .4s ease; }
 .resenas__pista > li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(16px); transition: opacity .5s ease, transform .5s ease, visibility .5s; }
 .resenas__pista > li.activa { opacity: 1; visibility: visible; transform: none; }
 .resenas__estrellas { color: #e0a526; letter-spacing: .1em; font-size: .9rem; }
 .resenas__estrellas span { color: var(--borde); }
 .resenas blockquote { margin: .3rem 0 .4rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; color: var(--texto); }
+.resenas blockquote.resena--media { font-size: 1.2rem; }
+.resenas blockquote.resena--corta { font-size: 1.4rem; line-height: 1.45; }
 .resenas cite { font-style: normal; font-size: .88rem; font-weight: 600; color: var(--suave); }
 .resenas__nota { display: block; margin-top: .9rem; font-size: .8rem; line-height: 1.4; color: var(--suave); }
 .resenas__puntos { display: flex; gap: .4rem; margin-top: .9rem; }
@@ -479,7 +484,7 @@ button.boton { font: inherit; font-weight: 600; cursor: pointer; }
 .rejilla--lista .tarjeta__capa { inset: auto 1.25rem 1rem auto; aspect-ratio: auto; padding: 0; }
 .rejilla--lista .tarjeta__vista { opacity: 1; translate: none; box-shadow: none; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); }
 .rejilla--lista .tarjeta:hover { transform: none; }
-@media (max-width: 560px) { .rejilla--lista .tarjeta > a { grid-template-columns: 120px 1fr; } .rejilla--lista .tarjeta__texto { padding: .75rem 1rem; } .rejilla--lista .tarjeta__foto .etiquetas { display: none; } }
+@media (max-width: 560px) { .rejilla--lista .tarjeta > a { grid-template-columns: 120px 1fr; } .rejilla--lista .tarjeta__foto { aspect-ratio: auto; min-height: 100%; } .rejilla--lista .tarjeta__foto img { position: absolute; inset: 0; } .rejilla--lista .tarjeta__texto h3 { font-size: 1.05rem; padding-right: 2rem; } .rejilla--lista .tarjeta__texto { padding: .75rem 1rem; } .rejilla--lista .tarjeta__foto .etiquetas { display: none; } }
 
 /* --- Aviso editable de la portada --- */
 .anuncio { background: var(--texto); color: var(--fondo); font-size: .95rem; }
@@ -785,12 +790,15 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 /* Datos de la tienda dentro del banner de portada, abajo, sobre un cristal oscuro */
 .portada--banner { display: flex; flex-direction: column; justify-content: center; padding-bottom: 0; }
 .portada--banner .portada__grid { flex: 1; align-content: center; padding-bottom: clamp(2rem, 5vw, 3.5rem); }
-.portada--banner .datos { border: 0; background: rgb(15 12 10 / .45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; }
+.portada--banner .datos { border: 0; background: rgb(15 12 10 / .6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; }
 .portada--banner .datos__celda, .portada--banner .datos__celda a, .portada--banner .datos__celda strong { color: #fff; }
 .portada--banner .datos__celda { border-color: rgb(255 255 255 / .18); }
 .portada--banner .datos__celda small { color: rgb(255 255 255 / .75); }
 .portada--banner .datos__celda > .icono { background: rgb(255 255 255 / .14); fill: #fff; }
 .portada--banner .datos__celda a:hover, .portada--banner a.datos__celda:hover strong { color: #ffb4ab; }
+/* Sobre la foto oscura, colores claros (en claro y en oscuro) */
+.portada--banner .abierto[data-estado='si'] { color: #86e5ac; }
+.portada--banner .abierto[data-estado='pronto'] { color: #ffd07a; }
 .portada--banner .abierto[data-estado='no'] { color: rgb(255 255 255 / .75); }
 
 /* --- Portada: estancias (inspiración, grandes) y tipos de mueble (pequeñas) --- */
@@ -890,6 +898,7 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 .estado-pastilla[data-clase='info'] { color: var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); }
 .estado-pastilla[data-clase='warn'] { color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
 .estado-pastilla[data-clase='off'] { color: var(--off); background: color-mix(in srgb, var(--off) 14%, transparent); }
+.tarjeta__expuesto { font-weight: 600; color: var(--texto); }
 .tarjeta__medidas { color: var(--suave); font-variant-numeric: tabular-nums; }
 .tarjeta__acaba { margin: .3rem 0 0; font-size: .82rem; color: var(--suave); }
 .tarjeta__acaba.urgente { color: var(--marca); font-weight: 600; }
@@ -949,13 +958,13 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 .revista__texto h3 { font-family: var(--serif); font-size: clamp(1.4rem, 2.5vw, 1.9rem); margin: 0; }
 .revista__frase { margin: .2rem 0 .4rem; color: var(--suave); line-height: 1.55; }
 .revista__texto .precio { font-size: 1.25rem; margin: 0 0 .6rem; }
+.revista__texto .tarjeta__meta { margin: 0 0 .7rem; }
 .revista__lado { display: grid; gap: 1.25rem; grid-template-rows: 1fr 1fr; }
 .revista__mas { margin-top: 1.25rem; }
 @media (max-width: 860px) {
   .revista, .revista--sola .revista__grande { grid-template-columns: minmax(0, 1fr); }
   .revista__lado { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
 }
-@media (max-width: 520px) { .revista__lado { grid-template-columns: 1fr; } }
 
 /* ── Comparar: lo mejor de cada fila, solo diferencias, hueco libre, franja fija, escala ── */
 .comparativa-opciones { display: flex; justify-content: flex-end; margin-bottom: .75rem; }
@@ -1008,11 +1017,50 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 
 /* ── Botones flotantes: la barra de comparar centrada y algo más arriba; «Preguntas» se queda en icono mientras se ve ── */
 .barra-comparar { bottom: max(1.25rem, env(safe-area-inset-bottom)); }
-body:has(.barra-comparar:not([hidden])) .flotante-ayuda { padding: .85rem; }
-body:has(.barra-comparar:not([hidden])) .flotante-ayuda span { display: none; }
+body:has(.barra-comparar:not([hidden])) .flotante-ayuda, body[data-pagina='producto'] .flotante-ayuda { padding: .85rem; }
+body:has(.barra-comparar:not([hidden])) .flotante-ayuda span, body[data-pagina='producto'] .flotante-ayuda span { display: none; }
 @media (max-width: 640px) {
   .barra-comparar { left: 50%; translate: -50% 0; max-width: calc(100vw - 9rem); }
 }
 
 .barra-comparar .boton { white-space: nowrap; }
 body[data-pagina='comparar'] main { padding-bottom: 5.5rem; }
+
+/* ── Móvil: dos muebles por fila (en pantallas muy estrechas, uno) ── */
+@media (min-width: 340px) and (max-width: 640px) {
+  .rejilla:not(.rejilla--lista) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .revista__lado { gap: .75rem; }
+  :is(.rejilla:not(.rejilla--lista), .revista__lado) .tarjeta__texto { padding: .7rem .7rem 3.3rem; }
+  :is(.rejilla:not(.rejilla--lista), .revista__lado) .tarjeta__texto h3 { font-size: .95rem; line-height: 1.3; }
+  :is(.rejilla:not(.rejilla--lista), .revista__lado) .tarjeta__cat { font-size: .75rem; }
+  :is(.rejilla:not(.rejilla--lista), .revista__lado) .tarjeta__foto .etiquetas { top: .5rem; left: .5rem; right: 2.9rem; }
+  :is(.rejilla:not(.rejilla--lista), .revista__lado) .etiqueta { font-size: .69rem; padding: .15rem .5rem; }
+  :is(.rejilla:not(.rejilla--lista), .revista__lado) .tarjeta__fav { width: 36px; height: 36px; top: .4rem; right: .4rem; }
+  :is(.rejilla:not(.rejilla--lista), .revista__lado) .tarjeta__meta { font-size: .75rem; gap: .3rem .5rem; }
+  :is(.rejilla:not(.rejilla--lista), .revista__lado) .estado-pastilla { padding-inline: .4rem; font-size: .7rem; gap: .25rem; white-space: nowrap; }
+  :is(.rejilla:not(.rejilla--lista), .revista__lado) .tarjeta__comparar { left: .7rem; right: .7rem; bottom: .7rem; justify-content: center; }
+}
+@media (max-width: 339px) { .revista__lado { grid-template-columns: 1fr; } }
+
+/* ── Cabecera del móvil en dos filas: logo e iconos arriba, pestañas abajo ── */
+.idiomas-movil { display: none; position: relative; font-size: .85rem; font-weight: 600; }
+.idiomas-movil summary { display: flex; align-items: center; gap: .3rem; min-height: 44px; padding: 0 .3rem; cursor: pointer; list-style: none; }
+.idiomas-movil summary::-webkit-details-marker { display: none; }
+.idiomas-movil summary::after { content: ''; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
+.idiomas-movil > div { position: absolute; right: 0; top: 100%; z-index: 30; min-width: 9rem; padding: .35rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; box-shadow: 0 12px 32px rgb(0 0 0 / .14); }
+.idiomas-movil a { display: flex; align-items: center; min-height: 44px; padding: 0 .8rem; border-radius: 8px; color: var(--texto); text-decoration: none; }
+.idiomas-movil a[aria-current] { background: var(--banda); color: var(--marca); }
+@media (max-width: 640px) {
+  .cabecera__fila { gap: .4rem .5rem; }
+  .cabecera__extra { gap: 0; }
+  .cabecera .idiomas { display: none; }
+  .idiomas-movil { display: block; }
+  html .cabecera .logo { padding-inline: 0; }
+  html[data-tema='oscuro'] .cabecera .logo { padding: 3px 6px; }
+}
+@media (max-width: 640px) and (prefers-color-scheme: dark) { html:not([data-tema='claro']) .cabecera .logo { padding: 3px 6px; } }
+@media (max-width: 350px) {
+  .cabecera .logo img { height: 30px; }
+  .busca__abrir, .cabecera__tema, .cabecera__fav { width: 40px; }
+  .pestanas a { padding-inline: .2rem; font-size: .8rem; }
+}

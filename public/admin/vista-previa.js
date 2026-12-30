@@ -19,7 +19,7 @@
       : new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 
   /** Mismas reglas que etiquetasProducto() en src/lib/util.ts */
-  // enTarjeta: en la tarjeta el estado va en una pastilla bajo el precio (igual que ProductoCard.astro)
+  // enTarjeta: en la tarjeta sale una sola etiqueta; el estado y «En exposición» van en el texto (igual que ProductoCard.astro)
   function etiquetas(d, enTarjeta) {
     const estado = d.disponibilidad || 'disponible';
     if (estado === 'vendido') return [{ texto: 'Vendido', clase: 'off' }];
@@ -29,8 +29,8 @@
     const fecha = d.fecha ? new Date(d.fecha) : undefined;
     if (fecha && !Number.isNaN(fecha.getTime()) && Date.now() - fecha.getTime() < DIAS_NOVEDAD * 86400000) res.push({ texto: 'Nuevo', clase: 'nuevo' });
     if (!enTarjeta && (estado === 'bajo-pedido' || estado === 'reservado' || estado === 'entrega-inmediata')) res.push(ESTADOS[estado]);
-    if (d.expuesto) res.push({ texto: 'En exposición', clase: 'expo' });
-    return res;
+    if (!enTarjeta && d.expuesto) res.push({ texto: 'En exposición', clase: 'expo' });
+    return enTarjeta ? res.slice(0, 1) : res;
   }
 
   const Etiquetas = ({ lista }) =>
@@ -186,7 +186,7 @@
           h('p', { className: 'seccion-mini' }, seccion),
           h('h3', null, nombre),
           h(Precio, { d }),
-          h('p', { className: 'tarjeta__meta' }, h('span', { className: `estado-pastilla estado-pastilla--${estado.clase}` }, estado.texto), d.medidas ? h('span', { className: 'tarjeta__medidas' }, /[a-z]/i.test(d.medidas) ? d.medidas : `${d.medidas} cm`) : null),
+          h('p', { className: 'tarjeta__meta' }, h('span', { className: `estado-pastilla estado-pastilla--${estado.clase}` }, estado.texto), d.expuesto && d.disponibilidad !== 'vendido' ? h('span', { className: 'tarjeta__expuesto' }, 'En exposición') : null, d.medidas ? h('span', { className: 'tarjeta__medidas' }, /[a-z]/i.test(d.medidas) ? d.medidas : `${d.medidas} cm`) : null),
         ),
       ),
 

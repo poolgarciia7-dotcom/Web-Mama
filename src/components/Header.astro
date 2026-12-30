@@ -9,6 +9,7 @@ interface Props { rutaEs: string; rutas: Partial<Record<Idioma, string>> }
 const { rutaEs, rutas } = Astro.props;
 const lang = idiomaDe(Astro.url);
 const enCatalogo = /\/catalogo(\/|$)/.test(rutaEs);
+const nombresIdioma: Record<Idioma, string> = { es: 'Castellano', ca: 'Català', en: 'English' };
 const enInicio = rutaEs === '/';
 const enNovedades = /\/novedades(\/|$)/.test(rutaEs);
 const enComparar = /\/comparar(\/|$)/.test(rutaEs);
@@ -52,6 +53,15 @@ const enComparar = /\/comparar(\/|$)/.test(rutaEs);
           <a href={url(r)} hreflang={l} lang={l} aria-current={lang === l ? 'true' : undefined}>{l.toUpperCase()}</a>
         ))}
       </div>
+      {/* En el móvil, un desplegable: así la cabecera cabe en dos filas */}
+      <details class="idiomas-movil" data-idiomas>
+        <summary aria-label={`${t(lang, 'pie.idioma')}: ${lang.toUpperCase()}`}>{lang.toUpperCase()}</summary>
+        <div>
+          {Object.entries(rutas).map(([l, r]) => (
+            <a href={url(r)} hreflang={l} lang={l} aria-current={lang === l ? 'true' : undefined}>{nombresIdioma[l as Idioma]}</a>
+          ))}
+        </div>
+      </details>
     </div>
   </div>
 </header>
@@ -59,4 +69,12 @@ const enComparar = /\/comparar(\/|$)/.test(rutaEs);
 <script>
   import { iniciarBuscador } from '../scripts/buscador';
   iniciarBuscador();
+  // Desplegable de idiomas: se cierra al tocar fuera o con Escape
+  const idiomas = document.querySelector<HTMLDetailsElement>('[data-idiomas]');
+  document.addEventListener('click', (e) => { if (idiomas?.open && !idiomas.contains(e.target as Node)) idiomas.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !idiomas?.open) return;
+    idiomas.open = false;
+    idiomas.querySelector('summary')?.focus();
+  });
 </script>
