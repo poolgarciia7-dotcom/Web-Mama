@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Redes from '../../components/Redes.astro';
@@ -34,6 +35,9 @@ const portada = fotosTienda[0];
 const antes = fotoTienda(tienda.antesDespues.antes);
 const despues = fotoTienda(tienda.antesDespues.despues);
 const posterVideo = portada ? (await getImage({ src: portada, width: 1300 })).src : undefined;
+// Versión ligera del vídeo para el móvil: mismo nombre acabado en «-movil», si existe en public/media
+const videoMovil = tienda.videoPortada.replace(/(\.\w+)$/, '-movil$1');
+const hayVideoMovil = Boolean(tienda.videoPortada) && fs.existsSync(`public${videoMovil}`);
 const d = tienda.direccion;
 // Ruta en Google Maps desde donde esté la persona hasta la tienda
 const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([tienda.mapaBusqueda, d.calle, `${d.codigoPostal} ${d.ciudad}`].filter(Boolean).join(', '))}`;
@@ -76,7 +80,10 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
         </div>
       </div>
       {tienda.videoPortada ? (
-        <video class="portada__foto portada__video" src={url(tienda.videoPortada)} poster={posterVideo} autoplay muted loop playsinline preload="metadata" aria-label={t(lang, 'inicio.fotoTienda')} data-video-portada></video>
+        <video class="portada__foto portada__video" poster={posterVideo} autoplay muted loop playsinline preload="metadata" aria-label={t(lang, 'inicio.fotoTienda')} data-video-portada={url(tienda.videoPortada)}>
+          {hayVideoMovil && <source src={url(videoMovil)} type="video/mp4" media="(max-width: 640px)" />}
+          <source src={url(tienda.videoPortada)} />
+        </video>
       ) : portada && (
         <Image class="portada__foto" src={portada} alt={t(lang, 'inicio.fotoTienda')} widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 55vw" loading="eager" fetchpriority="high" />
       )}
@@ -92,7 +99,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
             sessionStorage.removeItem('video-portada');
             var v = document.querySelector('[data-video-portada]');
             var g = JSON.parse(dato);
-            if (!v || g.src !== v.getAttribute('src') || Date.now() - g.cuando > 15000) return;
+            if (!v || g.src !== v.dataset.videoPortada || Date.now() - g.cuando > 15000) return;
             if (g.foto) {
               v.poster = g.foto;
               v.style.background = 'url(' + g.foto + ') center / cover';
@@ -373,7 +380,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
     document.querySelectorAll('.idiomas a, .idiomas-movil a').forEach((a) => a.addEventListener('click', (e) => {
       const { ctrlKey, metaKey, shiftKey } = e as MouseEvent;
       if (ctrlKey || metaKey || shiftKey || video.readyState < 2) return;
-      const datos = { src: video.getAttribute('src'), t: video.currentTime, cuando: Date.now(), foto: '' };
+      const datos = { src: video.dataset.videoPortada, t: video.currentTime, cuando: Date.now(), foto: '' };
       try {
         const lienzo = document.createElement('canvas');
         const escala = Math.min(1, 1280 / video.videoWidth);
