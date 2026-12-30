@@ -22,6 +22,35 @@
     }
   }
 
+  // ¿Ha salido en la web lo último que se guardó? Mira la última publicación automática.
+  // Que falle solo Instagram no cuenta: la web sí se ha actualizado.
+  async function pedirPublico(ruta) {
+    try {
+      return await window.panelGitHub.gh(ruta, { fresco: true });
+    } catch (e) {
+      // La llave del panel puede no tener permiso para esto, pero el repositorio es público
+      if (![401, 403, 404].includes(e.status)) throw e;
+      const r = await fetch(`https://api.github.com${ruta}`);
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }
+  }
+  async function estadoWeb() {
+    const { REPO, RAMA } = window.panelGitHub;
+    try {
+      const { workflow_runs: lista = [] } = await pedirPublico(`/repos/${REPO}/actions/workflows/deploy.yml/runs?branch=${RAMA}&per_page=5`);
+      if (lista[0] && lista[0].status !== 'completed') return { estado: 'publicando' };
+      const ultima = lista.find((r) => !['cancelled', 'skipped'].includes(r.conclusion));
+      if (!ultima) return null;
+      if (ultima.conclusion === 'success') return { estado: 'bien' };
+      const { jobs = [] } = await pedirPublico(`/repos/${REPO}/actions/runs/${ultima.id}/jobs?per_page=20`);
+      const falla = jobs.some((j) => ['build', 'deploy', 'cloudflare'].includes(j.name) && !['success', 'skipped'].includes(j.conclusion));
+      return falla ? { estado: 'mal', enlace: ultima.html_url } : { estado: 'bien' };
+    } catch {
+      return null; // sin este dato, Inicio sigue igual
+    }
+  }
+
   async function cargar() {
     const [muebles, pendientes, aviso, horario] = await Promise.all([
       window.panelGitHub.cargarTodos(),
@@ -53,10 +82,19 @@
   function Inicio() {
     const [datos, setDatos] = useState(null);
     const [error, setError] = useState('');
+    const [web, setWeb] = useState(null);
 
     useEffect(() => {
       if (!window.panelGitHub?.llave()) return setError('Para ver el resumen hay que entrar al panel con GitHub (no funciona en modo local).');
-      cargar().then(setDatos).catch((e) => setError('No se ha podido leer la web: ' + e.message));
+      cargar().then(setDatos).catch((e) => setError('No se ha podido leer la web. ' + e.message));
+      // Mientras se está publicando, se vuelve a mirar cada 30 s
+      let reloj;
+      const mirar = () => estadoWeb().then((r) => {
+        setWeb(r);
+        if (r?.estado === 'publicando') reloj = setTimeout(mirar, 30000);
+      });
+      mirar();
+      return () => clearTimeout(reloj);
     }, []);
 
     const hoy = fecha();
@@ -89,6 +127,7 @@
           h('strong', null, `${enVenta} ${enVenta === 1 ? 'mueble' : 'muebles'} a la venta`),
           ' en la web',
           borradores ? ` y ${borradores} sin publicar.` : '.',
+          web?.estado === 'publicando' ? ' Los últimos cambios se están publicando…' : web?.estado === 'bien' ? ' Todo lo guardado ya está publicado.' : '',
         ),
         h(
           'div',
@@ -166,6 +205,14 @@
         h(Acceso, { icon: 'storefront', titulo: 'La tienda', detalle: 'Horario, festivos, avisos, fotos…', enlace: '#/collections/ajustes' }),
         h(Acceso, { icon: 'open_in_new', titulo: 'Ver la web', detalle: 'Como la ven los clientes', enlace: new URL('../', location.href).href, fuera: true }),
       ),
+      web?.estado === 'mal'
+        ? h(
+            'div',
+            { className: 'inicio-fallo', role: 'alert' },
+            icono('error'),
+            h('div', null, h('strong', null, 'Lo último que guardaste no ha salido en la web'), h('p', null, 'La web sigue funcionando como estaba antes. Enséñale este aviso a Pol. ', h('a', { href: web.enlace, target: '_blank', rel: 'noopener' }, 'Ver el fallo'))),
+          )
+        : null,
       error ? h('p', { className: 'rapido__error' }, error) : null,
       !datos && !error ? h('p', { className: 'inicio-cargando' }, 'Leyendo la web…') : null,
       contenido,

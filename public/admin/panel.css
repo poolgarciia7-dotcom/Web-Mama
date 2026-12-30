@@ -19,7 +19,7 @@
 }
 
 /* Versión de esta hoja: panel-diseno.js la compara para pedir la nueva si el navegador guardó una antigua */
-:root { --panel-version: 41; }
+:root { --panel-version: 42; }
 
 /* :root repetido para ganar a los estilos del panel, que se cargan después. */
 :root:root:root {
@@ -71,6 +71,52 @@
 .foto-editor__ayuda { margin: 0; font-size: .9rem; color: var(--sui-secondary-foreground-color, #666); }
 .foto-editor__botones { justify-content: flex-end; }
 
+/* Varias fotos a la vez, en cuadrícula */
+.fotos-campo { display: grid; gap: .9rem; }
+.fotos-campo__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: .75rem; }
+.fotos-campo__lista > li { min-width: 0; border: 1px solid var(--tarjeta-borde); border-radius: 12px; overflow: hidden; background: var(--sui-primary-background-color); }
+.fotos-campo__vista { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--sui-secondary-background-color, #f3f1ee); color: var(--sui-secondary-foreground-color, #777); font-size: .85rem; }
+.fotos-campo__vista img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fotos-campo__portada { position: absolute; left: .4rem; top: .4rem; display: inline-flex; align-items: center; padding: .2rem .6rem; border-radius: 999px; background: #c62828; color: #fff; font-size: .78rem; font-weight: 600; }
+.fotos-campo__botones { display: flex; justify-content: space-between; padding: .25rem; }
+.fotos-campo button { font: inherit; font-weight: 600; cursor: pointer; }
+.fotos-campo button.fotos-campo__portada { min-height: 32px; border: 0; background: rgb(0 0 0 / .62); font-size: .78rem; }
+@media (hover: hover) { .fotos-campo button.fotos-campo__portada:hover { background: #c62828; } }
+.fotos-campo__botones button { display: grid; place-items: center; flex: 1; min-width: 0; min-height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; }
+.fotos-campo__botones button:hover { background: hsl(0 0% 50% / 16%); }
+.fotos-campo button:disabled { opacity: .35; cursor: default; }
+.fotos-campo__botones .material-symbols-outlined { font-size: 21px; }
+.fotos-campo__anadir { display: flex; flex-wrap: wrap; gap: .6rem; }
+.fotos-campo__anadir button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--sui-primary-border-color, #ccc); border-radius: 10px; background: var(--sui-primary-background-color, #fff); color: inherit; }
+.fotos-campo__anadir button.principal { border-color: #c62828; background: #c62828; color: #fff; }
+.fotos-campo__anadir button.principal:disabled { opacity: .8; }
+
+/* Precio con su € (campo-precio.js) */
+.campo-precio { display: flex; align-items: center; gap: .5rem; }
+.campo-precio input { flex: 1 1 0; min-width: 0; width: 100%; }
+
+/* ── Protecciones (protecciones.js) ── */
+[role='menuitem'][data-sobra] { display: none !important; }
+/* Anuncio de Sveltia para móviles y, al elegir una foto ya subida, lo que no son fotos de la tienda (stock, IA, QR…) */
+.infobar:has([data-label='Más tarde']),
+[role='dialog'] .nav .option-group ~ .option-group { display: none !important; }
+.panel-dialogo { width: min(440px, calc(100vw - 2rem)); box-sizing: border-box; padding: 1.4rem 1.5rem 1.5rem; border: 1px solid var(--tarjeta-borde); border-radius: 16px; background: var(--sui-primary-background-color, #fff); color: var(--sui-primary-foreground-color, #222); font-family: var(--sui-font-family-default); box-shadow: 0 20px 60px rgb(0 0 0 / .35); }
+.panel-dialogo::backdrop { background: rgb(0 0 0 / .55); }
+.panel-dialogo form { display: grid; gap: .8rem; }
+.panel-dialogo h2 { margin: 0; font: 600 1.4rem/1.2 'Fraunces Variable', Georgia, serif; }
+.panel-dialogo p { margin: 0; }
+.panel-dialogo label { display: grid; gap: .35rem; font-weight: 600; }
+.panel-dialogo input { font: inherit; font-size: 1rem; font-weight: 400; min-height: 44px; padding: 0 .8rem; border: 1px solid var(--sui-primary-border-color, #ccc); border-radius: 10px; background: var(--sui-textbox-background-color, #fff); color: inherit; }
+.panel-dialogo form > div { display: flex; justify-content: flex-end; gap: .6rem; margin-top: .3rem; }
+.panel-dialogo button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 1.2rem; border: 1px solid var(--sui-primary-border-color, #ccc); border-radius: 999px; background: none; color: inherit; cursor: pointer; }
+.panel-dialogo button.principal { border-color: #c62828; background: #c62828; color: #fff; }
+.panel-dialogo button:disabled { opacity: .6; cursor: progress; }
+.panel-dialogo__aviso, .panel-dialogo__error { color: var(--sui-primary-accent-color-text); font-weight: 600; }
+.aviso-borrar { margin: .8rem 0 0; font-weight: 600; color: var(--sui-primary-accent-color-text); }
+/* El botón sol/luna, sin el recuadro gris del navegador */
+.boton-tema { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
+.boton-tema:hover { background: hsl(0 0% 50% / 14%); }
+
 /* ── Página "Cambio rápido" (estado-rapido.js) ── */
 .rapido { max-width: 1100px; margin: 0 auto; padding: .5rem 1.5rem 4rem; overflow: auto; height: 100%; box-sizing: border-box; }
 .rapido h1 { margin: 0 0 .25rem; font: 600 1.8rem/1.2 'Fraunces Variable', Georgia, serif; }
@@ -79,8 +125,10 @@
 .rapido__barra input, .rapido__barra select, .rapido-oferta input { font: inherit; padding: .5rem .8rem; min-height: 40px; border-radius: 10px; border: 1px solid var(--sui-primary-border-color, #ccc); background: var(--sui-primary-background-color, #fff); color: inherit; }
 .rapido__barra input { flex: 1 1 260px; }
 .rapido__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
-.rapido-fila { display: grid; grid-template-columns: minmax(180px, 1.4fr) 110px auto auto; grid-template-areas: 'nombre precio estados acciones' 'aviso aviso aviso aviso'; align-items: center; gap: .4rem 1rem; padding: .8rem 1rem; border: 1px solid var(--sui-primary-border-color, #ddd); border-radius: 12px; background: var(--sui-primary-background-color, #fff); }
+.rapido-fila { display: grid; grid-template-columns: 56px minmax(150px, 1.4fr) 100px auto auto; grid-template-areas: 'foto nombre precio estados acciones' 'aviso aviso aviso aviso aviso'; align-items: center; gap: .4rem 1rem; padding: .8rem 1rem; border: 1px solid var(--sui-primary-border-color, #ddd); border-radius: 12px; background: var(--sui-primary-background-color, #fff); }
 .rapido-fila--borrador { border-style: dashed; opacity: .8; }
+.rapido-fila__foto { grid-area: foto; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; background: var(--pill-fondo); color: var(--sui-secondary-foreground-color, #777); }
+.rapido-fila__foto img { width: 100%; height: 100%; object-fit: cover; }
 .rapido-fila__nombre { grid-area: nombre; display: flex; flex-direction: column; min-width: 0; }
 .rapido-fila__nombre a { font-weight: 600; color: inherit; text-decoration: none; }
 .rapido-fila__nombre a:hover { color: var(--sui-primary-accent-color-text); text-decoration: underline; }
@@ -101,7 +149,7 @@
 .rapido-fila__aviso { grid-area: aviso; font-size: .85rem; font-weight: 600; color: var(--sui-secondary-foreground-color, #666); }
 .rapido-fila__aviso:empty { display: none; }
 @media (max-width: 900px) {
-  .rapido-fila { grid-template-columns: 1fr auto; grid-template-areas: 'nombre precio' 'estados estados' 'acciones acciones' 'aviso aviso'; }
+  .rapido-fila { grid-template-columns: 56px 1fr auto; grid-template-areas: 'foto nombre precio' 'estados estados estados' 'acciones acciones acciones' 'aviso aviso aviso'; }
   .rapido-estados { justify-self: start; flex-wrap: wrap; }
   .rapido-fila__acciones { justify-content: flex-start; }
 }
@@ -220,11 +268,13 @@ h2.title, .primary-toolbar h2 { font-weight: 700; }
 :root[data-theme='dark'] .estado--info { color: #8cc1f0; background: rgb(70 140 210 / 16%); }
 :root[data-theme='dark'] .estado--warn { color: #f2b54f; background: rgb(230 150 40 / 16%); }
 :root[data-theme='dark'] .estado--off, :root[data-theme='dark'] .estado--borrador { color: #b7aea9; }
+.fila-producto__seccion-corta { display: none; }
 /* Móvil y iPad en vertical: el nombre entero, con el estado debajo (la sección ya sale bajo el nombre) */
 @media (max-width: 1023.98px) {
   .fila-producto { grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1rem; padding: .7rem 0 .7rem .9rem; }
   #entry-list [role='row'] { height: auto !important; }
   .fila-producto__seccion { display: none; }
+  .fila-producto__seccion-corta { display: inline !important; }
   .fila-producto__estado { grid-column: 1 / -1; justify-self: start; }
 }
 
@@ -294,27 +344,9 @@ h2.title, .primary-toolbar h2 { font-weight: 700; }
 [data-key-path='disponibilidad'] .sui.radio:has(> button:focus-visible),
 [data-key-path='estancias'] .sui.checkbox .inner:has(> button:focus-visible) { outline: 2px solid var(--sui-primary-accent-color-text); outline-offset: 2px; }
 
-/* Fotos del mueble: en cuadrícula, como miniaturas */
-[data-key-path='fotos'] > .field-wrapper .item-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .75rem; }
-[data-key-path='fotos'] > .field-wrapper .item-list > .item-wrapper { margin: 0; min-width: 0; }
-[data-key-path='fotos'] .item { height: 100%; border: 1px solid var(--tarjeta-borde); border-radius: 12px; overflow: hidden; background: var(--sui-primary-background-color); }
-[data-key-path='fotos'] .item > .header { min-height: 34px; padding: 0 .25rem; background: transparent; border-bottom: 1px solid var(--tarjeta-borde); }
-[data-key-path='fotos'] .item > .header .center { display: none; }
-[data-key-path='fotos'] .item-body > section.field { padding: .5rem; }
-[data-key-path='fotos'] .item-body > section.field > header { display: none; }
-[data-key-path='fotos'] .foto-campo { flex-direction: column; align-items: stretch; gap: .5rem; }
-[data-key-path='fotos'] .foto-campo__vista { width: 100%; }
-[data-key-path='fotos'] .foto-campo__botones { gap: .3rem; }
-[data-key-path='fotos'] .foto-campo__botones button { min-height: 30px; padding: .25rem .6rem; font-size: .8rem; }
-/* Sin ninguna puesta, el botón de añadir solo existe arriba */
-[data-key-path='fotos'] .toolbar.top:not(:has(+ .item-list:empty)) .actions { display: none; }
-
 /* Descripción: en el móvil el recuadro no se sale de la tarjeta */
 [data-key-path='body'] .sui.text-editor { max-width: 100%; box-sizing: border-box; }
 [data-key-path='body'] .lexical-root { max-width: 100%; box-sizing: border-box; }
-
-/* «Añadir foto» bien visible: es lo primero que hay que hacer */
-[data-key-path='fotos'] > .field-wrapper .toolbar button[data-label*='Añadir'] { min-height: 44px; padding-inline: 1rem; background: var(--sui-primary-accent-color); border-color: var(--sui-primary-accent-color); color: #fff; }
 
 /* Interruptores: un poco más grandes y en rojo de marca */
 .form-pasos .sui.switch { transform-origin: left center; }
@@ -421,6 +453,10 @@ a.tarjeta-suelta:hover { border-color: var(--sui-primary-accent-color); }
 .inicio-acceso--principal { background: #c62828; border-color: #c62828; color: #fff; }
 .inicio-acceso--principal:hover { background: #a91f1f; }
 .inicio-acceso--principal :is(.material-symbols-outlined, small) { color: #fff; }
+.inicio-fallo { display: flex; gap: .8rem; margin: 0 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid #c62828; border-radius: 14px; background: rgb(198 40 40 / 12%); }
+.inicio-fallo .material-symbols-outlined { color: #e05555; font-size: 28px; }
+.inicio-fallo p { margin: .25rem 0 0; }
+.inicio-fallo a { color: inherit; text-decoration: underline !important; }
 .inicio-resumen { margin: 0 0 1.25rem; font-size: 1.05rem; }
 .inicio-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: .8rem; align-items: start; }
 .inicio-bloque { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--tarjeta-borde); background: var(--tarjeta-fondo); box-shadow: var(--tarjeta-sombra); }
@@ -440,15 +476,8 @@ a.tarjeta-suelta:hover { border-color: var(--sui-primary-accent-color); }
 
 /* ── Pantallas táctiles (iPad, móvil): botones y esquinas de recorte a la medida del dedo ── */
 @media (pointer: coarse) {
-  .foto-campo button, .foto-editor button, .rapido button, .rapido .rapido-estado { min-height: 44px; }
-  [data-key-path='fotos'] > .field-wrapper .item-list { grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); }
-  [data-key-path='fotos'] .foto-campo__botones { gap: .5rem; }
-  [data-key-path='fotos'] .foto-campo__botones button { min-height: 44px; padding: .4rem .85rem; font-size: .9rem; }
-  /* Cabecera de cada foto: solo el número y, a la derecha, subir/bajar/opciones/quitar sin pisarse */
-  [data-key-path='fotos'] .item > .header .start { flex: 1 1 0; min-width: 0; }
-  [data-key-path='fotos'] .item > .header .start .icon { display: none; }
-  [data-key-path='fotos'] .item > .header .end { flex: none; }
-  [data-key-path='fotos'] .item > .header .end button { width: 38px; min-width: 38px; min-height: 44px; margin: 0; }
+  .foto-campo button, .fotos-campo button, .foto-editor button, .rapido button, .rapido .rapido-estado { min-height: 44px; }
+  .fotos-campo__lista { grid-template-columns: repeat(auto-fill, minmax(min(236px, 100%), 1fr)); }
   /* Las esquinas van por dentro del recuadro: en el borde de la foto quedaban cortadas */
   .foto-editor__asa { width: 44px; height: 44px; border-width: 3px; background: rgb(255 255 255 / .85); }
   .foto-editor__asa--no { left: 0; top: 0; border-radius: 0 0 50%; }

@@ -33,15 +33,22 @@
   };
   const vacio = (v) => v === undefined || v === '' || v === "''" || v === 'null' || v === '[]';
 
-  function revisarMueble(carpeta, texto) {
+  // `rutas`: todos los archivos de la web; `secciones`: códigos que existen (undefined = no se sabe)
+  function revisarMueble(carpeta, texto, rutas, secciones) {
     const { partes, leer } = window.panelGitHub;
     const p = partes(texto);
     if (!p) return null;
     const c = p.cabeza;
     const faltas = [];
-    const hayFotos = /^fotos:[ \t]*\r?\n[ \t]+-[ \t]*\S/m.test(c) || /^fotos:[ \t]*\[\s*\S/m.test(c);
-    if (!hayFotos) faltas.push({ tipo: 'grave', texto: 'Sin fotos' });
-    if (vacio(leer(c, 'precio'))) faltas.push({ tipo: 'leve', texto: 'Sin precio (sale «Consultar precio»)' });
+    const fotos = (c.match(/^fotos:[ \t]*\r?\n((?:[ \t]*-[ \t]*.*(?:\r?\n|$))+)/m)?.[1] || '')
+      .split(/\r?\n/)
+      .map((l) => l.replace(/^[ \t]*-[ \t]*/, '').trim().replace(/^(['"])(.*)\1$/, '$2').replace(/^\.\//, ''))
+      .filter(Boolean);
+    if (!fotos.length) faltas.push({ tipo: 'grave', texto: 'Sin fotos' });
+    const perdidas = rutas ? fotos.filter((f) => !rutas.has(`${window.panelGitHub.CARPETA}/${carpeta}/${f}`)).length : 0;
+    if (perdidas) faltas.push({ tipo: 'grave', texto: perdidas === 1 ? 'Una foto se ha borrado: quítala o vuelve a subirla' : `${perdidas} fotos se han borrado: quítalas o vuelve a subirlas` });
+    if (secciones && !secciones.has(leer(c, 'categoria'))) faltas.push({ tipo: 'grave', texto: 'No sale en la web: su sección ya no existe' });
+    if (vacio(leer(c, 'precio')) || Number(leer(c, 'precio')) <= 0) faltas.push({ tipo: 'leve', texto: 'Sin precio (sale «Consultar precio»)' });
     if (vacio(leer(c, 'medidas'))) faltas.push({ tipo: 'leve', texto: 'Sin medidas' });
     const descripcion = p.resto.trim();
     if (!descripcion) faltas.push({ tipo: 'grave', texto: 'Sin descripción' });
@@ -81,12 +88,16 @@
     const { gh, deBase64, REPO, RAMA, CARPETA } = window.panelGitHub;
     const lista = await gh(`/repos/${REPO}/contents/${CARPETA}?ref=${RAMA}`);
     const carpetas = lista.filter((x) => x.type === 'dir').map((x) => x.name);
+    const [rutas, secciones] = await Promise.all([
+      gh(`/repos/${REPO}/git/trees/${RAMA}?recursive=1`).then((r) => (r.truncated ? undefined : new Set(r.tree.map((x) => x.path)))).catch(() => undefined),
+      gh(`/repos/${REPO}/contents/src/data/secciones.json?ref=${RAMA}`).then((r) => new Set(JSON.parse(deBase64(r.content)).secciones.map((s) => s.id))).catch(() => undefined),
+    ]);
     const muebles = [];
     for (let i = 0; i < carpetas.length; i += 6) {
       const tanda = await Promise.all(
         carpetas.slice(i, i + 6).map((c) =>
           gh(`/repos/${REPO}/contents/${CARPETA}/${c}/index.md?ref=${RAMA}`)
-            .then((a) => revisarMueble(c, deBase64(a.content)))
+            .then((a) => revisarMueble(c, deBase64(a.content), rutas, secciones))
             .catch(() => null),
         ),
       );
@@ -118,7 +129,7 @@
 
     useEffect(() => {
       if (!window.panelGitHub?.llave()) return setError('Para ver los pendientes hay que entrar al panel con GitHub (no funciona en modo local).');
-      cargar().then(setDatos).catch((e) => setError('No se ha podido revisar la web: ' + e.message));
+      cargar().then(setDatos).catch((e) => setError('No se ha podido revisar la web. ' + e.message));
     }, []);
 
     const muebles = datos
@@ -147,7 +158,7 @@
               { className: 'pend-resumen' },
               h('span', { className: 'pend-cifra' }, h('strong', null, muebles.length), ' muebles con cosas pendientes'),
               h('span', { className: 'pend-cifra pend-cifra--ok' }, h('strong', null, completos), ' completos'),
-              h('span', { className: 'pend-cifra' }, h('strong', null, ajustes.reduce((n, a) => n + a.marcas.length, 0)), ' datos de la tienda por rellenar'),
+              h('span', { className: 'pend-cifra' }, h('strong', null, ajustes.reduce((n, a) => n + a.marcas.filter((m) => !m.idioma).length, 0)), ' datos de la tienda por rellenar'),
               h('label', { className: 'pend-opcion' }, h('input', { type: 'checkbox', checked: verIdiomas, onChange: (e) => setVerIdiomas(e.target.checked) }), ' Mostrar traducciones que faltan'),
             ),
             ajustes.length

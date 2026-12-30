@@ -37,7 +37,7 @@ El panel se abre en **modo oscuro**. Para cambiar a claro (o volver a oscuro), p
 
 ### Añadir un mueble
 1. **Inicio** → **Añadir un mueble** (o **Muebles** → **Nuevo**).
-2. Rellena los bloques: **1 · El mueble** (nombre, sección, estancias donde encaja y fotos con **Añadir foto**; la primera es la portada), **2 · Precio y medidas** (y el estado, pulsando su botón), **3 · Descripción**, **4 · Publicar** y **5 · Instagram** (si quieres publicarlo también allí). Solo el nombre y la sección son obligatorios.
+2. Rellena los bloques: **1 · El mueble** (nombre, sección, estancias donde encaja y fotos con **Añadir fotos**, que deja elegir varias a la vez; la primera es la portada), **2 · Precio y medidas** (y el estado, pulsando su botón), **3 · Descripción**, **4 · Publicar** y **5 · Instagram** (si quieres publicarlo también allí). Solo el nombre y la sección son obligatorios.
    - En **Más opciones**, si hace falta: oferta y unidades, materiales, colores y entrega, y destacar.
 3. A la derecha (en el móvil, con el botón del ojo 👁) ves la **vista previa**: cómo saldrá la tarjeta en el catálogo y la ficha del mueble, con sus etiquetas. Se actualiza mientras escribes.
 4. ¿No sabes qué poner en *Descripción*? Justo debajo está **✨ Ayúdame a escribirla** (ver abajo).
@@ -45,7 +45,7 @@ El panel se abre en **modo oscuro**. Para cambiar a claro (o volver a oscuro), p
 6. **Guardar**. En 1 minuto está publicado; el navegador puede tardar hasta 10 minutos en enseñarlo.
 
 ### La pantalla de Inicio
-Al entrar al panel se abre **Inicio**, con cuatro botones grandes: **Añadir un mueble**, **Vendido, reservado u oferta**, **La tienda** y **Ver la web**. Debajo salen cuántos muebles hay a la venta, los últimos y lo que falta por completar. Si hay un aviso puesto o festivos cerca, también salen.
+Al entrar al panel se abre **Inicio**, con cuatro botones grandes: **Añadir un mueble**, **Vendido, reservado u oferta**, **La tienda** y **Ver la web**. Si lo último que se guardó no ha podido salir en la web, sale un aviso rojo (la web sigue como estaba). Debajo salen cuántos muebles hay a la venta, los últimos y lo que falta por completar. Si hay un aviso puesto o festivos cerca, también salen.
 
 ### Festivos, vacaciones y cómo llegar
 - **La tienda › Horario y festivos:** en *Festivos y vacaciones* añade un día o unas fechas (desde–hasta), el motivo y si cerráis o abrís con otro horario. Sale en «Dónde estamos» y el «Abierto ahora» lo tiene en cuenta. Cuando pasa la fecha se quita solo.
@@ -57,7 +57,7 @@ En **La tienda › Avanzado › Muestrario de acabados** se crean grupos (Madera
 ### Marcar algo como vendido, rebajado u ocultarlo (Cambio rápido)
 **Cambio rápido**, en el menú de arriba, es una lista con todos los muebles donde, con un clic y sin abrir la ficha:
 - Se cambia el estado: **Disponible / Bajo pedido / Reservado / Vendido**.
-- **% Oferta**: escribes el precio nuevo y el actual pasa a salir tachado. Si pones fecha en **Hasta**, la oferta se quita sola al día siguiente (y en la ficha sale *"Oferta válida hasta el…"*). **Quitar oferta** lo deja como estaba.
+- **% Oferta**: escribes el precio nuevo (vale «1.290» o «1290») y el actual pasa a salir tachado. Si pones fecha en **Hasta**, la oferta se quita sola al día siguiente (y en la ficha sale *"Oferta válida hasta el…"*). **Quitar oferta** lo deja como estaba.
 - **Ocultar / Publicar**: lo pasa a borrador o lo vuelve a sacar.
 Cada clic se guarda al momento (sale "✓ Guardado"). Al volver a *Muebles*, el panel se recarga solo para leer los cambios.
 
@@ -83,10 +83,11 @@ En el paso 3 de cada mueble, debajo de *Descripción*, pulsa **✨ Ayúdame a es
 Apaga **Publicado en la web** (paso 4 del formulario) para dejar un mueble a medias: se guarda pero no sale en la web hasta que lo enciendas. En la lista de muebles, el botón **Filtrar** → *Borradores* los enseña todos (también hay filtros de Vendidos, En oferta, etc., y **Agrupar** por sección o estado).
 
 ### Duplicar un mueble parecido
-Abre el producto → botón de los **tres puntos** (arriba a la derecha) → **Duplicar**. Se abre una copia con todo relleno: cambia el nombre, las fotos y lo que haga falta y guarda.
+Abre el producto → botón de los **tres puntos** (arriba a la derecha) → **Duplicar** y escribe el nombre del nuevo. Se copia todo, también las fotos, y queda como **borrador**: cambia lo que haga falta, enciende **Publicado en la web** y guarda. La marca de Instagram no se copia.
 
 ### Fotos: recortar, girar y peso
-- Cada foto tiene los botones **✂ Recortar** y **↻ Girar**. *Recortar* abre una ventana donde mueves el recuadro y eliges la forma (para el catálogo, mejor *Horizontal 4:3*). Pulsa *Usar esta foto* y luego **Guardar** el producto.
+- **Añadir fotos** abre las fotos del iPad o del portátil: marca todas las que quieras. Debajo de cada una están las flechas para cambiar el orden, recortar, girar y quitar; **Hacer portada** la pone la primera.
+- *Recortar* abre una ventana donde mueves el recuadro y eliges la forma (para el catálogo, mejor *Horizontal 4:3*). Pulsa *Usar esta foto* y luego **Guardar** el producto.
 - Al subirlas, el panel las reduce solo a 2000 px y las convierte a WebP: una foto de móvil de 5 MB se queda en unos 400 KB. Puedes subirlas tal cual salen del móvil.
 
 ### Colores y acabados

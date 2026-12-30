@@ -32,7 +32,7 @@
   async function gh(ruta, opciones = {}) {
     const lectura = !opciones.method || opciones.method === 'GET';
     if (!lectura) cache.clear();
-    else if (cache.has(ruta) && Date.now() - cache.get(ruta).t < 30000) return cache.get(ruta).p;
+    else if (!opciones.fresco && cache.has(ruta) && Date.now() - cache.get(ruta).t < 30000) return cache.get(ruta).p;
     const p = ghSinCache(ruta, opciones);
     if (lectura) {
       cache.set(ruta, { t: Date.now(), p });
@@ -41,17 +41,33 @@
     return p;
   }
   async function ghSinCache(ruta, opciones = {}) {
-    const r = await fetch(API + ruta, {
-      ...opciones,
-      headers: { Authorization: `Bearer ${llave()}`, Accept: 'application/vnd.github+json', ...(opciones.headers || {}) },
-    });
+    const { fresco, ...resto } = opciones;
+    let r;
+    try {
+      r = await fetch(API + ruta, {
+        cache: 'no-store', // el navegador guardaba las respuestas un minuto y salían datos viejos
+        ...resto,
+        headers: { Authorization: `Bearer ${llave()}`, Accept: 'application/vnd.github+json', ...(opciones.headers || {}) },
+      });
+    } catch {
+      throw new Error('No hay conexión a internet. Prueba otra vez en un momento.');
+    }
     if (!r.ok) {
-      const e = new Error(r.status === 409 ? 'Alguien ha cambiado este mueble a la vez. Recarga la página.' : `GitHub respondió ${r.status}`);
+      const e = new Error(MENSAJES[r.status] || (r.status >= 500 ? 'GitHub no responde ahora mismo. Prueba otra vez en unos minutos.' : `Algo ha fallado (error ${r.status}). Prueba otra vez.`));
       e.status = r.status;
       throw e;
     }
     return r.json();
   }
+  const MENSAJES = {
+    401: 'La sesión ha caducado. Cierra sesión y vuelve a entrar.',
+    403: 'GitHub no deja hacerlo ahora. Espera unos minutos y, si sigue igual, vuelve a entrar.',
+    404: 'Ya no está: puede que alguien lo haya borrado. Recarga la página.',
+    409: 'Alguien ha cambiado este mueble a la vez. Recarga la página.',
+    429: 'Demasiados cambios seguidos. Espera unos minutos.',
+  };
+  /** Texto de un archivo de la web, tal como está ahora mismo */
+  const leerArchivo = async (ruta) => deBase64((await gh(`/repos/${REPO}/contents/${ruta}?ref=${RAMA}`, { fresco: true })).content);
   const deBase64 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
   const aBase64 = (texto) => {
     const bytes = new TextEncoder().encode(texto);
@@ -80,7 +96,7 @@
     return t >= 0 ? cabeza.slice(0, t) + linea + '\n' + cabeza.slice(t) : cabeza + '\n' + linea;
   }
   const numero = (v) => (v === undefined || v === '' || v === 'null' || Number.isNaN(Number(v)) ? undefined : Number(v));
-  const euros = (n) => (n === undefined ? 'Consultar' : new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n));
+  const euros = (n) => (n === undefined ? 'Consultar' : new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n));
 
   function aProducto(carpeta, archivo) {
     const texto = deBase64(archivo.content);
@@ -102,6 +118,7 @@
       fecha: leer(c, 'fecha') || '',
       unidades: numero(leer(c, 'unidades')),
       instagram: leer(c, 'instagram') === 'true',
+      foto: c.match(/^fotos:[ \t]*\r?\n[ \t]*-[ \t]*(.+)$/m)?.[1].trim().replace(/^(['"])(.*)\1$/, '$2') || '',
     };
   }
 
@@ -136,8 +153,26 @@
     return aProducto(prod.carpeta, { ...r.content, content: aBase64(texto) });
   }
 
+  /* ── Nombre de las secciones y miniaturas (las de la web, que pesan poco) ── */
+  async function cargarExtras() {
+    const [secciones, fotos] = await Promise.all([
+      leerArchivo('src/data/secciones.json').then((t) => Object.fromEntries((JSON.parse(t).secciones || []).map((s) => [s.id, s.nombre]))).catch(() => ({})),
+      fetch(new URL('../buscar.json', location.href)).then((r) => r.json()).then((l) => Object.fromEntries(l.map((p) => [p.i, p.f]))).catch(() => ({})),
+    ]);
+    return { secciones, fotos };
+  }
+  // Los borradores y los recién añadidos aún no están en la web: su foto sale de GitHub
+  const fotoGitHub = (p) => (p.foto ? `https://raw.githubusercontent.com/${REPO}/${RAMA}/${CARPETA}/${p.carpeta}/${encodeURIComponent(p.foto.replace(/^\.\//, ''))}` : '');
+  const hoy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+
+  function Miniatura({ prod, foto }) {
+    const [src, setSrc] = useState(foto || fotoGitHub(prod));
+    useEffect(() => setSrc(foto || fotoGitHub(prod)), [foto, prod.foto]);
+    return h('span', { className: 'rapido-fila__foto' }, src ? h('img', { src, alt: '', loading: 'lazy', onError: () => setSrc(src === fotoGitHub(prod) ? '' : fotoGitHub(prod)) }) : h('span', { className: 'material-symbols-outlined', 'aria-hidden': 'true' }, 'chair'));
+  }
+
   /* ── Página ── */
-  function Fila({ prod, alCambiar }) {
+  function Fila({ prod, seccion, foto, alCambiar }) {
     const [ofertando, setOfertando] = useState(false);
     const [nuevoPrecio, setNuevoPrecio] = useState('');
     const [hasta, setHasta] = useState('');
@@ -157,8 +192,9 @@
 
     const ponerOferta = (e) => {
       e.preventDefault();
-      const n = Number(String(nuevoPrecio).replace(',', '.'));
-      if (!n || n <= 0) return;
+      const n = window.panelPrecio.aNumero(nuevoPrecio);
+      if (!n) return setEstado('✗ Escribe el precio nuevo, por ejemplo 1.290');
+      if (hasta && hasta < hoy()) return setEstado('✗ Esa fecha ya ha pasado');
       const anterior = enOferta ? prod.precioAnterior : prod.precio;
       if (anterior !== undefined && n >= anterior) return setEstado('✗ El precio de oferta tiene que ser más bajo');
       setOfertando(false);
@@ -168,11 +204,12 @@
     return h(
       'li',
       { className: 'rapido-fila' + (prod.publicado ? '' : ' rapido-fila--borrador') },
+      h(Miniatura, { prod, foto }),
       h(
         'div',
         { className: 'rapido-fila__nombre' },
         h('a', { href: `#/collections/productos/entries/${prod.carpeta}/index` }, prod.nombre),
-        h('small', null, [prod.categoria, prod.publicado ? null : 'Borrador'].filter(Boolean).join(' · ')),
+        h('small', null, [seccion || prod.categoria, prod.publicado ? null : 'Borrador'].filter(Boolean).join(' · ')),
       ),
       h(
         'div',
@@ -205,15 +242,15 @@
         ofertando
           ? h(
               'form',
-              { className: 'rapido-oferta', onSubmit: ponerOferta },
-              h('input', { type: 'number', min: 0, step: 'any', placeholder: 'Nuevo precio', value: nuevoPrecio, autoFocus: true, onChange: (e) => setNuevoPrecio(e.target.value), 'aria-label': 'Precio de oferta en euros' }),
-              h('label', { className: 'rapido-oferta__hasta' }, 'Hasta', h('input', { type: 'date', value: hasta, onChange: (e) => setHasta(e.target.value), title: 'Opcional: último día de la oferta. Al día siguiente se quita sola.' })),
+              { className: 'rapido-oferta', noValidate: true, onSubmit: ponerOferta },
+              h('input', { type: 'text', inputMode: 'decimal', autoComplete: 'off', placeholder: 'Nuevo precio', value: nuevoPrecio, autoFocus: true, onChange: (e) => setNuevoPrecio(e.target.value), 'aria-label': 'Precio de oferta en euros' }),
+              h('label', { className: 'rapido-oferta__hasta' }, 'Hasta', h('input', { type: 'date', min: hoy(), value: hasta, onChange: (e) => setHasta(e.target.value), title: 'Opcional: último día de la oferta. Al día siguiente se quita sola.' })),
               h('button', { type: 'submit', className: 'principal' }, 'Aplicar'),
-              h('button', { type: 'button', onClick: () => setOfertando(false) }, '✕'),
+              h('button', { type: 'button', 'aria-label': 'Cancelar la oferta', onClick: () => { setOfertando(false); setEstado(''); } }, '✕'),
             )
           : enOferta
             ? h('button', { type: 'button', onClick: () => aplicar({ precio: prod.precioAnterior, precioAnterior: null, ofertaHasta: null }, 'Quitar oferta de') }, 'Quitar oferta')
-            : h('button', { type: 'button', onClick: () => { setNuevoPrecio(''); setHasta(''); setOfertando(true); }, disabled: prod.precio === undefined, title: prod.precio === undefined ? 'Pon antes un precio en la ficha' : '' }, '% Oferta'),
+            : h('button', { type: 'button', onClick: () => { setNuevoPrecio(''); setHasta(''); setEstado(''); setOfertando(true); }, disabled: prod.precio === undefined, title: prod.precio === undefined ? 'Pon antes un precio en la ficha' : '' }, '% Oferta'),
         h(
           'button',
           { type: 'button', onClick: () => aplicar({ publicado: prod.publicado ? 'false' : 'true' }, prod.publicado ? 'Pasar a borrador' : 'Publicar') },
@@ -230,10 +267,12 @@
     const [busca, setBusca] = useState('');
     const [filtro, setFiltro] = useState('todos');
     const [cambiado, setCambiado] = useState(false);
+    const [extras, setExtras] = useState({ secciones: {}, fotos: {} });
 
     useEffect(() => {
       if (!llave()) return setError('Para usar el cambio rápido hay que entrar al panel con GitHub (no funciona en modo local).');
-      cargarTodos().then(setProductos).catch((e) => setError('No se han podido cargar los muebles: ' + e.message));
+      cargarExtras().then(setExtras);
+      cargarTodos().then(setProductos).catch((e) => setError('No se han podido cargar los muebles. ' + e.message));
     }, []);
 
     // Al salir de esta página, el panel se recarga para leer los cambios hechos aquí.
@@ -251,9 +290,9 @@
       return productos.filter((p) => {
         if (filtro === 'borradores' && p.publicado) return false;
         if (filtro !== 'todos' && filtro !== 'borradores' && p.disponibilidad !== filtro) return false;
-        return !q || `${p.nombre} ${p.categoria}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q);
+        return !q || `${p.nombre} ${extras.secciones[p.categoria] || p.categoria}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q);
       });
-    }, [productos, busca, filtro]);
+    }, [productos, busca, filtro, extras]);
 
     return h(
       'div',
@@ -278,15 +317,15 @@
               ),
             ),
             visibles.length
-              ? h('ul', { className: 'rapido__lista' }, visibles.map((p) => h(Fila, { key: p.carpeta, prod: p, alCambiar })))
+              ? h('ul', { className: 'rapido__lista' }, visibles.map((p) => h(Fila, { key: p.carpeta, prod: p, seccion: extras.secciones[p.categoria], foto: extras.fotos[p.carpeta], alCambiar })))
               : h('p', null, 'No hay muebles que coincidan.'),
           )
         : null,
     );
   }
 
-  // Lo comparten otras páginas del panel (pendientes.js)
-  window.panelGitHub = { REPO, RAMA, CARPETA, llave, gh, deBase64, partes, leer, cargarTodos };
+  // Lo comparten otras partes del panel (inicio.js, pendientes.js, protecciones.js)
+  window.panelGitHub = { REPO, RAMA, CARPETA, llave, gh, deBase64, partes, leer, escribir, leerArchivo, cargarTodos };
 
   CMS.registerCustomPage({ id: 'cambio-rapido', label: 'Cambio rápido', icon: 'bolt', component: CambioRapido });
 })();
