@@ -173,11 +173,12 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
 </Base>
 
 <script>
+  import { coincide, normalizar } from '../../../scripts/busqueda';
+
   const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.tabs [data-tab]'));
   const secciones = Array.from(document.querySelectorAll<HTMLElement>('[data-seccion]'));
   const form = document.getElementById('filtros') as HTMLFormElement;
   const sinResultados = document.getElementById('sin-resultados')!;
-  const normalizar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
   document.querySelectorAll<HTMLElement>('.tarjeta').forEach((t, i) => {
     t.dataset.orden = String(i);
@@ -307,7 +308,6 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
     }
     const filtrando = Boolean(q) || extras > 0;
     const orden = String(datos.get('orden') ?? '');
-    const palabras = q.split(/\s+/).filter(Boolean);
     let total = 0;
 
     for (const s of secciones) {
@@ -322,7 +322,7 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
             (isNaN(anchoMax) || (Boolean(t.dataset.ancho) && Number(t.dataset.ancho) <= anchoMax)) &&
             (!soloExpuestos || t.dataset.expuesto === '1') &&
             (!soloConfigurables || t.dataset.configurable === '1') &&
-            palabras.every((p) => t.dataset.busqueda!.includes(p)) &&
+            coincide(t.dataset.busqueda!, q) &&
             pasaPrecio(t, desde, hasta) &&
             (!material || t.dataset.material === material) &&
             (coloresElegidos.length === 0 || (t.dataset.colores ?? '').split('|').some((c) => coloresElegidos.includes(c)));
@@ -330,15 +330,16 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
           if (ok) visibles++;
         }
         const precio = (t: HTMLElement) => (t.dataset.precio ? Number(t.dataset.precio) : NaN);
-        tarjetas
-          .sort((a, b) => {
+        const ordenadas = [...tarjetas].sort((a, b) => {
             if (!orden) return Number(a.dataset.orden) - Number(b.dataset.orden);
             const pa = precio(a), pb = precio(b);
             if (isNaN(pa)) return 1; // sin precio al final
             if (isNaN(pb)) return -1;
             return (pa - pb) * (orden === 'precio-asc' ? 1 : -1);
-          })
-          .forEach((t) => rejilla.appendChild(t));
+          });
+        // Solo se recolocan si cambia el orden: al salir del buscador salta «change» a mitad del clic,
+        // y si las tarjetas se mueven en ese momento el navegador pierde el clic
+        if (ordenadas.some((t, i) => t !== tarjetas[i])) rejilla.append(...ordenadas);
         const vacio = s.querySelector<HTMLElement>('[data-vacio]');
         if (vacio) vacio.hidden = visibles > 0 || filtrando;
       }

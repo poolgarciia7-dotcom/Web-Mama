@@ -59,9 +59,9 @@ ca:
   configurable: true
   configuracion: Color i mida
   body: |-
-    A Mobles Cerezales sabem que treballar o estudiar a casa requereix el millor confort, per això et portem aquesta cadira d'escriptori. Amb una resistent estructura d'acer inoxidable i disponible en elegants tons gris, beige i blau cel, és una peça tan pràctica com bonica que s'adapta a tu des del primer moment.
+    A Mobles Cerezales sabem que treballar o estudiar a casa demana el màxim confort, per això et portem aquesta cadira d'escriptori. Amb una resistent estructura d'acer inoxidable i disponible en elegants tons gris, beige i blau cel, és una peça tan pràctica com bonica que s'adapta a tu des del primer moment.
 
-    Imagina com de bé queda al teu despatx o en aquell racó d'estudi al dormitori. Gràcies al seu disseny versàtil, encaixa a la perfecció aportant un toc modern i acollidor a la meva habitació. A més, el millor és que compta amb lliurament immediat perquè la gaudeixis ja a casa.
+    Imagina't que bé que queda al teu despatx o en aquell racó d'estudi al dormitori. Gràcies al seu disseny versàtil, encaixa a la perfecció aportant un toc modern i acollidor a l'estança. A més, el millor és que té lliurament immediat perquè en puguis gaudir ja a casa.
 en:
   nombre: Desk chair
   estancias:

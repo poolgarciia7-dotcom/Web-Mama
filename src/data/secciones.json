@@ -44,7 +44,7 @@
       "id": "iluminacion-decoracion",
       "nombre": "Iluminación y decoración",
       "descripcion": "Lámparas, cuadros, espejos, alfombras y complementos.",
-      "foto": "/src/assets/tienda/pexels-punttim-139764.webp",
+      "foto": "/src/assets/tienda/pexels-39007190.webp",
       "icono": "lampara"
     }
   ],
@@ -89,7 +89,7 @@
         "id": "iluminacion-decoracion",
         "nombre": "Il·luminació i decoració",
         "descripcion": "Làmpades, quadres, miralls, catifes i complements.",
-        "foto": "/src/assets/tienda/pexels-punttim-139764.webp",
+        "foto": "/src/assets/tienda/pexels-39007190.webp",
         "icono": "lampara"
       }
     ]
@@ -135,7 +135,7 @@
         "id": "iluminacion-decoracion",
         "nombre": "Lighting & decor",
         "descripcion": "Lamps, artwork, mirrors, rugs and accessories.",
-        "foto": "/src/assets/tienda/pexels-punttim-139764.webp",
+        "foto": "/src/assets/tienda/pexels-39007190.webp",
         "icono": "lampara"
       }
     ]

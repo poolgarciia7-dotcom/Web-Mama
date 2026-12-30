@@ -47,7 +47,8 @@ h3 { font-size: 1.1rem; margin: 1.5em 0 .5em; }
 /* Cabecera con pestañas */
 .cabecera { background: var(--superficie); border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 20; }
 .cabecera__fila { display: flex; align-items: center; gap: 1.5rem; min-height: 72px; }
-.logo img { height: 44px; width: auto; }
+.logo { flex: none; }
+.logo img { height: 44px; width: auto; max-width: none; }
 .pestanas { display: flex; gap: .25rem; background: var(--banda); padding: .3rem; border-radius: 999px; margin-inline: auto; }
 .pestanas a { padding: .5rem 1.2rem; border-radius: 999px; text-decoration: none; color: var(--texto); font-weight: 600; white-space: nowrap; }
 .pestanas a:hover { color: var(--marca); }
@@ -802,7 +803,7 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 .portada--banner .abierto[data-estado='no'] { color: rgb(255 255 255 / .75); }
 
 /* --- Portada: estancias (inspiración, grandes) y tipos de mueble (pequeñas) --- */
-.secciones--estancias { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.secciones--estancias { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .secciones--estancias .seccion-tile { aspect-ratio: 4 / 5; }
 .secciones--estancias .seccion-tile__texto strong { font-size: 1.45rem; }
 .secciones__titulo { margin: 2.5rem 0 1rem; font-size: 1.15rem; }
@@ -976,7 +977,7 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 .interruptor input:checked::after { translate: 18px 0; }
 .comparativa--diferencias .comparativa__igual { display: none; }
 .comparativa__mejor { color: var(--ok); font-weight: 700; background: color-mix(in srgb, var(--ok) 8%, transparent); }
-.comparativa__sello { display: inline-block; margin-left: .45rem; padding: .05rem .45rem; border-radius: 999px; font-size: .72rem; font-weight: 700; color: #fff; background: var(--ok); vertical-align: 1px; }
+.comparativa__sello { display: inline-block; margin-left: .45rem; padding: .05rem .45rem; border-radius: 999px; font-size: .72rem; font-weight: 700; color: var(--fondo); background: var(--ok); vertical-align: 1px; }
 .comparativa__hueco { display: flex; flex-direction: column; gap: .7rem; border-left: 1px dashed var(--borde); border-bottom: 0 !important; background: color-mix(in srgb, var(--banda) 60%, transparent); }
 .hueco__mas { display: grid; place-items: center; gap: .4rem; aspect-ratio: 4 / 3; border: 2px dashed var(--borde); border-radius: 10px; color: var(--suave); font-weight: 600; text-decoration: none; text-align: center; padding: .5rem; }
 .hueco__mas:hover { border-color: var(--marca); color: var(--marca); }
@@ -1063,4 +1064,45 @@ body[data-pagina='comparar'] main { padding-bottom: 5.5rem; }
   .cabecera .logo img { height: 30px; }
   .busca__abrir, .cabecera__tema, .cabecera__fav { width: 40px; }
   .pestanas a { padding-inline: .2rem; font-size: .8rem; }
+}
+
+/* ── Tableta: cabecera que cabe sin aplastar el logo (en vertical, dos filas como en el móvil) ── */
+@media (min-width: 641px) and (max-width: 1200px) {
+  .cabecera__fila { gap: 1rem; }
+  .cabecera__extra { gap: .35rem; }
+  .cabecera .idiomas { display: none; }
+  .idiomas-movil { display: block; }
+  .pestanas a { padding-inline: .95rem; }
+}
+@media (min-width: 641px) and (max-width: 1080px) {
+  .cabecera__contacto { display: none; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .cabecera__fila { flex-wrap: wrap; gap: .4rem 1rem; padding-block: .6rem; min-height: 0; }
+  .cabecera__extra { margin-left: auto; gap: .5rem; }
+  .cabecera__contacto { display: block; }
+  .pestanas { order: 3; width: 100%; }
+  .pestanas a { flex: 1; text-align: center; }
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .datos__correo { font-size: .85rem; }
+  .secciones--estancias .seccion-tile__texto strong { font-size: 1.15rem; }
+  .secciones--tipos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Pie: el correo largo se parte antes que ensanchar la página */
+.pie a[href^='mailto:'] { overflow-wrap: anywhere; }
+@media (max-width: 389px) { .pestanas a { padding-inline: .25rem; font-size: .82rem; } }
+
+/* «Nuestra selección»: la foto grande crece para que no quede hueco debajo del botón */
+@media (min-width: 861px) {
+  .revista:not(.revista--sola) .revista__grande { grid-template-rows: 1fr auto; }
+  .revista:not(.revista--sola) .revista__foto { aspect-ratio: auto; min-height: 320px; }
+  .revista:not(.revista--sola) .revista__foto img { position: absolute; inset: 0; }
+}
+
+/* Tabla de cookies en el móvil: los nombres largos se parten en vez de ensanchar la página */
+@media (max-width: 640px) {
+  .tabla { font-size: .88rem; table-layout: fixed; }
+  .tabla code { overflow-wrap: anywhere; }
 }

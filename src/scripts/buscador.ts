@@ -1,7 +1,8 @@
 // Buscador de la cabecera: sugerencias al escribir, con un índice que se descarga al abrirlo.
+import { coincide, normalizar } from './busqueda';
+
 interface Entrada { n: string; s: string; p: string; u: string; f: string; b: string }
 
-const normalizar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const MAXIMO = 6;
 
 export function iniciarBuscador() {
@@ -45,18 +46,17 @@ export function iniciarBuscador() {
 
   const pintar = async () => {
     const q = input.value.trim();
-    const palabras = normalizar(q).split(/\s+/).filter(Boolean);
     lista.replaceChildren();
     activo = -1;
     todos.hidden = !q;
     todos.href = `${caja.dataset.catalogo}?q=${encodeURIComponent(q)}`;
-    if (!palabras.length) {
+    if (!q) {
       input.setAttribute('aria-expanded', 'false');
       return;
     }
     await cargar();
     if (input.value.trim() !== q || !indice) return;
-    const encontrados = indice.filter((d) => palabras.every((p) => d.bn.includes(p)));
+    const encontrados = indice.filter((d) => coincide(d.bn, q));
     for (const [i, d] of encontrados.slice(0, MAXIMO).entries()) {
       const li = document.createElement('li');
       li.id = `busca-op-${i}`;
