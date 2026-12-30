@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import ProductoCard from '../../components/ProductoCard.astro';
 import Carrusel from '../../components/Carrusel.astro';
 import CabeceraPagina from '../../components/CabeceraPagina.astro';
-import { tienda } from '../../config/tienda';
+import { disponibilidades, type Disponibilidad, tienda } from '../../config/tienda';
 import { rutasIdioma, t, type Idioma } from '../../i18n';
 import { Image } from 'astro:assets';
 import Etiquetas from '../../components/Etiquetas.astro';
@@ -28,6 +28,7 @@ const bloques = [
 
 // «Nuestra selección» tipo revista: uno grande protagonista y dos al lado; el resto debajo
 const [protagonista, ...restoDestacados] = destacados;
+const estadoProtagonista = disponibilidades[(protagonista?.data.disponibilidad ?? 'disponible') as Disponibilidad];
 const fraseDe = (p: (typeof destacados)[number]) =>
   ((traduccion(p, lang)?.body ?? p.body) || '').replace(/[*_#>`[\]()]/g, '').trim().split(/\n\s*\n/)[0]?.slice(0, 240) ?? '';
 ---
@@ -60,13 +61,17 @@ const fraseDe = (p: (typeof destacados)[number]) =>
               <a class="revista__grande" href={urlIdioma(lang, `/catalogo/${protagonista.id}/`)} data-aparecer>
                 <div class="revista__foto">
                   {protagonista.data.fotos[0] && <Image src={protagonista.data.fotos[0]} alt={nombreProducto(protagonista, lang)} widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 60vw" />}
-                  <Etiquetas producto={protagonista} />
+                  <Etiquetas producto={protagonista} enTarjeta />
                 </div>
                 <div class="revista__texto">
                   <p class="tarjeta__cat">{nombreCategoria(protagonista.data.categoria, lang)}</p>
                   <h3>{nombreProducto(protagonista, lang)}</h3>
                   {fraseDe(protagonista) && <p class="revista__frase">{fraseDe(protagonista)}</p>}
                   <p class="precio">{formatoPrecio(protagonista.data.precio, lang)}</p>
+                  <p class="tarjeta__meta">
+                    <span class="estado-pastilla" data-clase={estadoProtagonista.clase}>{estadoProtagonista[lang]}</span>
+                    {protagonista.data.expuesto && protagonista.data.disponibilidad !== 'vendido' && <span class="tarjeta__expuesto">{t(lang, 'etiqueta.expuesto')}</span>}
+                  </p>
                   <span class="boton boton--peq">{t(lang, 'nov.verMueble')} →</span>
                 </div>
               </a>

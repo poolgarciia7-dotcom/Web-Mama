@@ -8,9 +8,10 @@ import { disponibilidades, type Disponibilidad } from '../config/tienda';
 import { idiomaDe, t } from '../i18n';
 import { detallesProducto, formatoFecha, formatoPrecio, medidasNumericas, nombreCategoria, nombreProducto, traduccion, urlIdioma, type Producto } from '../lib/util';
 
-interface Props { producto: Producto; vistaRapida?: boolean }
+// tamanos: ancho al que se ve la foto (en el móvil las rejillas llevan dos muebles por fila)
+interface Props { producto: Producto; vistaRapida?: boolean; tamanos?: string }
 const lang = idiomaDe(Astro.url);
-const { producto, vistaRapida = false } = Astro.props;
+const { producto, vistaRapida = false, tamanos = '(max-width: 640px) 50vw, 350px' } = Astro.props;
 const p = producto.data;
 const nombre = nombreProducto(producto, lang);
 const portada = p.fotos[0];
@@ -47,8 +48,8 @@ const vista = vistaRapida
     <div class={`tarjeta__foto${segunda ? ' tarjeta__foto--doble' : ''}`}>
       {portada ? (
         <>
-          <Image src={portada} alt={nombre} widths={[400, 700]} sizes="(max-width: 600px) 100vw, 350px" />
-          {segunda && <Image class="tarjeta__segunda" src={segunda} alt="" widths={[400, 700]} sizes="(max-width: 600px) 100vw, 350px" loading="lazy" />}
+          <Image src={portada} alt={nombre} widths={[400, 700]} sizes={tamanos} />
+          {segunda && <Image class="tarjeta__segunda" src={segunda} alt="" widths={[400, 700]} sizes={tamanos} loading="lazy" />}
         </>
       ) : (
         <div class="sin-foto" aria-hidden="true">{t(lang, 'ficha.sinFoto')}</div>
@@ -67,6 +68,7 @@ const vista = vistaRapida
       )}
       <p class="tarjeta__meta">
         <span class="estado-pastilla" data-clase={disp.clase}>{disp[lang]}</span>
+        {p.expuesto && p.disponibilidad !== 'vendido' && <span class="tarjeta__expuesto">{t(lang, 'etiqueta.expuesto')}</span>}
         {medidas && <span class="tarjeta__medidas">{medidas}</span>}
       </p>
     </div>

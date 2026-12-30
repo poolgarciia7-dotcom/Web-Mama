@@ -206,7 +206,8 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
       <h2>{t(lang, 'inicio.historia')}</h2>
       <div class="historia__texto">{parrafos(tx(tienda.historia, lang)).map((p) => <p class="texto-libre">{p}</p>)}</div>
     </div>
-    <div class="opiniones" data-aparecer>
+    <div class="opiniones-hueco" data-aparecer>
+    <div class="opiniones">
       {tienda.resenas.length === 0 && (<div class="opiniones__estrellas" aria-hidden="true">
         {[1, 2, 3, 4, 5].map(() => <Icono nombre="estrella" />)}
       </div>)}
@@ -217,7 +218,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
             {tienda.resenas.slice(0, 10).map((r, i) => (
               <li class={i === 0 ? 'activa' : undefined} aria-hidden={i === 0 ? undefined : 'true'}>
                 <span class="resenas__estrellas" role="img" aria-label={`${r.estrellas}/5`}>{'★'.repeat(r.estrellas)}<span aria-hidden="true">{'★'.repeat(5 - r.estrellas)}</span></span>
-                <blockquote class="texto-libre">{r.texto}</blockquote>
+                <blockquote class:list={['texto-libre', r.texto.length <= 170 ? 'resena--corta' : r.texto.length <= 320 && 'resena--media']}>{r.texto}</blockquote>
                 <cite>{r.autor} · Google</cite>
               </li>
             ))}
@@ -237,6 +238,7 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
       {enlaceOpiniones && (
         <a class="boton boton--sec" href={enlaceOpiniones} target="_blank" rel="noopener">{t(lang, 'inicio.verOpiniones')}</a>
       )}
+    </div>
     </div>
   </div>
   </section>
@@ -307,10 +309,22 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
     const puntos = [...caja.querySelectorAll<HTMLButtonElement>('.resenas__puntos button')];
     if (items.length < 2) return;
     let actual = 0;
+    // La tarjeta mide lo que la opinión que se ve; el hueco de alrededor guarda sitio
+    // para la más larga, así la página no salta al cambiar de una a otra.
+    const pista = caja.querySelector<HTMLElement>('.resenas__pista')!;
+    const tarjeta = caja.closest<HTMLElement>('.opiniones')!;
+    const ajustar = () => {
+      const resto = tarjeta.offsetHeight - pista.offsetHeight;
+      tarjeta.parentElement!.style.minHeight = `${resto + Math.max(...items.map((li) => li.offsetHeight))}px`;
+      pista.style.height = `${items[actual].offsetHeight}px`;
+    };
+    const medidor = new ResizeObserver(ajustar);
+    items.forEach((li) => medidor.observe(li));
     let parado = false;
     const mostrar = (n: number) => {
       actual = (n + items.length) % items.length;
       items.forEach((li, i) => { li.classList.toggle('activa', i === actual); li.toggleAttribute('aria-hidden', i !== actual); });
+      ajustar();
       puntos.forEach((b, i) => (i === actual ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
     };
     puntos.forEach((b, i) => b.addEventListener('click', () => { parado = true; mostrar(i); }));

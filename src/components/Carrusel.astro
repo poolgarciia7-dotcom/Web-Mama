@@ -11,7 +11,7 @@ const lang = idiomaDe(Astro.url);
 ---
 <div class="carrusel" data-carrusel>
   <div class="carrusel__pista" data-pista tabindex="0" aria-label={t(lang, 'inicio.novedades')}>
-    {Astro.props.productos.map((p) => <div class="carrusel__item"><ProductoCard producto={p} /></div>)}
+    {Astro.props.productos.map((p) => <div class="carrusel__item"><ProductoCard producto={p} tamanos="(max-width: 460px) 82vw, 350px" /></div>)}
   </div>
   <div class="carrusel__controles">
     <button type="button" class="carrusel__boton" data-mover="-1" aria-label={t(lang, 'general.anterior')}><Icono nombre="izquierda" /></button>
