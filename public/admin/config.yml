@@ -126,8 +126,7 @@ collections:
         widget: select
         default: disponible
         options:
-          - { label: Disponible en tienda, value: disponible }
-          - { label: Entrega inmediata, value: entrega-inmediata }
+          - { label: Disponible, value: disponible }
           - { label: Bajo pedido, value: bajo-pedido }
           - { label: Reservado, value: reservado }
           - { label: Vendido, value: vendido }
@@ -165,7 +164,7 @@ collections:
         hint: 'Vacío = texto automático'
 
       # Detrás del botón «Más opciones» (PASOS con extra: true en panel-diseno.js)
-      # Oferta y unidades
+      # Oferta y exposición
       - name: precioAnterior
         label: Precio antes de la oferta
         widget: precio
@@ -177,19 +176,6 @@ collections:
         type: date
         required: false
         hint: 'La oferta se quita sola'
-      - name: unidades
-        label: Unidades en la tienda
-        widget: number
-        value_type: int
-        min: 0
-        required: false
-        hint: 'Con 3 o menos avisa «¡Solo quedan 2!»'
-      - name: ultimasUnidades
-        label: Últimas unidades
-        widget: boolean
-        default: false
-        required: false
-        after_input: 'Pone la etiqueta'
       - name: expuesto
         label: Expuesto en la tienda
         widget: boolean
@@ -199,7 +185,7 @@ collections:
 
       # Materiales y entrega
       - { name: material, label: Material, widget: string, required: false, i18n: true, hint: 'Ejemplo: *Roble macizo*' }
-      - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, i18n: true, hint: 'Ejemplo: *3–4 semanas*' }
+      - { name: plazoEntrega, label: Plazo de entrega, widget: string, required: false, i18n: true, hint: 'Solo sale en «Bajo pedido». Ejemplo: *3–4 semanas*' }
       - name: colores
         label: Colores y acabados
         label_singular: color
@@ -372,10 +358,8 @@ collections:
             collapsed: true
             fields:
               - { name: historia, label: Fondo de «Nuestra historia» y opiniones, widget: foto, required: false, hint: 'Vacío = fondo blanco' }
-              - { name: contacto, label: Fondo de «Contacto», widget: foto, required: false, hint: 'Vacío = 2.ª foto de la tienda' }
               - { name: catalogo, label: Cabecera de «Catálogo», widget: foto, required: false, hint: 'Vacío = 3.ª foto de la tienda' }
               - { name: novedades, label: Cabecera de «Destacados», widget: foto, required: false, hint: 'Vacío = 4.ª foto de la tienda' }
-              - { name: comparar, label: Cabecera de «Comparar», widget: foto, required: false, hint: 'Vacío = 5.ª foto de la tienda' }
           - name: antesDespues
             label: Antes y después
             hint: 'Sale en la portada cuando están las dos fotos'

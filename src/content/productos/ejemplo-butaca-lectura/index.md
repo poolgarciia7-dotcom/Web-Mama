@@ -15,16 +15,14 @@ fotos:
 precio: 345
 precioAnterior: null
 ofertaHasta: ''
-disponibilidad: entrega-inmediata
+disponibilidad: disponible
 expuesto: true
-ultimasUnidades: true
-unidades: 2
 medidas: 78 × 76 × 82 cm
 material: Tela y patas de madera negra
 colores:
 - nombre: Amarillo
   color: '#e0c020'
-plazoEntrega: Inmediato
+plazoEntrega: ''
 configurable: false
 configuracion: ''
 notasIA: ''
@@ -43,7 +41,7 @@ ca:
   colores:
   - nombre: Groc
     color: '#e0c020'
-  plazoEntrega: Immediat
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-
@@ -58,7 +56,7 @@ en:
   colores:
   - nombre: Yellow
     color: '#e0c020'
-  plazoEntrega: Immediate
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-

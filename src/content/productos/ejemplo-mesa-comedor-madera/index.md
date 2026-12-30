@@ -16,8 +16,6 @@ precioAnterior: null
 ofertaHasta: ''
 disponibilidad: disponible
 expuesto: true
-ultimasUnidades: false
-unidades: null
 medidas: 180 × 90 × 75 cm
 material: Madera maciza y patas de metal negro
 colores:
@@ -25,7 +23,7 @@ colores:
   color: '#b98d5e'
 - nombre: Nogal
   color: '#6b4a2f'
-plazoEntrega: 3–4 semanas
+plazoEntrega: ''
 configurable: true
 configuracion: Largo, acabado y extensible
 notasIA: ''
@@ -45,7 +43,7 @@ ca:
     color: '#b98d5e'
   - nombre: Noguera
     color: '#6b4a2f'
-  plazoEntrega: 3–4 setmanes
+  plazoEntrega: ''
   configurable: true
   configuracion: Llargada, acabat i extensible
   body: |-
@@ -61,7 +59,7 @@ en:
     color: '#b98d5e'
   - nombre: Walnut
     color: '#6b4a2f'
-  plazoEntrega: 3–4 weeks
+  plazoEntrega: ''
   configurable: true
   configuracion: Length, finish and extendable option
   body: |-

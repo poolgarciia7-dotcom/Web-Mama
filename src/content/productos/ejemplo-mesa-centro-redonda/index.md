@@ -14,16 +14,14 @@ fotos:
 precio: 179
 precioAnterior: 229
 ofertaHasta: ''
-disponibilidad: entrega-inmediata
+disponibilidad: disponible
 expuesto: false
-ultimasUnidades: false
-unidades: null
 medidas: 80 × 80 × 42 cm
 material: Roble y patas de metal
 colores:
 - nombre: Madera clara
   color: '#c79f6e'
-plazoEntrega: Inmediato
+plazoEntrega: ''
 configurable: false
 configuracion: ''
 notasIA: ''
@@ -41,7 +39,7 @@ ca:
   colores:
   - nombre: Fusta clara
     color: '#c79f6e'
-  plazoEntrega: Immediat
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-
@@ -55,7 +53,7 @@ en:
   colores:
   - nombre: Light wood
     color: '#c79f6e'
-  plazoEntrega: Immediate
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-

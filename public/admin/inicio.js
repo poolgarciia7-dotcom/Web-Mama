@@ -6,7 +6,7 @@
    así que tiene que abrirse con los dos cargados. Estilos: panel.css (.inicio-*). */
 (() => {
   const { createElement: h, useEffect, useState, Fragment } = CMS.React;
-  const ESTADOS = { disponible: 'Disponible', 'entrega-inmediata': 'Entrega inmediata', 'bajo-pedido': 'Bajo pedido', reservado: 'Reservado', vendido: 'Vendido' };
+  const ESTADOS = { disponible: 'Disponible', 'bajo-pedido': 'Bajo pedido', reservado: 'Reservado', vendido: 'Vendido' };
 
   // Fecha de hoy en Madrid, AAAA-MM-DD
   const fecha = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());

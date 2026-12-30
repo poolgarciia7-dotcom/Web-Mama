@@ -15,15 +15,16 @@ export const getStaticPaths = rutasIdioma;
 const { lang } = Astro.props as { lang: Idioma };
 
 const productos = await getProductos();
+// Cada mueble sale una sola vez, en el primer bloque que le toque: Ofertas, Nuestra selección y Novedades
 const ofertas = productos.filter((p) => etiquetasProducto(p).includes('oferta'));
-// Los 8 más recientes con fecha que no estén vendidos
-const novedades = productos.filter((p) => p.data.fecha && p.data.disponibilidad !== 'vendido').slice(0, 8);
-const destacados = productos.filter((p) => p.data.destacado);
+const destacados = productos.filter((p) => p.data.destacado && !ofertas.includes(p));
+// Los 8 más recientes con fecha que no estén vendidos ni salgan ya arriba
+const novedades = productos.filter((p) => p.data.fecha && p.data.disponibilidad !== 'vendido' && !ofertas.includes(p) && !destacados.includes(p)).slice(0, 8);
 
 const bloques = [
   { id: 'ofertas', titulo: t(lang, 'inicio.ofertas'), sub: t(lang, 'inicio.ofertasSub'), lista: ofertas },
-  { id: 'recien-llegados', titulo: t(lang, 'inicio.novedades'), sub: t(lang, 'inicio.novedadesSub'), lista: novedades, carrusel: true },
   { id: 'destacados', titulo: t(lang, 'inicio.destacados'), sub: t(lang, 'inicio.destacadosSub'), lista: destacados, revista: true },
+  { id: 'recien-llegados', titulo: t(lang, 'inicio.novedades'), sub: t(lang, 'inicio.novedadesSub'), lista: novedades, carrusel: true },
 ].filter((b) => b.lista.length);
 
 // «Nuestra selección» tipo revista: uno grande protagonista y dos al lado; el resto debajo

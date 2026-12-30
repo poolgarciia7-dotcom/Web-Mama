@@ -16,14 +16,12 @@ precioAnterior: null
 ofertaHasta: ''
 disponibilidad: disponible
 expuesto: true
-ultimasUnidades: false
-unidades: null
 medidas: 34 × 34 × 38 cm
 material: Metal
 colores:
 - nombre: Blanco
   color: '#f2f0eb'
-plazoEntrega: Inmediato
+plazoEntrega: ''
 configurable: false
 configuracion: ''
 notasIA: ''
@@ -41,7 +39,7 @@ ca:
   colores:
   - nombre: Blanc
     color: '#f2f0eb'
-  plazoEntrega: Immediat
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-
@@ -55,7 +53,7 @@ en:
   colores:
   - nombre: White
     color: '#f2f0eb'
-  plazoEntrega: Immediate
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-

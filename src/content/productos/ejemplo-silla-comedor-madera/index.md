@@ -16,14 +16,12 @@ precioAnterior: null
 ofertaHasta: ''
 disponibilidad: disponible
 expuesto: true
-ultimasUnidades: false
-unidades: 8
 medidas: 42 × 50 × 88 cm
 material: Haya curvada
 colores:
 - nombre: Nogal
   color: '#5a3824'
-plazoEntrega: Inmediato
+plazoEntrega: ''
 configurable: false
 configuracion: ''
 notasIA: ''
@@ -41,7 +39,7 @@ ca:
   colores:
   - nombre: Noguera
     color: '#5a3824'
-  plazoEntrega: Immediat
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-
@@ -55,7 +53,7 @@ en:
   colores:
   - nombre: Walnut
     color: '#5a3824'
-  plazoEntrega: Immediate
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-

@@ -2,8 +2,8 @@
 import { disponibilidades, type Disponibilidad } from '../config/tienda';
 import { idiomaDe, t } from '../i18n';
 import { etiquetasProducto, type Producto } from '../lib/util';
-// enTarjeta: sobre la foto va solo una etiqueta, la más importante (vendido, oferta, últimas
-// unidades, nuevo); el estado y «En exposición» los enseña la tarjeta en su texto
+// enTarjeta: sobre la foto va solo una etiqueta, la más importante (vendido, oferta,
+// nuevo); el estado y «En exposición» los enseña la tarjeta en su texto (en la ficha, la línea de la exposición)
 interface Props { producto: Producto; conDisponible?: boolean; enTarjeta?: boolean }
 const lang = idiomaDe(Astro.url);
 const { producto, conDisponible = false, enTarjeta = false } = Astro.props;
@@ -15,7 +15,6 @@ for (const e of etiquetasProducto(producto)) {
   if (e === 'vendido') lista.push({ texto: disponibilidades.vendido[lang], clase: 'off' });
   // Oferta con el descuento calculado: «−15 %»
   if (e === 'oferta') lista.push({ texto: '−' + descuento(d.precio, d.precioAnterior) + ' %', clase: 'oferta' });
-  if (e === 'ultimas') lista.push({ texto: t(lang, 'etiqueta.ultimas'), clase: 'warn' });
   // «Nuevo» pasa a «Llegó hace 2 días» en el navegador (src/scripts/relativas.ts)
   if (e === 'nuevo')
     lista.push({
@@ -24,11 +23,9 @@ for (const e of etiquetasProducto(producto)) {
       datos: d.fecha ? { 'data-llego': d.fecha.toISOString().slice(0, 10), 'data-hoy': t(lang, 'nuevo.hoy'), 'data-ayer': t(lang, 'nuevo.ayer'), 'data-hace': t(lang, 'nuevo.hace') } : undefined,
     });
 }
-if (!enTarjeta && (disp === 'bajo-pedido' || disp === 'reservado' || disp === 'entrega-inmediata' || (conDisponible && disp === 'disponible'))) {
+if (!enTarjeta && (disp === 'bajo-pedido' || disp === 'reservado' || (conDisponible && disp === 'disponible'))) {
   lista.push({ texto: disponibilidades[disp][lang], clase: disponibilidades[disp].clase });
 }
-// Se puede ver y probar en la exposición (evita ir a la tienda a por algo que no está expuesto)
-if (!enTarjeta && disp !== 'vendido' && producto.data.expuesto) lista.push({ texto: t(lang, 'etiqueta.expuesto'), clase: 'expo' });
 const visibles = enTarjeta ? lista.slice(0, 1) : lista;
 ---
 {visibles.length > 0 && (

@@ -16,14 +16,12 @@ precioAnterior: 495
 ofertaHasta: ''
 disponibilidad: disponible
 expuesto: true
-ultimasUnidades: false
-unidades: null
 medidas: 150 × 40 × 62 cm
 material: Madera envejecida
 colores:
 - nombre: Madera envejecida
   color: '#a39788'
-plazoEntrega: 2–3 semanas
+plazoEntrega: ''
 configurable: true
 configuracion: Largo y acabado
 notasIA: ''
@@ -41,7 +39,7 @@ ca:
   colores:
   - nombre: Fusta envellida
     color: '#a39788'
-  plazoEntrega: 2–3 setmanes
+  plazoEntrega: ''
   configurable: true
   configuracion: Llargada i acabat
   body: |-
@@ -55,7 +53,7 @@ en:
   colores:
   - nombre: Weathered wood
     color: '#a39788'
-  plazoEntrega: 2–3 weeks
+  plazoEntrega: ''
   configurable: true
   configuracion: Length and finish
   body: |-

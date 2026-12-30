@@ -4,7 +4,7 @@
 // solo pierde parte de este aspecto.
 (() => {
   // ── Si el navegador guardó una hoja de estilos antigua, se pide la nueva ──
-  const VERSION_CSS = '43';
+  const VERSION_CSS = '44';
   const comprobarCss = () => {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--panel-version').trim();
     if (v === VERSION_CSS || document.querySelector('link[data-panel-nuevo]')) return;
@@ -36,14 +36,13 @@
     { titulo: 'Descripción', icono: 'edit_note', campos: ['body', 'notasIA'] },
     { titulo: 'Publicar', icono: 'visibility', campos: ['publicado'] },
     { titulo: 'Instagram', icono: 'photo_camera', campos: ['instagram', 'textoInstagram'] },
-    { titulo: 'Oferta y unidades', icono: 'percent', campos: ['precioAnterior', 'ofertaHasta', 'unidades', 'ultimasUnidades', 'expuesto'], extra: true },
+    { titulo: 'Oferta y exposición', icono: 'percent', campos: ['precioAnterior', 'ofertaHasta', 'expuesto'], extra: true },
     { titulo: 'Materiales y entrega', icono: 'straighten', campos: ['material', 'plazoEntrega', 'colores', 'configurable', 'configuracion'], extra: true },
     { titulo: 'Dónde sale', icono: 'weekend', campos: ['destacado', 'fecha'], extra: true },
   ];
   const ANCHO = {
     precio: 'medio', medidas: 'medio',
     precioAnterior: 'medio', ofertaHasta: 'medio',
-    unidades: 'tercio', ultimasUnidades: 'tercio', expuesto: 'tercio',
     material: 'medio', plazoEntrega: 'medio', configurable: 'medio', configuracion: 'medio',
     destacado: 'medio', fecha: 'medio',
   };
@@ -74,7 +73,7 @@
     cont.classList.add('form-pasos');
     // Al pasar de un mueble a otro, la ficha vuelve a salir corta
     let mas = cont.querySelector(':scope > .desplegable');
-    if (!mas) mas = crearDesplegable(cont, 'Más opciones', 'Oferta, unidades, materiales, colores…');
+    if (!mas) mas = crearDesplegable(cont, 'Más opciones', 'Oferta, materiales, colores…');
     if (cont.dataset.ficha !== location.hash) {
       cont.dataset.ficha = location.hash;
       abrirDesplegable(cont, mas, false);

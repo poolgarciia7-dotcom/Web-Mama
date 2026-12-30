@@ -16,8 +16,6 @@ precioAnterior: null
 ofertaHasta: ''
 disponibilidad: bajo-pedido
 expuesto: true
-ultimasUnidades: false
-unidades: null
 medidas: 180 × 220 × 140 cm
 material: Tela y estructura de madera
 colores:

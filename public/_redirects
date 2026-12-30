@@ -1,0 +1,4 @@
+# Solo lo lee Cloudflare Pages. «Comparar» se quitó el 30 dic 2026: los enlaces guardados van al catálogo.
+/comparar/* /catalogo/ 301
+/ca/comparar/* /ca/catalogo/ 301
+/en/comparar/* /en/catalogo/ 301

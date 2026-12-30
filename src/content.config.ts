@@ -103,9 +103,7 @@ const productos = defineCollection({
           )
           .default([]),
       ),
-      unidades: z.preprocess(vacio, z.coerce.number().int().min(0).optional()).catch(undefined), // unidades en tienda (para "¡Quedan 2!")
-      plazoEntrega: texto(), // p. ej. "Inmediato" o "3–4 semanas"
-      ultimasUnidades: siNo(false), // etiqueta "Últimas unidades"
+      plazoEntrega: texto(), // p. ej. "3–4 semanas"; solo se enseña en los muebles «Bajo pedido»
       nuevo: z.preprocess(vacio, z.boolean().optional()).catch(undefined), // fuerza (true) o quita (false) la etiqueta "Nuevo"; si no, se calcula por la fecha
       destacado: siNo(false), // aparece en la portada
       publicado: siNo(true), // false = oculto en la web

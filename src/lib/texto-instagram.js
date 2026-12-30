@@ -7,8 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const ESTADOS_INSTAGRAM = {
-  disponible: 'Disponible en tienda',
-  'entrega-inmediata': 'Entrega inmediata',
+  disponible: 'Disponible',
   'bajo-pedido': 'Bajo pedido',
   reservado: 'Reservado',
   vendido: 'Vendido',
@@ -73,7 +72,7 @@ export function limpiarHashtags(texto = '') {
  * @param {object} p  Datos del mueble (los del panel, ya en castellano):
  *   nombre, descripcion (Markdown), precio, precioAnterior, ofertaHasta, disponibilidad,
  *   plazoEntrega, colores (nombres), material, medidas, expuesto, configurable,
- *   configuracion, unidades, ultimasUnidades, enlace (dirección completa de la ficha)
+ *   configuracion, enlace (dirección completa de la ficha)
  * @param {object} t  Datos de la tienda: direccion (texto), telefono, hashtags
  */
 export function textoInstagram(p, t = {}) {
@@ -84,10 +83,7 @@ export function textoInstagram(p, t = {}) {
   // Cabecera
   const marcas = [];
   if (vendido) marcas.push('VENDIDO');
-  else {
-    if (enOferta) marcas.push('🔥 OFERTA');
-    if (p.ultimasUnidades) marcas.push('⏳ Últimas unidades');
-  }
+  else if (enOferta) marcas.push('🔥 OFERTA');
   lineas.push(`✨ ${negrita((p.nombre || 'Nuevo mueble').toLocaleUpperCase('es'))}${marcas.length ? ` · ${marcas.join(' · ')}` : ''}`);
 
   const DESCRIPCION = '\u0000'; // hueco que se rellena al final (y se acorta si no cabe)
@@ -107,8 +103,7 @@ export function textoInstagram(p, t = {}) {
   if (p.material) ficha.push(`🪵 ${rotulo('Material')} ${p.material}`);
   if (p.medidas) ficha.push(`📐 ${rotulo('Medidas')} ${p.medidas}${/×|x|\*/i.test(p.medidas) ? ' (ancho × fondo × alto)' : ''}`);
   const estado = ESTADOS_INSTAGRAM[p.disponibilidad] || ESTADOS_INSTAGRAM.disponible;
-  ficha.push(`📦 ${rotulo('Estado')} ${estado}${p.plazoEntrega && !vendido ? ` · ${rotulo('Entrega')} ${p.plazoEntrega}` : ''}`);
-  if (!vendido && p.unidades != null && p.unidades > 0 && p.unidades <= 3) ficha.push(p.unidades === 1 ? '⚠️ ¡Solo queda una!' : `⚠️ ¡Solo quedan ${p.unidades}!`);
+  ficha.push(`📦 ${rotulo('Estado')} ${estado}${p.plazoEntrega && p.disponibilidad === 'bajo-pedido' ? ` · ${rotulo('Entrega')} ${p.plazoEntrega}` : ''}`);
   if (p.expuesto && !vendido) ficha.push(`👀 ${rotulo('En exposición')} ven a verlo y probarlo en la tienda`);
   if (p.configurable) ficha.push(`🛠️ ${rotulo('A tu gusto')} ${p.configuracion || 'se puede pedir en otras medidas, telas o acabados'}`);
   lineas.push('', ...ficha);

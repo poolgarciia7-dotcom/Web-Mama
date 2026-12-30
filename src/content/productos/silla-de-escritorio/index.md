@@ -16,8 +16,6 @@ precioAnterior: null
 ofertaHasta: ''
 disponibilidad: disponible
 expuesto: true
-ultimasUnidades: false
-unidades: 5
 medidas: 70 x 20 x 10
 material: Acero inoxidable
 colores:
@@ -30,7 +28,7 @@ colores:
   - nombre: Azul cielo
     color: '#b3f2ff'
     foto: images (2).webp
-plazoEntrega: Inmediato
+plazoEntrega: ''
 configurable: true
 configuracion: Color y tamaño
 notasIA: ''
@@ -55,7 +53,7 @@ ca:
     - nombre: Blau cel
       color: '#b3f2ff'
       foto: images (2).webp
-  plazoEntrega: Immediat
+  plazoEntrega: ''
   configurable: true
   configuracion: Color i mida
   body: |-
@@ -78,7 +76,7 @@ en:
     - nombre: Sky blue
       color: '#b3f2ff'
       foto: images (2).webp
-  plazoEntrega: Immediate
+  plazoEntrega: ''
   configurable: true
   configuracion: Color and size
   body: |-

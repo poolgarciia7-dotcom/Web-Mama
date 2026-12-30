@@ -11,11 +11,10 @@ y no necesita base de datos ni servidor.
 | Página | Ruta | Archivo |
 |---|---|---|
 | La tienda (inicio): fotos, secciones del catálogo, ofertas, servicios, historia, opiniones, mapa, horario y contacto | `/` | `src/pages/[...lang]/index.astro` |
-| Catálogo por secciones con pestañas, buscador, orden y más filtros (precio, material, color); `/catalogo/#salon` abre una sección y `?q=` busca | `/catalogo/` | `src/pages/[...lang]/catalogo/index.astro` |
+| Catálogo por secciones con pestañas, buscador, orden y más filtros (precio, estancia, color); `/catalogo/#salon` abre una sección y `?q=` busca | `/catalogo/` | `src/pages/[...lang]/catalogo/index.astro` |
 | Ficha de producto | `/catalogo/<producto>/` | `src/pages/[...lang]/catalogo/[slug].astro` |
 | Novedades: ofertas, recién llegados y «Nuestra selección» | `/novedades/` | `src/pages/[...lang]/novedades.astro` |
 | Cómo comprar: pasos y preguntas frecuentes (se edita en el panel, `src/data/comprar.json`) | `/como-comprar/` | `src/pages/[...lang]/como-comprar.astro` |
-| Comparar hasta 3 muebles (se eligen con el botón *Comparar* de cada tarjeta; se guardan en el navegador) | `/comparar/` | `src/pages/[...lang]/comparar.astro` |
 | Índice del buscador de la cabecera (JSON) | `/buscar.json` | `src/pages/[...lang]/buscar.json.ts` |
 | Favoritos (se guardan en el móvil u ordenador de cada cliente, sin registro) | `/favoritos/` | `src/pages/[...lang]/favoritos.astro` |
 | Aviso legal, privacidad y cookies (plantillas a revisar) | `/legal/...` | `src/pages/legal/` |
@@ -61,9 +60,7 @@ colores:                  # opcional: bolitas de color en la ficha
     color: '#b08a5a'      # opcional: tono de la bolita
     foto: ./foto-2.jpg    # opcional: al pulsarla cambia la foto grande
   - nombre: Blanco roto
-plazoEntrega: Inmediato   # opcional
-ultimasUnidades: false    # true = etiqueta "Últimas unidades"
-unidades: 2               # opcional: con 3 o menos la ficha dice "¡Solo quedan 2!"
+plazoEntrega: 3–4 semanas # opcional; solo se enseña con disponibilidad: bajo-pedido
 destacado: false          # true = sale en la pestaña Novedades (Nuestra selección)
 ca:                       # opcional: traducción al catalán (el panel la rellena con "Traducir")
   nombre: Taula de centre de noguera
@@ -85,7 +82,7 @@ Para quitar un producto: borra su carpeta o pon `publicado: false`.
 Para marcarlo vendido: `disponibilidad: vendido` (o desde el panel, en **Cambio rápido ⚡**).
 
 Si las `medidas` tienen tres números (ancho × fondo × alto, en cm o m), la ficha dibuja la silueta
-con sus medidas y ofrece el comprobador "¿Cabe en mi casa?".
+con sus medidas.
 
 Los tres productos `ejemplo-*` son de muestra: bórralos al subir los reales.
 

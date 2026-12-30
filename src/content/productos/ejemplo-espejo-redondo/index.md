@@ -15,16 +15,14 @@ fotos:
 precio: 135
 precioAnterior: 160
 ofertaHasta: ''
-disponibilidad: entrega-inmediata
+disponibilidad: disponible
 expuesto: false
-ultimasUnidades: true
-unidades: 1
 medidas: 80 × 3 × 80 cm
 material: Cristal y marco de madera
 colores:
 - nombre: Madera natural
   color: '#b98d5e'
-plazoEntrega: Inmediato
+plazoEntrega: ''
 configurable: false
 configuracion: ''
 notasIA: ''
@@ -43,7 +41,7 @@ ca:
   colores:
   - nombre: Fusta natural
     color: '#b98d5e'
-  plazoEntrega: Immediat
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-
@@ -58,7 +56,7 @@ en:
   colores:
   - nombre: Natural wood
     color: '#b98d5e'
-  plazoEntrega: Immediate
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-

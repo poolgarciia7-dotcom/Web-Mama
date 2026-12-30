@@ -62,8 +62,6 @@ export function textoPublicacion(p: Producto, enlace: string): string {
       expuesto: d.expuesto,
       configurable: d.configurable,
       configuracion: det.configuracion,
-      unidades: d.unidades,
-      ultimasUnidades: d.ultimasUnidades,
       enlace,
     },
     datosTiendaInstagram(),

@@ -43,7 +43,7 @@ El panel se abre en **modo oscuro**. Para cambiar a claro (o volver a oscuro), p
 ### Añadir un mueble
 1. **Inicio** → **Añadir un mueble** (o **Muebles** → **Nuevo**).
 2. Rellena los bloques: **1 · El mueble** (nombre, sección, estancias donde encaja y fotos con **Añadir fotos**, que deja elegir varias a la vez; la primera es la portada), **2 · Precio y medidas** (y el estado, pulsando su botón), **3 · Descripción**, **4 · Publicar** y **5 · Instagram** (si quieres publicarlo también allí). Solo el nombre y la sección son obligatorios.
-   - En **Más opciones**, si hace falta: oferta y unidades, materiales, colores y entrega, y destacar.
+   - En **Más opciones**, si hace falta: oferta, exposición, materiales, colores y entrega, y destacar.
 3. A la derecha (en el móvil, con el botón del ojo 👁) ves la **vista previa**: cómo saldrá la tarjeta en el catálogo y la ficha del mueble, con sus etiquetas. Se actualiza mientras escribes.
 4. ¿No sabes qué poner en *Descripción*? Justo debajo está **✨ Ayúdame a escribirla** (ver abajo).
 5. Si quieres, **Traducir** al catalán y al inglés (ver abajo). Se puede guardar sin traducir: sale en castellano.
@@ -98,9 +98,6 @@ Abre el producto → botón de los **tres puntos** (arriba a la derecha) → **D
 ### Colores y acabados
 En **Más opciones**, **Colores y acabados** → *Añadir color*: nombre (*Gris perla*), el color de la bolita y, si quieres, la **foto con ese acabado**. En la ficha salen bolitas de color; al pulsar una, cambia la foto grande. Así que lo ideal es tener **una foto por acabado**.
 
-### Últimas unidades
-*Unidades en la tienda* (en **Más opciones**): si pones 3 o menos, la ficha dice *"¡Solo quedan 2!"*. Vacío = no dice nada.
-
 ### Cambiar datos de la tienda
 En **La tienda**, a la vista:
 - **Horario y festivos**, **Aviso en la portada**, **Teléfono y correo** y **Fotos de la tienda**.
@@ -113,8 +110,8 @@ Con el horario puesto, la web dice sola *"Abierto ahora · cierra a las 14:00"* 
 - **Opiniones de Google:** el botón «Ver opiniones» de la portada usa el *Enlace a las opiniones de Google*; si está vacío, usa el *Enlace a la ficha de Google* (en la ficha de Maps ya se ven las opiniones). Para que el botón abra directamente «Escribir una reseña», copia el enlace de **Perfil de Empresa de Google → Pedir reseñas** y pégalo en *Enlace a las opiniones de Google*. Nunca pongas opiniones inventadas en la web.
 - **Secciones del catálogo › Foto de la sección:** la foto de la tarjeta de cada sección en la página de inicio. Si la dejas vacía, sale la foto del primer mueble de esa sección.
 - **Estancias (inspiración):** las tarjetas grandes de la portada (Salón y comedor, Dormitorio, Zona de trabajo, Recibidor). Pon a cada una una foto real del ambiente montado en la tienda. En cada mueble, marca en **Estancias donde encaja** dónde queda bien; al pulsar la tarjeta salen esos muebles.
-- **En cada mueble** (en **Más opciones**): **Expuesto en la tienda** (solo si ahora mismo se puede ver y probar: sale «En exposición»), **Configurable en tienda** y **Qué se puede cambiar** (otras medidas, telas, acabados), y el estado **Entrega inmediata** cuando lo tenéis en almacén listo para llevar.
-- **Fotos de fondo (banners):** elige la foto de fondo de «Nuestra historia» y de «Contacto», y la de la cabecera de las pestañas «Catálogo», «Destacados» y «Comparar». No tienen que estar en las fotos de la tienda. Si dejas la de historia vacía, sale en blanco; si dejas vacía la de una pestaña, se usa una de las fotos de la tienda.
+- **En cada mueble** (en **Más opciones**): **Expuesto en la tienda** (solo si ahora mismo se puede ver y probar: sale «En exposición»), **Configurable en tienda** y **Qué se puede cambiar** (otras medidas, telas, acabados). El **Plazo de entrega** solo sale en los muebles con estado **Bajo pedido**.
+- **Fotos de fondo (banners):** elige la foto de fondo de «Nuestra historia» y la de la cabecera de las pestañas «Catálogo» y «Destacados». No tienen que estar en las fotos de la tienda. Si dejas la de historia vacía, sale en blanco; si dejas vacía la de una pestaña, se usa una de las fotos de la tienda.
 - **Opiniones destacadas:** copia opiniones buenas de Google (nombre, texto y estrellas; hasta 10) y saldrán en la portada, pasando una detrás de otra, en el recuadro «Lo que dicen nuestros clientes». Solo opiniones reales.
 **La tienda** → **Avanzado** → **Cómo comprar**: la página con los pasos para comprar y las preguntas frecuentes (entregas, montaje, pagos, garantía…). Cambia las respuestas que pone *[PENDIENTE]*: mientras lo pongan, Google no las usa.
 **La tienda** → **Avanzado** → **Servicios** y **Secciones del catálogo** para esas partes (cada sección puede llevar un **dibujo** en su pestaña: sofá, mesa, cama…).
