@@ -16,8 +16,6 @@ precioAnterior: 1490
 ofertaHasta: 2027-01-31
 disponibilidad: disponible
 expuesto: true
-ultimasUnidades: false
-unidades: null
 medidas: 290 × 170 × 90 cm
 material: Terciopelo y estructura de pino
 colores:
@@ -25,7 +23,7 @@ colores:
   color: '#d8cdbb'
 - nombre: Gris piedra
   color: '#9a9a97'
-plazoEntrega: Inmediato
+plazoEntrega: ''
 configurable: true
 configuracion: Lado de la chaiselongue, medidas y tela
 notasIA: ''
@@ -45,7 +43,7 @@ ca:
     color: '#d8cdbb'
   - nombre: Gris pedra
     color: '#9a9a97'
-  plazoEntrega: Immediat
+  plazoEntrega: ''
   configurable: true
   configuracion: Costat de la chaiselongue, mides i tela
   body: |-
@@ -64,7 +62,7 @@ en:
     color: '#d8cdbb'
   - nombre: Stone grey
     color: '#9a9a97'
-  plazoEntrega: Immediate
+  plazoEntrega: ''
   configurable: true
   configuracion: Chaise side, sizes and fabric
   body: |-

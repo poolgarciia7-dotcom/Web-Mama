@@ -4,13 +4,12 @@ import { render } from 'astro:content';
 import Icono from '../../../components/Icono.astro';
 import Base from '../../../layouts/Base.astro';
 import ProductoCard from '../../../components/ProductoCard.astro';
-import BotonComparar from '../../../components/BotonComparar.astro';
 import BotonFavorito from '../../../components/BotonFavorito.astro';
 import Etiquetas from '../../../components/Etiquetas.astro';
 import Galeria from '../../../components/Galeria.astro';
 import Medidas from '../../../components/Medidas.astro';
 import VistosRecientes from '../../../components/VistosRecientes.astro';
-import { disponibilidades, tienda, type Disponibilidad } from '../../../config/tienda';
+import { tienda } from '../../../config/tienda';
 import { marked } from 'marked';
 import { listaIdiomas, t } from '../../../i18n';
 import { yaPublicados } from '../../../lib/instagram';
@@ -34,7 +33,6 @@ const { Content } = await render(producto);
 const descripcionTraducida = traduccion(producto, lang)?.body;
 const htmlTraducido = descripcionTraducida ? await marked.parse(descripcionTraducida) : undefined;
 const { material, colores, plazoEntrega, configuracion } = detallesProducto(producto, lang);
-const disp = disponibilidades[p.disponibilidad as Disponibilidad];
 const rebajado = Boolean(p.precioAnterior && p.precio && p.precioAnterior > p.precio);
 
 // "También te puede interesar": se puntúa cada mueble por parecido (misma sección,
@@ -63,15 +61,13 @@ const muestras = await Promise.all(
   }),
 );
 const conMuestras = muestras.some((m) => m.color || m.conFoto);
-// "¡Solo quedan N!" cuando quedan pocas unidades
-const quedan = p.disponibilidad !== 'vendido' && p.unidades !== undefined && p.unidades > 0 && p.unidades <= 3 ? p.unidades : undefined;
 const enlace = new URL(urlIdioma(lang, `/catalogo/${producto.id}/`), Astro.site).href;
 const mensaje = `${t(lang, 'wa.producto')} ${nombre} – ${enlace}`;
 const detalles = [
   [t(lang, 'ficha.medidas'), p.medidas],
   [t(lang, 'ficha.material'), material],
   [t(lang, 'ficha.colores'), conMuestras ? '' : colores.join(', ')],
-  [t(lang, 'ficha.plazo'), plazoEntrega],
+  [t(lang, 'ficha.plazo'), p.disponibilidad === 'bajo-pedido' ? plazoEntrega : ''],
 ].filter(([, v]) => v);
 
 // Resumen para Google y para la vista previa al compartir: datos clave y el sitio
@@ -95,7 +91,6 @@ const jsonld = {
       url: enlace,
       availability: {
         disponible: 'https://schema.org/InStock',
-        'entrega-inmediata': 'https://schema.org/InStock',
         'bajo-pedido': 'https://schema.org/PreOrder',
         reservado: 'https://schema.org/LimitedAvailability',
         vendido: 'https://schema.org/SoldOut',
@@ -125,8 +120,6 @@ const jsonld = {
         </p>
 
         {rebajado && p.ofertaHasta && <p class="oferta-hasta">{t(lang, 'ficha.ofertaHasta').replace('{fecha}', formatoFecha(p.ofertaHasta, lang))}</p>}
-
-        {quedan && <p class="quedan">{quedan === 1 ? t(lang, 'ficha.quedaUna') : t(lang, 'ficha.quedan').replace('{n}', String(quedan))}</p>}
 
         {conMuestras && (
           <div class="muestras">
@@ -162,13 +155,11 @@ const jsonld = {
         <div class="botones">
           {p.disponibilidad !== 'vendido' && (
             <a class="boton boton--wa" href={enlaceWhatsApp(`${t(lang, 'wa.disponibilidad')} ${nombre} – ${enlace}`)} rel="noopener" target="_blank"><Icono nombre="whatsapp" />{t(lang, 'ficha.consultarDisp')}</a>
-            <a class="boton boton--sec" href={enlaceWhatsApp(`${t(lang, 'wa.cita')} ${nombre} – ${enlace}`)} rel="noopener" target="_blank">{t(lang, 'ficha.pedirCita')}</a>
             <a class="boton boton--sec" href={telefonoEnlace()}>{t(lang, 'ficha.llamar')}</a>
           )}
           <BotonFavorito id={producto.id} clase="fav--grande" />
-          <BotonComparar id={producto.id} clase="comparar--grande" />
-          {/* Sin data-comparar: solo comparte el aspecto. Escondido sin JavaScript, porque no haría nada. */}
-          <button type="button" class="comparar comparar--grande" data-compartir data-titulo={nombre} data-url={enlace} data-copiado={t(lang, 'ficha.enlaceCopiado')} data-fallo={t(lang, 'ficha.compartirFallo')} hidden><Icono nombre="compartir" /><span>{t(lang, 'ficha.compartir')}</span></button>
+          {/* Escondido sin JavaScript, porque no haría nada. */}
+          <button type="button" class="compartir" data-compartir data-titulo={nombre} data-url={enlace} data-copiado={t(lang, 'ficha.enlaceCopiado')} data-fallo={t(lang, 'ficha.compartirFallo')} hidden><Icono nombre="compartir" /><span>{t(lang, 'ficha.compartir')}</span></button>
           <span class="sr-only" role="status" data-compartir-estado></span>
         </div>
         <Medidas medidas={p.medidas} />
@@ -177,7 +168,7 @@ const jsonld = {
           <p class:list={['expuesto', { 'expuesto--no': !p.expuesto }]}><Icono nombre={p.expuesto ? 'ubicacion' : 'aviso'} />{p.expuesto ? t(lang, 'ficha.expuestoSi') : t(lang, 'ficha.expuestoNo')}</p>
         )}
         <a class="enlace-acabados" href={urlIdioma(lang, '/acabados/')}><Icono nombre="paleta" /><span><strong>{t(lang, 'acabados.titulo')}</strong><small>{t(lang, 'acabados.sub')}</small></span><span aria-hidden="true">→</span></a>
-        <p class="nota">{t(lang, 'ficha.verEnTienda')}: {tienda.direccion.calle}, {tienda.direccion.ciudad}. <span class="sr-only">{disp[lang]}</span> <a href={urlIdioma(lang, '/como-comprar/')}>{t(lang, 'nav.comprar')} →</a></p>
+        <p class="nota"><a href={`${urlIdioma(lang, '/')}#ubicacion`}>{tienda.direccion.calle}, {tienda.direccion.ciudad}</a> · <a href={urlIdioma(lang, '/como-comprar/')}>{t(lang, 'nav.comprar')} →</a></p>
         {yaPublicados[producto.id]?.enlace && (
           <p class="nota nota--instagram"><a href={yaPublicados[producto.id].enlace} rel="noopener" target="_blank"><Icono nombre="instagram" />{t(lang, 'ficha.verInstagram')}</a></p>
         )}

@@ -40,7 +40,7 @@
       ['Material', dato(entry, 'material')],
       ['Medidas (ancho × fondo × alto)', dato(entry, 'medidas')],
       ['Colores o acabados', colores.join(', ')],
-      ['Plazo de entrega', dato(entry, 'plazoEntrega')],
+      ['Plazo de entrega', dato(entry, 'disponibilidad') === 'bajo-pedido' ? dato(entry, 'plazoEntrega') : ''],
       ['Notas de la tienda', notas],
     ].filter(([, v]) => v);
     return [

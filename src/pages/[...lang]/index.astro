@@ -56,11 +56,9 @@ const horarioAbierto = tienda.horario.filter((h) => h.franjas.length > 0);
 const mostrarProvincia = d.provincia && d.provincia.trim().toLowerCase() !== d.ciudad.trim().toLowerCase();
 const logoUrl = (await getImage({ src: logo, format: 'png' })).src;
 const fotosUrl = await Promise.all(fotosTienda.slice(0, 3).map(async (f) => (await getImage({ src: f, width: 1200 })).src));
-// Fotos de fondo de los banners: se eligen en el panel; contacto usa la 2.ª foto de la tienda si no hay
-const fotoContacto = fotoTienda(tienda.fondos.contacto) ?? fotosTienda[1] ?? fotosTienda[0];
+// Foto de fondo de «Nuestra historia»: se elige en el panel
 const fotoHistoria = fotoTienda(tienda.fondos.historia);
 const fondoHistoria = fotoHistoria ? (await getImage({ src: fotoHistoria, width: 1800, format: 'webp', quality: 70 })).src : undefined;
-const fondoContacto = fotoContacto ? (await getImage({ src: fotoContacto, width: 1800, format: 'webp', quality: 70 })).src : undefined;
 const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl);
 ---
 <Base jsonld={jsonld}>
@@ -272,10 +270,11 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
   </div>
   </section>
 
-  <!-- Ubicación -->
+  <!-- Dónde estamos y contacto, en un solo bloque -->
   <section class="banda" id="ubicacion">
     <div class="contenedor seccion">
       <h2>{t(lang, 'inicio.dondeEstamos')}</h2>
+      <p class="subtitulo">{t(lang, 'inicio.contactoSub')}</p>
       <div class="ubicacion">
         <div class="ubicacion__datos">
           <div class="ficha-dato">
@@ -300,18 +299,13 @@ const jsonld = jsonldTienda(Astro.site!, urlIdioma(lang, '/'), logoUrl, fotosUrl
               </div>
             )}
           </div>
+          <div class="ficha-dato" id="contacto">
+            <h3><Icono nombre="whatsapp" />{t(lang, 'nav.contacto')}</h3>
+            <Redes />
+          </div>
         </div>
         <Mapa />
       </div>
-    </div>
-  </section>
-
-  <!-- Contacto: banner con una foto de la tienda de fondo -->
-  <section class:list={['contacto', { 'contacto--banner': fondoContacto }]} id="contacto" style={fondoContacto ? `--fondo-banner: url(${fondoContacto})` : undefined}>
-    <div class="contenedor seccion">
-      <h2>{t(lang, 'nav.contacto')}</h2>
-      <p class="subtitulo">{t(lang, 'inicio.contactoSub')}</p>
-      <Redes />
     </div>
   </section>
 </Base>

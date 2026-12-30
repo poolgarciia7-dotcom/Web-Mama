@@ -12,8 +12,7 @@
   const API = 'https://api.github.com';
 
   const ESTADOS = [
-    { valor: 'disponible', texto: 'Disponible en tienda' },
-    { valor: 'entrega-inmediata', texto: 'Entrega inmediata' },
+    { valor: 'disponible', texto: 'Disponible' },
     { valor: 'bajo-pedido', texto: 'Bajo pedido' },
     { valor: 'reservado', texto: 'Reservado' },
     { valor: 'vendido', texto: 'Vendido' },
@@ -116,7 +115,6 @@
       ofertaHasta: (leer(c, 'ofertaHasta') || '').slice(0, 10),
       publicado: leer(c, 'publicado') !== 'false',
       fecha: leer(c, 'fecha') || '',
-      unidades: numero(leer(c, 'unidades')),
       instagram: leer(c, 'instagram') === 'true',
       foto: c.match(/^fotos:[ \t]*\r?\n[ \t]*-[ \t]*(.+)$/m)?.[1].trim().replace(/^(['"])(.*)\1$/, '$2') || '',
     };

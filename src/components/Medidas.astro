@@ -1,6 +1,5 @@
 ---
-// Silueta del mueble con sus medidas dibujadas y la calculadora "¿Cabe en mi casa?".
-import Icono from './Icono.astro';
+// Silueta del mueble con sus medidas dibujadas.
 import { idiomaDe, t } from '../i18n';
 import { medidasNumericas } from '../lib/util';
 
@@ -19,7 +18,7 @@ if (m) {
 }
 ---
 {m && dibujo && (
-  <div class="medidas" data-medidas={JSON.stringify(m)}>
+  <div class="medidas">
     <svg class="medidas__silueta" viewBox={dibujo.vb} role="img" aria-label={`${t(lang, 'ficha.ancho')} ${m.ancho} cm, ${t(lang, 'ficha.fondo')} ${m.fondo} cm, ${t(lang, 'ficha.alto')} ${m.alto} cm`}>
       <g class="caja">
         <path class="caja__lado" d={`M${dibujo.w} 0 l${dibujo.d} ${-dibujo.d} v${dibujo.h} l${-dibujo.d} ${dibujo.d} z`} />
@@ -35,51 +34,5 @@ if (m) {
         <text x={dibujo.w + dibujo.d + 20} y={dibujo.h - dibujo.d + 4}>{m.fondo} cm</text>
       </g>
     </svg>
-
-    <details class="cabe">
-      <summary><Icono nombre="regla" /> {t(lang, 'ficha.cabe')}</summary>
-      <form class="cabe__form" data-cabe>
-        <p>{t(lang, 'ficha.cabeTexto')}</p>
-        <div class="cabe__campos">
-          <label>{t(lang, 'ficha.ancho')}<input type="number" name="ancho" min="1" inputmode="numeric" required /></label>
-          <label>{t(lang, 'ficha.fondo')}<input type="number" name="fondo" min="1" inputmode="numeric" required /></label>
-          <label>{t(lang, 'ficha.alto')}<input type="number" name="alto" min="1" inputmode="numeric" required /></label>
-          <button class="boton boton--sec" type="submit">{t(lang, 'ficha.comprobar')}</button>
-        </div>
-        <p class="cabe__resultado" data-resultado aria-live="polite" hidden></p>
-        <span hidden data-textos
-          data-si={t(lang, 'ficha.cabeSi')} data-no={t(lang, 'ficha.cabeNo')} data-justo={t(lang, 'ficha.cabeJusto')}
-          data-ancho={t(lang, 'ficha.ancho')} data-fondo={t(lang, 'ficha.fondo')} data-alto={t(lang, 'ficha.alto')}></span>
-      </form>
-    </details>
   </div>
 )}
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-medidas]').forEach((caja) => {
-    const m = JSON.parse(caja.dataset.medidas!) as Record<'ancho' | 'fondo' | 'alto', number>;
-    const form = caja.querySelector<HTMLFormElement>('[data-cabe]');
-    const salida = caja.querySelector<HTMLElement>('[data-resultado]');
-    const tx = caja.querySelector<HTMLElement>('[data-textos]')!.dataset;
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const datos = new FormData(form);
-      const dims = ['ancho', 'fondo', 'alto'] as const;
-      const sobra = Object.fromEntries(dims.map((k) => [k, Number(datos.get(k)) - m[k]])) as Record<(typeof dims)[number], number>;
-      const faltan = dims.filter((k) => sobra[k] < 0);
-      let texto: string;
-      let clase: string;
-      if (faltan.length) {
-        texto = tx.no!.replace('{faltan}', faltan.map((k) => `${tx[k]!.toLowerCase()} ${-sobra[k]} cm`).join(', '));
-        clase = 'no';
-      } else {
-        texto = dims.reduce((acc, k) => acc.replace(`{${k}}`, String(sobra[k])), tx.si!);
-        if (dims.some((k) => sobra[k] < 2)) texto += ' ' + tx.justo;
-        clase = 'si';
-      }
-      salida!.textContent = texto;
-      salida!.dataset.resultado = clase;
-      salida!.hidden = false;
-    });
-  });
-</script>

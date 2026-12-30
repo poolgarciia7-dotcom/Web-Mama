@@ -108,13 +108,11 @@ export const tienda = {
   resenas: (((dt as { resenas?: unknown }).resenas ?? []) as { autor?: string; texto?: string; estrellas?: number }[])
     .filter((r) => r?.autor && r?.texto)
     .map((r) => ({ autor: r.autor!.trim(), texto: r.texto!.trim(), estrellas: Math.min(5, Math.max(1, Number(r.estrellas) || 5)) })),
-  // Fotos de fondo de los banners de la portada (historia y contacto), independientes de la galería
+  // Fotos de fondo de los banners de la portada (historia) y de las cabeceras, independientes de la galería
   fondos: {
     historia: ((dt as { fondos?: { historia?: string } }).fondos?.historia || '') as string,
-    contacto: ((dt as { fondos?: { contacto?: string } }).fondos?.contacto || '') as string,
     catalogo: ((dt as { fondos?: { catalogo?: string } }).fondos?.catalogo || '') as string,
     novedades: ((dt as { fondos?: { novedades?: string } }).fondos?.novedades || '') as string,
-    comparar: ((dt as { fondos?: { comparar?: string } }).fondos?.comparar || '') as string,
   },
   videoPortada: dt.videoPortada || '',
   estadisticas: { cloudflareToken: dt.estadisticas?.cloudflareToken || '' },
@@ -185,8 +183,7 @@ export const acabados = {
 };
 
 export const disponibilidades = {
-  disponible: { es: 'Disponible en tienda', ca: 'Disponible a la botiga', en: 'Available in store', clase: 'ok' },
-  'entrega-inmediata': { es: 'Entrega inmediata', ca: 'Entrega immediata', en: 'Ready to deliver', clase: 'ok' },
+  disponible: { es: 'Disponible', ca: 'Disponible', en: 'Available', clase: 'ok' },
   'bajo-pedido': { es: 'Bajo pedido', ca: 'Per encàrrec', en: 'Made to order', clase: 'info' },
   reservado: { es: 'Reservado', ca: 'Reservat', en: 'Reserved', clase: 'warn' },
   vendido: { es: 'Vendido', ca: 'Venut', en: 'Sold', clase: 'off' },

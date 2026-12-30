@@ -17,8 +17,6 @@ precioAnterior: null
 ofertaHasta: ''
 disponibilidad: reservado
 expuesto: false
-ultimasUnidades: false
-unidades: null
 medidas: 150 × 35 × 185 cm
 material: Tablero lacado
 colores:

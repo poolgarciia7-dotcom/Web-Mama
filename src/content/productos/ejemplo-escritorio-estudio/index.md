@@ -17,8 +17,6 @@ precioAnterior: null
 ofertaHasta: ''
 disponibilidad: bajo-pedido
 expuesto: false
-ultimasUnidades: false
-unidades: null
 medidas: 90 × 55 × 76 cm
 material: Madera y patas de metal negro
 colores:

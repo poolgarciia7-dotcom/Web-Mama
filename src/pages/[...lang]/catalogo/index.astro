@@ -1,10 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import ProductoCard from '../../../components/ProductoCard.astro';
-import VistaRapida from '../../../components/VistaRapida.astro';
 import Icono from '../../../components/Icono.astro';
 import CabeceraPagina from '../../../components/CabeceraPagina.astro';
-import VistosRecientes from '../../../components/VistosRecientes.astro';
 import { categorias, estancias, tienda } from '../../../config/tienda';
 import { rutasIdioma, t, tx, type Idioma } from '../../../i18n';
 import { detallesProducto, getProductos, urlIdioma } from '../../../lib/util';
@@ -21,7 +19,6 @@ const vacias = secciones.filter((s) => !s.productos.length);
 
 // Valores para los filtros extra (sacados de los propios productos).
 const ordenar = (a: string, b: string) => a.localeCompare(b, lang);
-const materiales = [...new Set(productos.map((p) => detallesProducto(p, lang).material?.trim()).filter((m): m is string => Boolean(m)))].sort(ordenar);
 const muestras = new Map<string, string | undefined>();
 for (const p of productos) {
   detallesProducto(p, lang).colores.forEach((nombre, i) => {
@@ -30,9 +27,7 @@ for (const p of productos) {
 }
 const colores = [...muestras].sort((a, b) => ordenar(a[0], b[0]));
 const estanciasUsadas = estancias.filter((e) => productos.some((p) => p.data.estancias.includes(e.id)));
-const hayExpuestos = productos.some((p) => p.data.expuesto);
-const hayConfigurables = productos.some((p) => p.data.configurable);
-const hayExtras = productos.some((p) => p.data.precio != null) || materiales.length > 0 || colores.length > 0 || estanciasUsadas.length > 0 || hayExpuestos || hayConfigurables;
+const hayExtras = productos.some((p) => p.data.precio != null) || colores.length > 0 || estanciasUsadas.length > 0;
 ---
 <Base titulo={t(lang, 'nav.catalogo')} descripcion={t(lang, 'cat.descripcion')}>
   <CabeceraPagina titulo={t(lang, 'nav.catalogo')} subtitulo={t(lang, 'cat.intro')} foto={tienda.fondos.catalogo} reserva={2}>
@@ -41,8 +36,6 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
     </div>
   </CabeceraPagina>
   <section class="contenedor seccion seccion--catalogo seccion--tras-cabecera">
-    <VistosRecientes compacto />
-
     <div class="catalogo-barra" data-catalogo-barra>
     <div class="tabs-barra">
       <nav class="tabs" aria-label={t(lang, 'cat.secciones')}>
@@ -87,32 +80,12 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
             <span>{t(lang, 'cat.precioHasta')}</span>
             <label><span class="sr-only">{t(lang, 'cat.precioHasta')}</span><input type="number" name="hasta" min="0" step="10" inputmode="numeric" placeholder="∞ €" /></label>
           </fieldset>
-          {(hayExpuestos || hayConfigurables) && (
-            <fieldset class="filtros__tienda">
-              <legend>{t(lang, 'cat.tienda')}</legend>
-              {hayExpuestos && <label class="chip-color"><input type="checkbox" name="expuesto" />{t(lang, 'cat.soloExpuestos')}</label>}
-              {hayConfigurables && <label class="chip-color"><input type="checkbox" name="configurable" />{t(lang, 'cat.soloConfigurables')}</label>}
-            </fieldset>
-          )}
           {estanciasUsadas.length > 0 && (
             <label class="filtros__material">
               {t(lang, 'cat.estancia')}
               <select name="estancia">
                 <option value="">{t(lang, 'cat.todos')}</option>
                 {estanciasUsadas.map((e) => <option value={e.id}>{tx(e.nombre, lang)}</option>)}
-              </select>
-            </label>
-          )}
-          <fieldset class="filtros__precio">
-            <legend>{t(lang, 'cat.anchoMax')}</legend>
-            <label><span class="sr-only">{t(lang, 'cat.anchoMax')}</span><input type="number" name="ancho" min="0" step="5" inputmode="numeric" placeholder="cm" /></label>
-          </fieldset>
-          {materiales.length > 0 && (
-            <label class="filtros__material">
-              {t(lang, 'cat.material')}
-              <select name="material">
-                <option value="">{t(lang, 'cat.todos')}</option>
-                {materiales.map((m) => <option value={m}>{m}</option>)}
               </select>
             </label>
           )}
@@ -132,7 +105,7 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
         </div>
       )}
     </form>
-    <div class="filtros-activos" data-activos data-hasta-cm={t(lang, 'cat.hastaCm')} hidden>
+    <div class="filtros-activos" data-activos hidden>
       <span class="filtros-activos__titulo">{t(lang, 'cat.filtrando')}</span>
       <ul data-activos-lista></ul>
       <button type="button" class="enlace-boton" data-quitar-todo>{t(lang, 'cat.quitarTodo')}</button>
@@ -150,7 +123,7 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
         {s.productos.length > 0 ? (
           <>
             <div class="rejilla">
-              {s.productos.map((p) => <ProductoCard producto={p} vistaRapida />)}
+              {s.productos.map((p) => <ProductoCard producto={p} />)}
             </div>
             <p class="aviso aviso--suave" data-vacio hidden>{t(lang, 'cat.noDisponibles')}</p>
           </>
@@ -169,7 +142,6 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
       </p>
     )}
   </section>
-  <VistaRapida />
 </Base>
 
 <script>
@@ -219,7 +191,7 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
   const listaActivos = activos.querySelector('[data-activos-lista]')!;
   const textoDe = (nombre: string) => form.querySelector(`[name="${nombre}"]`)?.closest('label')?.textContent?.trim() ?? '';
   const campo = (nombre: string) => form.elements.namedItem(nombre) as HTMLInputElement | HTMLSelectElement | null;
-  type Activos = { q: string; soloDisp: boolean; desde: number; hasta: number; material: string; coloresElegidos: string[]; estancia: string; anchoMax: number; soloExpuestos: boolean; soloConfigurables: boolean };
+  type Activos = { q: string; soloDisp: boolean; desde: number; hasta: number; coloresElegidos: string[]; estancia: string; };
   function pintarActivos(_datos: FormData, a: Activos) {
     const chips: [string, () => void][] = [];
     const desmarcar = (nombre: string, valor?: string) => () => {
@@ -230,11 +202,7 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
     if (a.soloDisp) chips.push([textoDe('solo-disponibles'), desmarcar('solo-disponibles')]);
     if (!isNaN(a.desde) || !isNaN(a.hasta)) chips.push([`${isNaN(a.desde) ? 0 : a.desde} – ${isNaN(a.hasta) ? '∞' : a.hasta} €`, vaciar('desde', 'hasta')]);
     if (a.estancia) chips.push([(campo('estancia') as HTMLSelectElement).selectedOptions[0]?.textContent ?? a.estancia, vaciar('estancia')]);
-    if (!isNaN(a.anchoMax)) chips.push([activos.dataset.hastaCm!.replace('{n}', String(a.anchoMax)), vaciar('ancho')]);
-    if (a.material) chips.push([a.material, vaciar('material')]);
     a.coloresElegidos.forEach((c) => chips.push([c, desmarcar('color', c)]));
-    if (a.soloExpuestos) chips.push([textoDe('expuesto'), desmarcar('expuesto')]);
-    if (a.soloConfigurables) chips.push([textoDe('configurable'), desmarcar('configurable')]);
     listaActivos.replaceChildren(
       ...chips.map(([texto, quitar]) => {
         const li = document.createElement('li');
@@ -295,13 +263,9 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
     };
     const desde = numero('desde');
     const hasta = numero('hasta');
-    const material = String(datos.get('material') ?? '');
     const coloresElegidos = datos.getAll('color').map(String);
     const estancia = String(datos.get('estancia') ?? '');
-    const anchoMax = numero('ancho');
-    const soloExpuestos = datos.has('expuesto');
-    const soloConfigurables = datos.has('configurable');
-    const extras = [!isNaN(desde) || !isNaN(hasta), Boolean(material), coloresElegidos.length > 0, Boolean(estancia), !isNaN(anchoMax), soloExpuestos, soloConfigurables].filter(Boolean).length;
+    const extras = [!isNaN(desde) || !isNaN(hasta), coloresElegidos.length > 0, Boolean(estancia)].filter(Boolean).length;
     if (numFiltros) {
       numFiltros.hidden = extras === 0;
       numFiltros.textContent = String(extras);
@@ -317,14 +281,10 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
         const tarjetas = Array.from(rejilla.querySelectorAll<HTMLElement>('.tarjeta'));
         for (const t of tarjetas) {
           const ok =
-            (!soloDisp || ['disponible', 'entrega-inmediata', 'bajo-pedido'].includes(t.dataset.disponibilidad ?? '')) &&
+            (!soloDisp || ['disponible', 'bajo-pedido'].includes(t.dataset.disponibilidad ?? '')) &&
             (!estancia || (t.dataset.estancias ?? '').split('|').includes(estancia)) &&
-            (isNaN(anchoMax) || (Boolean(t.dataset.ancho) && Number(t.dataset.ancho) <= anchoMax)) &&
-            (!soloExpuestos || t.dataset.expuesto === '1') &&
-            (!soloConfigurables || t.dataset.configurable === '1') &&
             coincide(t.dataset.busqueda!, q) &&
             pasaPrecio(t, desde, hasta) &&
-            (!material || t.dataset.material === material) &&
             (coloresElegidos.length === 0 || (t.dataset.colores ?? '').split('|').some((c) => coloresElegidos.includes(c)));
           t.hidden = !ok;
           if (ok) visibles++;
@@ -348,7 +308,7 @@ const hayExtras = productos.some((p) => p.data.precio != null) || materiales.len
     }
     const proximamente = document.querySelector<HTMLElement>('[data-proximamente-lista]');
     if (proximamente) proximamente.hidden = Boolean(seccion) || filtrando;
-    pintarActivos(datos, { q: String(datos.get('q') ?? '').trim(), soloDisp, desde, hasta, material, coloresElegidos, estancia, anchoMax, soloExpuestos, soloConfigurables });
+    pintarActivos(datos, { q: String(datos.get('q') ?? '').trim(), soloDisp, desde, hasta, coloresElegidos, estancia });
     sinResultados.hidden = !filtrando || total > 0;
   };
 

@@ -16,14 +16,12 @@ precioAnterior: 155
 ofertaHasta: ''
 disponibilidad: disponible
 expuesto: false
-ultimasUnidades: true
-unidades: 3
 medidas: 52 × 50 × 92 cm
 material: Tela y patas de madera
 colores:
 - nombre: Azul
   color: '#6f9ab5'
-plazoEntrega: Inmediato
+plazoEntrega: ''
 configurable: false
 configuracion: ''
 notasIA: ''
@@ -41,7 +39,7 @@ ca:
   colores:
   - nombre: Blau
     color: '#6f9ab5'
-  plazoEntrega: Immediat
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-
@@ -55,7 +53,7 @@ en:
   colores:
   - nombre: Blue
     color: '#6f9ab5'
-  plazoEntrega: Immediate
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-

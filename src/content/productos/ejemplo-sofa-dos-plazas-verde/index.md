@@ -16,8 +16,6 @@ precioAnterior: null
 ofertaHasta: ''
 disponibilidad: bajo-pedido
 expuesto: false
-ultimasUnidades: false
-unidades: null
 medidas: 165 × 88 × 82 cm
 material: Terciopelo y patas de madera
 colores:

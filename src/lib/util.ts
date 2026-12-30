@@ -89,12 +89,11 @@ export function nombreCategoria(id: string, lang: Idioma): string {
 }
 
 /** Etiquetas automáticas de un producto (en orden de importancia). */
-export function etiquetasProducto(p: Producto): ('vendido' | 'oferta' | 'ultimas' | 'nuevo')[] {
+export function etiquetasProducto(p: Producto): ('vendido' | 'oferta' | 'nuevo')[] {
   const d = p.data;
   if (d.disponibilidad === 'vendido') return ['vendido'];
-  const res: ('oferta' | 'ultimas' | 'nuevo')[] = [];
+  const res: ('oferta' | 'nuevo')[] = [];
   if (d.precioAnterior && d.precio && d.precioAnterior > d.precio) res.push('oferta');
-  if (d.ultimasUnidades) res.push('ultimas');
   const reciente = d.fecha && Date.now() - d.fecha.getTime() < diasNovedad * 86_400_000;
   if (d.nuevo ?? reciente) res.push('nuevo');
   return res;

@@ -16,8 +16,6 @@ precioAnterior: null
 ofertaHasta: ''
 disponibilidad: bajo-pedido
 expuesto: false
-ultimasUnidades: false
-unidades: null
 medidas: 110 × 35 × 80 cm
 material: Madera de cerezo
 colores:

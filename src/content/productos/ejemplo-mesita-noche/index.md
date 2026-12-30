@@ -13,16 +13,14 @@ fotos:
 precio: 99
 precioAnterior: null
 ofertaHasta: ''
-disponibilidad: entrega-inmediata
+disponibilidad: disponible
 expuesto: false
-ultimasUnidades: false
-unidades: 4
 medidas: 45 × 40 × 55 cm
 material: Madera lacada
 colores:
 - nombre: Negro
   color: '#24211f'
-plazoEntrega: Inmediato
+plazoEntrega: ''
 configurable: false
 configuracion: ''
 notasIA: ''
@@ -40,7 +38,7 @@ ca:
   colores:
   - nombre: Negre
     color: '#24211f'
-  plazoEntrega: Immediat
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-
@@ -54,7 +52,7 @@ en:
   colores:
   - nombre: Black
     color: '#24211f'
-  plazoEntrega: Immediate
+  plazoEntrega: ''
   configurable: false
   configuracion: ''
   body: |-

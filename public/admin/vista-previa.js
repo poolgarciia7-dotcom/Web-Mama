@@ -5,8 +5,7 @@
   const { createElement: h, useEffect, useState } = CMS.React;
   const DIAS_NOVEDAD = 45; // igual que diasNovedad en src/config/tienda.ts
   const ESTADOS = {
-    disponible: { texto: 'Disponible en tienda', clase: 'ok' },
-    'entrega-inmediata': { texto: 'Entrega inmediata', clase: 'ok' },
+    disponible: { texto: 'Disponible', clase: 'ok' },
     'bajo-pedido': { texto: 'Bajo pedido', clase: 'info' },
     reservado: { texto: 'Reservado', clase: 'warn' },
     vendido: { texto: 'Vendido', clase: 'off' },
@@ -26,11 +25,9 @@
     if (estado === 'vendido') return [{ texto: 'Vendido', clase: 'off' }];
     const res = [];
     if (d.precioAnterior !== undefined && d.precio !== undefined && d.precioAnterior > d.precio) res.push({ texto: `−${Math.round((1 - d.precio / d.precioAnterior) * 100)} %`, clase: 'oferta' });
-    if (d.ultimasUnidades) res.push({ texto: 'Últimas unidades', clase: 'warn' });
     const fecha = d.fecha ? new Date(d.fecha) : undefined;
     if (fecha && !Number.isNaN(fecha.getTime()) && Date.now() - fecha.getTime() < DIAS_NOVEDAD * 86400000) res.push({ texto: 'Nuevo', clase: 'nuevo' });
-    if (!enTarjeta && (estado === 'bajo-pedido' || estado === 'reservado' || estado === 'entrega-inmediata')) res.push(ESTADOS[estado]);
-    if (!enTarjeta && d.expuesto) res.push({ texto: 'En exposición', clase: 'expo' });
+    if (!enTarjeta && (estado === 'bajo-pedido' || estado === 'reservado')) res.push(ESTADOS[estado]);
     return enTarjeta ? res.slice(0, 1) : res;
   }
 
@@ -65,7 +62,6 @@
       precio: numero(dato('precio')),
       precioAnterior: numero(dato('precioAnterior')),
       disponibilidad: dato('disponibilidad') || 'disponible',
-      ultimasUnidades: !!dato('ultimasUnidades'),
       expuesto: !!dato('expuesto'),
       publicado: dato('publicado') !== false,
       destacado: !!dato('destacado'),
@@ -74,7 +70,6 @@
       material: dato('material'),
       plazoEntrega: dato('plazoEntrega'),
       colores: lista('colores').map((c) => (typeof c === 'string' ? { nombre: c } : c)).filter((c) => c.nombre),
-      unidades: numero(dato('unidades')),
       ofertaHasta: dato('ofertaHasta'),
       plazo: dato('plazoEntrega'),
       configurable: !!dato('configurable'),
@@ -168,7 +163,7 @@
       ['Medidas', d.medidas],
       ['Material', d.material],
       ['Colores', d.colores.map((c) => c.nombre).join(', ')],
-      ['Plazo de entrega', d.plazoEntrega],
+      ['Plazo de entrega', d.disponibilidad === 'bajo-pedido' ? d.plazoEntrega : ''],
     ].filter(([, v]) => v);
 
     return h(
@@ -214,9 +209,6 @@
         h('h1', null, nombre),
         h(Precio, { d }),
         h('p', { className: `estado estado--${estado.clase}` }, h('span', { className: 'punto' }), estado.texto),
-        d.unidades !== undefined && d.unidades > 0 && d.unidades <= 3 && d.disponibilidad !== 'vendido'
-          ? h('p', { className: 'quedan' }, d.unidades === 1 ? '¡Solo queda una!' : `¡Solo quedan ${d.unidades}!`)
-          : null,
         d.colores.some((c) => c.color)
           ? h(
               'div',
@@ -255,8 +247,6 @@
               expuesto: d.expuesto,
               configurable: d.configurable,
               configuracion: d.configuracion,
-              unidades: d.unidades,
-              ultimasUnidades: d.ultimasUnidades,
               enlace,
             },
             datosTienda,

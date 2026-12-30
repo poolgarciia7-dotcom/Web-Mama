@@ -1,17 +1,15 @@
 ---
-import { Image, getImage } from 'astro:assets';
-import Icono from './Icono.astro';
+import { Image } from 'astro:assets';
 import BotonFavorito from './BotonFavorito.astro';
-import BotonComparar from './BotonComparar.astro';
 import Etiquetas from './Etiquetas.astro';
 import { disponibilidades, type Disponibilidad } from '../config/tienda';
 import { idiomaDe, t } from '../i18n';
-import { detallesProducto, formatoFecha, formatoPrecio, medidasNumericas, nombreCategoria, nombreProducto, traduccion, urlIdioma, type Producto } from '../lib/util';
+import { detallesProducto, formatoFecha, formatoPrecio, nombreCategoria, nombreProducto, traduccion, urlIdioma, type Producto } from '../lib/util';
 
 // tamanos: ancho al que se ve la foto (en el móvil las rejillas llevan dos muebles por fila)
-interface Props { producto: Producto; vistaRapida?: boolean; tamanos?: string }
+interface Props { producto: Producto; tamanos?: string }
 const lang = idiomaDe(Astro.url);
-const { producto, vistaRapida = false, tamanos = '(max-width: 640px) 50vw, 350px' } = Astro.props;
+const { producto, tamanos = '(max-width: 640px) 50vw, 350px' } = Astro.props;
 const p = producto.data;
 const nombre = nombreProducto(producto, lang);
 const portada = p.fotos[0];
@@ -22,28 +20,12 @@ const busqueda = [nombre, p.nombre, material, colores.join(' '), nombreCategoria
   .filter(Boolean)
   .join(' ');
 const enlace = urlIdioma(lang, `/catalogo/${producto.id}/`);
-const ancho = medidasNumericas(p.medidas)?.ancho;
 const rebajado = Boolean(p.precioAnterior && p.precio && p.precioAnterior > p.precio);
 const disp = disponibilidades[p.disponibilidad as Disponibilidad];
 // Medidas en pequeño bajo el precio ("210 × 90 × 85 cm"); si son solo números se añade "cm"
 const medidas = p.medidas ? (/[a-z]/i.test(p.medidas) ? p.medidas : `${p.medidas} cm`) : '';
-// Datos para la "vista rápida" del catálogo
-const vista = vistaRapida
-  ? JSON.stringify({
-      nombre,
-      seccion: nombreCategoria(p.categoria, lang),
-      precio: formatoPrecio(p.precio, lang),
-      antes: rebajado ? formatoPrecio(p.precioAnterior, lang) : '',
-      estado: disponibilidades[p.disponibilidad as Disponibilidad][lang],
-      clase: disponibilidades[p.disponibilidad as Disponibilidad].clase,
-      medidas: p.medidas ?? '',
-      texto: ((traduccion(producto, lang)?.body ?? producto.body) || '').replace(/[*_#>`[\]()-]/g, '').trim().split(/\n\s*\n/)[0]?.slice(0, 220) ?? '',
-      fotos: await Promise.all(p.fotos.slice(0, 6).map(async (f) => (await getImage({ src: f, width: 900 })).src)),
-      url: enlace,
-    })
-  : undefined;
 ---
-<article class="tarjeta" data-aparecer data-disponibilidad={p.disponibilidad} data-precio={p.precio ?? ''} data-busqueda={busqueda} data-material={material ?? ''} data-colores={colores.join('|')} data-estancias={p.estancias.join('|')} data-ancho={ancho ?? ''} data-expuesto={p.expuesto ? '1' : undefined} data-configurable={p.configurable ? '1' : undefined}>
+<article class="tarjeta" data-aparecer data-disponibilidad={p.disponibilidad} data-precio={p.precio ?? ''} data-busqueda={busqueda} data-colores={colores.join('|')} data-estancias={p.estancias.join('|')}>
   <a href={enlace}>
     <div class={`tarjeta__foto${segunda ? ' tarjeta__foto--doble' : ''}`}>
       {portada ? (
@@ -74,12 +56,4 @@ const vista = vistaRapida
     </div>
   </a>
   <BotonFavorito id={producto.id} clase="tarjeta__fav" />
-  <BotonComparar id={producto.id} clase="tarjeta__comparar" />
-  {vista && (
-    <div class="tarjeta__capa">
-      <button type="button" class="tarjeta__vista" data-vista={vista} aria-label={`${t(lang, 'cat.vistaRapida')}: ${nombre}`}>
-        <Icono nombre="ojo" /><span>{t(lang, 'cat.vistaRapida')}</span>
-      </button>
-    </div>
-  )}
 </article>
