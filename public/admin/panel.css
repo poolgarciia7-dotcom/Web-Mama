@@ -19,7 +19,7 @@
 }
 
 /* Versión de esta hoja: panel-diseno.js la compara para pedir la nueva si el navegador guardó una antigua */
-:root { --panel-version: 42; }
+:root { --panel-version: 43; }
 
 /* :root repetido para ganar a los estilos del panel, que se cargan después. */
 :root:root:root {
@@ -67,7 +67,7 @@
 .foto-editor__asa--ne { right: -11px; top: -11px; cursor: nesw-resize; }
 .foto-editor__asa--so { left: -11px; bottom: -11px; cursor: nesw-resize; }
 .foto-editor__asa--se { right: -11px; bottom: -11px; cursor: nwse-resize; }
-.foto-editor__proporciones button[aria-checked='true'] { background: var(--sui-primary-foreground-color, #222); border-color: var(--sui-primary-foreground-color, #222); color: var(--sui-primary-background-color, #fff); }
+.foto-editor__proporciones button[aria-checked='true'], .foto-editor__herramientas button[aria-pressed='true'] { background: var(--sui-primary-foreground-color, #222); border-color: var(--sui-primary-foreground-color, #222); color: var(--sui-primary-background-color, #fff); }
 .foto-editor__ayuda { margin: 0; font-size: .9rem; color: var(--sui-secondary-foreground-color, #666); }
 .foto-editor__botones { justify-content: flex-end; }
 

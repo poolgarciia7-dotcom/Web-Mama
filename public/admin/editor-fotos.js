@@ -59,6 +59,58 @@
     return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
   }
 
+  /* «Mejorar foto»: aclara las fotos oscuras y les da algo de contraste. Solo cambia
+     la luz de cada punto y conserva su tono; en las sombras el color sube menos que la luz,
+     para que un mueble negro no salga azulado. No inventa ni borra nada. */
+  function curvaMejora(datos) {
+    const histo = new Uint32Array(256);
+    let total = 0;
+    for (let i = 0; i < datos.length; i += 4) {
+      if (datos[i + 3] < 128) continue;
+      histo[Math.round(0.2126 * datos[i] + 0.7152 * datos[i + 1] + 0.0722 * datos[i + 2])]++;
+      total++;
+    }
+    if (!total) return null;
+    const percentil = (p) => {
+      let suma = 0;
+      for (let v = 0; v < 256; v++) if ((suma += histo[v]) >= total * p) return v;
+      return 255;
+    };
+    // Negro y blanco de verdad, sin pasarse para no quemar las luces ni tapar las sombras
+    const negro = Math.min(percentil(0.005), 30);
+    const blanco = Math.max(percentil(0.995), 170);
+    const medio = Math.min(Math.max((percentil(0.5) - negro) / (blanco - negro), 0.02), 0.98);
+    // Solo aclara: lleva el tono medio hacia 0,46, con un tope
+    const gamma = medio < 0.46 ? Math.max(0.55, 1 + (Math.log(0.46) / Math.log(medio) - 1) * 0.75) : 1;
+    return Uint8ClampedArray.from({ length: 256 }, (_, v) => 255 * Math.min(Math.max((v - negro) / (blanco - negro), 0), 1) ** gamma);
+  }
+
+  function mejorar(lienzo) {
+    const x = lienzo.getContext('2d');
+    // La curva se calcula con una copia pequeña: da lo mismo y va mucho más rápido en el iPad
+    const mini = document.createElement('canvas');
+    const e = Math.min(1, 400 / Math.max(lienzo.width, lienzo.height));
+    mini.width = Math.max(1, Math.round(lienzo.width * e));
+    mini.height = Math.max(1, Math.round(lienzo.height * e));
+    const m = mini.getContext('2d');
+    m.drawImage(lienzo, 0, 0, mini.width, mini.height);
+    const curva = curvaMejora(m.getImageData(0, 0, mini.width, mini.height).data);
+    if (!curva) return lienzo;
+    const img = x.getImageData(0, 0, lienzo.width, lienzo.height);
+    const d = img.data;
+    // Cuánto sube el color para cada luz: como la luz, con un tope
+    const color = Float32Array.from(curva, (v, luz) => Math.min(v / Math.max(luz, 1), 1.5));
+    for (let i = 0; i < d.length; i += 4) {
+      const luz = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+      const n = Math.round(luz);
+      d[i] = curva[n] + (d[i] - luz) * color[n];
+      d[i + 1] = curva[n] + (d[i + 1] - luz) * color[n];
+      d[i + 2] = curva[n] + (d[i + 2] - luz) * color[n];
+    }
+    x.putImageData(img, 0, 0);
+    return lienzo;
+  }
+
   const nombres = new Map(); // nombre de cada foto recién subida (hasta guardar, su dirección no lo dice)
   const nombreNuevo = (valor, blob) => {
     const base = String(nombres.get(valor) || valor || 'foto').split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/-editada(-\d+)?$/, '') || 'foto';
@@ -83,6 +135,7 @@
     const [giro, setGiro] = useState(0);
     const [prop, setProp] = useState('libre');
     const [rec, setRec] = useState({ x: 0, y: 0, w: 1, h: 1 });
+    const [mejora, setMejora] = useState(false);
     const [ocupado, setOcupado] = useState(false);
     const [vista, setVista] = useState('');
     const lienzo = useRef(null);
@@ -95,7 +148,12 @@
     useEffect(() => {
       if (!img) return;
       lienzo.current = girada(img, giro);
+      if (mejora) mejorar(lienzo.current);
       setVista(lienzo.current.toDataURL('image/jpeg', 0.8));
+    }, [img, giro, mejora]);
+
+    useEffect(() => {
+      if (!img) return;
       setRec(encajar({ x: 0, y: 0, w: 1, h: 1 }, PROPORCIONES.find((p) => p.id === prop).valor, lienzo.current.width, lienzo.current.height));
     }, [img, giro]);
 
@@ -155,11 +213,11 @@
     const pct = (n) => `${(n * 100).toFixed(3)}%`;
     return h(
       'div',
-      { className: 'foto-editor', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Recortar y girar la foto' },
+      { className: 'foto-editor', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Editar la foto' },
       h(
         'div',
         { className: 'foto-editor__caja' },
-        h('h2', null, 'Recortar y girar'),
+        h('h2', null, 'Editar la foto'),
         error
           ? h('p', { className: 'foto-editor__error' }, error)
           : !vista
@@ -183,6 +241,7 @@
           { className: 'foto-editor__herramientas' },
           h('button', { type: 'button', onClick: () => setGiro((g) => (g + 270) % 360) }, '↺ Girar a la izquierda'),
           h('button', { type: 'button', onClick: () => setGiro((g) => (g + 90) % 360) }, '↻ Girar a la derecha'),
+          h('button', { type: 'button', 'aria-pressed': mejora, disabled: !vista, onClick: () => setMejora((m) => !m) }, mejora ? '✓ Foto mejorada' : '✨ Mejorar foto'),
         ),
         h(
           'div',
@@ -278,7 +337,7 @@
         { className: 'foto-campo__botones' },
         h(BotonSubir, { className: 'principal', disabled: Boolean(ocupado), alElegir: subir }, value ? 'Cambiar foto' : 'Subir foto'),
         h('button', { type: 'button', onClick: elegir }, 'Usar una ya subida'),
-        src ? h('button', { type: 'button', onClick: () => setEditando(true) }, '✂ Recortar') : null,
+        src ? h('button', { type: 'button', onClick: () => setEditando(true) }, '✂ Editar') : null,
         src ? h('button', { type: 'button', disabled: Boolean(ocupado), onClick: () => intentar('Girando…', 'No se ha podido girar la foto.', async () => sustituir(await girarFoto(src))) }, '↻ Girar') : null,
         value ? h('button', { type: 'button', className: 'quitar', onClick: () => onChange('') }, 'Quitar') : null,
       ),
@@ -380,7 +439,7 @@
                   { className: 'fotos-campo__botones' },
                   h('button', { type: 'button', disabled: i === 0, 'aria-label': `Mover antes la foto ${i + 1}`, title: 'Mover antes', onClick: () => mover(foto, i - 1) }, simbolo('chevron_left')),
                   h('button', { type: 'button', disabled: i === lista.length - 1, 'aria-label': `Mover después la foto ${i + 1}`, title: 'Mover después', onClick: () => mover(foto, i + 1) }, simbolo('chevron_right')),
-                  h('button', { type: 'button', disabled: !src, 'aria-label': `Recortar la foto ${i + 1}`, title: 'Recortar', onClick: () => setEditando(foto) }, simbolo('crop')),
+                  h('button', { type: 'button', disabled: !src, 'aria-label': `Editar la foto ${i + 1}: recortar o mejorar`, title: 'Recortar o mejorar', onClick: () => setEditando(foto) }, simbolo('tune')),
                   h('button', { type: 'button', disabled: !src || Boolean(girando), 'aria-label': `Girar la foto ${i + 1}`, title: 'Girar', onClick: () => girar(foto) }, simbolo('rotate_right')),
                   h('button', { type: 'button', 'aria-label': `Quitar la foto ${i + 1}`, title: 'Quitar', onClick: () => poner(actual.current.filter((f) => f !== foto)) }, simbolo('delete')),
                 ),

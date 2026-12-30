@@ -167,6 +167,9 @@ const jsonld = {
           )}
           <BotonFavorito id={producto.id} clase="fav--grande" />
           <BotonComparar id={producto.id} clase="comparar--grande" />
+          {/* Sin data-comparar: solo comparte el aspecto. Escondido sin JavaScript, porque no haría nada. */}
+          <button type="button" class="comparar comparar--grande" data-compartir data-titulo={nombre} data-url={enlace} data-copiado={t(lang, 'ficha.enlaceCopiado')} data-fallo={t(lang, 'ficha.compartirFallo')} hidden><Icono nombre="compartir" /><span>{t(lang, 'ficha.compartir')}</span></button>
+          <span class="sr-only" role="status" data-compartir-estado></span>
         </div>
         <Medidas medidas={p.medidas} />
 
@@ -193,6 +196,42 @@ const jsonld = {
 </Base>
 
 <script>
+  // Compartir: el menú del móvil o el iPad (WhatsApp, Mensajes…); donde no lo hay, copia el enlace
+  const compartir = document.querySelector<HTMLButtonElement>('[data-compartir]');
+  if (compartir) {
+    compartir.hidden = false;
+    const texto = compartir.querySelector('span')!;
+    const original = texto.textContent;
+    const estado = document.querySelector('[data-compartir-estado]')!;
+    let reloj = 0;
+    const decir = (mensaje: string) => {
+      texto.textContent = estado.textContent = mensaje;
+      clearTimeout(reloj);
+      reloj = window.setTimeout(() => {
+        texto.textContent = original;
+        estado.textContent = '';
+      }, 3000);
+    };
+    compartir.addEventListener('click', async () => {
+      const { titulo, url, copiado, fallo } = compartir.dataset;
+      // En el ordenador el menú del sistema es incómodo: mejor copiar
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        try {
+          await navigator.share({ title: titulo, url });
+          return;
+        } catch (e) {
+          if ((e as Error).name === 'AbortError') return; // ha cerrado el menú
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url!);
+        decir(copiado!);
+      } catch {
+        decir(fallo!);
+      }
+    });
+  }
+
   // Muestras de color → cambian la foto de la galería
   const muestras = [...document.querySelectorAll<HTMLButtonElement>('.muestra')];
   const nombreColor = document.querySelector('[data-color-nombre]');
