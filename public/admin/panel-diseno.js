@@ -4,7 +4,7 @@
 // solo pierde parte de este aspecto.
 (() => {
   // ── Si el navegador guardó una hoja de estilos antigua, se pide la nueva ──
-  const VERSION_CSS = '41';
+  const VERSION_CSS = '42';
   const comprobarCss = () => {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--panel-version').trim();
     if (v === VERSION_CSS || document.querySelector('link[data-panel-nuevo]')) return;
@@ -133,7 +133,7 @@
   };
   const precioBonito = (p) => {
     const n = Number(String(p).replace(',', '.'));
-    return p === '' || Number.isNaN(n) ? 'Consultar' : `${n.toLocaleString('es-ES', { maximumFractionDigits: 2 })} €`;
+    return p === '' || Number.isNaN(n) ? 'Consultar' : `${n.toLocaleString('es-ES', { useGrouping: 'always', maximumFractionDigits: 2 })} €`;
   };
   const texto = (etiqueta, t) => { const e = document.createElement(etiqueta); e.textContent = t; return e; };
   const pintarLista = () => {
@@ -150,7 +150,10 @@
       tarjeta.dataset.fuente = fuente;
       const principal = document.createElement('div');
       principal.className = 'fila-producto__nombre';
-      principal.append(texto('strong', nombre), texto('small', [seccion, material].filter(Boolean).join(' · ')));
+      // En pantallas estrechas la columna de la sección no cabe y sale aquí, delante del material
+      const detalle = texto('small', material);
+      if (seccion) detalle.prepend(Object.assign(texto('span', material ? `${seccion} · ` : seccion), { className: 'fila-producto__seccion-corta' }));
+      principal.append(texto('strong', nombre), detalle);
       const pill = texto('span', publicado === 'false' ? 'Borrador' : estado || '—');
       pill.className = `fila-producto__estado estado--${publicado === 'false' ? 'borrador' : CLASE_ESTADO[estado] || 'off'}`;
       tarjeta.append(principal, texto('span', seccion), texto('span', precioBonito(precio)), pill);

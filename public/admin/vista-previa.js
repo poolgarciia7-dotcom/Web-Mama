@@ -13,6 +13,7 @@
   };
 
   const numero = (v) => (v === '' || v === null || v === undefined || Number.isNaN(Number(v)) ? undefined : Number(v));
+  const fechaBonita = (f) => String(f || '').slice(0, 10).split('-').reverse().join('/');
   const precioTexto = (n) =>
     n === undefined
       ? 'Consultar precio'
@@ -225,7 +226,7 @@
           : null,
         detalles.length ? h('dl', { className: 'detalles' }, detalles.map(([k, v]) => [h('dt', { key: k + 't' }, k), h('dd', { key: k + 'd' }, v)])) : null,
         h('div', { className: 'descripcion' }, widgetFor('body')),
-        h('span', { className: 'boton-whatsapp' }, 'Preguntar por WhatsApp'),
+        h('span', { className: 'boton-whatsapp' }, 'Consultar disponibilidad'),
       ),
 
       h(Instagram, { d, nombre, slug, datosTienda, libIG, yaPublicado }),
@@ -269,7 +270,7 @@
       estado = h(
         'p',
         { className: 'aviso aviso--ok' },
-        `✅ Ya se publicó en Instagram el ${yaPublicado.fecha}. No se vuelve a publicar. `,
+        `✅ Ya se publicó en Instagram el ${fechaBonita(yaPublicado.fecha)}. No se vuelve a publicar. `,
         yaPublicado.enlace ? h('a', { href: yaPublicado.enlace, target: '_blank', rel: 'noopener' }, 'Ver publicación') : null,
       );
     else if (!d.instagram) estado = h('p', { className: 'aviso' }, 'Marca «Publicar en Instagram» para publicarlo así.');
@@ -303,7 +304,7 @@
     const { calle, ciudad } = datosTienda;
 
     let estado = null;
-    if (yaHistoria) estado = h('p', { className: 'aviso aviso--ok' }, `✅ La historia ya se publicó el ${yaHistoria.fecha}. No se vuelve a publicar.`);
+    if (yaHistoria) estado = h('p', { className: 'aviso aviso--ok' }, `✅ La historia ya se publicó el ${fechaBonita(yaHistoria.fecha)}. No se vuelve a publicar.`);
     else if (d.instagram && d.publicado && d.disponibilidad !== 'vendido' && portada)
       estado = h('p', { className: 'aviso aviso--ok' }, '📱 Al guardar se publica también esta historia.');
 
@@ -348,5 +349,5 @@
   }
 
   CMS.registerPreviewTemplate('productos', Producto);
-  CMS.registerPreviewStyle('vista-previa.css?v=38');
+  CMS.registerPreviewStyle('vista-previa.css?v=42');
 })();

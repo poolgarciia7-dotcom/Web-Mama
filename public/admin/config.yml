@@ -113,18 +113,12 @@ collections:
         i18n: duplicate
       - name: fotos
         label: Fotos
-        label_singular: foto
-        hint: 'La primera es la portada'
-        widget: list
+        widget: fotos
         required: false
-        field: { name: foto, label: Foto, widget: foto }
       - name: precio
         label: Precio
-        widget: number
-        value_type: float
-        min: 0
+        widget: precio
         required: false
-        after_input: '€'
         hint: 'Vacío = «Consultar precio»'
       - { name: medidas, label: Medidas, widget: string, required: false, hint: 'Ancho × fondo × alto: *210 × 90 × 85 cm*' }
       - name: disponibilidad
@@ -174,11 +168,8 @@ collections:
       # Oferta y unidades
       - name: precioAnterior
         label: Precio antes de la oferta
-        widget: number
-        value_type: float
-        min: 0
+        widget: precio
         required: false
-        after_input: '€'
         hint: 'Sale tachado'
       - name: ofertaHasta
         label: La oferta acaba el…
@@ -221,7 +212,7 @@ collections:
           - { name: color, label: Color de la bolita, widget: color, required: false, i18n: duplicate }
           - name: foto
             label: Foto con este acabado
-            widget: image
+            widget: foto
             required: false
             i18n: duplicate
       - name: configurable
@@ -338,8 +329,8 @@ collections:
         file: /src/data/contacto.json
         fields:
           - { name: telefono, label: Teléfono, widget: string, hint: 'Ejemplo: +34 600 000 000' }
-          - { name: whatsapp, label: Número de WhatsApp, widget: string, pattern: ['^[0-9]{9,15}$', 'Solo números, con el 34 delante y sin espacios. Ejemplo: 34600000000'] }
-          - { name: email, label: Correo electrónico, widget: string }
+          - { name: whatsapp, label: Número de WhatsApp, widget: string, pattern: ['^34[0-9]{9}$', 'Con el 34 delante y sin espacios. Ejemplo: 34600000000'] }
+          - { name: email, label: Correo electrónico, widget: string, pattern: ['^[^@ ]+@[^@ ]+[.][a-zA-Z]{2,}$', 'Falta algo. Ejemplo: tienda@gmail.com'] }
 
       - name: fotosTienda
         label: Fotos de la tienda
@@ -350,9 +341,9 @@ collections:
           - name: fotos
             label: Fotos de la tienda
             hint: 'La primera es la foto grande de la portada'
-            widget: list
+            widget: fotos
+            biblioteca: true # deja elegir también entre las ya subidas
             required: false
-            field: { name: foto, label: Foto, widget: foto }
 
       # Lo que casi nunca cambia: sale detrás de «Avanzado» (ARCHIVOS en panel-diseno.js)
       - name: tienda

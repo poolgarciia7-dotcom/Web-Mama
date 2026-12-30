@@ -57,7 +57,8 @@ function avisoCaducado(hasta?: string): boolean {
 const datosTienda = {
   ...datosGenerales,
   telefono: datosContacto.telefono,
-  whatsapp: datosContacto.whatsapp,
+  // Solo números y con el 34 delante, que es lo que piden los enlaces de WhatsApp
+  whatsapp: String(datosContacto.whatsapp ?? '').replace(/\D/g, '').replace(/^(?=[6789]\d{8}$)/, '34'),
   email: datosContacto.email,
   horario: datosHorario.horario,
   fotos: datosFotos.fotos,

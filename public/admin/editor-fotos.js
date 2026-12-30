@@ -1,7 +1,7 @@
-/* Campo "foto" del panel: como el campo de imagen normal, pero con botones para
-   girar y recortar la foto antes de guardarla. La foto editada se sube como una
-   foto nueva (WebP, 2000 px como máximo) junto con el producto al pulsar Guardar.
-   Se usa en config.yml con `widget: foto`. Estilos en panel.css (.foto-*). */
+/* Campos de fotos del panel: `widget: foto` (una) y `widget: fotos` (varias a la vez, con orden).
+   Abren directamente las fotos del dispositivo y dejan girar y recortar antes de guardar.
+   La foto editada se sube como una foto nueva (WebP, 2000 px como máximo) junto con lo demás
+   al pulsar Guardar. Estilos en panel.css (.foto-* y .fotos-campo*). */
 (() => {
   const { createElement: h, useEffect, useRef, useState } = CMS.React;
   const LADO_MAX = 2000;
@@ -59,8 +59,9 @@
     return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
   }
 
+  const nombres = new Map(); // nombre de cada foto recién subida (hasta guardar, su dirección no lo dice)
   const nombreNuevo = (valor, blob) => {
-    const base = String(valor || 'foto').split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/-editada(-\d+)?$/, '') || 'foto';
+    const base = String(nombres.get(valor) || valor || 'foto').split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/-editada(-\d+)?$/, '') || 'foto';
     return `${base}-editada.${blob.type === 'image/webp' ? 'webp' : 'jpg'}`;
   };
 
@@ -201,7 +202,43 @@
     );
   }
 
-  /* ───────── Campo ───────── */
+  /* ───────── Piezas comunes ───────── */
+  // Abre directamente las fotos del dispositivo. Sin HEIC en la lista, el iPad las pasa solo a JPG.
+  function BotonSubir({ varias, className, disabled, alElegir, children }) {
+    const entrada = useRef(null);
+    return h(
+      CMS.React.Fragment,
+      null,
+      h('input', {
+        ref: entrada,
+        type: 'file',
+        accept: 'image/jpeg,image/png,image/webp',
+        multiple: Boolean(varias),
+        hidden: true,
+        onChange: (e) => {
+          const archivos = [...e.target.files];
+          e.target.value = ''; // para poder volver a elegir la misma
+          if (archivos.length) alElegir(archivos);
+        },
+      }),
+      h('button', { type: 'button', className, disabled, onClick: () => entrada.current.click() }, children),
+    );
+  }
+
+  /** Añade una foto a lo que se está editando. Si no es una foto que la web pueda enseñar, falla. */
+  async function anadirFoto(addFile, archivo, name = archivo.name) {
+    if (!/^image\/(jpeg|png|webp)$/.test(archivo.type)) throw new Error('formato');
+    (await createImageBitmap(archivo)).close(); // comprueba que se puede abrir
+    const valor = await addFile(archivo, { name });
+    nombres.set(valor, name);
+    return valor;
+  }
+
+  const FALLO_SUBIR = 'No se ha podido añadir. Tiene que ser una foto (JPG, PNG o WebP) de menos de 30 MB.';
+  const girarFoto = async (src) => exportar(girada(await cargarImagen(src), 90), { x: 0, y: 0, w: 1, h: 1 });
+  const simbolo = (nombre) => h('span', { className: 'material-symbols-outlined', 'aria-hidden': 'true' }, nombre);
+
+  /* ───────── Campo de una foto (widget: foto) ───────── */
   function CampoFoto(props) {
     const { value, onChange, getAsset, addFile, pickFile, forID } = props;
     const [editando, setEditando] = useState(false);
@@ -209,26 +246,23 @@
     const [error, setError] = useState('');
     const src = urlDe(value, getAsset);
 
-    const elegir = async () => {
-      setError('');
-      const r = await pickFile({ kind: 'image' });
-      if (r && !Array.isArray(r)) onChange(r.value);
-    };
-    const sustituir = async (blob) => {
-      const nueva = await addFile(blob, { name: nombreNuevo(value, blob) });
-      onChange(nueva);
-    };
-    const girarRapido = async () => {
-      setOcupado('Girando…');
+    const intentar = async (texto, mensaje, tarea) => {
+      setOcupado(texto);
       setError('');
       try {
-        const lienzo = girada(await cargarImagen(src), 90);
-        await sustituir(await exportar(lienzo, { x: 0, y: 0, w: 1, h: 1 }));
-      } catch (e) {
-        setError('No se ha podido girar la foto.');
+        await tarea();
+      } catch {
+        setError(mensaje);
       }
       setOcupado('');
     };
+    const subir = ([archivo]) => intentar('Añadiendo…', FALLO_SUBIR, async () => onChange(await anadirFoto(addFile, archivo)));
+    const elegir = async () => {
+      setError('');
+      const r = await pickFile({ kind: 'image', allowURL: false });
+      if (r && !Array.isArray(r)) onChange(r.value);
+    };
+    const sustituir = async (blob) => onChange(await anadirFoto(addFile, blob, nombreNuevo(value, blob)));
 
     return h(
       'div',
@@ -242,9 +276,10 @@
       h(
         'div',
         { className: 'foto-campo__botones' },
-        h('button', { type: 'button', className: 'principal', onClick: elegir }, value ? 'Cambiar foto' : 'Elegir o subir foto'),
+        h(BotonSubir, { className: 'principal', disabled: Boolean(ocupado), alElegir: subir }, value ? 'Cambiar foto' : 'Subir foto'),
+        h('button', { type: 'button', onClick: elegir }, 'Usar una ya subida'),
         src ? h('button', { type: 'button', onClick: () => setEditando(true) }, '✂ Recortar') : null,
-        src ? h('button', { type: 'button', onClick: girarRapido, disabled: !!ocupado }, '↻ Girar') : null,
+        src ? h('button', { type: 'button', disabled: Boolean(ocupado), onClick: () => intentar('Girando…', 'No se ha podido girar la foto.', async () => sustituir(await girarFoto(src))) }, '↻ Girar') : null,
         value ? h('button', { type: 'button', className: 'quitar', onClick: () => onChange('') }, 'Quitar') : null,
       ),
       error ? h('p', { className: 'foto-campo__error' }, error) : null,
@@ -261,10 +296,123 @@
     );
   }
 
+  /* ───────── Campo de varias fotos (widget: fotos) ─────────
+     Guarda la lista de nombres, igual que antes. La primera es la portada.
+     Con `biblioteca: true` en config.yml también deja elegir entre las ya subidas. */
+  function CampoFotos(props) {
+    const { value, field, onChange, getAsset, addFile, pickFile, forID } = props;
+    const lista = (value?.toJS?.() ?? (Array.isArray(value) ? value : [])).filter((v) => typeof v === 'string' && v);
+    const actual = useRef(lista); // lo último, aunque se suban fotos mientras se mueve otra
+    actual.current = lista;
+    const [editando, setEditando] = useState('');
+    const [ocupado, setOcupado] = useState('');
+    const [girando, setGirando] = useState('');
+    const [error, setError] = useState('');
+    const conBiblioteca = Boolean(field?.get?.('biblioteca'));
+
+    const poner = (nueva) => {
+      actual.current = nueva;
+      onChange(nueva);
+    };
+    const subir = async (archivos) => {
+      setError('');
+      const malas = [];
+      for (const [i, archivo] of archivos.entries()) {
+        setOcupado(archivos.length > 1 ? `Añadiendo ${i + 1} de ${archivos.length}…` : 'Añadiendo…');
+        try {
+          const foto = await anadirFoto(addFile, archivo);
+          if (!actual.current.includes(foto)) poner([...actual.current, foto]); // la misma dos veces, no
+        } catch {
+          malas.push(archivo.name);
+        }
+      }
+      setOcupado('');
+      if (malas.length) setError(`${malas.join(', ')}: ${FALLO_SUBIR}`);
+    };
+    const elegir = async () => {
+      setError('');
+      const r = await pickFile({ kind: 'image', multiple: true, allowURL: false });
+      if (r) poner([...actual.current, ...[].concat(r).map((x) => x.value).filter((v) => !actual.current.includes(v))]);
+    };
+    const mover = (foto, destino) => {
+      const nueva = actual.current.filter((f) => f !== foto);
+      nueva.splice(destino, 0, foto);
+      poner(nueva);
+    };
+    const sustituir = async (foto, blob) => {
+      const nueva = await anadirFoto(addFile, blob, nombreNuevo(foto, blob));
+      poner(actual.current.map((f) => (f === foto ? nueva : f)));
+    };
+    const girar = async (foto) => {
+      setGirando(foto);
+      setError('');
+      try {
+        await sustituir(foto, await girarFoto(urlDe(foto, getAsset)));
+      } catch {
+        setError('No se ha podido girar la foto.');
+      }
+      setGirando('');
+    };
+
+    return h(
+      'div',
+      { className: 'fotos-campo', id: forID },
+      lista.length
+        ? h(
+            'ol',
+            { className: 'fotos-campo__lista' },
+            lista.map((foto, i) => {
+              const src = urlDe(foto, getAsset);
+              return h(
+                'li',
+                { key: foto },
+                h(
+                  'div',
+                  { className: 'fotos-campo__vista' },
+                  src ? h('img', { src, alt: `Foto ${i + 1}` }) : h('span', null, 'No se encuentra'),
+                  i === 0
+                    ? h('span', { className: 'fotos-campo__portada' }, 'Portada')
+                    : h('button', { type: 'button', className: 'fotos-campo__portada', onClick: () => mover(foto, 0) }, 'Hacer portada'),
+                  girando === foto ? h('span', { className: 'foto-campo__ocupado' }, 'Girando…') : null,
+                ),
+                h(
+                  'div',
+                  { className: 'fotos-campo__botones' },
+                  h('button', { type: 'button', disabled: i === 0, 'aria-label': `Mover antes la foto ${i + 1}`, title: 'Mover antes', onClick: () => mover(foto, i - 1) }, simbolo('chevron_left')),
+                  h('button', { type: 'button', disabled: i === lista.length - 1, 'aria-label': `Mover después la foto ${i + 1}`, title: 'Mover después', onClick: () => mover(foto, i + 1) }, simbolo('chevron_right')),
+                  h('button', { type: 'button', disabled: !src, 'aria-label': `Recortar la foto ${i + 1}`, title: 'Recortar', onClick: () => setEditando(foto) }, simbolo('crop')),
+                  h('button', { type: 'button', disabled: !src || Boolean(girando), 'aria-label': `Girar la foto ${i + 1}`, title: 'Girar', onClick: () => girar(foto) }, simbolo('rotate_right')),
+                  h('button', { type: 'button', 'aria-label': `Quitar la foto ${i + 1}`, title: 'Quitar', onClick: () => poner(actual.current.filter((f) => f !== foto)) }, simbolo('delete')),
+                ),
+              );
+            }),
+          )
+        : null,
+      h(
+        'div',
+        { className: 'fotos-campo__anadir' },
+        h(BotonSubir, { varias: true, className: 'principal', disabled: Boolean(ocupado), alElegir: subir }, simbolo('add_photo_alternate'), ocupado || 'Añadir fotos'),
+        conBiblioteca ? h('button', { type: 'button', onClick: elegir }, 'Usar una ya subida') : null,
+      ),
+      error ? h('p', { className: 'foto-campo__error', role: 'alert' }, error) : null,
+      editando
+        ? h(Editor, {
+            src: urlDe(editando, getAsset),
+            alCerrar: () => setEditando(''),
+            alGuardar: async (blob) => {
+              await sustituir(editando, blob);
+              setEditando('');
+            },
+          })
+        : null,
+    );
+  }
+
   function VistaFoto({ value, getAsset }) {
     const src = urlDe(value, getAsset);
     return src ? h('img', { src, alt: '', style: { maxWidth: '100%' } }) : null;
   }
 
   CMS.registerFieldType('foto', CampoFoto, VistaFoto);
+  CMS.registerFieldType('fotos', CampoFotos);
 })();
