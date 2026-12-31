@@ -1,3 +1,21 @@
-Fragmentos de «Puppy Love», «New Shoes» y «Blue Skies», de HoliznaCC0 (colección «Happy Lo-Fi»).
-Licencia CC0 1.0, dominio público: se pueden usar en un negocio y sin citar al autor.
-Fuente: https://opengameart.org/content/happy-lo-fi-lofi-collection (30-12-2026)
+Fragmentos de 16 segundos de canciones de HoliznaCC0.
+Licencia CC0 1.0 (dominio público): se pueden usar en un negocio y sin citar al autor. Comprobada en la página de cada canción.
+
+- «Puppy Love», «New Shoes» y «Blue Skies»: https://opengameart.org/content/happy-lo-fi-lofi-collection (30-12-2026)
+- «August Never Lasts»: https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/august-never-lasts/ (31-12-2026)
+- «Bus Stop»: https://freemusicarchive.org/music/holiznacc0/city-slacker/bus-stop/ (31-12-2026)
+- «Cellar Door»: https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/cellar-door/ (31-12-2026)
+- «Currents We Used to Know»: https://freemusicarchive.org/music/holiznacc0/ocean-memory-lo-fi-chill/currents-we-used-to-know/ (31-12-2026)
+- «Doodles»: https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/doodles-lofi-happy-mp3/ (31-12-2026)
+- «Feeling Human Again»: https://freemusicarchive.org/music/holiznacc0/spring-woke-me-up/feeling-human-again/ (31-12-2026)
+- «Fresh Fit»: https://freemusicarchive.org/music/holiznacc0/city-slacker/fresh-fit/ (31-12-2026)
+- «Hooptie With The Windows Down»: https://freemusicarchive.org/music/holiznacc0/city-slacker/hooptie-with-the-windows-down/ (31-12-2026)
+- «Hope On Repeat»: https://freemusicarchive.org/music/holiznacc0/spring-woke-me-up/hope-on-repeat/ (31-12-2026)
+- «Ocean Breeze»: https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ocean-breeze-lofi-ukulele-peaceful-mp3/ (31-12-2026)
+- «Ode To Forgetting»: https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ode-to-forgetting-lofi-chill-relax/ (31-12-2026)
+- «Sky Scrapers»: https://freemusicarchive.org/music/holiznacc0/city-slacker/sky-scrapers/ (31-12-2026)
+- «Space!»: https://freemusicarchive.org/music/holiznacc0/left-overs/space-3/ (31-12-2026)
+- «Strange enough»: https://freemusicarchive.org/music/holiznacc0/left-overs/strange-enough/ (31-12-2026)
+- «Summer Felt Longer Then»: https://freemusicarchive.org/music/holiznacc0/summer-air-lo-fi/summer-felt-longer-then/ (31-12-2026)
+- «The Best Of Times»: https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/the-best-of-times-lofi-relaxing-mp3/ (31-12-2026)
+- «Toy Box»: https://freemusicarchive.org/music/holiznacc0/spring-woke-me-up/toy-box/ (31-12-2026)
