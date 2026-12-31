@@ -76,6 +76,7 @@
       configuracion: dato('configuracion'),
       body: dato('body') || '',
       instagram: !!dato('instagram'),
+      reel: !!dato('reel'),
       textoInstagram: dato('textoInstagram') || '',
       fotos: lista('fotos').map((f) => {
         const a = getAsset(String(f));
@@ -134,6 +135,7 @@
     const slug = (entry.get && entry.get('slug')) || '';
     const [yaPublicado, setYaPublicado] = useState(null);
     const [yaHistoria, setYaHistoria] = useState(null);
+    const [yaReel, setYaReel] = useState(null);
     useEffect(() => {
       const g = window.panelGitHub;
       if (!slug || !g) return;
@@ -144,6 +146,7 @@
           .catch(() => {});
       leer('instagram-publicados.json', setYaPublicado);
       leer('instagram-historias.json', setYaHistoria);
+      leer('instagram-reels.json', setYaReel);
       return () => (vivo = false);
     }, [slug]);
 
@@ -221,13 +224,13 @@
         h('span', { className: 'boton-whatsapp' }, 'Consultar disponibilidad'),
       ),
 
-      h(Instagram, { d, nombre, slug, datosTienda, libIG, yaPublicado }),
+      h(Instagram, { d, nombre, slug, datosTienda, libIG, yaPublicado, yaReel }),
       h(Historia, { d, nombre, datosTienda, yaHistoria }),
     );
   }
 
   /** Así saldrá la publicación de Instagram (texto automático o el escrito a mano). */
-  function Instagram({ d, nombre, slug, datosTienda, libIG, yaPublicado }) {
+  function Instagram({ d, nombre, slug, datosTienda, libIG, yaPublicado, yaReel }) {
     const enlace = new URL(`../catalogo/${slug || 'nombre-del-mueble'}/`, location.href).href;
     const texto = d.textoInstagram.trim()
       ? d.textoInstagram.trim()
@@ -269,11 +272,23 @@
     else if (!fotos.length) estado = h('p', { className: 'aviso aviso--oculto' }, 'Sin fotos no se puede publicar en Instagram.');
     else estado = h('p', { className: 'aviso aviso--ok' }, '📸 Al guardar se publica en Instagram (unos 5 minutos).');
 
+    let estadoReel = null;
+    if (yaReel)
+      estadoReel = h(
+        'p',
+        { className: 'aviso aviso--ok' },
+        `✅ El Reel salió el ${fechaBonita(yaReel.fecha)}. `,
+        yaReel.enlace ? h('a', { href: yaReel.enlace, target: '_blank', rel: 'noopener' }, 'Ver Reel') : null,
+      );
+    else if (d.reel && d.publicado && d.disponibilidad !== 'vendido' && fotos.length)
+      estadoReel = h('p', { className: 'aviso aviso--ok' }, '🎬 El Reel saldrá una tarde, la víspera de abrir (uno por día).');
+
     return h(
       'section',
       { className: 'ig' },
       h('p', { className: 'rotulo' }, 'Así saldrá en Instagram'),
       estado,
+      estadoReel,
       h(
         'article',
         { className: 'ig__post' },

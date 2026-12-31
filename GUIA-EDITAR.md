@@ -194,6 +194,19 @@ Cómo funciona:
 - Los enlaces del texto de Instagram no se pueden pulsar, así que el texto no lleva la dirección de la ficha: remite a la bio. Pon el enlace del catálogo (`https://moblescerezales.es/catalogo/`) en la biografía de Instagram.
 - Si algo falla (por ejemplo, la llave no es válida), la publicación no sale y GitHub avisa por correo con el motivo. Se puede ver en GitHub → pestaña **Actions** → *Publicar web* → trabajo **instagram**.
 
+### Reels
+En el bloque **5 · Instagram**, enciende **Publicar un Reel** y guarda. Se puede marcar solo, sin la publicación normal, o las dos cosas.
+- El vídeo se hace solo con las fotos y los datos del mueble: unos 14 segundos con gancho, detalle, medidas, colores, precio (con la oferta y su fecha, si la hay) y la dirección, con música libre de derechos. Lo que falte en la ficha se salta. La portada es la primera escena, con el texto ya puesto.
+- **Cuándo sale:** la víspera de un día de apertura, entre las 19:30 y las 22:00, uno por día. Sigue el **Horario** y los **Festivos** de *La tienda*. Si hay varios marcados, van saliendo por orden, primero los más antiguos.
+- **Fotos:** cuantas más y más grandes, mejor queda. Lo ideal son 3 o 4, alguna vertical: el mueble entero, un detalle de la tela o la madera y otro ángulo.
+- Lleva 5 hashtags, el máximo que admite Instagram ahora, elegidos según la sección.
+- La vista previa avisa cuando ya ha salido. Cada mueble tiene un solo Reel, y los vendidos no se publican.
+- **Para sacar uno ya** (solo Pol): GitHub → **Actions** → *Publicar Reel* → **Run workflow** → marca *Publicar el siguiente ahora*.
+
+**Primer comentario:** en cada publicación y en cada Reel la tienda comenta sola (por ejemplo, *«¿Equipo Beige arena o Gris piedra?»*). Hace falta que la llave tenga el permiso **instagram_manage_comments** (paso 5 de abajo); sin él se publica igual, pero sin comentario. Instagram no deja **fijarlo** por programa: en la app, desliza el comentario a la izquierda y pulsa la chincheta.
+
+**Ubicación:** se busca sola la del Mercat dels Encants. Si Meta no lo permite, se publica sin ella. Se puede poner a mano el número de la página de Facebook del mercado en **La tienda → Avanzado → Textos, mapa y datos legales → Publicaciones en Instagram**.
+
 ### Preparación (solo una vez, la hace Pol, unos 30 minutos)
 No hace falta página de Facebook. Meta obliga a las apps nuevas a usar su sistema «Unified login», que funciona con un **portfolio de empresa** y una llave de «usuario del sistema» que **no caduca**.
 1. **Cuenta profesional**: en la app de Instagram, **Configuración → Tipo de cuenta y herramientas → Cambiar a cuenta profesional** → *Empresa*. Es gratis y no cambia nada de lo publicado.
@@ -204,7 +217,7 @@ No hace falta página de Facebook. Meta obliga a las apps nuevas a usar su siste
    - **2. Genera identificadores de acceso → Añadir cuenta**. Si pide un rol: **Roles de la app → Añadir personas → Evaluador de Instagram** con el usuario de la cuenta, y aceptar la invitación en instagram.com → **Configuración → Apps y sitios web → Invitaciones de tester**. La cuenta tiene que ser **pública**.
    - Apunta el **número** que sale debajo del nombre de la cuenta (el identificador de la cuenta de Instagram).
 5. **La llave**: en ese mismo apartado, pulsa **Generar identificador** junto a la cuenta y copia la llave larga. Trátala como una contraseña: no la mandes por chat ni por correo.
-   - Si ahí no sale, se puede crear desde <https://business.facebook.com> → **Configuración → Usuarios → Usuarios del sistema → Añadir** (rol *Administrador*) → **Asignar activos** (la app y la cuenta de Instagram, control total) → **Generar identificador** (caducidad **Nunca**, permisos **instagram_basic**, **instagram_content_publish** y **business_management**).
+   - Si ahí no sale, se puede crear desde <https://business.facebook.com> → **Configuración → Usuarios → Usuarios del sistema → Añadir** (rol *Administrador*) → **Asignar activos** (la app y la cuenta de Instagram, control total) → **Generar identificador** (caducidad **Nunca**, permisos **instagram_basic**, **instagram_content_publish**, **instagram_manage_comments**, **pages_read_engagement** y **business_management**).
 6. En GitHub: abre <https://github.com/poolgarciia7-dotcom/Web-Mama/settings/secrets/actions> → **New repository secret** y crea dos:
    - *Name* `INSTAGRAM_TOKEN`, *Secret*: la llave del paso 5.
    - *Name* `INSTAGRAM_CUENTA`, *Secret*: el número de la cuenta de Instagram del paso 4. (Si la llave empieza por `IG`, este secreto es opcional.) Si no lo encuentras, en business.facebook.com → **Configuración → Cuentas → Cuentas de Instagram**, al elegir la cuenta sale su *Identificador*.

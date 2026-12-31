@@ -3,7 +3,7 @@
 // · fotos: las del carrusel (vacío si la publicación ya está hecha).
 // · historia: la imagen vertical de la historia (sin ella si la historia ya está hecha).
 import type { APIRoute } from 'astro';
-import { MAX_FOTOS_INSTAGRAM, pendientesHistoria, pendientesInstagram, textoPublicacion } from '../../lib/instagram';
+import { comentarioDe, MAX_FOTOS_INSTAGRAM, pendientesHistoria, pendientesInstagram, textoPublicacion } from '../../lib/instagram';
 import { url, type Producto } from '../../lib/util';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -19,6 +19,7 @@ export const GET: APIRoute = async ({ site }) => {
       nombre: p.data.nombre,
       enlace,
       texto: textoPublicacion(p, enlace),
+      comentario: comentarioDe(p),
       fotos: conPublicacion ? p.data.fotos.slice(0, MAX_FOTOS_INSTAGRAM).map((_, i) => absoluta(`/instagram/${p.id}/${i + 1}.jpg`)) : [],
       ...(historia.some((x) => x.id === p.id) ? { historia: absoluta(`/instagram/${p.id}/historia.jpg`) } : {}),
     };

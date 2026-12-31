@@ -110,6 +110,7 @@ const productos = defineCollection({
       fecha: fecha(), // para ordenar (más nuevos primero)
       // Instagram: si está marcado, al desplegar se publica una vez (ver src/lib/instagram.ts)
       instagram: siNo(false),
+      reel: siNo(false), // vídeo corto que sale solo la víspera de abrir (ver .github/workflows/reels.yml)
       textoInstagram: texto(), // texto propio; vacío = texto automático
       // Traducciones (las escribe el panel). Lo que falte se muestra en castellano.
       lang: z.array(z.string()).optional(), // idiomas activados en el panel; no se usa en la web

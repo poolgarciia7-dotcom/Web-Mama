@@ -157,6 +157,12 @@ collections:
         required: false
         after_input: 'Se publica al guardar, una sola vez, con historia'
         hint: 'El mueble tiene que estar publicado en la web'
+      - name: reel
+        label: Publicar un Reel
+        widget: boolean
+        default: false
+        required: false
+        after_input: 'El vídeo se hace con las fotos y sale una tarde, la víspera de abrir'
       - name: textoInstagram
         label: Texto propio para Instagram
         widget: text
@@ -400,6 +406,7 @@ collections:
             collapsed: true
             fields:
               - { name: hashtags, label: Hashtags, widget: string, required: false, hint: 'Separados por espacios, 30 como mucho' }
+              - { name: ubicacion, label: Número de la ubicación, widget: string, required: false, hint: 'Vacío = busca el Mercat dels Encants' }
           - name: mapaBusqueda
             label: Búsqueda para el mapa
             widget: string
