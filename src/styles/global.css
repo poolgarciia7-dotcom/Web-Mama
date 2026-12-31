@@ -580,7 +580,7 @@ html[data-tema='oscuro'] .logo img, html[data-tema='oscuro'] .pantalla img { fil
 .abierto { display: inline-flex; align-items: center; gap: .45rem; margin: .35rem 0 .5rem; font-size: .9rem; font-weight: 600; color: var(--ok); }
 .abierto::before { content: ''; width: .6rem; height: .6rem; border-radius: 50%; background: currentColor; flex: none; }
 .abierto[data-estado='pronto'] { color: var(--warn); }
-.abierto[data-estado='no'] { color: var(--suave); }
+.abierto[data-estado='no'] { color: var(--marca); }
 .abierto[data-estado='si']::before { box-shadow: 0 0 0 0 currentColor; animation: pulso 2s infinite; }
 @keyframes pulso { 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 .datos__grid .abierto { display: flex; margin: .2rem 0 0; }
@@ -707,7 +707,7 @@ html[data-tema='oscuro'] .tema__luna { display: none; }
 /* Sobre la foto oscura, colores claros (en claro y en oscuro) */
 .portada--banner .abierto[data-estado='si'] { color: #86e5ac; }
 .portada--banner .abierto[data-estado='pronto'] { color: #ffd07a; }
-.portada--banner .abierto[data-estado='no'] { color: rgb(255 255 255 / .75); }
+.portada--banner .abierto[data-estado='no'] { color: #ff8a80; }
 
 /* --- Portada: estancias (inspiración, grandes) y tipos de mueble (pequeñas) --- */
 .secciones--estancias { grid-template-columns: repeat(4, minmax(0, 1fr)); }

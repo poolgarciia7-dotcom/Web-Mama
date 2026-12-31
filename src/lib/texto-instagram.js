@@ -167,7 +167,7 @@ export function textoReel(p, t = {}) {
   const sitio = /encants/i.test(t.calle || '') ? 'Mercat dels Encants' : t.calle;
   // La misma llamada que el cierre del vídeo (scripts/reel/guion.mjs)
   const llamada = !p.expuesto ? 'Te esperamos' : ['sofas', 'sillas', 'dormitorio'].includes(p.categoria) ? 'Ven a probarlo' : 'Ven a verlo';
-  if (sitio) lineas.push(`📍 ${llamada}${p.expuesto ? ':' : ' en'} ${[sitio, t.ciudad].filter(Boolean).join(', ')}${paradas && sitio !== t.calle ? ` (paradas ${paradas.trim()})` : ''}`);
+  if (sitio) lineas.push(`📍 ${llamada}: ${[sitio, t.ciudad].filter(Boolean).join(', ')}${paradas && sitio !== t.calle ? ` (paradas ${paradas.trim()})` : ''}`);
   if (t.dias) lineas.push(`🗓️ Abrimos ${t.dias}`);
   lineas.push('💬 Precios y dudas por mensaje directo');
   if (t.hashtags) lineas.push('', t.hashtags);

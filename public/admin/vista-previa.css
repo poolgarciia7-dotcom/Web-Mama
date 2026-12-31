@@ -76,6 +76,9 @@ img { display: block; max-width: 100%; }
 .ig__puntos .activo { background: #0095f6; }
 .ig__texto { margin: 0; padding: .8rem 1rem 0; white-space: pre-wrap; font-size: .9rem; line-height: 1.45; }
 .ig__cuenta { margin: 0; padding: .4rem 1rem .9rem; font-size: .78rem; color: var(--suave); }
+.reel { margin-top: 1.5rem; }
+.reel__video { display: block; width: 100%; max-width: 270px; aspect-ratio: 9 / 16; border-radius: 14px; background: #000; }
+.reel__nota { margin: .5rem 0 0; font-size: .82rem; color: var(--suave); }
 .ig__cuenta--mal { color: var(--marca); font-weight: 600; }
 
 /* Historia de Instagram: lienzo de 1080 × 1920 px (como la imagen de verdad) reducido al 25 % */
