@@ -476,7 +476,7 @@ button.boton { font: inherit; font-weight: 600; cursor: pointer; }
 
 /* --- Cabecera que se encoge al bajar y botón de volver arriba --- */
 .cabecera { transition: box-shadow .25s, background-color .25s; }
-.cabecera__fila, .logo img { transition: min-height .25s ease, height .25s ease; }
+/* Sin animar el alto: desplazamiento.ts lo compensa en el mismo instante para que la página no se mueva */
 .cabecera--compacta { box-shadow: 0 2px 16px rgb(0 0 0 / .08); background: color-mix(in srgb, var(--superficie) 92%, transparent); backdrop-filter: saturate(1.4) blur(10px); }
 @media (min-width: 641px) {
   .cabecera--compacta .cabecera__fila { min-height: 58px; }
