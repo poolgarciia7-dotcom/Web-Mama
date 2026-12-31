@@ -408,5 +408,5 @@
   }
 
   CMS.registerPreviewTemplate('productos', Producto);
-  CMS.registerPreviewStyle('vista-previa.css?v=47');
+  CMS.registerPreviewStyle('vista-previa.css?v=48');
 })();
