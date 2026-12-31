@@ -142,6 +142,38 @@ export function hashtagsReel(categoria, nombre = '') {
   return lista.map((h) => `#${h}`).join(' ');
 }
 
+/**
+ * Descripción corta de los Reels: Instagram solo enseña el principio, y las medidas y el material ya
+ * salen en el vídeo. Mismo `p` que textoInstagram(); `t`: calle, ciudad, dias (texto), hashtags.
+ */
+export function textoReel(p, t = {}) {
+  // Primera frase de la descripción (sin listas), que es lo que se lee sin pulsar «más»
+  const parrafo = textoPlano(p.descripcion).split('\n').map((l) => l.trim()).find((l) => l && !l.startsWith('•')) || '';
+  let gancho = (parrafo.match(/^.+?[.!?…](?=\s|$)/) || [parrafo])[0];
+  if (gancho.length > 125) gancho = `${gancho.slice(0, 124).replace(/\s+\S*$/, '').replace(/[,;:]$/, '')}…`;
+
+  const lineas = gancho ? [`${gancho} ✨`, ''] : [];
+  lineas.push(negrita(p.nombre || 'Nuevo mueble'));
+  const enOferta = p.precio != null && p.precioAnterior != null && p.precioAnterior > p.precio;
+  const hasta = enOferta && p.ofertaHasta ? fechaTexto(p.ofertaHasta) : '';
+  if (p.precio == null) lineas.push('💶 Pregúntanos el precio');
+  else lineas.push(`💶 ${precioTexto(p.precio)}${enOferta ? ` (antes ${precioTexto(p.precioAnterior)})` : ''}${hasta ? `, hasta el ${hasta}` : ''}`);
+  const colores = (p.colores || []).filter(Boolean);
+  if (colores.length > 4) lineas.push(`🎨 En ${colores.length} colores y acabados`);
+  else if (colores.length) lineas.push(`🎨 ${colores.length > 1 ? `${colores.slice(0, -1).join(', ')} o ${colores.at(-1)}` : colores[0]}`);
+
+  lineas.push('');
+  const paradas = (String(t.calle || '').match(/paradas?\s+([^)]+)/i) || [])[1];
+  const sitio = /encants/i.test(t.calle || '') ? 'Mercat dels Encants' : t.calle;
+  // La misma llamada que el cierre del vídeo (scripts/reel/guion.mjs)
+  const llamada = !p.expuesto ? 'Te esperamos' : ['sofas', 'sillas', 'dormitorio'].includes(p.categoria) ? 'Ven a probarlo' : 'Ven a verlo';
+  if (sitio) lineas.push(`📍 ${llamada}: ${[sitio, t.ciudad].filter(Boolean).join(', ')}${paradas && sitio !== t.calle ? ` (paradas ${paradas.trim()})` : ''}`);
+  if (t.dias) lineas.push(`🗓️ Abrimos ${t.dias}`);
+  lineas.push('💬 Precios y dudas por mensaje directo');
+  if (t.hashtags) lineas.push('', t.hashtags);
+  return lineas.join('\n').slice(0, MAX_CARACTERES);
+}
+
 /** Primer comentario de la tienda en cada publicación y Reel, para animar a contestar. */
 export function comentarioInstagram(p) {
   const colores = (p.colores || []).filter(Boolean);

@@ -4,7 +4,7 @@
 // solo pierde parte de este aspecto.
 (() => {
   // ── Si el navegador guardó una hoja de estilos antigua, se pide la nueva ──
-  const VERSION_CSS = '45';
+  const VERSION_CSS = '46';
   const comprobarCss = () => {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--panel-version').trim();
     if (v === VERSION_CSS || document.querySelector('link[data-panel-nuevo]')) return;

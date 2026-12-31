@@ -234,16 +234,24 @@ const hayExtras = productos.some((p) => p.data.precio != null) || colores.length
       tabs.find((t) => t.dataset.tab === a.dataset.tabEnlace)?.click();
     }),
   );
-  // Barra fija: al bajar se queda arriba; en el móvil, más estrecha
+  // Al bajar solo se queda fija la fila de secciones (CSS); los filtros suben con la página. Cuando ya no se
+  // ven, la fila se encoge y sale «Buscar y filtrar». Lo que encoge se devuelve como margen: si cambiara el
+  // alto de la página, el navegador movería el desplazamiento, la fila volvería a crecer y no dejaría bajar.
   const barra = document.querySelector<HTMLElement>('[data-catalogo-barra]');
-  if (barra) {
-    const marca = document.createElement('div');
-    barra.before(marca);
-    new IntersectionObserver(([e]) => barra.classList.toggle('catalogo-barra--pegada', !e.isIntersecting), { rootMargin: '-140px 0px 0px 0px' }).observe(marca);
-    // Al bajar la barra solo deja las secciones; este botón vuelve al buscador y filtros
+  const fila = barra?.querySelector<HTMLElement>('.tabs-barra');
+  if (barra && fila) {
+    const fin = document.createElement('div');
+    barra.after(fin);
+    new IntersectionObserver(([e]) => {
+      const pegada = !e.isIntersecting;
+      if (pegada === barra.classList.contains('catalogo-barra--pegada')) return;
+      const antes = fila.offsetHeight;
+      barra.classList.toggle('catalogo-barra--pegada', pegada);
+      fila.style.marginBottom = pegada ? `${antes - fila.offsetHeight}px` : '';
+    }, { rootMargin: '-140px 0px 100000px 0px' }).observe(fin); // por abajo cuenta como visible: solo importa si ya ha pasado por arriba
     barra.querySelector('[data-ir-filtros]')?.addEventListener('click', () => {
       const alto = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--alto-cabecera')) || 72;
-      scrollTo({ top: marca.getBoundingClientRect().top + scrollY - Math.max(alto, 140) - 24, behavior: 'smooth' });
+      scrollTo({ top: form.getBoundingClientRect().top + scrollY - alto - 90, behavior: 'smooth' });
       setTimeout(() => form.querySelector<HTMLInputElement>('input[name="q"]')?.focus({ preventScroll: true }), 450);
     });
   }

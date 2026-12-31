@@ -229,6 +229,8 @@
     );
   }
 
+  const PREVIAS = 'https://previa.mobles-cerezales.pages.dev'; // la misma que en reels-previa.yml
+
   /** Así saldrá la publicación de Instagram (texto automático o el escrito a mano). */
   function Instagram({ d, nombre, slug, datosTienda, libIG, yaPublicado, yaReel }) {
     const enlace = new URL(`../catalogo/${slug || 'nombre-del-mueble'}/`, location.href).href;
@@ -272,6 +274,26 @@
     else if (!fotos.length) estado = h('p', { className: 'aviso aviso--oculto' }, 'Sin fotos no se puede publicar en Instagram.');
     else estado = h('p', { className: 'aviso aviso--ok' }, '📸 Al guardar se publica en Instagram (unos 5 minutos).');
 
+    // Vídeo de muestra: lo hace .github/workflows/reels-previa.yml al guardar. Se mira cada 30 s hasta que esté.
+    const verReel = !yaReel && d.reel && d.publicado && d.disponibilidad !== 'vendido' && fotos.length > 0;
+    const [muestra, setMuestra] = useState(null);
+    useEffect(() => {
+      setMuestra(null);
+      if (!verReel || !slug) return;
+      let vivo = true;
+      const mirar = () =>
+        fetch(`${PREVIAS}/previas.json`, { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : {}))
+          .then((l) => vivo && setMuestra((l[slug] && l[slug].v) || null))
+          .catch(() => {});
+      mirar();
+      const cada = setInterval(mirar, 30000);
+      return () => {
+        vivo = false;
+        clearInterval(cada);
+      };
+    }, [verReel, slug]);
+
     let estadoReel = null;
     if (yaReel)
       estadoReel = h(
@@ -280,8 +302,8 @@
         `✅ El Reel salió el ${fechaBonita(yaReel.fecha)}. `,
         yaReel.enlace ? h('a', { href: yaReel.enlace, target: '_blank', rel: 'noopener' }, 'Ver Reel') : null,
       );
-    else if (d.reel && d.publicado && d.disponibilidad !== 'vendido' && fotos.length)
-      estadoReel = h('p', { className: 'aviso aviso--ok' }, '🎬 El Reel saldrá una tarde, la víspera de abrir (uno por día).');
+    else if (verReel)
+      estadoReel = h('p', { className: 'aviso aviso--ok' }, '🎬 El Reel saldrá una tarde, la víspera de abrir (uno por día), con un texto más corto.');
 
     return h(
       'section',
@@ -297,6 +319,17 @@
         h('p', { className: 'ig__texto', style: { whiteSpace: 'pre-wrap' } }, texto),
         h('p', { className: 'ig__cuenta' + (texto.length > max ? ' ig__cuenta--mal' : '') }, `${texto.length} / ${max} caracteres`),
       ),
+      verReel
+        ? h(
+            'div',
+            { className: 'reel' },
+            h('p', { className: 'rotulo' }, 'Así saldrá el Reel'),
+            muestra
+              ? h('video', { key: muestra, className: 'reel__video', src: `${PREVIAS}/${slug}.mp4?v=${muestra}`, poster: `${PREVIAS}/${slug}.jpg?v=${muestra}`, controls: true, playsInline: true, preload: 'none' })
+              : null,
+            h('p', { className: 'reel__nota' }, muestra ? 'Si guardas cambios, el vídeo se rehace en unos 5 minutos.' : '⏳ El vídeo aparece aquí unos 5 minutos después de guardar.'),
+          )
+        : null,
     );
   }
 
@@ -354,5 +387,5 @@
   }
 
   CMS.registerPreviewTemplate('productos', Producto);
-  CMS.registerPreviewStyle('vista-previa.css?v=42');
+  CMS.registerPreviewStyle('vista-previa.css?v=46');
 })();
