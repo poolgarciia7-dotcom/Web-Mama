@@ -19,7 +19,7 @@
 }
 
 /* Versión de esta hoja: panel-diseno.js la compara para pedir la nueva si el navegador guardó una antigua */
-:root { --panel-version: 47; }
+:root { --panel-version: 48; }
 
 /* :root repetido para ganar a los estilos del panel, que se cargan después. */
 :root:root:root {
@@ -485,3 +485,7 @@ a.tarjeta-suelta:hover { border-color: var(--sui-primary-accent-color); }
   .foto-editor__asa--so { left: 0; bottom: 0; border-radius: 0 50% 0 0; }
   .foto-editor__asa--se { right: 0; bottom: 0; border-radius: 50% 0 0; }
 }
+
+/* Logo: en la entrada, con esquinas de icono; en la barra (24 px) solo la marca CM, que el logo entero no se leería */
+img.logo[src*='app-icono'] { border-radius: 22%; }
+[role='toolbar'] img.logo[src*='app-icono'] { content: url('../favicon-96.png?v=2'); }

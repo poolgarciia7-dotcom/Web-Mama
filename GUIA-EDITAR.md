@@ -36,6 +36,8 @@ Dirección del panel (cuando la web esté publicada):
 2. Botón **Compartir** (el cuadrado con la flecha hacia arriba) → **Añadir a pantalla de inicio** → **Añadir**. Si sale *Abrir como app web*, déjalo encendido.
 3. Abre el icono **Mobles** y entra. La app guarda su propia sesión, así que la primera vez hay que iniciar sesión aunque ya lo hicieras en Safari. La llave de traducción de Gemini también se pone otra vez.
 
+Si el icono que tienes es antiguo, borra la app de la pantalla de inicio y vuelve a añadirla: el iPad y el iPhone no lo cambian solos.
+
 Arriba está el menú: **Inicio**, **Muebles**, **Cambio rápido** y **La tienda** (en el móvil, abajo). A la vista sale solo lo de cada día; lo demás está detrás de los botones **Más opciones** (en cada mueble) y **Avanzado** (en La tienda).
 
 El panel se abre en **modo oscuro**. Para cambiar a claro (o volver a oscuro), pulsa el **sol/luna** de la barra de arriba, a la derecha.
