@@ -382,7 +382,7 @@
           h('img', { className: 'historia__logo', src: new URL('logo-tienda.png', location.href).href, alt: '' }),
           h('div', { className: 'historia__hueco' }),
           portada
-            ? h('img', { className: 'historia__foto' + (nombre.length > 50 ? ' historia__foto--baja' : ''), src: portada, alt: '' })
+            ? h('img', { className: 'historia__foto' + (nombre.length > 24 ? ' historia__foto--baja' : ''), src: portada, alt: '' })
             : h('div', { className: 'historia__sinfoto' }, 'Aquí irá la foto de portada'),
           h('div', { className: 'historia__nombre', style: { fontSize: nombre.length > 50 ? 52 : nombre.length > 28 ? 60 : 72 } }, nombre),
           h(
@@ -391,16 +391,18 @@
             oferta ? h('del', null, precioTexto(d.precioAnterior)) : null,
             h('span', { style: { fontSize: d.precio === undefined ? 52 : 76 } }, precioTexto(d.precio)),
           ),
-          h('div', { className: 'historia__hueco' }),
-          h('div', { className: 'historia__bio' }, '↑  Más información en el enlace de la bio'),
+          h('div', { className: 'historia__separa' }),
+          h('div', { className: 'historia__bio' }, '↑  Toca nuestro perfil para ver más'),
           calle || ciudad
             ? h(
                 'div',
                 { className: 'historia__direccion' },
-                h('span', { className: 'historia__chincheta' }),
-                h('div', null, calle ? h('b', null, calle) : null, ciudad ? h('span', null, ciudad) : null),
+                ...[...(calle || '').split(' - ').filter(Boolean), ciudad].filter(Boolean).map((linea, i) =>
+                  h('div', { key: linea, className: linea === ciudad ? 'historia__ciudad' : '' }, i === 0 ? h('span', { className: 'historia__chincheta' }) : null, linea),
+                ),
               )
             : null,
+          h('div', { className: 'historia__resto' }),
           h('div', { className: 'historia__abajo' }),
         ),
       ),
@@ -408,5 +410,5 @@
   }
 
   CMS.registerPreviewTemplate('productos', Producto);
-  CMS.registerPreviewStyle('vista-previa.css?v=48');
+  CMS.registerPreviewStyle('vista-previa.css?v=49');
 })();
