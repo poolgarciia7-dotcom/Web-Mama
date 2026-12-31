@@ -391,7 +391,7 @@
             oferta ? h('del', null, precioTexto(d.precioAnterior)) : null,
             h('span', { style: { fontSize: d.precio === undefined ? 52 : 76 } }, precioTexto(d.precio)),
           ),
-          h('div', { className: 'historia__hueco' }),
+          h('div', { className: 'historia__separa' }),
           h('div', { className: 'historia__bio' }, '↑  Más información en el enlace de la bio'),
           calle || ciudad
             ? h(
@@ -402,6 +402,7 @@
                 ),
               )
             : null,
+          h('div', { className: 'historia__resto' }),
           h('div', { className: 'historia__abajo' }),
         ),
       ),

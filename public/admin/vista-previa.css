@@ -86,8 +86,10 @@ img { display: block; max-width: 100%; }
 .historia__lienzo { width: 1080px; height: 1920px; transform: scale(.25); transform-origin: 0 0; display: flex; flex-direction: column; align-items: center; background: #f6f5f3; color: #1c1c1c; font-family: var(--sans); }
 .historia__arriba { height: 180px; flex-shrink: 0; }
 .historia__abajo { height: 250px; flex-shrink: 0; }
-.historia__logo { height: 92px; width: auto; }
+.historia__logo { height: 120px; width: auto; }
 .historia__hueco { flex-grow: 1; min-height: 40px; }
+.historia__separa { height: 44px; flex-shrink: 0; }
+.historia__resto { flex-grow: 1; }
 .historia__foto { max-width: 960px; max-height: 800px; border-radius: 36px; box-shadow: 0 10px 40px rgb(0 0 0 / .10); flex-shrink: 0; }
 .historia__foto--baja { max-height: 700px; }
 .historia__sinfoto { width: 960px; height: 720px; flex-shrink: 0; border-radius: 36px; display: grid; place-content: center; font-size: 44px; color: var(--suave); background: repeating-linear-gradient(45deg, #efece8 0 40px, #e9e5e0 40px 80px); }

@@ -40,7 +40,7 @@ function cargarFuentes() {
 let logo: Promise<{ src: string; ancho: number; alto: number }> | undefined;
 function cargarLogo() {
   logo ??= (async () => {
-    const alto = 92;
+    const alto = 120;
     const { data, info } = await sharp(join(raiz, 'src/assets/logo.png')).resize({ height: alto * 2 }).png().toBuffer({ resolveWithObject: true });
     return { src: `data:image/png;base64,${data.toString('base64')}`, ancho: Math.round((info.width / info.height) * alto), alto };
   })();
@@ -125,7 +125,7 @@ export async function imagenHistoria(p: Producto, archivoPortada: string): Promi
         oferta ? el('div', { fontSize: 44, fontWeight: 500, color: SUAVE, textDecoration: 'line-through' }, formatoPrecio(d.precioAnterior)) : null,
         el('div', { fontSize: d.precio === undefined ? 52 : 76, fontWeight: 700, color: ROJO }, formatoPrecio(d.precio)),
       ].filter(Boolean)),
-      el('div', { flexGrow: 1, minHeight: 40 }),
+      el('div', { height: 44, flexShrink: 0 }),
       // Aviso del enlace de la bio
       el(
         'div',
@@ -152,6 +152,7 @@ export async function imagenHistoria(p: Producto, archivoPortada: string): Promi
               el('div', { alignItems: 'center', gap: 10, ...(linea === ciudad ? { fontWeight: 500, color: SUAVE } : { fontWeight: 700 }) }, [i === 0 ? chincheta(ROJO) : null, el('div', {}, linea)].filter(Boolean)),
             ))
         : null,
+      el('div', { flexGrow: 1 }), // lo que sobra se reparte entre encima de la foto y aquí
       el('div', { height: 250, flexShrink: 0 }), // zona que tapa Instagram abajo
     ].filter(Boolean),
   );
