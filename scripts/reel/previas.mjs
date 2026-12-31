@@ -54,5 +54,5 @@ for (const [i, m] of cola.entries()) {
   }
 }
 await writeFile(join(carpeta, 'previas.json'), JSON.stringify(previas));
-await writeFile(join(carpeta, '_headers'), '/*\n  X-Robots-Tag: noindex\n/previas.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-store\n');
+await writeFile(join(carpeta, '_headers'), '/*\n  X-Robots-Tag: noindex\n  Access-Control-Allow-Origin: *\n/previas.json\n  Cache-Control: no-store\n');
 if (cola.length && fallos === cola.length) process.exitCode = 1;

@@ -294,6 +294,27 @@
       };
     }, [verReel, slug]);
 
+    // Safari (iPad) pide los vídeos a trozos y pages.dev no los sirve así: se baja entero y se le da ya bajado
+    const [video, setVideo] = useState('');
+    useEffect(() => {
+      setVideo('');
+      if (!muestra) return;
+      let vivo = true;
+      let local = '';
+      fetch(`${PREVIAS}/${slug}.mp4?h=${muestra}`)
+        .then((r) => (r.ok ? r.blob() : Promise.reject()))
+        .then((b) => {
+          if (!vivo) return;
+          local = URL.createObjectURL(b);
+          setVideo(local);
+        })
+        .catch(() => {});
+      return () => {
+        vivo = false;
+        if (local) URL.revokeObjectURL(local);
+      };
+    }, [muestra, slug]);
+
     let estadoReel = null;
     if (yaReel)
       estadoReel = h(
@@ -325,7 +346,7 @@
             { className: 'reel' },
             h('p', { className: 'rotulo' }, 'Así saldrá el Reel'),
             muestra
-              ? h('video', { key: muestra, className: 'reel__video', src: `${PREVIAS}/${slug}.mp4?v=${muestra}`, poster: `${PREVIAS}/${slug}.jpg?v=${muestra}`, controls: true, playsInline: true, preload: 'none' })
+              ? h('video', { key: video || muestra, className: 'reel__video', src: video || undefined, poster: `${PREVIAS}/${slug}.jpg?v=${muestra}`, controls: true, playsInline: true, preload: 'metadata' })
               : null,
             h('p', { className: 'reel__nota' }, muestra ? 'Si guardas cambios, el vídeo se rehace en unos 5 minutos.' : '⏳ El vídeo aparece aquí unos 5 minutos después de guardar.'),
           )
@@ -387,5 +408,5 @@
   }
 
   CMS.registerPreviewTemplate('productos', Producto);
-  CMS.registerPreviewStyle('vista-previa.css?v=46');
+  CMS.registerPreviewStyle('vista-previa.css?v=47');
 })();
