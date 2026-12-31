@@ -13,7 +13,9 @@ export function iniciarDesplazamiento(): void {
   const actualizar = () => {
     pendiente = false;
     const y = scrollY;
-    cabecera?.classList.toggle('cabecera--compacta', y > 40);
+    // Con margen entre encoger y crecer: al cambiar de alto, el navegador mueve un poco la página
+    if (y > 60) cabecera?.classList.add('cabecera--compacta');
+    else if (y < 10) cabecera?.classList.remove('cabecera--compacta');
     arriba?.classList.toggle('arriba--visible', y > innerHeight * 1.2);
   };
   addEventListener('scroll', () => {
