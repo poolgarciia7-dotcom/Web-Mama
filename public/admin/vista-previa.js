@@ -392,14 +392,14 @@
             h('span', { style: { fontSize: d.precio === undefined ? 52 : 76 } }, precioTexto(d.precio)),
           ),
           h('div', { className: 'historia__hueco' }),
-          h('div', { className: 'historia__bio' }, 'Más información en el enlace de la bio'),
+          h('div', { className: 'historia__bio' }, '↑  Más información en el enlace de la bio'),
           calle || ciudad
             ? h(
                 'div',
                 { className: 'historia__direccion' },
-                h('span', { className: 'historia__chincheta' }),
-                ...(calle || '').split(' - ').filter(Boolean).map((linea) => h('b', { key: linea }, linea)),
-                ciudad ? h('span', null, ciudad) : null,
+                ...[...(calle || '').split(' - ').filter(Boolean), ciudad].filter(Boolean).map((linea, i) =>
+                  h('div', { key: linea, className: linea === ciudad ? 'historia__ciudad' : '' }, i === 0 ? h('span', { className: 'historia__chincheta' }) : null, linea),
+                ),
               )
             : null,
           h('div', { className: 'historia__abajo' }),
