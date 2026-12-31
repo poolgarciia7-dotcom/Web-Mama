@@ -382,7 +382,7 @@
           h('img', { className: 'historia__logo', src: new URL('logo-tienda.png', location.href).href, alt: '' }),
           h('div', { className: 'historia__hueco' }),
           portada
-            ? h('img', { className: 'historia__foto' + (nombre.length > 50 ? ' historia__foto--baja' : ''), src: portada, alt: '' })
+            ? h('img', { className: 'historia__foto' + (nombre.length > 24 ? ' historia__foto--baja' : ''), src: portada, alt: '' })
             : h('div', { className: 'historia__sinfoto' }, 'Aquí irá la foto de portada'),
           h('div', { className: 'historia__nombre', style: { fontSize: nombre.length > 50 ? 52 : nombre.length > 28 ? 60 : 72 } }, nombre),
           h(
@@ -392,7 +392,7 @@
             h('span', { style: { fontSize: d.precio === undefined ? 52 : 76 } }, precioTexto(d.precio)),
           ),
           h('div', { className: 'historia__separa' }),
-          h('div', { className: 'historia__bio' }, '↑  Más información en el enlace de la bio'),
+          h('div', { className: 'historia__bio' }, '↑  Toca nuestro perfil para ver más'),
           calle || ciudad
             ? h(
                 'div',

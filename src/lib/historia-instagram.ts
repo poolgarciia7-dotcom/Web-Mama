@@ -1,5 +1,5 @@
 // Imagen de la historia de Instagram de cada mueble (1080 × 1920, JPG):
-// logo, foto de portada, nombre, precio, «Más información en el enlace de la bio» y la
+// logo, foto de portada, nombre, precio, «Toca nuestro perfil para ver más» y la
 // dirección de la tienda. Se dibuja con satori (texto con las fuentes de la web, sin
 // depender de las que tenga instaladas el ordenador que construye) y sharp la pasa a JPG.
 // Instagram tapa unos 250 px arriba (barra de progreso y perfil) y abajo (responder),
@@ -17,7 +17,7 @@ const ROJO = '#c62828'; // el rojo del logo (--marca en global.css)
 const TEXTO = '#1c1c1c';
 const SUAVE = '#5e5e5e';
 const FONDO = '#f6f5f3';
-const FOTO = { ancho: 960, alto: 800 };
+const FOTO = { ancho: 960, alto: 780 };
 
 const raiz = process.cwd();
 const fuente = (paquete: string, archivo: string) => readFile(join(raiz, 'node_modules/@fontsource', paquete, 'files', archivo));
@@ -58,7 +58,7 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown, ex
 const chincheta = (color: string) =>
   el(
     'svg',
-    { width: 34, height: 34, flexShrink: 0 },
+    { width: 42, height: 42, flexShrink: 0 },
     [
       { type: 'path', props: { d: 'M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z', fill: color } },
       { type: 'circle', props: { cx: 12, cy: 9, r: 2.6, fill: '#fff' } },
@@ -71,9 +71,10 @@ export async function imagenHistoria(p: Producto, archivoPortada: string): Promi
   const [fonts, marca] = await Promise.all([cargarFuentes(), cargarLogo()]);
   // Nombres muy largos: se cortan por una palabra para que quepan en tres líneas como mucho
   const nombre = d.nombre.length > 80 ? `${d.nombre.slice(0, 78).replace(/\s+\S*$/, '')}…` : d.nombre;
+  // Los nombres que ocupan más de una línea dejan menos alto para la foto
   const { data: foto, info } = await sharp(archivoPortada)
     .rotate()
-    .resize(FOTO.ancho, nombre.length > 50 ? FOTO.alto - 100 : FOTO.alto, { fit: 'inside' })
+    .resize(FOTO.ancho, nombre.length > 24 ? FOTO.alto - 100 : FOTO.alto, { fit: 'inside' })
     .flatten({ background: '#ffffff' })
     .jpeg({ quality: 90 })
     .toBuffer({ resolveWithObject: true });
@@ -126,7 +127,7 @@ export async function imagenHistoria(p: Producto, archivoPortada: string): Promi
         el('div', { fontSize: d.precio === undefined ? 52 : 76, fontWeight: 700, color: ROJO }, formatoPrecio(d.precio)),
       ].filter(Boolean)),
       el('div', { height: 44, flexShrink: 0 }),
-      // Aviso del enlace de la bio
+      // Aviso de que hay más en el perfil (enlace de la bio)
       el(
         'div',
         {
@@ -141,13 +142,13 @@ export async function imagenHistoria(p: Producto, archivoPortada: string): Promi
         },
         [
           el('svg', { width: 40, height: 40 }, [{ type: 'path', props: { d: 'M12 19V5M5 12l7-7 7 7', stroke: '#fff', 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } }], { viewBox: '0 0 24 24' }),
-          'Más información en el enlace de la bio',
+          'Toca nuestro perfil para ver más',
         ],
       ),
       // Dirección de la tienda, centrada, con la chincheta en la primera línea;
       // se parte en « - » para que no quede una palabra suelta
       calle || ciudad
-        ? el('div', { marginTop: 30, flexDirection: 'column', alignItems: 'center', maxWidth: 940, fontSize: 30, lineHeight: 1.35, textAlign: 'center' },
+        ? el('div', { marginTop: 30, flexDirection: 'column', alignItems: 'center', maxWidth: 940, fontSize: 38, lineHeight: 1.35, textAlign: 'center' },
             [...calle.split(' - ').filter(Boolean), ciudad].filter(Boolean).map((linea, i) =>
               el('div', { alignItems: 'center', gap: 10, ...(linea === ciudad ? { fontWeight: 500, color: SUAVE } : { fontWeight: 700 }) }, [i === 0 ? chincheta(ROJO) : null, el('div', {}, linea)].filter(Boolean)),
             ))
