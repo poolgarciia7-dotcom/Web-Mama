@@ -2,11 +2,29 @@
 // Entrada: un mueble de /instagram/reels.json (src/pages/instagram/reels.json.ts). Salida: guion para textos.mjs y reel.py.
 // Los tiempos van en golpes de la canción (3 golpes ≈ 2,2 s). Máximo 5-7 palabras por pantalla.
 
-// inicio del fragmento = golpe 0; con 3 golpes de gancho, el primer corte cae en el golpe fuerte
+// Se turnan en este orden, cada una distinta de las de al lado. Entre 79 y 88 golpes por minuto, para que el Reel dure 13-14,5 s.
+// Inicio del fragmento = golpe 0; con 3 golpes de gancho, el primer corte cae en el golpe fuerte
 export const CANCIONES = [
   { archivo: 'puppy-love.opus', golpe: 0.75 },
+  { archivo: 'fresh-fit.opus', golpe: 60 / 80 },
+  { archivo: 'space.opus', golpe: 60 / 82.45 },
+  { archivo: 'ode-to-forgetting.opus', golpe: 60 / 87 },
+  { archivo: 'sky-scrapers.opus', golpe: 60 / 85 },
+  { archivo: 'august-never-lasts.opus', golpe: 60 / 85 },
+  { archivo: 'currents-we-used-to-know.opus', golpe: 60 / 83 },
   { archivo: 'new-shoes.opus', golpe: 0.75 },
+  { archivo: 'hooptie-with-the-windows-down.opus', golpe: 60 / 80 },
+  { archivo: 'doodles.opus', golpe: 60 / 85 },
+  { archivo: 'toy-box.opus', golpe: 60 / 80 },
+  { archivo: 'strange-enough.opus', golpe: 60 / 80 },
+  { archivo: 'cellar-door.opus', golpe: 60 / 87 },
+  { archivo: 'the-best-of-times.opus', golpe: 60 / 80 },
   { archivo: 'blue-skies.opus', golpe: 60 / 82 },
+  { archivo: 'hope-on-repeat.opus', golpe: 60 / 85 },
+  { archivo: 'summer-felt-longer-then.opus', golpe: 60 / 80.05 },
+  { archivo: 'bus-stop.opus', golpe: 60 / 88 },
+  { archivo: 'ocean-breeze.opus', golpe: 60 / 85 },
+  { archivo: 'feeling-human-again.opus', golpe: 60 / 79 },
 ];
 
 const GANCHOS = {
