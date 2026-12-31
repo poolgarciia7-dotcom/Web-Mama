@@ -281,7 +281,7 @@
         yaReel.enlace ? h('a', { href: yaReel.enlace, target: '_blank', rel: 'noopener' }, 'Ver Reel') : null,
       );
     else if (d.reel && d.publicado && d.disponibilidad !== 'vendido' && fotos.length)
-      estadoReel = h('p', { className: 'aviso aviso--ok' }, '🎬 El Reel saldrá una tarde, la víspera de abrir (uno por día).');
+      estadoReel = h('p', { className: 'aviso aviso--ok' }, '🎬 El Reel saldrá una tarde, la víspera de abrir (uno por día), con un texto más corto.');
 
     return h(
       'section',

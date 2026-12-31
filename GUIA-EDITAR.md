@@ -199,6 +199,7 @@ En el bloque **5 · Instagram**, enciende **Publicar un Reel** y guarda. Se pued
 - El vídeo se hace solo con las fotos y los datos del mueble: unos 14 segundos con gancho, detalle, medidas, colores, precio (con la oferta y su fecha, si la hay) y la dirección, con música libre de derechos. Lo que falte en la ficha se salta. La portada es la primera escena, con el texto ya puesto.
 - **Cuándo sale:** la víspera de un día de apertura, entre las 19:30 y las 22:00, uno por día. Sigue el **Horario** y los **Festivos** de *La tienda*. Si hay varios marcados, van saliendo por orden, primero los más antiguos.
 - **Fotos:** cuantas más y más grandes, mejor queda. Lo ideal son 3 o 4, alguna vertical: el mueble entero, un detalle de la tela o la madera y otro ángulo.
+- **Descripción:** más corta que la de las publicaciones: la primera frase de la descripción del mueble, nombre, precio, colores, dónde estáis y los días que abrís (del **Horario**). Si hay **Texto propio para Instagram**, sale ese. Conviene que la primera frase de la descripción enganche.
 - Lleva 5 hashtags, el máximo que admite Instagram ahora, elegidos según la sección.
 - La vista previa avisa cuando ya ha salido. Cada mueble tiene un solo Reel, y los vendidos no se publican.
 - **Para sacar uno ya** (solo Pol): GitHub → **Actions** → *Publicar Reel* → **Run workflow** → marca *Publicar el siguiente ahora*.

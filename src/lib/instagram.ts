@@ -5,8 +5,8 @@
 import publicados from '../data/instagram-publicados.json';
 import historias from '../data/instagram-historias.json';
 import reels from '../data/instagram-reels.json';
-import { tienda } from '../config/tienda';
-import { comentarioInstagram, hashtagsReel, textoInstagram } from './texto-instagram.js';
+import { textoDias, tienda } from '../config/tienda';
+import { comentarioInstagram, hashtagsReel, textoInstagram, textoReel } from './texto-instagram.js';
 import { detallesProducto, getProductos, type Producto } from './util';
 
 export type PublicacionInstagram = { fecha: string; id?: string; enlace?: string };
@@ -56,28 +56,33 @@ export function datosTiendaInstagram() {
   };
 }
 
-/** Texto de la publicación: el escrito a mano en el panel o, si está vacío, el automático. */
+/** Texto de la publicación o del Reel: el escrito a mano en el panel o, si está vacío, el automático. */
 export function textoPublicacion(p: Producto, enlace: string, esReel = false): string {
   const d = p.data;
   if (d.textoInstagram?.trim()) return d.textoInstagram.trim();
   const det = detallesProducto(p, 'es');
-  return textoInstagram(
-    {
-      nombre: d.nombre,
-      descripcion: p.body ?? '',
-      precio: d.precio,
-      precioAnterior: d.precioAnterior,
-      ofertaHasta: d.ofertaHasta?.toISOString().slice(0, 10),
-      disponibilidad: d.disponibilidad,
-      plazoEntrega: det.plazoEntrega,
-      colores: det.colores,
-      material: det.material,
-      medidas: d.medidas,
-      expuesto: d.expuesto,
-      configurable: d.configurable,
-      configuracion: det.configuracion,
-      enlace,
-    },
-    esReel ? { ...datosTiendaInstagram(), hashtags: hashtagsReel(d.categoria, d.nombre) } : datosTiendaInstagram(),
-  );
+  const datos = {
+    nombre: d.nombre,
+    categoria: d.categoria,
+    descripcion: p.body ?? '',
+    precio: d.precio,
+    precioAnterior: d.precioAnterior,
+    ofertaHasta: d.ofertaHasta?.toISOString().slice(0, 10),
+    disponibilidad: d.disponibilidad,
+    plazoEntrega: det.plazoEntrega,
+    colores: det.colores,
+    material: det.material,
+    medidas: d.medidas,
+    expuesto: d.expuesto,
+    configurable: d.configurable,
+    configuracion: det.configuracion,
+    enlace,
+  };
+  if (!esReel) return textoInstagram(datos, datosTiendaInstagram());
+  return textoReel(datos, {
+    calle: datosTiendaInstagram().partesDireccion.calle,
+    ciudad: tienda.direccion.ciudad,
+    dias: textoDias(tienda.horario.flatMap((h) => h.dias), 'es').toLowerCase(),
+    hashtags: hashtagsReel(d.categoria, d.nombre),
+  });
 }
