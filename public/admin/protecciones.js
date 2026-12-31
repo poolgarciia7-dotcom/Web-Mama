@@ -104,7 +104,7 @@
     c = c.replace(/^(ca|en):\n(?:[ \t]+.*(?:\n|$))*/gm, (b) => quitar(b, 'nombre', '  '));
     c = quitar(quitar(c, 'textoInstagram'), 'nombre');
     c = `nombre: ${JSON.stringify(nombre)}\n${c}`;
-    for (const [k, v] of Object.entries({ publicado: 'false', instagram: 'false', fecha: hoy() })) c = escribir(c, k, v);
+    for (const [k, v] of Object.entries({ publicado: 'false', instagram: 'false', reel: 'false', fecha: hoy() })) c = escribir(c, k, v);
     return `---\n${c.replace(/\n+$/, '')}\n---${p.resto}`;
   }
 

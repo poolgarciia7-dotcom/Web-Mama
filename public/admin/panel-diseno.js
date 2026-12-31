@@ -4,7 +4,7 @@
 // solo pierde parte de este aspecto.
 (() => {
   // ── Si el navegador guardó una hoja de estilos antigua, se pide la nueva ──
-  const VERSION_CSS = '44';
+  const VERSION_CSS = '45';
   const comprobarCss = () => {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--panel-version').trim();
     if (v === VERSION_CSS || document.querySelector('link[data-panel-nuevo]')) return;
@@ -35,7 +35,7 @@
     { titulo: 'Precio y medidas', icono: 'sell', campos: ['precio', 'medidas', 'disponibilidad'] },
     { titulo: 'Descripción', icono: 'edit_note', campos: ['body', 'notasIA'] },
     { titulo: 'Publicar', icono: 'visibility', campos: ['publicado'] },
-    { titulo: 'Instagram', icono: 'photo_camera', campos: ['instagram', 'textoInstagram'] },
+    { titulo: 'Instagram', icono: 'photo_camera', campos: ['instagram', 'reel', 'textoInstagram'] },
     { titulo: 'Oferta y exposición', icono: 'percent', campos: ['precioAnterior', 'ofertaHasta', 'expuesto'], extra: true },
     { titulo: 'Materiales y entrega', icono: 'straighten', campos: ['material', 'plazoEntrega', 'colores', 'configurable', 'configuracion'], extra: true },
     { titulo: 'Dónde sale', icono: 'weekend', campos: ['destacado', 'fecha'], extra: true },

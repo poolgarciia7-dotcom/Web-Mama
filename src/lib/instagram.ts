@@ -4,14 +4,18 @@
 // src/data/instagram-publicados.json que ya están, para no repetirlos nunca.
 import publicados from '../data/instagram-publicados.json';
 import historias from '../data/instagram-historias.json';
+import reels from '../data/instagram-reels.json';
 import { tienda } from '../config/tienda';
-import { textoInstagram } from './texto-instagram.js';
+import { comentarioInstagram, hashtagsReel, textoInstagram } from './texto-instagram.js';
 import { detallesProducto, getProductos, type Producto } from './util';
 
 export type PublicacionInstagram = { fecha: string; id?: string; enlace?: string };
 export const yaPublicados = publicados as Record<string, PublicacionInstagram>;
 /** Historias ya publicadas (una por mueble), apuntadas aparte por el mismo flujo de GitHub. */
 export const yaHistorias = historias as Record<string, PublicacionInstagram>;
+
+/** Reels ya publicados (uno por mueble), apuntados por .github/workflows/reels.yml. */
+export const yaReels = reels as Record<string, PublicacionInstagram>;
 
 /** Instagram admite hasta 10 fotos por publicación (carrusel). */
 export const MAX_FOTOS_INSTAGRAM = 10;
@@ -31,6 +35,16 @@ export async function pendientesHistoria(): Promise<Producto[]> {
   return (await marcadosInstagram()).filter((p) => !yaHistorias[p.id]);
 }
 
+/** Reels que faltan por salir, primero los muebles más antiguos. Sale uno cada víspera de abrir. */
+export async function pendientesReel(): Promise<Producto[]> {
+  return (await getProductos())
+    .filter((p) => p.data.reel && p.data.fotos.length > 0 && p.data.disponibilidad !== 'vendido' && !yaReels[p.id])
+    .reverse();
+}
+
+/** Primer comentario que pone la tienda en la publicación o el Reel. */
+export const comentarioDe = (p: Producto): string => comentarioInstagram({ colores: detallesProducto(p, 'es').colores });
+
 export function datosTiendaInstagram() {
   const d = tienda.direccion;
   const valido = (v?: string) => (v && !String(v).includes('[PENDIENTE]') ? String(v).trim() : '');
@@ -43,7 +57,7 @@ export function datosTiendaInstagram() {
 }
 
 /** Texto de la publicación: el escrito a mano en el panel o, si está vacío, el automático. */
-export function textoPublicacion(p: Producto, enlace: string): string {
+export function textoPublicacion(p: Producto, enlace: string, esReel = false): string {
   const d = p.data;
   if (d.textoInstagram?.trim()) return d.textoInstagram.trim();
   const det = detallesProducto(p, 'es');
@@ -64,6 +78,6 @@ export function textoPublicacion(p: Producto, enlace: string): string {
       configuracion: det.configuracion,
       enlace,
     },
-    datosTiendaInstagram(),
+    esReel ? { ...datosTiendaInstagram(), hashtags: hashtagsReel(d.categoria, d.nombre) } : datosTiendaInstagram(),
   );
 }

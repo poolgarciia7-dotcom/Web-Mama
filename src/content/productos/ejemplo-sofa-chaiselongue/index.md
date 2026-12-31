@@ -31,6 +31,7 @@ publicado: true
 destacado: true
 fecha: 2026-12-20
 instagram: true
+reel: true
 textoInstagram: ''
 ca:
   nombre: Sofà amb chaiselongue Garbí

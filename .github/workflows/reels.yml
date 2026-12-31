@@ -1,0 +1,98 @@
+# Publica en Instagram los Reels marcados en el panel («Publicar un Reel»), uno cada víspera de
+# abrir, entre las 19:30 y las 22:00 (hora de España). Lo decide scripts/reel/turno.mjs con el
+# horario y los festivos de la web. El vídeo se hace aquí con las fotos del mueble (scripts/reel).
+# Se prueba varias veces cada tarde porque GitHub a veces retrasa los programados; solo sale uno.
+name: Publicar Reel
+
+on:
+  schedule:
+    - cron: '35 17-20 * * *'
+    - cron: '5 18-20 * * *'
+  workflow_dispatch:
+    inputs:
+      ahora:
+        description: 'Publicar el siguiente ahora, sin esperar a la hora'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # para apuntar el Reel en src/data/instagram-reels.json
+
+concurrency:
+  group: reels
+  cancel-in-progress: false
+
+env:
+  DOMINIO: moblescerezales.es # el mismo que en deploy.yml
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: turno
+        run: node scripts/reel/turno.mjs
+        env:
+          FORZAR: ${{ inputs.ahora }}
+      - if: steps.turno.outputs.toca == 'si'
+        run: npm ci && npm run build
+        env:
+          SITE_URL: https://${{ env.DOMINIO }}
+      - if: steps.turno.outputs.toca == 'si'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - id: hacer
+        if: steps.turno.outputs.toca == 'si'
+        name: Hacer el vídeo
+        run: |
+          [ "$(tr -d ' \n' < dist/instagram/reels.json)" = "[]" ] && { echo "No hay ningún Reel pendiente."; exit 0; }
+          pip install --quiet numpy==2.5.3 opencv-python-headless==5.1.0.95 imageio-ffmpeg==0.8.2
+          export FFMPEG="$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" PYTHON=python
+          node scripts/publicar-reel.mjs hacer dist/instagram/reels.json "$RUNNER_TEMP/reel"
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_CUENTA: ${{ secrets.INSTAGRAM_CUENTA }}
+      # Instagram descarga el vídeo de una dirección pública: se sube a una copia aparte de Cloudflare
+      # (rama «reel»), que no toca la web.
+      - id: subir
+        if: steps.hacer.outputs.hecho == 'si'
+        name: Subir el vídeo
+        run: |
+          mkdir -p "$RUNNER_TEMP/subir/web" && cd "$RUNNER_TEMP/subir"
+          cp ../reel/reel.mp4 ../reel/reel.jpg web/
+          printf '/*\n  X-Robots-Tag: noindex\n' > web/_headers
+          npx --yes wrangler@4 pages deploy web --project-name=mobles-cerezales --branch=reel --commit-dirty=true | tee salida.txt
+          direccion=$(grep -oE 'https://[a-z0-9]+\.mobles-cerezales\.pages\.dev' salida.txt | head -1)
+          [ -n "$direccion" ] || { echo "::error::Cloudflare no ha dado la dirección del vídeo."; exit 1; }
+          echo "direccion=$direccion" >> "$GITHUB_OUTPUT"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - if: steps.subir.outputs.direccion
+        name: Publicar en Instagram
+        run: node scripts/publicar-reel.mjs publicar "$RUNNER_TEMP/reel" "${{ steps.subir.outputs.direccion }}"
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_CUENTA: ${{ secrets.INSTAGRAM_CUENTA }}
+      - name: Apuntar lo publicado
+        if: always()
+        run: |
+          git diff --quiet -- src/data/instagram-reels.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/instagram-reels.json
+          git commit -m "Instagram: apuntar Reel publicado"
+          for intento in 1 2 3 4 5; do
+            git push origin HEAD:main && exit 0
+            sleep $((intento * 5))
+            git pull --rebase origin main
+          done
+          exit 1

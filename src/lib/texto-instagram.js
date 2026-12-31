@@ -126,3 +126,27 @@ export function textoInstagram(p, t = {}) {
   const texto = plantilla.replace(DESCRIPCION, desc);
   return texto.length <= MAX_CARACTERES ? texto : `${texto.slice(0, MAX_CARACTERES - 1)}…`;
 }
+
+// Desde diciembre de 2025 Instagram solo admite 5 hashtags por publicación: 3 locales y 2 del mueble.
+const HASHTAGS_REEL = {
+  sofas: ['sofasbarcelona', 'mueblesbarcelona', 'encantsbarcelona', 'sofas', 'decoracionsalon'],
+  mesas: ['mesasbarcelona', 'mueblesbarcelona', 'encantsbarcelona', 'mesas', 'decoracioncomedor'],
+  sillas: ['sillasbarcelona', 'mueblesbarcelona', 'encantsbarcelona', 'sillas', 'decoracioncomedor'],
+  dormitorio: ['dormitoriosbarcelona', 'mueblesbarcelona', 'encantsbarcelona', 'dormitorio', 'decoraciondormitorio'],
+  'salon-almacenaje': ['mueblesbarcelona', 'encantsbarcelona', 'decoracionbarcelona', 'mueblessalon', 'decoracionsalon'],
+  'iluminacion-decoracion': ['decoracionbarcelona', 'mueblesbarcelona', 'encantsbarcelona', 'iluminacion', 'decoracionhogar'],
+};
+export function hashtagsReel(categoria, nombre = '') {
+  const lista = [...(HASHTAGS_REEL[categoria] || ['mueblesbarcelona', 'encantsbarcelona', 'decoracionbarcelona', 'muebles', 'decoracionhogar'])];
+  if (/chaise/i.test(nombre)) lista[3] = 'chaiselongue';
+  return lista.map((h) => `#${h}`).join(' ');
+}
+
+/** Primer comentario de la tienda en cada publicación y Reel, para animar a contestar. */
+export function comentarioInstagram(p) {
+  const colores = (p.colores || []).filter(Boolean);
+  const cierre = 'Os leemos 👇 Respondemos precios y dudas por mensaje directo.';
+  if (colores.length === 2) return `¿Equipo ${colores[0]} o ${colores[1]}? ${cierre}`;
+  if (colores.length > 2) return `¿Con qué color te quedas: ${colores.slice(0, -1).join(', ')} o ${colores.at(-1)}? ${cierre}`;
+  return `¿En qué rincón de casa lo pondrías? ${cierre}`;
+}
