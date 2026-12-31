@@ -392,13 +392,14 @@
             h('span', { style: { fontSize: d.precio === undefined ? 52 : 76 } }, precioTexto(d.precio)),
           ),
           h('div', { className: 'historia__hueco' }),
-          h('div', { className: 'historia__bio' }, '↑  Más información en el enlace de la bio'),
+          h('div', { className: 'historia__bio' }, 'Más información en el enlace de la bio'),
           calle || ciudad
             ? h(
                 'div',
                 { className: 'historia__direccion' },
                 h('span', { className: 'historia__chincheta' }),
-                h('div', null, calle ? h('b', null, calle) : null, ciudad ? h('span', null, ciudad) : null),
+                ...(calle || '').split(' - ').filter(Boolean).map((linea) => h('b', { key: linea }, linea)),
+                ciudad ? h('span', null, ciudad) : null,
               )
             : null,
           h('div', { className: 'historia__abajo' }),
@@ -408,5 +409,5 @@
   }
 
   CMS.registerPreviewTemplate('productos', Producto);
-  CMS.registerPreviewStyle('vista-previa.css?v=48');
+  CMS.registerPreviewStyle('vista-previa.css?v=49');
 })();

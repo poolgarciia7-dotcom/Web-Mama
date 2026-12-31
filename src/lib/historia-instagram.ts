@@ -58,7 +58,7 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown, ex
 const chincheta = (color: string) =>
   el(
     'svg',
-    { width: 34, height: 34, flexShrink: 0, marginTop: 2 },
+    { width: 38, height: 38, flexShrink: 0, marginBottom: 8 },
     [
       { type: 'path', props: { d: 'M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z', fill: color } },
       { type: 'circle', props: { cx: 12, cy: 9, r: 2.6, fill: '#fff' } },
@@ -126,33 +126,16 @@ export async function imagenHistoria(p: Producto, archivoPortada: string): Promi
         el('div', { fontSize: d.precio === undefined ? 52 : 76, fontWeight: 700, color: ROJO }, formatoPrecio(d.precio)),
       ].filter(Boolean)),
       el('div', { flexGrow: 1, minHeight: 40 }),
-      // Aviso del enlace de la bio
-      el(
-        'div',
-        {
-          alignItems: 'center',
-          gap: 18,
-          backgroundColor: ROJO,
-          color: '#ffffff',
-          borderRadius: 999,
-          padding: '22px 44px',
-          fontSize: 38,
-          fontWeight: 700,
-        },
-        [
-          el('svg', { width: 40, height: 40 }, [{ type: 'path', props: { d: 'M12 19V5M5 12l7-7 7 7', stroke: '#fff', 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } }], { viewBox: '0 0 24 24' }),
-          'Más información en el enlace de la bio',
-        ],
-      ),
-      // Dirección de la tienda
+      // Aviso del enlace de la bio: texto suelto, sin fondo ni flecha, porque la imagen
+      // no se puede pulsar y con forma de botón parecía que fallaba
+      el('div', { fontSize: 40, fontWeight: 500, color: TEXTO }, 'Más información en el enlace de la bio'),
+      // Dirección de la tienda, centrada; se parte en « - » para que no quede una palabra suelta
       calle || ciudad
-        ? el('div', { marginTop: 28, gap: 14, alignItems: 'flex-start', maxWidth: 940 }, [
+        ? el('div', { marginTop: 36, flexDirection: 'column', alignItems: 'center', maxWidth: 940, fontSize: 30, lineHeight: 1.35, textAlign: 'center' }, [
             chincheta(ROJO),
-            el('div', { flexDirection: 'column', fontSize: 30, lineHeight: 1.3, color: TEXTO }, [
-              calle ? el('div', { fontWeight: 700 }, calle) : null,
-              ciudad ? el('div', { fontWeight: 500, color: SUAVE }, ciudad) : null,
-            ].filter(Boolean)),
-          ])
+            ...calle.split(' - ').filter(Boolean).map((linea) => el('div', { fontWeight: 700, justifyContent: 'center' }, linea)),
+            ciudad ? el('div', { fontWeight: 500, color: SUAVE, justifyContent: 'center' }, ciudad) : null,
+          ].filter(Boolean))
         : null,
       el('div', { height: 250, flexShrink: 0 }), // zona que tapa Instagram abajo
     ].filter(Boolean),
