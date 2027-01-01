@@ -15,7 +15,10 @@
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/fraunces": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
+    "@sindresorhus/transliterate": "3.1.0",
+    "@sveltia/cms": "5.10.0",
     "astro": "^7.4.14",
+    "immutable": "5.2.1",
     "marked": "^18.4.0",
     "satori": "^0.64.3",
     "sharp": "^0.35.6"

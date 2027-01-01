@@ -4,7 +4,7 @@
 // solo pierde parte de este aspecto.
 (() => {
   // ── Si el navegador guardó una hoja de estilos antigua, se pide la nueva ──
-  const VERSION_CSS = '49';
+  const VERSION_CSS = '50';
   const comprobarCss = () => {
     const v = getComputedStyle(document.documentElement).getPropertyValue('--panel-version').trim();
     if (v === VERSION_CSS || document.querySelector('link[data-panel-nuevo]')) return;
@@ -135,14 +135,45 @@
     return p === '' || Number.isNaN(n) ? 'Consultar' : `${n.toLocaleString('es-ES', { useGrouping: 'always', maximumFractionDigits: 2 })} €`;
   };
   const texto = (etiqueta, t) => { const e = document.createElement(etiqueta); e.textContent = t; return e; };
+  // La miniatura de la lista la prepara Sveltia en el navegador, y en el iPhone a veces no lo consigue
+  // (Safari no le deja guardarla) y no avisa. Si a los 3 s no está, se pone la foto tal cual está en GitHub.
+  const ponerRespaldo = (fila, slug, foto) => {
+    const celda = fila?.querySelector('.grid-cell.image');
+    if (!celda) return;
+    celda.querySelector('.foto-respaldo')?.remove();
+    if (!slug || !foto) return;
+    setTimeout(() => {
+      if (!celda.isConnected || celda.querySelector('img')) return;
+      const { REPO, RAMA, CARPETA } = window.panelGitHub;
+      const img = document.createElement('img');
+      img.className = 'foto-respaldo';
+      img.alt = '';
+      img.loading = 'lazy';
+      img.onerror = () => img.remove(); // recién subida o sin conexión: hueco vacío, como antes
+      img.src = `https://raw.githubusercontent.com/${REPO}/${RAMA}/${CARPETA}/${slug.replace(/\/index$/, '')}/${encodeURIComponent(foto.replace(/^\.\//, ''))}`;
+      celda.append(img);
+    }, 3000);
+  };
+
   const pintarLista = () => {
+    // Resultados del buscador: el nombre y la sección, no todos los datos del resumen separados por «¦»
+    document.querySelectorAll('[role="row"] .grid-cell.title bdi').forEach((bdi) => {
+      const fuente = bdi.textContent;
+      if (!fuente.includes('¦') || bdi.closest('#entry-list') || bdi.dataset.fuente === fuente) return;
+      bdi.dataset.fuente = fuente;
+      const datos = fuente.split('¦').map((t) => t.trim());
+      if (bdi.nextElementSibling?.className !== 'resultado-mueble') bdi.after(Object.assign(document.createElement('span'), { className: 'resultado-mueble' }));
+      bdi.nextElementSibling.textContent = [datos[0], datos[1]].filter(Boolean).join(' · ');
+      bdi.style.display = 'none';
+      ponerRespaldo(bdi.closest('[role="row"]'), datos[6], datos[7]);
+    });
     document.querySelectorAll('#entry-list [role="row"] .grid-cell.title bdi').forEach((bdi) => {
       const fuente = bdi.textContent;
       if (!fuente.includes('¦')) return;
       const celda = bdi.closest('.grid-cell');
       let tarjeta = celda.querySelector('.fila-producto');
       if (tarjeta?.dataset.fuente === fuente) return;
-      const [nombre, seccion, material, precio, estado, publicado] = fuente.split('¦').map((s) => s.trim());
+      const [nombre, seccion, material, precio, estado, publicado, slug, foto] = fuente.split('¦').map((s) => s.trim());
       tarjeta?.remove();
       tarjeta = document.createElement('div');
       tarjeta.className = 'fila-producto';
@@ -161,6 +192,7 @@
       celda.classList.add('con-tarjeta');
       celda.querySelectorAll(':scope > .label').forEach((l) => { l.style.display = 'none'; });
       celda.append(tarjeta);
+      ponerRespaldo(celda.closest('[role="row"]'), slug, foto);
     });
   };
 

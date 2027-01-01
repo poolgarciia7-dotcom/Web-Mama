@@ -47,4 +47,42 @@
       ajustar();
     });
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-mode', 'data-locale', 'aria-checked', 'data-coleccion'] });
+
+  /* Si la vista previa se queda en blanco (una pieza no ha llegado a cargar, sobre todo en el móvil),
+     se dice y se ofrece recargar, en vez de dejar un hueco vacío. Se quita solo si al final aparece. */
+  const ESPERA = 8000;
+  let fallo = ''; // lo último que ha fallado, para poder verlo en una captura del móvil
+  const apuntar = (e) => { if (e) fallo = [e.message || e, e.cause?.message].filter(Boolean).join(' · ').slice(0, 200); };
+  addEventListener('error', (e) => apuntar(e.error || e.message));
+  addEventListener('unhandledrejection', (e) => apuntar(e.reason));
+  const error = console.error;
+  console.error = (...datos) => {
+    apuntar(datos.find((d) => d instanceof Error) || String(datos[0]));
+    error.apply(console, datos);
+  };
+  const vistos = new WeakMap(); // vista previa → desde cuándo está vacía
+  setInterval(() => {
+    const marco = document.querySelector('iframe.preview');
+    const aviso = document.querySelector('.previa-vacia');
+    if (!marco) return aviso?.remove();
+    if (marco.contentDocument?.body?.childElementCount) {
+      vistos.delete(marco);
+      return aviso?.remove();
+    }
+    if (!vistos.has(marco)) vistos.set(marco, Date.now());
+    if (aviso || Date.now() - vistos.get(marco) < ESPERA) return;
+    const caja = document.createElement('div');
+    caja.className = 'previa-vacia';
+    caja.setAttribute('role', 'alert');
+    const texto = document.createElement('p');
+    texto.textContent = 'La vista previa no se ha cargado.';
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.textContent = 'Recargar el panel';
+    boton.onclick = () => location.reload();
+    const detalle = document.createElement('small');
+    detalle.textContent = fallo;
+    caja.append(texto, boton, detalle);
+    marco.before(caja);
+  }, 1000);
 })();
