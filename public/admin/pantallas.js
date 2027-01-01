@@ -52,7 +52,11 @@
      se dice y se ofrece recargar, en vez de dejar un hueco vacío. Se quita solo si al final aparece. */
   const ESPERA = 8000;
   let fallo = ''; // lo último que ha fallado, para poder verlo en una captura del móvil
-  const apuntar = (e) => { if (e) fallo = [e.message || e, e.cause?.message].filter(Boolean).join(' · ').slice(0, 200); };
+  const apuntar = (e) => {
+    if (!e) return;
+    const lugar = String(e.stack || '').match(/[\w.-]+\.js[^\s/]*:\d+:\d+/)?.[0]; // archivo:línea:columna
+    fallo = [e.message || e, e.cause?.message, lugar].filter(Boolean).join(' · ').slice(0, 240);
+  };
   addEventListener('error', (e) => apuntar(e.error || e.message));
   addEventListener('unhandledrejection', (e) => apuntar(e.reason));
   const error = console.error;
