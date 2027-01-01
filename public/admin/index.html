@@ -7,15 +7,17 @@
     <title>Editar la web · Mobles Cerezales</title>
     <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png?v=2" />
     <!-- Panel como app: «Añadir a pantalla de inicio» en el iPad pone el icono con el logo y lo abre a pantalla completa -->
-    <link rel="manifest" href="app.webmanifest?v=50" />
-    <link rel="apple-touch-icon" href="app-icono-180.png?v=50" />
+    <link rel="manifest" href="app.webmanifest?v=51" />
+    <link rel="apple-touch-icon" href="app-icono-180.png?v=51" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Mobles" />
     <!-- Colores, letra y títulos de bloque del panel.
          ?v=N obliga al navegador a bajar la versión nueva: súbelo (aquí, en los scripts y en VERSION_CSS de panel-diseno.js / --panel-version de panel.css) cada vez que cambien estos archivos. -->
-    <link rel="stylesheet" href="panel.css?v=50" />
+    <link rel="stylesheet" href="panel.css?v=51" />
     <!-- Sveltia pide estas dos piezas a unpkg.com: se le dan desde la propia web -->
+    <!-- Antes que Sveltia: arregla un fallo de Safari que dejaba la vista previa en blanco. -->
+    <script src="compatibilidad.js?v=51"></script>
     <script type="importmap">
       {
         "imports": {
@@ -63,38 +65,38 @@
          cambiaron y el panel perdió colores y bloques. Antes de subirla, comprobar lista, editor y Cambio rápido.
          Se sirve desde la propia web (src/pages/admin/sveltia/): la versión se cambia en package.json y aquí. -->
     <script src="sveltia/cms-5.10.0/sveltia-cms.js"></script>
-    <script src="vista-previa.js?v=50"></script>
+    <script src="vista-previa.js?v=51"></script>
     <!-- Campo de precio que entiende «1.290» (widget: precio) -->
-    <script src="campo-precio.js?v=50"></script>
+    <script src="campo-precio.js?v=51"></script>
     <!-- Campos de fotos con recortar y girar (widget: foto y fotos en config.yml) -->
-    <script src="editor-fotos.js?v=50"></script>
+    <script src="editor-fotos.js?v=51"></script>
     <!-- Botón "Proponer descripción" con IA (widget: descripcion-ia en config.yml) -->
-    <script src="descripcion-ia.js?v=50"></script>
+    <script src="descripcion-ia.js?v=51"></script>
     <!-- Página "Inicio": resumen de la tienda, es lo primero que se ve al entrar (usa estado-rapido.js y pendientes.js al abrirse) -->
-    <script src="inicio.js?v=50"></script>
+    <script src="inicio.js?v=51"></script>
     <!-- Página "Cambio rápido": vendido, oferta u ocultar con un clic -->
-    <script src="estado-rapido.js?v=50"></script>
+    <script src="estado-rapido.js?v=51"></script>
     <!-- Página "Pendientes": qué falta por completar (usa funciones de estado-rapido.js) -->
-    <script src="pendientes.js?v=50"></script>
+    <script src="pendientes.js?v=51"></script>
     <!-- Comprobaciones antes de guardar, «Duplicar» con fotos y botones peligrosos escondidos (usa estado-rapido.js) -->
-    <script src="protecciones.js?v=50"></script>
+    <script src="protecciones.js?v=51"></script>
     <!-- Texto automático de Instagram: el mismo código que usa la web (lo genera src/pages/admin/texto-instagram.js.ts) -->
     <script type="module">
-      import * as lib from './texto-instagram.js?v=50';
+      import * as lib from './texto-instagram.js?v=51';
       window.textoInstagramPanel = lib;
       window.dispatchEvent(new Event('texto-instagram-listo'));
     </script>
     <!-- Editor de muebles: izquierda para escribir en cada idioma, derecha siempre vista previa -->
-    <script src="pantallas.js?v=50"></script>
+    <script src="pantallas.js?v=51"></script>
     <!-- Aspecto: tema oscuro por defecto, lista de productos y «La tienda» en tarjetas, formulario por bloques -->
-    <script src="panel-diseno.js?v=50"></script>
+    <script src="panel-diseno.js?v=51"></script>
     <script>
       // Al entrar sin ir a ningún sitio concreto, se abre la página Inicio
       if (!location.hash || location.hash === '#' || location.hash === '#/') history.replaceState(null, '', '#/pages/inicio');
 
       // El logo necesita una dirección completa; se calcula aquí para que funcione con o sin /Web-Mama.
       // Sveltia hace con él el icono de la app (pisa los de arriba): tiene que ser el icono cuadrado con el logo entero.
-      CMS.init({ config: { logo: { src: new URL('app-icono-512.png?v=50', location.href).href } } });
+      CMS.init({ config: { logo: { src: new URL('app-icono-512.png?v=51', location.href).href } } });
 
       // En la pestaña del navegador, solo la marca CM: Sveltia pone ahí el mismo icono que en la app y no se leería
       new MutationObserver(() => {
