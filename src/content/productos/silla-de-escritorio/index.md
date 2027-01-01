@@ -12,12 +12,18 @@ fotos:
   - affdad65-023f-42da-bb26-1e4ebcdc8c4c-editada.webp
   - images (2).webp
 precio: 45
+medidas: 70 x 20 x 10
+disponibilidad: disponible
+notasIA: ''
+publicado: true
+instagram: true
+reel: true
+textoInstagram: ''
 precioAnterior: null
 ofertaHasta: ''
-disponibilidad: disponible
 expuesto: true
-medidas: 70 x 20 x 10
 material: Acero inoxidable
+plazoEntrega: ''
 colores:
   - nombre: Gris
     color: '#787878'
@@ -28,21 +34,21 @@ colores:
   - nombre: Azul cielo
     color: '#b3f2ff'
     foto: images (2).webp
-plazoEntrega: ''
 configurable: true
 configuracion: Color y tamaño
-notasIA: ''
-publicado: true
 destacado: true
 fecha: 2026-12-09
-instagram: true
-textoInstagram: ''
 ca:
   nombre: Cadira d'escriptori
   estancias:
     - trabajo
+  body: |-
+    A Mobles Cerezales sabem que treballar o estudiar a casa demana el màxim confort, per això et portem aquesta cadira d'escriptori. Amb una resistent estructura d'acer inoxidable i disponible en elegants tons gris, beige i blau cel, és una peça tan pràctica com bonica que s'adapta a tu des del primer moment.
+
+    Imagina't que bé que queda al teu despatx o en aquell racó d'estudi al dormitori. Gràcies al seu disseny versàtil, encaixa a la perfecció aportant un toc modern i acollidor a l'estança. A més, el millor és que té lliurament immediat perquè en puguis gaudir ja a casa.
   expuesto: true
   material: Acer inoxidable
+  plazoEntrega: ''
   colores:
     - nombre: Gris
       color: '#787878'
@@ -53,19 +59,19 @@ ca:
     - nombre: Blau cel
       color: '#b3f2ff'
       foto: images (2).webp
-  plazoEntrega: ''
   configurable: true
   configuracion: Color i mida
-  body: |-
-    A Mobles Cerezales sabem que treballar o estudiar a casa demana el màxim confort, per això et portem aquesta cadira d'escriptori. Amb una resistent estructura d'acer inoxidable i disponible en elegants tons gris, beige i blau cel, és una peça tan pràctica com bonica que s'adapta a tu des del primer moment.
-
-    Imagina't que bé que queda al teu despatx o en aquell racó d'estudi al dormitori. Gràcies al seu disseny versàtil, encaixa a la perfecció aportant un toc modern i acollidor a l'estança. A més, el millor és que té lliurament immediat perquè en puguis gaudir ja a casa.
 en:
   nombre: Desk chair
   estancias:
     - trabajo
+  body: |-
+    At Mobles Cerezales, we know that working or studying at home requires the best comfort, which is why we bring you this desk chair. Featuring a sturdy stainless steel frame and available in elegant shades of gray, beige, and sky blue, it is a piece as practical as it is beautiful that adapts to you from the very first moment.
+
+    Imagine how great it will look in your office or in that study nook in the bedroom. Thanks to its versatile design, it fits perfectly, bringing a modern and cozy touch to the room. Plus, the best part is that it comes with immediate delivery so you can enjoy it at home right away.
   expuesto: true
   material: Stainless steel
+  plazoEntrega: ''
   colores:
     - nombre: Gray
       color: '#787878'
@@ -76,13 +82,8 @@ en:
     - nombre: Sky blue
       color: '#b3f2ff'
       foto: images (2).webp
-  plazoEntrega: ''
   configurable: true
   configuracion: Color and size
-  body: |-
-    At Mobles Cerezales, we know that working or studying at home requires the best comfort, which is why we bring you this desk chair. Featuring a sturdy stainless steel frame and available in elegant shades of gray, beige, and sky blue, it is a piece as practical as it is beautiful that adapts to you from the very first moment.
-
-    Imagine how great it will look in your office or in that study nook in the bedroom. Thanks to its versatile design, it fits perfectly, bringing a modern and cozy touch to the room. Plus, the best part is that it comes with immediate delivery so you can enjoy it at home right away.
 ---
 
 En Mobles Cerezales sabemos que trabajar o estudiar en casa requiere el mejor confort, por eso te traemos esta silla de escritorio. Con una resistente estructura de acero inoxidable y disponible en elegantes tonos gris, beige y azul cielo, es una pieza tan práctica como bonita que se adapta a ti desde el primer momento.
