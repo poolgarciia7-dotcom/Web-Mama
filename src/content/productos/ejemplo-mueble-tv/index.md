@@ -16,7 +16,7 @@ disponibilidad: disponible
 notasIA: ''
 publicado: true
 instagram: true
-reel: true
+reel: false
 textoInstagram: ''
 precioAnterior: 495
 ofertaHasta: ''
