@@ -17,7 +17,7 @@ disponibilidad: disponible
 notasIA: ''
 publicado: true
 instagram: true
-reel: true
+reel: false
 textoInstagram: ''
 precioAnterior: null
 ofertaHasta: ''
